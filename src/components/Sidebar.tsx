@@ -15,7 +15,7 @@ export function MediaSwitch({medium, onMedium, t}: {medium: Medium | null; onMed
   </div>;
 }
 
-export function Sidebar({dataset, t, franchise, universe, onUniverse, medium, welcome, onMedium, format, onFormat, onHome, onFranchise, onSettings}: {
+export function Sidebar({dataset, t, franchise, universe, onUniverse, medium, welcome, onMedium, format, onFormat, onHome, onFranchise}: {
   dataset: Dataset;
   t: TFn;
   franchise: string;
@@ -30,7 +30,6 @@ export function Sidebar({dataset, t, franchise, universe, onUniverse, medium, we
   onFormat: (format: string) => void;
   onHome: () => void;
   onFranchise: (name: string) => void;
-  onSettings: () => void;
 }) {
   // Watch and Read share one structure: Discover, Format, Series & sagas. The two lists narrow
   // each other, so choosing a format changes the series list and the reverse. Companies and
@@ -86,8 +85,5 @@ export function Sidebar({dataset, t, franchise, universe, onUniverse, medium, we
       </div>
     </div>
 
-    <div className="sidebar-footer">
-      <button className="side-link settings-link" onClick={onSettings}>⚙ <span>{t('nav.settings')}</span></button>
-    </div>
   </aside>;
 }

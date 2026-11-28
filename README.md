@@ -58,7 +58,10 @@ To publish a change: `npm run test`, `npm run site:build`, commit `site/` with t
 
 ## Views, settings and grouping
 
-The bare address opens a **welcome page**: the hero and two doors, **Watch** and **Read**, with their counts.
+The bare address opens a **welcome page** without the sidebar: a hero with a collage of covers spread over the
+catalogue's years (each opens its work), a stats strip, the **Watch** and **Read** doors, the eight largest
+universes (each opens its filtered dashboard), the three views, and a works-per-decade chart
+(`src/components/Welcome.tsx`). Settings open only from the gear at the top right.
 Each door opens that catalogue's dashboard (`?media=video` or `?media=text`, always present on a dashboard, so
 older links still open one); the brand logo and "Atlas" in the breadcrumb return to the welcome page, and Back does
 too. The Watch | Read switch lives only there and in the sidebar (icons only on the narrow rail). The dashboard

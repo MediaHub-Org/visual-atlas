@@ -3,7 +3,8 @@ import {loadAtlas, type Dataset, type Work} from './data';
 import {useSettings} from './settings';
 import {qty} from './i18n';
 import {adaptationsFor, catalogueFranchises, clampFormat, clampView, FORMATS_BY_MEDIUM, matchesFormat, matchesSetting, parseMedium, parseSetting, settingCounts, withoutRemasters, type Medium, type SettingFilter} from './medium';
-import {MEDIUM_ICON, Sidebar} from './components/Sidebar';
+import {Sidebar} from './components/Sidebar';
+import {Welcome, type WelcomeTarget} from './components/Welcome';
 import {WorkCard, type PosterLookup} from './components/WorkCard';
 import {TimelineView} from './components/TimelineView';
 import {HierarchyView, SequenceView} from './components/Views';
@@ -211,6 +212,14 @@ export default function App() {
     window.scrollTo({top: 0});
   }
 
+  /** A welcome-page link: a catalogue, optionally opened on a view, universe or franchise. */
+  function openFromWelcome(target: WelcomeTarget) {
+    enter(target.medium);
+    setView(target.view ?? 'cards');
+    if (target.universe) { setUniverse(target.universe); setFranchise('All'); }
+    if (target.franchise) { setFranchise(target.franchise); setUniverse(''); }
+  }
+
   /** Switch catalogue: filters of the other catalogue no longer apply, and a hidden view falls back to cards. */
   function switchMedium(next: Medium) {
     if (next === medium) return;
@@ -344,8 +353,8 @@ export default function App() {
     setSelected('');
   }
 
-  return <div className="app">
-    <Sidebar
+  return <div className={`app ${welcome ? 'is-welcome' : ''}`}>
+    {!welcome && <Sidebar
       dataset={dataset ?? {works: [], worksById: new Map(), people: new Map(), calendars: new Map(), families: [], adaptations: [], textSources: [], chronologySources: [], franchises: [], companies: new Map(), roots: [], sequences: [], tags: [], workTags: new Map(), stats: {films: 0, series: 0, textWorks: 0, franchises: 0, companies: 0}}}
       t={t}
       franchise={franchise}
@@ -358,12 +367,12 @@ export default function App() {
       onFormat={id => { setWelcome(false); setFormat(id === format ? 'All' : id as Format); setView('cards'); setSelected(''); }}
       onHome={goHome}
       onFranchise={pickFranchise}
-      onSettings={() => setSettingsOpen(true)}
-    />
+    />}
     <main>
       <header className="topbar">
         <div className="crumb">
-          <button onClick={goHome}>Atlas</button>
+          {welcome && <a className="brand top-brand" href={BASE} onClick={event => { event.preventDefault(); goHome(); }}><span className="brand-icon">✳</span> FRAME<span className="brand-dot">.</span></a>}
+          {!welcome && <button onClick={goHome}>Atlas</button>}
           {!welcome && <>
             <span>/</span>
             <button onClick={() => { setFranchise('All'); setUniverse(''); setCompany(''); setView('cards'); }}>{t(`media.${medium}`)}</button>
@@ -373,7 +382,7 @@ export default function App() {
         </div>
         <div className="top-actions">
           <span className="top-note">{t('top.note')} <b>✳</b></span>
-          <button className="icon-button" aria-label={t('nav.settings')} onClick={() => setSettingsOpen(true)}>⚙</button>
+          <button className="icon-button settings-button" aria-label={t('nav.settings')} title={t('nav.settings')} onClick={() => setSettingsOpen(true)}>⚙</button>
         </div>
       </header>
 
@@ -383,37 +392,8 @@ export default function App() {
           : !dataset
             ? <div className="state"><p>{t('common.loading')}</p></div>
             : <>
-              {welcome ? <section className="welcome">
-                <div className="intro">
-                  <div>
-                    <div className="eyebrow"><span/>{t('hero.eyebrow')}</div>
-                    <h1>{t('hero.title')}<br/><em>{t('hero.titleEm')}</em></h1>
-                    <p>{t('welcome.body')}</p>
-                  </div>
-                  <div className="hero-art" aria-hidden="true">
-                    <div className="orbit orbit-one"/><div className="orbit orbit-two"/>
-                    <div className="planet">✳</div>
-                    <span className="hero-caption">{t('hero.caption')}</span>
-                  </div>
-                </div>
-                <div className="doors">
-                  {(['video', 'text'] as const).map(option => <button key={option} className="door" onClick={() => enter(option)}>
-                    <span className="door-icon" aria-hidden="true">{MEDIUM_ICON[option]}</span>
-                    <strong>{t(`media.${option}`)}</strong>
-                    <span className="door-hint">{t(`media.${option}Hint`)}</span>
-                    <span className="stats">
-                      {option === 'video'
-                        ? <>
-                          <span><b>{dataset.stats.films}</b><small>{t('stats.films')}</small></span>
-                          <span><b>{dataset.stats.series}</b><small>{t('stats.series')}</small></span>
-                          <span><b>{dataset.stats.franchises}</b><small>{t('stats.worlds')}</small></span>
-                        </>
-                        : <span><b>{doorCounts.text}</b><small>{t('stats.textWorks')}</small></span>}
-                    </span>
-                    <span className="door-go">{t('welcome.enter')} →</span>
-                  </button>)}
-                </div>
-              </section> :               <section className="collection">
+              {welcome ? <Welcome dataset={dataset} posters={posters} t={t} onEnter={openFromWelcome}
+                onWork={id => { const work = dataset.worksById.get(id); if (work) { enter(work.medium); setSelected(id); } }}/> :               <section className="collection">
                 <div className="section-heading">
                   <div>
                     <div className="eyebrow"><span/>{t(`media.${medium}`).toUpperCase()} · {t('collection.eyebrow')}</div>
