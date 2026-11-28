@@ -82,7 +82,8 @@ export type Dataset = {
   adaptations: Adaptation[];
   /** Sources of the local text-metadata cache actually used, for the footer credit. */
   textSources: ('anilist' | 'comicvine')[];
-  chronologySources: { name: string; licence: string; licenceUrl: string }[];
+  /** Where each calendar's dates come from (one fan wiki per calendar). */
+  chronologySources: { name: string; licence: string; licenceUrl: string; calendarId: string }[];
   franchises: Franchise[];
   companies: Map<string, Company>;
   roots: string[];
@@ -170,7 +171,7 @@ export type ChronologyFile = {
   entries?: Record<string, { parsed?: boolean; page?: string; url?: string; revision?: number | null; periods?: unknown }>;
 };
 
-const CHRONOLOGY_FILES = ['star-wars'];
+const CHRONOLOGY_FILES = ['star-wars', 'mcu'];
 const QUALIFIERS: Qualifier[] = ['exact', 'circa', 'open_after', 'days_before'];
 
 async function loadChronology(): Promise<ChronologyFile[]> {
@@ -229,7 +230,8 @@ export function buildDataset(videoSeed: Seed, metadata?: ImportedMetadata | null
   const inWorldByWork = new Map<string, InWorld>();
   for (const file of chronology) {
     const calendar = file.calendar;
-    if (!calendar?.id || !calendar.era_before || !calendar.era_after) continue;
+    // era_after may be empty: a calendar of ordinary years prints them bare ("2012").
+    if (!calendar?.id || !calendar.era_before || typeof calendar.era_after !== 'string') continue;
     calendars.set(calendar.id, {
       id: calendar.id,
       name: calendar.name ?? calendar.id,
@@ -239,7 +241,7 @@ export function buildDataset(videoSeed: Seed, metadata?: ImportedMetadata | null
       franchise: franchiseNames.get(calendar.franchise ?? '') ?? calendar.franchise ?? '',
     });
     if (file.source?.name && file.source.licence) {
-      chronologySources.push({ name: file.source.name, licence: file.source.licence, licenceUrl: isHttps(file.source.licence_url) ? file.source.licence_url! : '' });
+      chronologySources.push({ name: file.source.name, licence: file.source.licence, licenceUrl: isHttps(file.source.licence_url) ? file.source.licence_url! : '', calendarId: calendar.id });
     }
     for (const [workId, entry] of Object.entries(file.entries ?? {})) {
       if (!entry?.parsed || !Array.isArray(entry.periods) || typeof entry.page !== 'string' || typeof entry.url !== 'string') continue;

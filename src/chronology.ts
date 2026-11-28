@@ -18,9 +18,10 @@ export type Calendar = {
   anchorEvent: string;
 };
 
-/** -32 -> "32 BBY", 0 -> "0 ABY", 9 -> "9 ABY" (the calendar has a year zero). */
+/** -32 -> "32 BBY", 0 -> "0 ABY", 9 -> "9 ABY"; with no era after (MCU), 2012 -> "2012" and -1260 -> "1260 BC". */
 export function formatYear(value: number, cal: Calendar): string {
-  return value < 0 ? `${-value} ${cal.eraBefore}` : `${value} ${cal.eraAfter}`;
+  if (value < 0) return `${-value} ${cal.eraBefore}`;
+  return cal.eraAfter ? `${value} ${cal.eraAfter}` : String(value);
 }
 
 /** "22 BBY–19 BBY", "32 BBY"; an open-ended period shows only its start. */

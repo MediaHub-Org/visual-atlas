@@ -35,7 +35,7 @@ server is intended for local use only; do not expose it publicly.
 The code is **AGPL-3.0-or-later** (`LICENSE`): you can read, run, modify and share it, but a modified copy must stay
 open under the same licence, including when it is run as a website for others. The editorial data is
 **CC BY-NC-SA 4.0** (`LICENSE-DATA.md`): shareable with credit, not for commercial use, and under the same terms.
-The in-world dates keep Wookieepedia's CC BY-SA 3.0. See `NOTICE.md` for the third-party sources and why their
+The in-world dates keep their fan wikis' CC BY-SA 3.0 (Wookieepedia, Marvel Cinematic Universe Wiki). See `NOTICE.md` for the third-party sources and why their
 images and credits are never published.
 
 ## Published site
@@ -204,6 +204,15 @@ infobox string; the detail panel and the footer credit Wookieepedia. They are th
 wiki's claim, not verified facts: in the database they are `estimated` (or `unknown`
 when open-ended) and `needs_review`. Where the seed's list order disagrees with the
 dates the axis says so; the dates never rewrite the list.
+
+The second is the **Marvel Cinematic Universe**: ordinary years ("2012", "1260 BC") read from the Dates column of
+the Marvel Cinematic Universe Wiki's *Chronological Order/Viewing Timeline* table (one request; committed file
+`public/data/chronology/mcu.json`, CC BY-SA 3.0, with the page revision and the raw cells). A film is its row; a
+series spans its episode rows, and is left undated when any episode names no year (Loki: "Outside of
+Space-Time"). A row the wiki colours as an alternate universe keeps that Earth as the period's label
+(The Fantastic Four: First Steps, 1965 · Earth-828). The map of the 41 MCU works is
+`scripts/chronology/mcu-pages.mjs`; refresh with `node scripts/fetch-mcu-dates.mjs`. Story-line cards show this
+date above the title, and each axis credits only its own source.
 
 Refresh with `node scripts/fetch-wookieepedia-dates.mjs`. A second franchise needs a
 file like `scripts/chronology/star-wars-pages.mjs` (calendar block + reviewed page map),

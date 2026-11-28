@@ -1,0 +1,833 @@
+{
+  "source": {
+    "name": "Marvel Cinematic Universe Wiki",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "note": "In-world dates as stated by the MCU Wiki (a fan wiki) in its Viewing Timeline; not independently verified."
+  },
+  "calendar": {
+    "id": "mcu-earth",
+    "name": "Earth calendar (in-story years)",
+    "franchise": "marvel",
+    "anchor_event": "",
+    "unit": "year",
+    "era_before": "BC",
+    "era_after": "",
+    "zero_year_exists": false
+  },
+  "generatedAt": "2026-11-28T19:20:17.757Z",
+  "entries": {
+    "film--captain-america-the-first-avenger--2011": {
+      "page": "Chronological Order/Viewing Timeline",
+      "url": "https://marvelcinematicuniverse.fandom.com/wiki/Chronological_Order/Viewing_Timeline",
+      "work_page": "https://marvelcinematicuniverse.fandom.com/wiki/Captain_America:_The_First_Avenger",
+      "revision": 2629004,
+      "retrievedAt": "2026-11-28T19:20:17.757Z",
+      "field": "Dates",
+      "rows": 1,
+      "raw": "March 1942 - March 1, 1945",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 1942,
+          "end": 1945,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--captain-marvel--2019": {
+      "page": "Chronological Order/Viewing Timeline",
+      "url": "https://marvelcinematicuniverse.fandom.com/wiki/Chronological_Order/Viewing_Timeline",
+      "work_page": "https://marvelcinematicuniverse.fandom.com/wiki/Captain_Marvel_(film)",
+      "revision": 2629004,
+      "retrievedAt": "2026-11-28T19:20:17.757Z",
+      "field": "Dates",
+      "rows": 1,
+      "raw": "June 1995",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 1995,
+          "end": 1995,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--iron-man--2008": {
+      "page": "Chronological Order/Viewing Timeline",
+      "url": "https://marvelcinematicuniverse.fandom.com/wiki/Chronological_Order/Viewing_Timeline",
+      "work_page": "https://marvelcinematicuniverse.fandom.com/wiki/Iron_Man_(film)",
+      "revision": 2629004,
+      "retrievedAt": "2026-11-28T19:20:17.757Z",
+      "field": "Dates",
+      "rows": 1,
+      "raw": "February 2008 - May 25, 2008",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2008,
+          "end": 2008,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--iron-man-2--2010": {
+      "page": "Chronological Order/Viewing Timeline",
+      "url": "https://marvelcinematicuniverse.fandom.com/wiki/Chronological_Order/Viewing_Timeline",
+      "work_page": "https://marvelcinematicuniverse.fandom.com/wiki/Iron_Man_2",
+      "revision": 2629004,
+      "retrievedAt": "2026-11-28T19:20:17.757Z",
+      "field": "Dates",
+      "rows": 1,
+      "raw": "May 7, 2010 - May 31, 2010",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2010,
+          "end": 2010,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--the-incredible-hulk--2008": {
+      "page": "Chronological Order/Viewing Timeline",
+      "url": "https://marvelcinematicuniverse.fandom.com/wiki/Chronological_Order/Viewing_Timeline",
+      "work_page": "https://marvelcinematicuniverse.fandom.com/wiki/The_Incredible_Hulk",
+      "revision": 2629004,
+      "retrievedAt": "2026-11-28T19:20:17.757Z",
+      "field": "Dates",
+      "rows": 1,
+      "raw": "April 2010 - June 4, 2010",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2010,
+          "end": 2010,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--thor--2011": {
+      "page": "Chronological Order/Viewing Timeline",
+      "url": "https://marvelcinematicuniverse.fandom.com/wiki/Chronological_Order/Viewing_Timeline",
+      "work_page": "https://marvelcinematicuniverse.fandom.com/wiki/Thor_(film)",
+      "revision": 2629004,
+      "retrievedAt": "2026-11-28T19:20:17.757Z",
+      "field": "Dates",
+      "rows": 1,
+      "raw": "May 30, 2010 - June 2, 2010",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2010,
+          "end": 2010,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--the-avengers--2012": {
+      "page": "Chronological Order/Viewing Timeline",
+      "url": "https://marvelcinematicuniverse.fandom.com/wiki/Chronological_Order/Viewing_Timeline",
+      "work_page": "https://marvelcinematicuniverse.fandom.com/wiki/The_Avengers",
+      "revision": 2629004,
+      "retrievedAt": "2026-11-28T19:20:17.757Z",
+      "field": "Dates",
+      "rows": 1,
+      "raw": "May 1, 2012 - May 4, 2012",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2012,
+          "end": 2012,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--thor-the-dark-world--2013": {
+      "page": "Chronological Order/Viewing Timeline",
+      "url": "https://marvelcinematicuniverse.fandom.com/wiki/Chronological_Order/Viewing_Timeline",
+      "work_page": "https://marvelcinematicuniverse.fandom.com/wiki/Thor:_The_Dark_World",
+      "revision": 2629004,
+      "retrievedAt": "2026-11-28T19:20:17.757Z",
+      "field": "Dates",
+      "rows": 1,
+      "raw": "November 13, 2013 - November 19, 2013",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2013,
+          "end": 2013,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--iron-man-3--2013": {
+      "page": "Chronological Order/Viewing Timeline",
+      "url": "https://marvelcinematicuniverse.fandom.com/wiki/Chronological_Order/Viewing_Timeline",
+      "work_page": "https://marvelcinematicuniverse.fandom.com/wiki/Iron_Man_3",
+      "revision": 2629004,
+      "retrievedAt": "2026-11-28T19:20:17.757Z",
+      "field": "Dates",
+      "rows": 1,
+      "raw": "December 22, 2013 - December 25, 2013",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2013,
+          "end": 2013,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--captain-america-the-winter-soldier--2014": {
+      "page": "Chronological Order/Viewing Timeline",
+      "url": "https://marvelcinematicuniverse.fandom.com/wiki/Chronological_Order/Viewing_Timeline",
+      "work_page": "https://marvelcinematicuniverse.fandom.com/wiki/Captain_America:_The_Winter_Soldier",
+      "revision": 2629004,
+      "retrievedAt": "2026-11-28T19:20:17.757Z",
+      "field": "Dates",
+      "rows": 1,
+      "raw": "March 15, 2014 - March 19, 2014",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2014,
+          "end": 2014,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--guardians-of-the-galaxy--2014": {
+      "page": "Chronological Order/Viewing Timeline",
+      "url": "https://marvelcinematicuniverse.fandom.com/wiki/Chronological_Order/Viewing_Timeline",
+      "work_page": "https://marvelcinematicuniverse.fandom.com/wiki/Guardians_of_the_Galaxy_(film)",
+      "revision": 2629004,
+      "retrievedAt": "2026-11-28T19:20:17.757Z",
+      "field": "Dates",
+      "rows": 1,
+      "raw": "August 2014",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2014,
+          "end": 2014,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--guardians-of-the-galaxy-vol-2--2017": {
+      "page": "Chronological Order/Viewing Timeline",
+      "url": "https://marvelcinematicuniverse.fandom.com/wiki/Chronological_Order/Viewing_Timeline",
+      "work_page": "https://marvelcinematicuniverse.fandom.com/wiki/Guardians_of_the_Galaxy_Vol._2",
+      "revision": 2629004,
+      "retrievedAt": "2026-11-28T19:20:17.757Z",
+      "field": "Dates",
+      "rows": 1,
+      "raw": "October 2014",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2014,
+          "end": 2014,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--avengers-age-of-ultron--2015": {
+      "page": "Chronological Order/Viewing Timeline",
+      "url": "https://marvelcinematicuniverse.fandom.com/wiki/Chronological_Order/Viewing_Timeline",
+      "work_page": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Age_of_Ultron",
+      "revision": 2629004,
+      "retrievedAt": "2026-11-28T19:20:17.757Z",
+      "field": "Dates",
+      "rows": 1,
+      "raw": "Spring 2015 - May 2015",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2015,
+          "end": 2015,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--ant-man--2015": {
+      "page": "Chronological Order/Viewing Timeline",
+      "url": "https://marvelcinematicuniverse.fandom.com/wiki/Chronological_Order/Viewing_Timeline",
+      "work_page": "https://marvelcinematicuniverse.fandom.com/wiki/Ant-Man_(film)",
+      "revision": 2629004,
+      "retrievedAt": "2026-11-28T19:20:17.757Z",
+      "field": "Dates",
+      "rows": 1,
+      "raw": "July 2015 - August 2015",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2015,
+          "end": 2015,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--captain-america-civil-war--2016": {
+      "page": "Chronological Order/Viewing Timeline",
+      "url": "https://marvelcinematicuniverse.fandom.com/wiki/Chronological_Order/Viewing_Timeline",
+      "work_page": "https://marvelcinematicuniverse.fandom.com/wiki/Captain_America:_Civil_War",
+      "revision": 2629004,
+      "retrievedAt": "2026-11-28T19:20:17.757Z",
+      "field": "Dates",
+      "rows": 1,
+      "raw": "May 3, 2016 - June 2016",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2016,
+          "end": 2016,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--black-widow--2021": {
+      "page": "Chronological Order/Viewing Timeline",
+      "url": "https://marvelcinematicuniverse.fandom.com/wiki/Chronological_Order/Viewing_Timeline",
+      "work_page": "https://marvelcinematicuniverse.fandom.com/wiki/Black_Widow_(film)",
+      "revision": 2629004,
+      "retrievedAt": "2026-11-28T19:20:17.757Z",
+      "field": "Dates",
+      "rows": 1,
+      "raw": "June 25, 2016 - June 28, 2016",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2016,
+          "end": 2016,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--black-panther--2018": {
+      "page": "Chronological Order/Viewing Timeline",
+      "url": "https://marvelcinematicuniverse.fandom.com/wiki/Chronological_Order/Viewing_Timeline",
+      "work_page": "https://marvelcinematicuniverse.fandom.com/wiki/Black_Panther_(film)",
+      "revision": 2629004,
+      "retrievedAt": "2026-11-28T19:20:17.757Z",
+      "field": "Dates",
+      "rows": 1,
+      "raw": "Summer 2016",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2016,
+          "end": 2016,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--spider-man-homecoming--2017": {
+      "page": "Chronological Order/Viewing Timeline",
+      "url": "https://marvelcinematicuniverse.fandom.com/wiki/Chronological_Order/Viewing_Timeline",
+      "work_page": "https://marvelcinematicuniverse.fandom.com/wiki/Spider-Man:_Homecoming",
+      "revision": 2629004,
+      "retrievedAt": "2026-11-28T19:20:17.757Z",
+      "field": "Dates",
+      "rows": 1,
+      "raw": "September 8, 2016 - September 23, 2016",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2016,
+          "end": 2016,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--doctor-strange--2016": {
+      "page": "Chronological Order/Viewing Timeline",
+      "url": "https://marvelcinematicuniverse.fandom.com/wiki/Chronological_Order/Viewing_Timeline",
+      "work_page": "https://marvelcinematicuniverse.fandom.com/wiki/Doctor_Strange_(film)",
+      "revision": 2629004,
+      "retrievedAt": "2026-11-28T19:20:17.757Z",
+      "field": "Dates",
+      "rows": 1,
+      "raw": "February 2, 2016 - Early 2017",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2016,
+          "end": 2017,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--thor-ragnarok--2017": {
+      "page": "Chronological Order/Viewing Timeline",
+      "url": "https://marvelcinematicuniverse.fandom.com/wiki/Chronological_Order/Viewing_Timeline",
+      "work_page": "https://marvelcinematicuniverse.fandom.com/wiki/Thor:_Ragnarok",
+      "revision": 2629004,
+      "retrievedAt": "2026-11-28T19:20:17.757Z",
+      "field": "Dates",
+      "rows": 1,
+      "raw": "Late 2017",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2017,
+          "end": 2017,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--ant-man-and-the-wasp--2018": {
+      "page": "Chronological Order/Viewing Timeline",
+      "url": "https://marvelcinematicuniverse.fandom.com/wiki/Chronological_Order/Viewing_Timeline",
+      "work_page": "https://marvelcinematicuniverse.fandom.com/wiki/Ant-Man_and_the_Wasp",
+      "revision": 2629004,
+      "retrievedAt": "2026-11-28T19:20:17.757Z",
+      "field": "Dates",
+      "rows": 1,
+      "raw": "May 1, 2018 - May 2, 2018",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2018,
+          "end": 2018,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--avengers-infinity-war--2018": {
+      "page": "Chronological Order/Viewing Timeline",
+      "url": "https://marvelcinematicuniverse.fandom.com/wiki/Chronological_Order/Viewing_Timeline",
+      "work_page": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Infinity_War",
+      "revision": 2629004,
+      "retrievedAt": "2026-11-28T19:20:17.757Z",
+      "field": "Dates",
+      "rows": 1,
+      "raw": "May 2018",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2018,
+          "end": 2018,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--avengers-endgame--2019": {
+      "page": "Chronological Order/Viewing Timeline",
+      "url": "https://marvelcinematicuniverse.fandom.com/wiki/Chronological_Order/Viewing_Timeline",
+      "work_page": "https://marvelcinematicuniverse.fandom.com/wiki/Avengers:_Endgame",
+      "revision": 2629004,
+      "retrievedAt": "2026-11-28T19:20:17.757Z",
+      "field": "Dates",
+      "rows": 1,
+      "raw": "June 2018 - October 17, 2023",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2018,
+          "end": 2023,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--shang-chi-and-the-legend-of-the-ten-rings--2021": {
+      "page": "Chronological Order/Viewing Timeline",
+      "url": "https://marvelcinematicuniverse.fandom.com/wiki/Chronological_Order/Viewing_Timeline",
+      "work_page": "https://marvelcinematicuniverse.fandom.com/wiki/Shang-Chi_and_the_Legend_of_the_Ten_Rings",
+      "revision": 2629004,
+      "retrievedAt": "2026-11-28T19:20:17.757Z",
+      "field": "Dates",
+      "rows": 1,
+      "raw": "March 28, 2024 - April 4, 2024",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2024,
+          "end": 2024,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--eternals--2021": {
+      "page": "Chronological Order/Viewing Timeline",
+      "url": "https://marvelcinematicuniverse.fandom.com/wiki/Chronological_Order/Viewing_Timeline",
+      "work_page": "https://marvelcinematicuniverse.fandom.com/wiki/Eternals_(film)",
+      "revision": 2629004,
+      "retrievedAt": "2026-11-28T19:20:17.757Z",
+      "field": "Dates",
+      "rows": 1,
+      "raw": "October 2024",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2024,
+          "end": 2024,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--spider-man-far-from-home--2019": {
+      "page": "Chronological Order/Viewing Timeline",
+      "url": "https://marvelcinematicuniverse.fandom.com/wiki/Chronological_Order/Viewing_Timeline",
+      "work_page": "https://marvelcinematicuniverse.fandom.com/wiki/Spider-Man:_Far_From_Home",
+      "revision": 2629004,
+      "retrievedAt": "2026-11-28T19:20:17.757Z",
+      "field": "Dates",
+      "rows": 1,
+      "raw": "June 2024 - Summer 2024",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2024,
+          "end": 2024,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--spider-man-no-way-home--2021": {
+      "page": "Chronological Order/Viewing Timeline",
+      "url": "https://marvelcinematicuniverse.fandom.com/wiki/Chronological_Order/Viewing_Timeline",
+      "work_page": "https://marvelcinematicuniverse.fandom.com/wiki/Spider-Man:_No_Way_Home",
+      "revision": 2629004,
+      "retrievedAt": "2026-11-28T19:20:17.757Z",
+      "field": "Dates",
+      "rows": 1,
+      "raw": "Summer 2024 - November 2024",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2024,
+          "end": 2024,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--doctor-strange-in-the-multiverse-of-madness--2022": {
+      "page": "Chronological Order/Viewing Timeline",
+      "url": "https://marvelcinematicuniverse.fandom.com/wiki/Chronological_Order/Viewing_Timeline",
+      "work_page": "https://marvelcinematicuniverse.fandom.com/wiki/Doctor_Strange_in_the_Multiverse_of_Madness",
+      "revision": 2629004,
+      "retrievedAt": "2026-11-28T19:20:17.757Z",
+      "field": "Dates",
+      "rows": 1,
+      "raw": "November 2024",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2024,
+          "end": 2024,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--black-panther-wakanda-forever--2022": {
+      "page": "Chronological Order/Viewing Timeline",
+      "url": "https://marvelcinematicuniverse.fandom.com/wiki/Chronological_Order/Viewing_Timeline",
+      "work_page": "https://marvelcinematicuniverse.fandom.com/wiki/Black_Panther:_Wakanda_Forever",
+      "revision": 2629004,
+      "retrievedAt": "2026-11-28T19:20:17.757Z",
+      "field": "Dates",
+      "rows": 1,
+      "raw": "May 2025",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2025,
+          "end": 2025,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--thor-love-and-thunder--2022": {
+      "page": "Chronological Order/Viewing Timeline",
+      "url": "https://marvelcinematicuniverse.fandom.com/wiki/Chronological_Order/Viewing_Timeline",
+      "work_page": "https://marvelcinematicuniverse.fandom.com/wiki/Thor:_Love_and_Thunder",
+      "revision": 2629004,
+      "retrievedAt": "2026-11-28T19:20:17.757Z",
+      "field": "Dates",
+      "rows": 1,
+      "raw": "2025 - Fall 2025",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2025,
+          "end": 2025,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--ant-man-and-the-wasp-quantumania--2023": {
+      "page": "Chronological Order/Viewing Timeline",
+      "url": "https://marvelcinematicuniverse.fandom.com/wiki/Chronological_Order/Viewing_Timeline",
+      "work_page": "https://marvelcinematicuniverse.fandom.com/wiki/Ant-Man_and_the_Wasp:_Quantumania",
+      "revision": 2629004,
+      "retrievedAt": "2026-11-28T19:20:17.757Z",
+      "field": "Dates",
+      "rows": 1,
+      "raw": "July 24, 2026",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2026,
+          "end": 2026,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--guardians-of-the-galaxy-vol-3--2023": {
+      "page": "Chronological Order/Viewing Timeline",
+      "url": "https://marvelcinematicuniverse.fandom.com/wiki/Chronological_Order/Viewing_Timeline",
+      "work_page": "https://marvelcinematicuniverse.fandom.com/wiki/Guardians_of_the_Galaxy_Vol._3",
+      "revision": 2629004,
+      "retrievedAt": "2026-11-28T19:20:17.757Z",
+      "field": "Dates",
+      "rows": 1,
+      "raw": "Mid-Late 2026",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2026,
+          "end": 2026,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--the-marvels--2023": {
+      "page": "Chronological Order/Viewing Timeline",
+      "url": "https://marvelcinematicuniverse.fandom.com/wiki/Chronological_Order/Viewing_Timeline",
+      "work_page": "https://marvelcinematicuniverse.fandom.com/wiki/The_Marvels",
+      "revision": 2629004,
+      "retrievedAt": "2026-11-28T19:20:17.757Z",
+      "field": "Dates",
+      "rows": 1,
+      "raw": "Late 2026",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2026,
+          "end": 2026,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--captain-america-brave-new-world--2025": {
+      "page": "Chronological Order/Viewing Timeline",
+      "url": "https://marvelcinematicuniverse.fandom.com/wiki/Chronological_Order/Viewing_Timeline",
+      "work_page": "https://marvelcinematicuniverse.fandom.com/wiki/Captain_America:_Brave_New_World",
+      "revision": 2629004,
+      "retrievedAt": "2026-11-28T19:20:17.757Z",
+      "field": "Dates",
+      "rows": 1,
+      "raw": "April 15, 2027 - April 19, 2027",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2027,
+          "end": 2027,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--thunderbolts--2025": {
+      "page": "Chronological Order/Viewing Timeline",
+      "url": "https://marvelcinematicuniverse.fandom.com/wiki/Chronological_Order/Viewing_Timeline",
+      "work_page": "https://marvelcinematicuniverse.fandom.com/wiki/Thunderbolts*",
+      "revision": 2629004,
+      "retrievedAt": "2026-11-28T19:20:17.757Z",
+      "field": "Dates",
+      "rows": 1,
+      "raw": "Fall 2027",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2027,
+          "end": 2027,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--spider-man-brand-new-day--2026": {
+      "page": "Chronological Order/Viewing Timeline",
+      "url": "https://marvelcinematicuniverse.fandom.com/wiki/Chronological_Order/Viewing_Timeline",
+      "work_page": "https://marvelcinematicuniverse.fandom.com/wiki/Spider-Man:_Brand_New_Day",
+      "revision": 2629004,
+      "retrievedAt": "2026-11-28T19:20:17.757Z",
+      "field": "Dates",
+      "rows": 1,
+      "raw": "Early 2028",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2028,
+          "end": 2028,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--the-fantastic-four-first-steps--2025": {
+      "page": "Chronological Order/Viewing Timeline",
+      "url": "https://marvelcinematicuniverse.fandom.com/wiki/Chronological_Order/Viewing_Timeline",
+      "work_page": "https://marvelcinematicuniverse.fandom.com/wiki/The_Fantastic_Four:_First_Steps",
+      "revision": 2629004,
+      "retrievedAt": "2026-11-28T19:20:17.757Z",
+      "field": "Dates",
+      "rows": 1,
+      "raw": "August 1965 - December 1965",
+      "parsed": true,
+      "periods": [
+        {
+          "label": "Earth-828",
+          "start": 1965,
+          "end": 1965,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--deadpool-wolverine--2024": {
+      "page": "Chronological Order/Viewing Timeline",
+      "url": "https://marvelcinematicuniverse.fandom.com/wiki/Chronological_Order/Viewing_Timeline",
+      "work_page": "https://marvelcinematicuniverse.fandom.com/wiki/Deadpool_&_Wolverine",
+      "revision": 2629004,
+      "retrievedAt": "2026-11-28T19:20:17.757Z",
+      "field": "Dates",
+      "rows": 1,
+      "raw": "2024",
+      "parsed": true,
+      "periods": [
+        {
+          "label": "Earth-10005",
+          "start": 2024,
+          "end": 2024,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "series--wandavision": {
+      "page": "Chronological Order/Viewing Timeline",
+      "url": "https://marvelcinematicuniverse.fandom.com/wiki/Chronological_Order/Viewing_Timeline",
+      "work_page": "https://marvelcinematicuniverse.fandom.com/wiki/WandaVision",
+      "revision": 2629004,
+      "retrievedAt": "2026-11-28T19:20:17.757Z",
+      "field": "Dates",
+      "rows": 9,
+      "raw": "November 2023 … November 11, 2023",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2023,
+          "end": 2023,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "series--loki": {
+      "page": "Chronological Order/Viewing Timeline",
+      "url": "https://marvelcinematicuniverse.fandom.com/wiki/Chronological_Order/Viewing_Timeline",
+      "work_page": "https://marvelcinematicuniverse.fandom.com/wiki/Loki_(TV_series)",
+      "revision": 2629004,
+      "retrievedAt": "2026-11-28T19:20:17.757Z",
+      "field": "Dates",
+      "rows": 12,
+      "raw": "Outside of Space-Time … Outside of Space-Time",
+      "parsed": false,
+      "periods": []
+    },
+    "series--daredevil": {
+      "page": "Chronological Order/Viewing Timeline",
+      "url": "https://marvelcinematicuniverse.fandom.com/wiki/Chronological_Order/Viewing_Timeline",
+      "work_page": "https://marvelcinematicuniverse.fandom.com/wiki/Daredevil_(TV_series)",
+      "revision": 2629004,
+      "retrievedAt": "2026-11-28T19:20:17.757Z",
+      "field": "Dates",
+      "rows": 39,
+      "raw": "Late 2014 … Late 2017",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2014,
+          "end": 2017,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    }
+  }
+}

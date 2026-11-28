@@ -42,11 +42,11 @@ export function AxisView({dataset, works, calendarId, t, posters, onSelect}: {
     <header className="axis-head">
       <h3>{calendar.franchise} · {calendar.name}</h3>
     </header>
-    <p className="muted">{t('axis.note')}</p>
-    {dataset.chronologySources.length > 0 && <p className="muted axis-source">
-      {t('inworld.footer')} {dataset.chronologySources.map(source =>
-        <a key={source.name} href={source.licenceUrl || undefined} target="_blank" rel="noreferrer">{source.name} · {source.licence}</a>)}
-    </p>}
+    {/* Only this calendar's source: the MCU axis is the MCU Wiki's claim, the Star Wars one Wookieepedia's. */}
+    {dataset.chronologySources.filter(source => source.calendarId === calendarId).map(source => <div key={source.name}>
+      <p className="muted">{t('axis.note', {source: source.name})}</p>
+      <p className="muted axis-source">{t('inworld.footer')} <a href={source.licenceUrl || undefined} target="_blank" rel="noreferrer">{source.name} · {source.licence}</a></p>
+    </div>)}
 
     {conflicts.length > 0 && <ul className="axis-conflicts">
       {conflicts.map(conflict => <li key={conflict.key}>
@@ -65,7 +65,7 @@ export function AxisView({dataset, works, calendarId, t, posters, onSelect}: {
             const work = byId.get(id)!;
             const period = primaryOf(periodsOf(work))!;
             const span = period.end !== null && period.start !== null ? Math.max(0, period.end - period.start) : 0;
-            const note = `${period.qualifier === 'circa' ? 'c. ' : ''}${formatSpan(period, calendar)}${period.qualifier === 'open_after' ? ` ${t('inworld.openAfter')}` : ''} · ${t(`format.${work.format}`)}`;
+            const note = `${period.qualifier === 'circa' ? 'c. ' : ''}${formatSpan(period, calendar)}${period.qualifier === 'open_after' ? ` ${t('inworld.openAfter')}` : ''}${period.label ? ` · ${period.label}` : ''} · ${t(`format.${work.format}`)}`;
             return <div key={id} className="axis-item">
               <span className="axis-bar" aria-hidden="true" style={{height: 10 + span * 10, opacity: period.qualifier === 'open_after' ? 0.45 : 1}}/>
               <MiniWork work={work} t={t} posters={posters} onSelect={onSelect} note={note}/>

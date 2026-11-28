@@ -6,6 +6,11 @@ const cal = { id: 'star-wars-yavin', name: 'Yavin', eraBefore: 'BBY', eraAfter: 
 const period = (start, end = start, qualifier = 'exact', primary = true, label = null) => ({ label, start, end, qualifier, primary });
 
 describe('formatYear', () => {
+  it('prints ordinary years bare when the calendar has no era after (MCU)', () => {
+    const plain = { id: 'mcu-earth', name: 'Earth', eraBefore: 'BC', eraAfter: '', anchorEvent: '' };
+    assert.equal(formatYear(2012, plain), '2012');
+    assert.equal(formatYear(-1260, plain), '1260 BC');
+  });
   it('writes BBY, ABY and the year zero', () => {
     assert.equal(formatYear(-32, cal), '32 BBY');
     assert.equal(formatYear(-1, cal), '1 BBY');

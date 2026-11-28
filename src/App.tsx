@@ -514,8 +514,9 @@ export default function App() {
                 <p>{t('footer.warning')}</p>
                 <p className="chronology-attribution"><a href="https://github.com/MediaHub-Org/visual-atlas" target="_blank" rel="noreferrer">{t('footer.source')}</a></p>
                 {medium === 'video' && dataset.chronologySources.length > 0 && <p className="chronology-attribution">
-                  {t('inworld.footer')} {dataset.chronologySources.map(source =>
-                    <a key={source.name} href={source.licenceUrl || undefined} target="_blank" rel="noreferrer">{source.name} · {source.licence}</a>)}
+                  {t('inworld.footer')} {dataset.chronologySources.map((source, index) => <span key={source.name}>
+                    {index > 0 && ' · '}<a href={source.licenceUrl || undefined} target="_blank" rel="noreferrer">{source.name} ({source.licence})</a>
+                  </span>)}
                 </p>}
                 {medium === 'text' && dataset.textSources.length > 0 && <p className="chronology-attribution">
                   {dataset.textSources.map(source => <a key={source} href={source === 'anilist' ? 'https://anilist.co/' : 'https://comicvine.gamespot.com/'} target="_blank" rel="noreferrer">{t(`textSource.${source}`)} </a>)}
