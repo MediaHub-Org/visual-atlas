@@ -36,9 +36,9 @@ describe('buildEntry', () => {
 });
 
 describe('page map', () => {
-  it('maps only works that exist in the seed, 18 of them', () => {
+  it('maps only works that exist in the seed, 24 of them (13 films, 11 series)', () => {
     const ids = new Set(seed.works.map((work) => work.id));
-    assert.equal(Object.keys(pages).length, 18);
+    assert.equal(Object.keys(pages).length, 24);
     for (const id of Object.keys(pages)) assert.ok(ids.has(id), `${id} is not in the seed`);
   });
   it('defines the Yavin calendar the data file carries', () => {
@@ -51,9 +51,12 @@ describe('page map', () => {
 
 describe('the committed data file', () => {
   const file = JSON.parse(readFileSync(new URL('../public/data/chronology/star-wars.json', import.meta.url), 'utf8'));
-  it('re-parses from its raw strings to exactly the stored periods', () => {
+  it('re-parses from its raw strings to exactly the stored periods, and stores a refused string as unparsed', () => {
     for (const [id, entry] of Object.entries(file.entries)) {
-      assert.deepEqual(parseTimeline(entry.raw), { periods: entry.periods, parsed: true }, id);
+      assert.deepEqual(parseTimeline(entry.raw), { periods: entry.periods, parsed: entry.parsed }, id);
     }
+    // The Bad Batch's "19 BBY-During or after 18 BBY" is not an accepted shape: kept raw, never guessed.
+    assert.equal(file.entries['series--star-wars-the-bad-batch'].parsed, false);
+    assert.deepEqual(file.entries['series--star-wars-the-bad-batch'].periods, []);
   });
 });
