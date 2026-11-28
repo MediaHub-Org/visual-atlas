@@ -3,16 +3,19 @@ import {BASE} from '../base';
 import type {TFn} from '../i18n';
 import {facetLists, matchesFormat, type Medium} from '../medium';
 
-/** Video | Text catalogue switch, in the sidebar and in the explore header. */
-export function MediaSwitch({medium, onMedium, t}: {medium: Medium; onMedium: (medium: Medium) => void; t: TFn}) {
+/** Icon of each catalogue, shown alone on the narrow sidebar rail. */
+export const MEDIUM_ICON: Record<Medium, string> = {video: '▶', text: '❏'};
+
+/** Watch | Read catalogue switch. It lives only in the sidebar and on the welcome page. */
+export function MediaSwitch({medium, onMedium, t}: {medium: Medium | null; onMedium: (medium: Medium) => void; t: TFn}) {
   return <div className="segmented media-switch" role="group" aria-label={t('media.label')}>
-    {(['video', 'text'] as const).map(option => <button key={option} className={medium === option ? 'selected' : ''} aria-pressed={medium === option} title={t(`media.${option}Hint`)} onClick={() => onMedium(option)}>
-      {t(`media.${option}`)}
+    {(['video', 'text'] as const).map(option => <button key={option} className={medium === option ? 'selected' : ''} aria-pressed={medium === option} aria-label={t(`media.${option}`)} title={t(`media.${option}Hint`)} onClick={() => onMedium(option)}>
+      <i aria-hidden="true">{MEDIUM_ICON[option]}</i><b>{t(`media.${option}`)}</b>
     </button>)}
   </div>;
 }
 
-export function Sidebar({dataset, t, franchise, universe, onUniverse, medium, onMedium, format, onFormat, onHome, onFranchise, onView, onSettings}: {
+export function Sidebar({dataset, t, franchise, universe, onUniverse, medium, welcome, onMedium, format, onFormat, onHome, onFranchise, onSettings}: {
   dataset: Dataset;
   t: TFn;
   franchise: string;
@@ -20,12 +23,13 @@ export function Sidebar({dataset, t, franchise, universe, onUniverse, medium, on
   universe: string;
   onUniverse: (id: string) => void;
   medium: Medium;
+  /** On the welcome page no catalogue is open yet: the switch shows none as selected. */
+  welcome: boolean;
   onMedium: (medium: Medium) => void;
   format: string;
   onFormat: (format: string) => void;
   onHome: () => void;
   onFranchise: (name: string) => void;
-  onView: (view: 'cards' | 'sequence' | 'timeline' | 'hierarchy') => void;
   onSettings: () => void;
 }) {
   // Watch and Read share one structure: Discover, Format, Series & sagas. The two lists narrow
@@ -53,35 +57,32 @@ export function Sidebar({dataset, t, franchise, universe, onUniverse, medium, on
     <div className="sidebar-label">{t('brand.sub')}</div>
 
     <div className="side-scroll">
-      <MediaSwitch medium={medium} onMedium={onMedium} t={t}/>
-      <div className="side-section">{t('nav.discover')}</div>
-      <button className="side-link" onClick={() => onView('cards')}>◈ <span>{t('nav.explore')}</span></button>
-      <button className="side-link" onClick={() => onView('sequence')}>↝ <span>{t('nav.sequences')}</span></button>
-      <button className="side-link" onClick={() => onView('timeline')}>◷ <span>{t('nav.timeline')}</span></button>
+      <MediaSwitch medium={welcome ? null : medium} onMedium={onMedium} t={t}/>
 
       <div className="side-filters">
-      <div className="side-section">{t('nav.formats')}</div>
-      <button className={`side-link ${format === 'All' ? 'current' : ''}`} aria-pressed={format === 'All'} onClick={() => onFormat('All')}>
-        <span>{t('filter.all')}</span><small className="side-count">{total}</small>
-      </button>
-      {facets.formats.map(entry => <button key={entry.id} className={`side-link ${format === entry.id ? 'current' : ''}`} aria-pressed={format === entry.id} onClick={() => onFormat(entry.id)}>
-        <span>{t(`format.${entry.id}` as 'format.Manga')}</span><small className="side-count">{entry.count}</small>
-      </button>)}
-      <div className="side-section">{t('nav.universes')}</div>
-      <div className="side-list">
-        {groups.map(({entry, children, count}) => {
-          const open = universe === entry.id || children.some(item => item.name === franchise);
-          return <div key={entry.id}>
-            <button className={`side-link side-family ${universe === entry.id && franchise === 'All' ? 'current' : ''}`} aria-expanded={open} onClick={() => onUniverse(universe === entry.id ? '' : entry.id)}>
-              <span className={`chevron small ${open ? 'open' : ''}`} aria-hidden="true"/>
-              <span>{entry.name}</span><small className="side-count">{count}</small>
-            </button>
-            {open && children.map(item => row(item, true))}
-          </div>;
-        })}
-        {single.map(item => row(item))}
-      </div>
-      {(franchise !== 'All' || universe) && <button className="side-link clear" onClick={() => { onUniverse(''); onFranchise('All'); }}>✕ <span>{franchise !== 'All' ? franchise : family?.name}</span></button>}
+        <div className="side-section">{t('nav.formats')}</div>
+        <button className={`side-link ${format === 'All' ? 'current' : ''}`} aria-pressed={format === 'All'} onClick={() => onFormat('All')}>
+          <span>{t('filter.all')}</span><small className="side-count">{total}</small>
+        </button>
+        {facets.formats.map(entry => <button key={entry.id} className={`side-link ${format === entry.id ? 'current' : ''}`} aria-pressed={format === entry.id} onClick={() => onFormat(entry.id)}>
+          <span>{t(`format.${entry.id}` as 'format.Manga')}</span><small className="side-count">{entry.count}</small>
+        </button>)}
+        <div className="side-section">{t('nav.universes')}</div>
+        {/* The only part of the sidebar that scrolls. */}
+        <div className="side-list">
+          {groups.map(({entry, children, count}) => {
+            const open = universe === entry.id || children.some(item => item.name === franchise);
+            return <div key={entry.id}>
+              <button className={`side-link side-family ${universe === entry.id && franchise === 'All' ? 'current' : ''}`} aria-expanded={open} onClick={() => onUniverse(universe === entry.id ? '' : entry.id)}>
+                <span className={`chevron small ${open ? 'open' : ''}`} aria-hidden="true"/>
+                <span>{entry.name}</span><small className="side-count">{count}</small>
+              </button>
+              {open && children.map(item => row(item, true))}
+            </div>;
+          })}
+          {single.map(item => row(item))}
+        </div>
+        {(franchise !== 'All' || universe) && <button className="side-link clear" onClick={() => { onUniverse(''); onFranchise('All'); }}>✕ <span>{franchise !== 'All' ? franchise : family?.name}</span></button>}
       </div>
     </div>
 

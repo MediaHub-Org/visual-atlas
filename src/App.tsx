@@ -1,9 +1,9 @@
-import {useCallback, useEffect, useMemo, useState} from 'react';
+import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {loadAtlas, type Dataset, type Work} from './data';
 import {useSettings} from './settings';
 import {qty} from './i18n';
 import {adaptationsFor, catalogueFranchises, clampFormat, clampView, FORMATS_BY_MEDIUM, matchesFormat, matchesSetting, parseMedium, parseSetting, settingCounts, withoutRemasters, type Medium, type SettingFilter} from './medium';
-import {MediaSwitch, Sidebar} from './components/Sidebar';
+import {MEDIUM_ICON, Sidebar} from './components/Sidebar';
 import {WorkCard, type PosterLookup} from './components/WorkCard';
 import {TimelineView} from './components/TimelineView';
 import {HierarchyView, SequenceView} from './components/Views';
@@ -13,7 +13,7 @@ import {SettingsPanel} from './components/SettingsPanel';
 import {DensityPanel} from './components/DensityPanel';
 
 type View = 'cards' | 'hierarchy' | 'sequence' | 'timeline';
-type Sort = 'releaseAsc' | 'releaseDesc' | 'title';
+type Sort = 'releaseAsc' | 'releaseDesc' | 'title' | 'titleDesc';
 type Format = 'All' | 'Film' | 'Series' | 'Anime' | 'Cartoon' | 'Comic' | 'Manga' | 'Graphic novel';
 const FORMATS = FORMATS_BY_MEDIUM as Record<Medium, Exclude<Format, 'All'>[]>;
 /** Tabs per catalogue: text media has no in-world order yet. */
@@ -22,7 +22,13 @@ const VIEWS_BY_MEDIUM: Record<Medium, View[]> = {video: ['cards', 'sequence', 't
 /** The dashboard's tabs. Hierarchy is no longer a tab: only the sidebar's "+N more" companies link opens it. */
 const VIEWS: View[] = ['cards', 'sequence', 'timeline'];
 const ROUTABLE: View[] = [...VIEWS, 'hierarchy'];
-const SORTS: Sort[] = ['releaseAsc', 'releaseDesc', 'title'];
+const SORTS: Sort[] = ['releaseAsc', 'releaseDesc', 'title', 'titleDesc'];
+/** The two sort keys of the toolbar; clicking the active one reverses it. */
+const SORT_KEYS = [
+  {key: 'release', up: 'releaseAsc', down: 'releaseDesc'},
+  {key: 'title', up: 'title', down: 'titleDesc'},
+] as const;
+const SETTINGS = ['earth', 'earth_fantasy', 'fictional_world', 'unknown'] as const;
 
 function readUrl() {
   const params = new URLSearchParams(location.search);
@@ -32,6 +38,8 @@ function readUrl() {
   // The catalogue decides which views and formats exist: a URL cannot ask for a hidden one.
   const media = parseMedium(params.get('media'));
   return {
+    // A bare address is the welcome page; any parameter (the dashboard always writes media=) opens a catalogue.
+    welcome: params.size === 0,
     query: params.get('q') ?? '',
     franchise: params.get('franchise') ?? 'All',
     company: params.get('company') ?? '',
@@ -73,6 +81,7 @@ export default function App() {
   const [error, setError] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const initial = useMemo(readUrl, []);
+  const [welcome, setWelcome] = useState(initial.welcome);
   const [query, setQuery] = useState(initial.query);
   const [franchise, setFranchise] = useState(initial.franchise);
   const [company, setCompany] = useState(initial.company);
@@ -126,8 +135,17 @@ export default function App() {
   }, []);
   useEffect(refreshPosters, [refreshPosters]);
 
+  // Entering or leaving the welcome page is a new history entry, so Back returns to it; filters replace.
+  const lastWelcome = useRef(welcome);
   useEffect(() => {
     const params = new URLSearchParams();
+    const page = lastWelcome.current !== welcome ? 'pushState' : 'replaceState';
+    lastWelcome.current = welcome;
+    if (welcome) {
+      if (location.search) history[page](null, '', location.pathname);
+      return;
+    }
+    params.set('media', medium);
     if (query) params.set('q', query);
     if (franchise !== 'All') params.set('franchise', franchise);
     if (company) params.set('company', company);
@@ -138,20 +156,20 @@ export default function App() {
     if (seq) params.set('seq', seq);
     if (at) params.set('at', at);
     if (axis) params.set('axis', '1');
-    if (medium === 'text') params.set('media', 'text');
     if (format !== 'All') params.set('format', format);
     if (sort !== 'releaseAsc') params.set('sort', sort);
     if (view !== 'cards') params.set('view', view);
     if (selected) params.set('work', selected);
     if (needsPoster) params.set('noposter', '1');
     const next = `${location.pathname}${params.size ? `?${params}` : ''}`;
-    if (next !== `${location.pathname}${location.search}`) history.replaceState(null, '', next);
-  }, [query, franchise, company, universe, setting, tag, person, seq, at, axis, medium, format, sort, view, selected, needsPoster]);
+    if (next !== `${location.pathname}${location.search}`) history[page](null, '', next);
+  }, [welcome, query, franchise, company, universe, setting, tag, person, seq, at, axis, medium, format, sort, view, selected, needsPoster]);
 
   useEffect(() => {
     const onPop = () => {
       const next = readUrl();
-      setQuery(next.query); setFranchise(next.franchise); setCompany(next.company); setUniverse(next.universe); setSetting(next.setting); setTag(next.tag); setPerson(next.person); setSeq(next.seq); setAt(next.at); setAxis(next.axis);
+      lastWelcome.current = next.welcome;
+      setWelcome(next.welcome); setQuery(next.query); setFranchise(next.franchise); setCompany(next.company); setUniverse(next.universe); setSetting(next.setting); setTag(next.tag); setPerson(next.person); setSeq(next.seq); setAt(next.at); setAxis(next.axis);
       setMedium(next.media); setFormat(next.format); setSort(next.sort); setView(next.view);
       setSelected(next.work); setNeedsPoster(next.needsPoster);
     };
@@ -163,7 +181,7 @@ export default function App() {
 
   /** Open one universe's in-world order at a work, clearing filters that would hide part of it. */
   function openOrder(sequenceId: string, workId: string) {
-    setMedium('video'); setSeq(sequenceId); setAt(workId); setAxis(false); setView('sequence'); setSelected('');
+    setWelcome(false); setMedium('video'); setSeq(sequenceId); setAt(workId); setAxis(false); setView('sequence'); setSelected('');
     setQuery(''); setFranchise('All'); setCompany(''); setUniverse(''); setSetting('All'); setTag(''); setPerson(''); setFormat('All'); setNeedsPoster(false);
   }
   // A link or reload can name a work or franchise of the other catalogue: follow the work's medium
@@ -177,11 +195,19 @@ export default function App() {
     setView(current => clampView(current, next) as View);
   }, [dataset, selected]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  /** The brand link: back to the root index, as a fresh visit (Watch, no filters). */
+  /** The brand link: back to the welcome page, as a fresh visit (no filters). */
   function goHome() {
+    setWelcome(true);
     setMedium('video'); setQuery(''); setFranchise('All'); setCompany(''); setUniverse(''); setSetting('All'); setTag(''); setPerson(''); setFormat('All');
     setSeq(''); setAt(''); setAxis(false); setSort('releaseAsc'); setView('cards'); setSelected(''); setNeedsPoster(false);
     setSettingsOpen(false);
+    window.scrollTo({top: 0});
+  }
+
+  /** Open a catalogue's dashboard (from the welcome page or the sidebar switch). */
+  function enter(next: Medium) {
+    setWelcome(false);
+    switchMedium(next);
     window.scrollTo({top: 0});
   }
 
@@ -198,6 +224,7 @@ export default function App() {
     const target = dataset?.worksById.get(id);
     if (!target) return;
     if (target.medium !== medium) switchMedium(target.medium);
+    setWelcome(false);
     setSelected(id);
   }
   const closeSettings = useCallback(() => setSettingsOpen(false), []);
@@ -223,6 +250,7 @@ export default function App() {
         (!needle || searchText(work).includes(needle)))
       .sort((a, b) => {
         if (sort === 'title') return a.title.localeCompare(b.title);
+        if (sort === 'titleDesc') return b.title.localeCompare(a.title);
         if (a.year === null && b.year === null) return a.title.localeCompare(b.title);
         if (a.year === null) return 1;
         if (b.year === null) return -1;
@@ -292,7 +320,11 @@ export default function App() {
   const selectedTags = selectedWork && dataset
     ? dataset.tags.filter(entry => dataset.workTags.get(selectedWork.id)?.includes(entry.id))
     : [];
-  const showHero = view === 'cards' && !query && franchise === 'All' && !universe && !company && !tag && !needsPoster;
+  // Counts for the welcome page's two doors.
+  const doorCounts = useMemo(() => {
+    const works = dataset?.works ?? [];
+    return {video: works.filter(work => work.medium === 'video').length, text: works.filter(work => work.medium === 'text').length};
+  }, [dataset]);
 
   function pickFranchise(name: string) {
     setFranchise(name === franchise ? 'All' : name);
@@ -302,6 +334,7 @@ export default function App() {
     setCompany('');
     setView('cards');
     setSelected('');
+    setWelcome(false);
   }
 
   function pickCompany(id: string) {
@@ -317,22 +350,26 @@ export default function App() {
       t={t}
       franchise={franchise}
       universe={universe}
-      onUniverse={id => { setUniverse(id); setFranchise('All'); setCompany(''); setView('cards'); setSelected(''); }}
+      onUniverse={id => { setWelcome(false); setUniverse(id); setFranchise('All'); setCompany(''); setView('cards'); setSelected(''); }}
       medium={medium}
-      onMedium={switchMedium}
+      welcome={welcome}
+      onMedium={enter}
       format={format}
-      onFormat={id => { setFormat(id === format ? 'All' : id as Format); setView('cards'); setSelected(''); }}
+      onFormat={id => { setWelcome(false); setFormat(id === format ? 'All' : id as Format); setView('cards'); setSelected(''); }}
       onHome={goHome}
       onFranchise={pickFranchise}
-      onView={target => { setView(target); if (target === 'sequence') { setSeq(''); setAt(''); } }}
       onSettings={() => setSettingsOpen(true)}
     />
     <main>
       <header className="topbar">
         <div className="crumb">
-          <button onClick={() => { setFranchise('All'); setCompany(''); setView('cards'); }}>Atlas</button>
-          <span>/</span>
-          <strong>{companyNode?.name ?? (franchise === 'All' ? (family?.name ?? t('nav.explore')) : franchise)}</strong>
+          <button onClick={goHome}>Atlas</button>
+          {!welcome && <>
+            <span>/</span>
+            <button onClick={() => { setFranchise('All'); setUniverse(''); setCompany(''); setView('cards'); }}>{t(`media.${medium}`)}</button>
+            <span>/</span>
+            <strong>{companyNode?.name ?? (franchise === 'All' ? (family?.name ?? t('nav.explore')) : franchise)}</strong>
+          </>}
         </div>
         <div className="top-actions">
           <span className="top-note">{t('top.note')} <b>✳</b></span>
@@ -346,37 +383,40 @@ export default function App() {
           : !dataset
             ? <div className="state"><p>{t('common.loading')}</p></div>
             : <>
-              {showHero && <>
-                <section className="intro">
+              {welcome ? <section className="welcome">
+                <div className="intro">
                   <div>
                     <div className="eyebrow"><span/>{t('hero.eyebrow')}</div>
                     <h1>{t('hero.title')}<br/><em>{t('hero.titleEm')}</em></h1>
-                    <p>{t(medium === 'text' ? 'hero.bodyText' : 'hero.body')}</p>
-                    <div className="stats">
-                      {medium === 'text'
-                        ? <>
-                          <div><strong>{dataset.stats.textWorks}</strong><span>{t('stats.textWorks')}</span></div>
-                          <div><strong>{franchiseOptions.length}</strong><span>{t('stats.sagas')}</span></div>
-                        </>
-                        : <>
-                          <div><strong>{dataset.stats.films}</strong><span>{t('stats.films')}</span></div>
-                          <div><strong>{dataset.stats.series}</strong><span>{t('stats.series')}</span></div>
-                          <div><strong>{dataset.stats.franchises}</strong><span>{t('stats.worlds')}</span></div>
-                        </>}
-                    </div>
+                    <p>{t('welcome.body')}</p>
                   </div>
                   <div className="hero-art" aria-hidden="true">
                     <div className="orbit orbit-one"/><div className="orbit orbit-two"/>
                     <div className="planet">✳</div>
                     <span className="hero-caption">{t('hero.caption')}</span>
                   </div>
-                </section>
-              </>}
-
-              <section className="collection">
+                </div>
+                <div className="doors">
+                  {(['video', 'text'] as const).map(option => <button key={option} className="door" onClick={() => enter(option)}>
+                    <span className="door-icon" aria-hidden="true">{MEDIUM_ICON[option]}</span>
+                    <strong>{t(`media.${option}`)}</strong>
+                    <span className="door-hint">{t(`media.${option}Hint`)}</span>
+                    <span className="stats">
+                      {option === 'video'
+                        ? <>
+                          <span><b>{dataset.stats.films}</b><small>{t('stats.films')}</small></span>
+                          <span><b>{dataset.stats.series}</b><small>{t('stats.series')}</small></span>
+                          <span><b>{dataset.stats.franchises}</b><small>{t('stats.worlds')}</small></span>
+                        </>
+                        : <span><b>{doorCounts.text}</b><small>{t('stats.textWorks')}</small></span>}
+                    </span>
+                    <span className="door-go">{t('welcome.enter')} →</span>
+                  </button>)}
+                </div>
+              </section> :               <section className="collection">
                 <div className="section-heading">
                   <div>
-                    <div className="eyebrow"><span/>{t('collection.eyebrow')}</div>
+                    <div className="eyebrow"><span/>{t(`media.${medium}`).toUpperCase()} · {t('collection.eyebrow')}</div>
                     <h2>{companyNode?.name ?? (franchise === 'All' ? (family?.name ?? t('collection.title')) : franchise)}</h2>
                     <p aria-live="polite">{filtered.length ? [
                       qty(t, filtered.length, 'noun.work', 'noun.works'),
@@ -388,36 +428,23 @@ export default function App() {
                         ]),
                     ].join(' · ') : t('collection.body')}</p>
                   </div>
-                  <MediaSwitch medium={medium} onMedium={switchMedium} t={t}/>
                 </div>
 
                 <div className="toolbar">
                   <label className="search">⌕
                     <input aria-label={t('search.label')} placeholder={t('search.placeholder')} value={query} onChange={event => setQuery(event.target.value)}/>
                   </label>
-                  <label><span className="sr">{t('filter.franchise')}</span>
-                    <select value={franchise} onChange={event => { setFranchise(event.target.value); setCompany(''); }}>
-                      <option value="All">{t('filter.franchise')}: {t('filter.all')}</option>
-                      {franchiseOptions.map(entry => <option key={entry.id} value={entry.name}>{entry.name}</option>)}
-                    </select>
-                  </label>
-                  <label><span className="sr">{t('filter.format')}</span>
-                    <select value={format} onChange={event => setFormat(event.target.value as Format)}>
-                      <option value="All">{t('filter.format')}: {t('filter.all')}</option>
-                      {FORMATS[medium].map(option => <option key={option} value={option}>{t(`format.${option}`)}</option>)}
-                    </select>
-                  </label>
-                  <label><span className="sr">{t('filter.setting')}</span>
-                    <select value={setting} onChange={event => setSetting(event.target.value as SettingFilter)}>
-                      <option value="All">{t('filter.setting')}: {t('filter.all')}</option>
-                      {(['earth', 'earth_fantasy', 'fictional_world', 'unknown'] as const).map(option => <option key={option} value={option}>{t(`setting.${option}`)} ({settingTotals[option]})</option>)}
-                    </select>
-                  </label>
-                  <label><span className="sr">{t('filter.sort')}</span>
-                    <select value={sort} onChange={event => setSort(event.target.value as Sort)}>
-                      {SORTS.map(option => <option key={option} value={option}>{t(`sort.${option}`)}</option>)}
-                    </select>
-                  </label>
+                  <div className="segmented sort-switch" role="group" aria-label={t('filter.sort')}>
+                    {SORT_KEYS.map(option => {
+                      const active = sort === option.up || sort === option.down;
+                      const down = sort === option.down;
+                      return <button key={option.key} className={active ? 'selected' : ''} aria-pressed={active}
+                        title={t(`sort.${option.key}Hint`)}
+                        onClick={() => setSort(active ? (down ? option.up : option.down) : option.up)}>
+                        {t(`sort.${option.key}`)} <i aria-label={t(down ? 'sort.descending' : 'sort.ascending')}>{active ? (down ? '↓' : '↑') : '↕'}</i>
+                      </button>;
+                    })}
+                  </div>
                   {(DEV || needsPoster) && <button className={`chip ${needsPoster ? 'active' : ''}`} aria-pressed={needsPoster} onClick={() => setNeedsPoster(value => !value)}>
                     {t('filter.noPoster')}
                   </button>}
@@ -430,6 +457,21 @@ export default function App() {
                   <button className="chip" aria-haspopup="dialog" onClick={() => setDensityOpen(true)}>
                     {t('density.label')}: {t(`density.${density}`)} · {t(`timeline.${settings.timelineScale}`)}
                   </button>
+                </div>
+
+                <div className="pill-row" role="group" aria-label={t('filter.setting')}>
+                  <span className="pill-label">{t('filter.setting')}</span>
+                  {SETTINGS.filter(option => settingTotals[option] > 0).map(option => <button key={option} className={`chip ${setting === option ? 'active' : ''}`} aria-pressed={setting === option} onClick={() => setSetting(setting === option ? 'All' : option)}>
+                    {t(`setting.${option}`)} <span>{settingTotals[option]}</span>
+                  </button>)}
+                </div>
+
+                {/* The narrow sidebar rail has no labelled lists: Format and Universes come here as pills. */}
+                <div className="pill-row narrow-only" role="group" aria-label={t('filter.format')}>
+                  <span className="pill-label">{t('filter.format')}</span>
+                  {FORMATS[medium].map(option => <button key={option} className={`chip ${format === option ? 'active' : ''}`} aria-pressed={format === option} onClick={() => setFormat(format === option ? 'All' : option)}>
+                    {t(`format.${option}`)}
+                  </button>)}
                 </div>
 
                 {universePills.length > 0 && <div className="pill-row narrow-only" role="group" aria-label={t('nav.universes')}>
@@ -454,8 +496,7 @@ export default function App() {
                   </button>)}
                 </div>}
 
-                {(companyNode || family || franchise !== 'All' || tag || person || setting !== 'All') && <div className="active-filters">
-                  {setting !== 'All' && <button className="chip active" onClick={() => setSetting('All')}>{t(`setting.${setting}`)} ✕</button>}
+                {(companyNode || family || franchise !== 'All' || tag || person) && <div className="active-filters">
                   {family && <button className="chip active" onClick={() => setUniverse('')}>{family.name} ✕</button>}
                   {companyNode && <button className="chip active" onClick={() => setCompany('')}>{companyNode.name} ✕</button>}
                   {franchise !== 'All' && <button className="chip active" onClick={() => setFranchise('All')}>{franchise} ✕</button>}
@@ -481,7 +522,7 @@ export default function App() {
                         ? <SequenceView dataset={dataset} works={filtered} t={t} posters={posters} medium={medium} onSelect={setSelected} openId={seq} focusWork={at}
                           axis={axis} onAxis={setAxis}/>
                         : <HierarchyView dataset={dataset} t={t} onFranchise={pickFranchise} focusCompany={company}/>}
-              </section>
+              </section>}
 
               <footer>
                 <span>FRAME ✳</span>

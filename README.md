@@ -58,6 +58,14 @@ To publish a change: `npm run test`, `npm run site:build`, commit `site/` with t
 
 ## Views, settings and grouping
 
+The bare address opens a **welcome page**: the hero and two doors, **Watch** and **Read**, with their counts.
+Each door opens that catalogue's dashboard (`?media=video` or `?media=text`, always present on a dashboard, so
+older links still open one); the brand logo and "Atlas" in the breadcrumb return to the welcome page, and Back does
+too. The Watch | Read switch lives only there and in the sidebar (icons only on the narrow rail). The dashboard
+toolbar has search, sort and chips; Format and franchise are not repeated there (they are in the sidebar, and on
+narrow screens Format and Universes become pill rows). **Sort** has two keys, Date and A–Z; clicking the active one
+reverses it (↑ / ↓; `?sort=releaseDesc`, `title`, `titleDesc`). In the sidebar only the Universes list scrolls.
+
 Five views share one toolbar and URL: cards, list/table, company hierarchy,
 narrative sequences and a vertical release timeline. The sidebar offers Format and
 **Universes**: a family (Marvel, DC, Disney / Pixar) opens to its franchises, the rest
@@ -68,7 +76,7 @@ claims. Remasters (3D re-releases of Disney and Fox films, special editions, res
 re-release a film or series; the **Remasters** chip in Watch shows or hides them (hidden by default, saved) and
 they carry a mark next to the title. Announced works (Bond 26, the HBO Harry Potter series) carry an "Announced" mark.
 Comics and manga have no remasters. Curated `creators` and `release_year` in `media_text_seed.json` win over the
-imported ones. The **Setting** filter (Earth / Earth fantasy / Fictional world / Not classified, `?setting=`) comes from `works.setting`; a work
+imported ones. The **Location** pills (Earth / Earth fantasy / Fictional world / Not classified, `?setting=`) comes from `works.setting`; a work
 nobody has classified stays "Not classified" rather than being guessed. Covers that TMDB, AniList and Comic Vine
 could not match are backfilled by `node scripts/fetch-wikipedia-covers.mjs` (the lead image of a hand-listed Wikipedia
 article, local-only cache like the others, never a logo), and `scripts/tmdb-ids.mjs` lists the TMDB ids of translated
@@ -135,7 +143,7 @@ labels such as «Doctor Who: original series» or «Doraemon: 1979 series».
 
 ## Text media (comics & manga)
 
-A **Watch | Read** switch (sidebar and explore header, `?media=text`) swaps the whole
+A **Watch | Read** switch (sidebar and welcome page, `?media=text`) swaps the whole
 catalogue (Watch: films, series and anime; Read: comics, manga and graphic novels). Read mode has the same sidebar minus Companies. Text media is its own catalogue with its own franchises and is linked to
 video adaptations. The catalogue (96 titles in four batches: long-running
 manga and Marvel, DC, independent and European comics that have several sagas) lives in `public/data/media_text_seed.json`, same row shapes as the

@@ -61,10 +61,11 @@ a { color: var(--accent); }
 .brand-icon { font-size: 23px; margin-right: 6px; }
 .sidebar-label { font-size: 9px; letter-spacing: 2px; color: var(--muted); margin: 8px 0 14px 6px; }
 .side-scroll { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-/* Only the Format and Universe lists scroll; the switch and Discover links stay put. */
-.side-filters { flex: 1; min-height: 0; overflow-y: auto; margin: 0 -6px; padding: 0 6px; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
-.side-filters::-webkit-scrollbar { width: 6px; }
-.side-filters::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 3px; }
+.side-filters { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+/* Only the Universes list scrolls; the catalogue switch and Format list stay put. */
+.side-list { flex: 1; min-height: 0; overflow-y: auto; margin: 0 -6px; padding: 0 6px; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+.side-list::-webkit-scrollbar { width: 6px; }
+.side-list::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 3px; }
 .side-section { font-size: 9px; letter-spacing: 1.6px; color: var(--muted); margin: 22px 8px 9px; }
 .side-link {
   border: 0; background: none; color: var(--text-soft); text-align: left;
@@ -328,8 +329,13 @@ footer p { margin: 8px 0 14px; font-size: 8px; }
   .brand-dot, .sidebar-label, .side-section, .side-sub, .side-link > span, .side-link small { display: none; }
   .side-link { justify-content: center; }
   .side-company .chevron { display: none; }
-  /* The narrow rail has no room for labelled lists: Format and Franchise stay in the toolbar, the Watch/Read switch in the page. */
-  .side-filters, .sidebar .media-switch { display: none; }
+  /* The narrow rail has no room for labelled lists: Format and Universes come as pills in the page.
+     The Watch/Read switch stays, as two stacked icons. */
+  .side-filters { display: none; }
+  .sidebar .media-switch { flex-direction: column; border-radius: 12px; width: 100%; }
+  .sidebar .media-switch b { display: none; }
+  .sidebar .media-switch i { margin: 0; }
+  .doors { grid-template-columns: 1fr; }
   .hero-art { min-width: 180px; }
   .planet { width: 132px; height: 132px; }
   .orbit { width: 210px; } .orbit-two { width: 230px; }
@@ -425,7 +431,6 @@ button.person:hover { color: var(--accent); border-bottom-color: var(--accent); 
 .sidebar .side-count { margin-left: auto; color: var(--muted); font-size: 11px; }
 
 a.brand { display: block; color: inherit; text-decoration: none; }
-.side-list { display: block; }
 .mini-work { position: relative; }
 .mini-work.focus { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .mini-badge { position: absolute; top: -6px; left: -6px; min-width: 18px; padding: 1px 5px; border-radius: 9px; background: var(--accent); color: var(--bg, #111); font-size: 9px; font-weight: 700; text-align: center; z-index: 1; }
@@ -486,3 +491,29 @@ a.brand { display: block; color: inherit; text-decoration: none; }
 /* Remaster and announced marks next to a title. */
 .mark { display: inline-block; margin-left: 4px; padding: 1px 6px; border: 1px solid var(--line-strong); border-radius: 999px; font-size: 9px; letter-spacing: .6px; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
 .linklike { background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; font: inherit; }
+
+/* Watch | Read switch: icon and label */
+.media-switch i { font-style: normal; margin-right: 6px; font-size: 10px; }
+.media-switch b { font-weight: inherit; }
+
+/* Welcome page: the two catalogues as doors */
+.welcome .intro { border-bottom: 0; }
+.doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; padding: 6px 0 40px; border-bottom: 1px solid var(--line); }
+.door {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 8px; text-align: left;
+  background: var(--panel); border: 1px solid var(--line-strong); border-radius: var(--radius);
+  padding: 26px 26px 22px; color: var(--text); transition: border-color .15s, transform .15s;
+}
+.door:hover { border-color: var(--accent); transform: translateY(-2px); }
+.door-icon { color: var(--accent); font-size: 22px; }
+.door strong { font-family: 'Playfair Display', Georgia, serif; font-weight: 500; font-size: 30px; }
+.door-hint { color: var(--muted); font-size: 12px; }
+.door .stats { margin-top: 10px; }
+.door .stats > span { display: flex; align-items: baseline; gap: 8px; }
+.door .stats b { font-family: Georgia, serif; font-size: 21px; font-weight: 400; color: var(--text); letter-spacing: 0; }
+.door .stats small { font-size: 9px; color: var(--muted); letter-spacing: 1.3px; text-transform: uppercase; }
+.door-go { margin-top: 12px; color: var(--accent); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; }
+
+/* Sort: two keys, each reversible */
+.sort-switch i { font-style: normal; color: var(--accent); margin-left: 4px; }
+.sort-switch button:not(.selected) i { color: var(--muted); }
