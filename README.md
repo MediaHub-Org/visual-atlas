@@ -35,7 +35,7 @@ server is intended for local use only; do not expose it publicly.
 The code is **AGPL-3.0-or-later** (`LICENSE`): you can read, run, modify and share it, but a modified copy must stay
 open under the same licence, including when it is run as a website for others. The editorial data is
 **CC BY-NC-SA 4.0** (`LICENSE-DATA.md`): shareable with credit, not for commercial use, and under the same terms.
-The in-world dates keep their fan wikis' CC BY-SA 3.0 (Wookieepedia, Marvel Cinematic Universe Wiki). See `NOTICE.md` for the third-party sources and why their
+The in-world dates keep their fan wikis' CC BY-SA 3.0 (Wookieepedia, Marvel Cinematic Universe Wiki, DC Extended Universe Wiki). See `NOTICE.md` for the third-party sources and why their
 images and credits are never published.
 
 ## Published site
@@ -213,6 +213,14 @@ Space-Time"). A row the wiki colours as an alternate universe keeps that Earth a
 (The Fantastic Four: First Steps, 1965 · Earth-828). The map of the 41 MCU works is
 `scripts/chronology/mcu-pages.mjs`; refresh with `node scripts/fetch-mcu-dates.mjs`. Story-line cards show this
 date above the title, and each axis credits only its own source.
+
+The third is the **DCEU** (`public/data/chronology/dceu.json`, DC Extended Universe Wiki, CC BY-SA 3.0). That wiki has
+no per-film date column: its year and decade pages (listed by `Template:TimelineNavigation`) tag each event with the
+film it comes from (`{{Media button|MoS}}`). A film's year is the year holding the most of its tagged events, and the
+entry stores those counts ("16 of 21 events tagged WW fall in 1918"); a tie or no tagged event dates nothing (The
+Suicide Squad has no tagged events). Justice League pools the theatrical and Snyder-cut tags. 14 of the 15 DCEU films
+are dated; refresh with `node scripts/fetch-dceu-dates.mjs`. The other DC continuities (Burton, Nolan, Reeves,
+classic Superman, the DCAU, the 2025 DCU) have no such source and stay undated.
 
 Refresh with `node scripts/fetch-wookieepedia-dates.mjs`. A second franchise needs a
 file like `scripts/chronology/star-wars-pages.mjs` (calendar block + reviewed page map),

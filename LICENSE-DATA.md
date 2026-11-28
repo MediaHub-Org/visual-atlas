@@ -16,7 +16,7 @@ from it under the same licence.
 ## What this does not cover
 
 - `public/data/chronology/`: in-world dates taken from Wookieepedia (`star-wars.json`) and the Marvel Cinematic
-  Universe Wiki (`mcu.json`), under
+  Universe Wiki (`mcu.json`) and the DC Extended Universe Wiki (`dceu.json`), under
   **CC BY-SA 3.0** (<https://creativecommons.org/licenses/by-sa/3.0/>), as stated inside each file. They keep
   that licence.
 - Titles, names, posters, covers, credits and every other work of third parties belong to their owners. The

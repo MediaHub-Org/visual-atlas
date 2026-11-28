@@ -171,7 +171,7 @@ export type ChronologyFile = {
   entries?: Record<string, { parsed?: boolean; page?: string; url?: string; revision?: number | null; periods?: unknown }>;
 };
 
-const CHRONOLOGY_FILES = ['star-wars', 'mcu'];
+const CHRONOLOGY_FILES = ['star-wars', 'mcu', 'dceu'];
 const QUALIFIERS: Qualifier[] = ['exact', 'circa', 'open_after', 'days_before'];
 
 async function loadChronology(): Promise<ChronologyFile[]> {
