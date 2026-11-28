@@ -509,22 +509,21 @@ export default function App() {
                         : <HierarchyView dataset={dataset} t={t} onFranchise={pickFranchise} focusCompany={company}/>}
               </section>}
 
-              <footer>
-                <span>FRAME ✳</span>
-                <p>{t('footer.warning')}</p>
-                <p className="chronology-attribution"><a href="https://github.com/MediaHub-Org/visual-atlas" target="_blank" rel="noreferrer">{t('footer.source')}</a></p>
-                {medium === 'video' && dataset.chronologySources.length > 0 && <p className="chronology-attribution">
-                  {t('inworld.footer')} {dataset.chronologySources.map((source, index) => <span key={source.name}>
-                    {index > 0 && ' · '}<a href={source.licenceUrl || undefined} target="_blank" rel="noreferrer">{source.name} ({source.licence})</a>
-                  </span>)}
-                </p>}
-                {medium === 'text' && dataset.textSources.length > 0 && <p className="chronology-attribution">
-                  {dataset.textSources.map(source => <a key={source} href={source === 'anilist' ? 'https://anilist.co/' : 'https://comicvine.gamespot.com/'} target="_blank" rel="noreferrer">{t(`textSource.${source}`)} </a>)}
-                </p>}
-                <div className="tmdb-attribution">
-                  <a href="https://www.themoviedb.org/"><img src={`${BASE}tmdb-logo.svg`} alt="TMDB" width="60"/></a><br/>
-                  {t('poster.attribution')}
-                </div>
+              {/* Two lines: whose project it is, then where the data comes from (TMDB asks for its notice). */}
+              <footer className="site-footer">
+                <p className="footer-main">
+                  <span className="footer-brand">✳ FRAME</span>
+                  <span>{t('footer.pre')} <a className="footer-org" href="https://github.com/MediaHub-Org" target="_blank" rel="noreferrer">MediaHub Org</a> {t('footer.mid')} <a className="footer-org" href="https://github.com/David7ce" target="_blank" rel="noreferrer">David7ce</a></span>
+                  <a href="https://github.com/MediaHub-Org/visual-atlas" target="_blank" rel="noreferrer">{t('footer.source')}</a>
+                  <span className="footer-warning">{t('footer.warning')}</span>
+                </p>
+                <p className="footer-credits">
+                  {medium === 'video' && dataset.chronologySources.length > 0 && <span>{t('inworld.footer')} {dataset.chronologySources.map((source, index) => <span key={source.name}>
+                    {index > 0 && ', '}<a href={source.licenceUrl || undefined} target="_blank" rel="noreferrer">{source.name}</a>
+                  </span>)} (CC BY-SA 3.0)</span>}
+                  {medium === 'text' && dataset.textSources.map(source => <span key={source}><a href={source === 'anilist' ? 'https://anilist.co/' : 'https://comicvine.gamespot.com/'} target="_blank" rel="noreferrer">{t(`textSource.${source}`)}</a></span>)}
+                  <span className="footer-tmdb"><a href="https://www.themoviedb.org/" target="_blank" rel="noreferrer"><img src={`${BASE}tmdb-logo.svg`} alt="TMDB" width="44"/></a> {t('poster.attribution')}</span>
+                </p>
               </footer>
             </>}
       </div>

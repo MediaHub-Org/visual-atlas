@@ -318,11 +318,18 @@ td button:hover { color: var(--accent); }
 .poster-attribution { font-size: 10px; color: var(--muted); }
 
 /* Footer */
-footer { padding: 50px 0 30px; color: var(--muted); font-size: 11px; letter-spacing: 2px; }
-footer > span { color: var(--accent); font-weight: 700; }
-footer p { margin: 8px 0 14px; font-size: 9px; }
-.tmdb-attribution { letter-spacing: 0; font-weight: 400; font-size: 11px; line-height: 1.7; max-width: 420px; }
-.tmdb-attribution img { vertical-align: middle; }
+/* Footer: line 1 whose project it is, line 2 the data credits; items separated by a dot */
+.site-footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 22px 0 30px; color: var(--muted); font-size: 13px; }
+.site-footer p { margin: 0; display: flex; flex-wrap: wrap; align-items: center; row-gap: 6px; }
+.site-footer p > * + *::before { content: '·'; margin: 0 10px; color: var(--line-strong); }
+.site-footer a { color: var(--text-soft); text-decoration: none; }
+.site-footer a:hover { color: var(--accent); text-decoration: underline; }
+.footer-main { color: var(--text-soft); }
+.footer-brand { color: var(--accent); font-weight: 700; letter-spacing: 2px; }
+.site-footer a.footer-org { color: var(--accent); font-weight: 600; }
+.footer-warning { font-size: 12px; }
+.footer-credits { margin-top: 10px !important; font-size: 12px; }
+.footer-tmdb img { vertical-align: middle; margin-right: 4px; }
 
 @media (max-width: 900px) {
   .sidebar { width: 68px; padding: 20px 8px; }
@@ -394,16 +401,10 @@ button.person:hover { color: var(--accent); border-bottom-color: var(--accent); 
 .axis { margin: 18px 0 28px; }
 .axis-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 .axis-head h3 { margin: 0; font-size: 17px; }
-.axis-track { border-left: 1px solid var(--line-strong); margin: 14px 0 0 8px; padding-left: 18px; }
-.axis-row { position: relative; display: grid; grid-template-columns: 110px 1fr; gap: 12px; }
-.axis-year { display: flex; flex-direction: column; gap: 2px; }
-.axis-year strong { font-size: 15px; }
-.axis-year small { color: var(--muted); font-size: 11px; }
 .axis-works { display: grid; gap: 6px; }
 .axis-work { display: flex; align-items: flex-start; gap: 10px; text-align: left; background: none; border: 0; color: var(--text); font-size: 15px; padding: 2px 0; cursor: pointer; }
 .axis-work:hover { color: var(--accent); }
 .axis-work small { color: var(--muted); }
-.axis-bar { display: inline-block; width: 4px; background: var(--accent); border-radius: 2px; flex: none; }
 .axis-conflicts { border: 1px dashed var(--accent); border-radius: 4px; padding: 8px 12px 8px 26px; margin: 12px 0; font-size: 13px; }
 .axis-undated { margin-top: 20px; }
 
@@ -436,9 +437,7 @@ a.brand { display: block; color: inherit; text-decoration: none; }
 .mini-badge { position: absolute; top: -6px; left: -6px; min-width: 18px; padding: 1px 5px; border-radius: 9px; background: var(--accent); color: var(--bg, #111); font-size: 10px; font-weight: 700; text-align: center; z-index: 1; }
 .lane-works { display: grid; gap: 8px; padding-top: 10px; }
 .lane-works.wide { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); }
-.axis-item { display: flex; align-items: stretch; gap: 8px; }
 .axis-item .mini-work { flex: 1; min-width: 0; }
-.axis-works { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; padding-left: 20px; }
 .lanes { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
 
 /* Text card style: the same in Cards, In-universe order and Release timeline (one global setting). */
@@ -616,4 +615,25 @@ a.brand { display: block; color: inherit; text-decoration: none; }
 .mini-text small { font-size: 12px; }
 .mini-when { display: block; color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: .3px; margin-bottom: 2px; }
 .mini-badge { font-size: 11px; min-width: 22px; padding: 2px 6px; }
-.axis-works { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+
+/* By in-world date: one continuous line, a dot per year, even spacing, and the jump between years written out */
+.axis-track { position: relative; margin: 20px 0 0; }
+.axis-track::before { content: ''; position: absolute; left: 7px; top: 10px; bottom: 10px; width: 2px; border-radius: 1px;
+  background: linear-gradient(to bottom, var(--accent), color-mix(in srgb, var(--accent) 25%, var(--line))); }
+.axis-row { position: relative; display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; align-items: start; padding: 6px 0 6px 30px; }
+.axis-dot { position: absolute; left: 1px; top: 14px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); box-shadow: 0 0 0 3px var(--bg); }
+.axis-year { display: flex; flex-direction: column; gap: 2px; padding-top: 6px; }
+.axis-year strong { font-family: 'Playfair Display', Georgia, serif; font-size: 22px; font-weight: 500; color: var(--text); line-height: 1.1; }
+.axis-year small { color: var(--muted); font-size: 12px; }
+.axis-works { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.axis-item { display: flex; min-width: 0; }
+.axis-item .mini-work { flex: 1; min-width: 0; }
+/* A work spanning years keeps an accent edge; an open-ended one fades it */
+.axis-item.spans .mini-work { border-left: 3px solid var(--accent); }
+.axis-item.open .mini-work { border-left: 3px dashed color-mix(in srgb, var(--accent) 50%, transparent); }
+.axis-gap { position: relative; padding: 4px 0 4px 30px; color: var(--muted); font-size: 12px; letter-spacing: .5px; font-style: italic; }
+.axis-gap::before { content: ''; position: absolute; left: 5px; top: 50%; width: 6px; height: 6px; border-radius: 50%; background: var(--line-strong); transform: translateY(-50%); }
+@media (max-width: 620px) {
+  .axis-row { grid-template-columns: 1fr; gap: 8px; }
+  .axis-year { flex-direction: row; align-items: baseline; gap: 10px; padding-top: 2px; }
+}
