@@ -44,7 +44,7 @@ export function AxisView({dataset, works, calendarId, t, posters, onSelect}: {
     </header>
     {/* Only this calendar's source: the MCU axis is the MCU Wiki's claim, the Star Wars one Wookieepedia's. */}
     {dataset.chronologySources.filter(source => source.calendarId === calendarId).map(source => <div key={source.name}>
-      <p className="muted">{t('axis.note', {source: source.name})}</p>
+      <p className="muted">{t(source.editorial ? 'axis.noteEditorial' : 'axis.note', {source: source.name})}</p>
       <p className="muted axis-source">{t('inworld.footer')} <a href={source.licenceUrl || undefined} target="_blank" rel="noreferrer">{source.name} · {source.licence}</a></p>
     </div>)}
 

@@ -85,7 +85,7 @@ export type Dataset = {
   /** Sources of the local text-metadata cache actually used, for the footer credit. */
   textSources: ('anilist' | 'comicvine')[];
   /** Where each calendar's dates come from (one fan wiki per calendar). */
-  chronologySources: { name: string; licence: string; licenceUrl: string; calendarId: string }[];
+  chronologySources: { name: string; licence: string; licenceUrl: string; calendarId: string; editorial: boolean }[];
   franchises: Franchise[];
   companies: Map<string, Company>;
   roots: string[];
@@ -168,12 +168,12 @@ const loadImportedCredits = () => DEV ? loadLocalJson<ImportedCredits>(`${BASE}d
 
 /** The shape of public/data/chronology/<franchise>.json (see scripts/fetch-wookieepedia-dates.mjs). */
 export type ChronologyFile = {
-  source?: { name?: string; licence?: string; licence_url?: string };
+  source?: { name?: string; licence?: string; licence_url?: string; method?: string };
   calendar?: { id?: string; name?: string; franchise?: string; anchor_event?: string; era_before?: string; era_after?: string };
   entries?: Record<string, { parsed?: boolean; page?: string; url?: string; revision?: number | null; periods?: unknown }>;
 };
 
-const CHRONOLOGY_FILES = ['star-wars', 'mcu', 'dceu', 'star-trek'];
+const CHRONOLOGY_FILES = ['star-wars', 'mcu', 'dceu', 'star-trek', 'harry-potter'];
 const QUALIFIERS: Qualifier[] = ['exact', 'circa', 'open_after', 'days_before'];
 
 async function loadChronology(): Promise<ChronologyFile[]> {
@@ -243,7 +243,7 @@ export function buildDataset(videoSeed: Seed, metadata?: ImportedMetadata | null
       franchise: franchiseNames.get(calendar.franchise ?? '') ?? calendar.franchise ?? '',
     });
     if (file.source?.name && file.source.licence) {
-      chronologySources.push({ name: file.source.name, licence: file.source.licence, licenceUrl: isHttps(file.source.licence_url) ? file.source.licence_url! : '', calendarId: calendar.id });
+      chronologySources.push({ name: file.source.name, licence: file.source.licence, licenceUrl: isHttps(file.source.licence_url) ? file.source.licence_url! : '', calendarId: calendar.id, editorial: file.source.method === 'editorial-map' });
     }
     for (const [workId, entry] of Object.entries(file.entries ?? {})) {
       if (!entry?.parsed || !Array.isArray(entry.periods) || typeof entry.page !== 'string' || typeof entry.url !== 'string') continue;

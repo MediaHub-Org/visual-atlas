@@ -239,6 +239,14 @@ and the Strange New Worlds pilot link no year). Kelvin-timeline films carry that
 Enterprise (2151–2155) to Nemesis (2379); the map is `scripts/chronology/star-trek-pages.mjs`, refresh with
 `node scripts/fetch-memory-alpha-dates.mjs`.
 
+The fifth is the **Wizarding World** (`public/data/chronology/harry-potter.json`, Harry Potter Wiki, CC BY-SA 3.0),
+and it is different in kind: that wiki has no in-world date field on film or novel pages, so the years are an
+**editorial map** (`scripts/chronology/harry-potter-pages.mjs`) from each film to the wiki page of its school year
+("1994–1995 school year") or year ("1926"). `node scripts/fetch-harry-potter-dates.mjs` keeps a film dated only while
+that page mentions every clue listed for it (Goblet of Fire: "Triwizard Tournament"), and the axis says the years
+are an editorial map rather than the wiki's claim (`source.method: "editorial-map"`). All 11 films are dated, from
+Fantastic Beasts (1926) to Deathly Hallows: Part 2 (1998); the documentary and the HBO series stay undated.
+
 The Star Wars map covers the films and eleven series; works with no story-line position (the series) are listed
 open and ordered by in-world date in a universe that has a calendar. The Bad Batch stays undated ("19 BBY–During or
 after 18 BBY" is not an accepted shape). Refresh with `node scripts/fetch-wookieepedia-dates.mjs`. A second franchise needs a

@@ -1,0 +1,220 @@
+{
+  "source": {
+    "name": "Harry Potter Wiki",
+    "method": "editorial-map",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "note": "The wiki has no in-world date field: years come from an editorial map of each film to the wiki page of its school year or year, kept only while that page mentions the listed clues. Not independently verified."
+  },
+  "calendar": {
+    "id": "wizarding-world-earth",
+    "name": "Earth calendar (in-story years)",
+    "franchise": "wizarding-world",
+    "anchor_event": "",
+    "unit": "year",
+    "era_before": "BC",
+    "era_after": "",
+    "zero_year_exists": false
+  },
+  "generatedAt": "2026-11-28T20:42:39.828Z",
+  "entries": {
+    "film--harry-potter-and-the-philosopher-s-stone--2001": {
+      "page": "1991–1992 school year",
+      "url": "https://harrypotter.fandom.com/wiki/1991%E2%80%931992_school_year",
+      "revision": 2039671,
+      "retrievedAt": "2026-11-28T20:42:39.828Z",
+      "field": "editorial map",
+      "raw": "editorial map to \"1991–1992 school year\", which mentions \"Philosopher's Stone\"",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 1991,
+          "end": 1992,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--harry-potter-and-the-chamber-of-secrets--2002": {
+      "page": "1992–1993 school year",
+      "url": "https://harrypotter.fandom.com/wiki/1992%E2%80%931993_school_year",
+      "revision": 2039388,
+      "retrievedAt": "2026-11-28T20:42:39.828Z",
+      "field": "editorial map",
+      "raw": "editorial map to \"1992–1993 school year\", which mentions \"Chamber of Secrets\"",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 1992,
+          "end": 1993,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--harry-potter-and-the-prisoner-of-azkaban--2004": {
+      "page": "1993–1994 school year",
+      "url": "https://harrypotter.fandom.com/wiki/1993%E2%80%931994_school_year",
+      "revision": 2039391,
+      "retrievedAt": "2026-11-28T20:42:39.828Z",
+      "field": "editorial map",
+      "raw": "editorial map to \"1993–1994 school year\", which mentions \"Sirius Black\"",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 1993,
+          "end": 1994,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--harry-potter-and-the-goblet-of-fire--2005": {
+      "page": "1994–1995 school year",
+      "url": "https://harrypotter.fandom.com/wiki/1994%E2%80%931995_school_year",
+      "revision": 2039392,
+      "retrievedAt": "2026-11-28T20:42:39.828Z",
+      "field": "editorial map",
+      "raw": "editorial map to \"1994–1995 school year\", which mentions \"Triwizard Tournament\"",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 1994,
+          "end": 1995,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--harry-potter-and-the-order-of-the-phoenix--2007": {
+      "page": "1995–1996 school year",
+      "url": "https://harrypotter.fandom.com/wiki/1995%E2%80%931996_school_year",
+      "revision": 2038642,
+      "retrievedAt": "2026-11-28T20:42:39.828Z",
+      "field": "editorial map",
+      "raw": "editorial map to \"1995–1996 school year\", which mentions \"Umbridge\"",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 1995,
+          "end": 1996,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--harry-potter-and-the-half-blood-prince--2009": {
+      "page": "1996–1997 school year",
+      "url": "https://harrypotter.fandom.com/wiki/1996%E2%80%931997_school_year",
+      "revision": 2038111,
+      "retrievedAt": "2026-11-28T20:42:39.828Z",
+      "field": "editorial map",
+      "raw": "editorial map to \"1996–1997 school year\", which mentions \"Slughorn\"",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 1996,
+          "end": 1997,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--harry-potter-and-the-deathly-hallows-part-1--2010": {
+      "page": "1997–1998 school year",
+      "url": "https://harrypotter.fandom.com/wiki/1997%E2%80%931998_school_year",
+      "revision": 2038446,
+      "retrievedAt": "2026-11-28T20:42:39.828Z",
+      "field": "editorial map",
+      "raw": "editorial map to \"1997–1998 school year\", which mentions \"Battle of Hogwarts\"",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 1997,
+          "end": 1998,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--harry-potter-and-the-deathly-hallows-part-2--2011": {
+      "page": "Battle of Hogwarts",
+      "url": "https://harrypotter.fandom.com/wiki/Battle_of_Hogwarts",
+      "revision": 2020961,
+      "retrievedAt": "2026-11-28T20:42:39.828Z",
+      "field": "editorial map",
+      "raw": "editorial map to \"Battle of Hogwarts\", which mentions \"1998\"",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 1998,
+          "end": 1998,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--fantastic-beasts-and-where-to-find-them--2016": {
+      "page": "1926",
+      "url": "https://harrypotter.fandom.com/wiki/1926",
+      "revision": 2035744,
+      "retrievedAt": "2026-11-28T20:42:39.828Z",
+      "field": "editorial map",
+      "raw": "editorial map to \"1926\", which mentions \"Newt Scamander\"",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 1926,
+          "end": 1926,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--fantastic-beasts-the-crimes-of-grindelwald--2018": {
+      "page": "1927",
+      "url": "https://harrypotter.fandom.com/wiki/1927",
+      "revision": 1864500,
+      "retrievedAt": "2026-11-28T20:42:39.828Z",
+      "field": "editorial map",
+      "raw": "editorial map to \"1927\", which mentions \"Grindelwald\" and \"Paris\"",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 1927,
+          "end": 1927,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--fantastic-beasts-the-secrets-of-dumbledore--2022": {
+      "page": "1932",
+      "url": "https://harrypotter.fandom.com/wiki/1932",
+      "revision": 1761132,
+      "retrievedAt": "2026-11-28T20:42:39.828Z",
+      "field": "editorial map",
+      "raw": "editorial map to \"1932\", which mentions \"Grindelwald\" and \"Dumbledore\"",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 1932,
+          "end": 1932,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    }
+  }
+}
