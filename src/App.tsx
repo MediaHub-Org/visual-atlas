@@ -2,7 +2,7 @@ import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {loadAtlas, type Dataset, type Work} from './data';
 import {useSettings} from './settings';
 import {qty} from './i18n';
-import {adaptationsFor, catalogueFranchises, clampFormat, clampView, FORMATS_BY_MEDIUM, matchesFormat, matchesSetting, parseMedium, parseSetting, settingCounts, withoutRemasters, type Medium, type SettingFilter} from './medium';
+import {adaptationsFor, catalogueFranchises, clampFormat, facetLists, clampView, FORMATS_BY_MEDIUM, matchesFormat, matchesSetting, parseMedium, parseSetting, settingCounts, withoutRemasters, type Medium, type SettingFilter} from './medium';
 import {Sidebar} from './components/Sidebar';
 import {Welcome, type WelcomeTarget} from './components/Welcome';
 import {WorkCard, type PosterLookup} from './components/WorkCard';
@@ -269,6 +269,8 @@ export default function App() {
     return dataset.families.map(entry => ({id: entry.id, name: entry.name, count: dataset.works.filter(work => work.medium === medium && work.memberships.some(m => entry.franchiseIds.includes(m.franchiseId))).length})).filter(entry => entry.count > 0);
   }, [dataset, medium]);
 
+  const formatPills = useMemo(() => dataset ? facetLists(dataset.works, medium, format, franchise, family?.franchiseIds ?? null).formats : [], [dataset, medium, format, franchise, family]);
+
   // How many works of this catalogue fall under each setting (labels of the filter).
   const settingTotals = useMemo(() => settingCounts((dataset?.works ?? []).filter(work => work.medium === medium)), [dataset, medium]);
 
@@ -360,7 +362,6 @@ export default function App() {
       welcome={welcome}
       onMedium={enter}
       format={format}
-      onFormat={id => { setWelcome(false); setFormat(id === format ? 'All' : id as Format); setView('cards'); setSelected(''); }}
       onHome={goHome}
       onFranchise={pickFranchise}
     />}
@@ -422,13 +423,15 @@ export default function App() {
                   </button>)}
                 </div>
 
-                {/* The narrow sidebar rail has no labelled lists: Format and Universes come here as pills. */}
-                <div className="pill-row narrow-only" role="group" aria-label={t('filter.format')}>
+                {/* Format lives here, not in the sidebar; counts follow the chosen universe or franchise. */}
+                <div className="pill-row" role="group" aria-label={t('filter.format')}>
                   <span className="pill-label">{t('filter.format')}</span>
-                  {FORMATS[medium].map(option => <button key={option} className={`chip ${format === option ? 'active' : ''}`} aria-pressed={format === option} onClick={() => setFormat(format === option ? 'All' : option)}>
-                    {t(`format.${option}`)}
+                  {formatPills.map(entry => <button key={entry.id} className={`chip ${format === entry.id ? 'active' : ''}`} aria-pressed={format === entry.id} onClick={() => setFormat(format === entry.id ? 'All' : entry.id as Format)}>
+                    {t(`format.${entry.id}` as 'format.Manga')} <span>{entry.count}</span>
                   </button>)}
                 </div>
+
+                {/* The narrow sidebar rail has no labelled lists: Universes come here as pills. */}
 
                 {universePills.length > 0 && <div className="pill-row narrow-only" role="group" aria-label={t('nav.universes')}>
                   <span className="pill-label">{t('nav.universes')}</span>

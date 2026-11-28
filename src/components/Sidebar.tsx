@@ -15,7 +15,7 @@ export function MediaSwitch({medium, onMedium, t}: {medium: Medium | null; onMed
   </div>;
 }
 
-export function Sidebar({dataset, t, franchise, universe, onUniverse, medium, welcome, onMedium, format, onFormat, onHome, onFranchise}: {
+export function Sidebar({dataset, t, franchise, universe, onUniverse, medium, welcome, onMedium, format, onHome, onFranchise}: {
   dataset: Dataset;
   t: TFn;
   franchise: string;
@@ -26,8 +26,8 @@ export function Sidebar({dataset, t, franchise, universe, onUniverse, medium, we
   /** On the welcome page no catalogue is open yet: the switch shows none as selected. */
   welcome: boolean;
   onMedium: (medium: Medium) => void;
+  /** The dashboard's format filter: it narrows the universe counts here. */
   format: string;
-  onFormat: (format: string) => void;
   onHome: () => void;
   onFranchise: (name: string) => void;
 }) {
@@ -36,9 +36,6 @@ export function Sidebar({dataset, t, franchise, universe, onUniverse, medium, we
   // collections and companies are pills above the results, not sidebar lists.
   const family = dataset.families.find(entry => entry.id === universe);
   const facets = facetLists(dataset.works, medium, format, franchise, family?.franchiseIds ?? null);
-  const total = dataset.works.filter(work => work.medium === medium
-    && (!family || work.memberships.some(m => family.franchiseIds.includes(m.franchiseId)))
-    && (franchise === 'All' || work.memberships.some(m => m.franchise === franchise))).length;
   // Universe list: a family (Marvel, DC) groups its franchises; the rest stand alone.
   const inFamily = new Set(dataset.families.flatMap(entry => entry.franchiseIds));
   const groups = dataset.families.map(entry => {
@@ -59,13 +56,6 @@ export function Sidebar({dataset, t, franchise, universe, onUniverse, medium, we
       <MediaSwitch medium={welcome ? null : medium} onMedium={onMedium} t={t}/>
 
       <div className="side-filters">
-        <div className="side-section">{t('nav.formats')}</div>
-        <button className={`side-link ${format === 'All' ? 'current' : ''}`} aria-pressed={format === 'All'} onClick={() => onFormat('All')}>
-          <span>{t('filter.all')}</span><small className="side-count">{total}</small>
-        </button>
-        {facets.formats.map(entry => <button key={entry.id} className={`side-link ${format === entry.id ? 'current' : ''}`} aria-pressed={format === entry.id} onClick={() => onFormat(entry.id)}>
-          <span>{t(`format.${entry.id}` as 'format.Manga')}</span><small className="side-count">{entry.count}</small>
-        </button>)}
         <div className="side-section">{t('nav.universes')}</div>
         {/* The only part of the sidebar that scrolls. */}
         <div className="side-list">

@@ -62,10 +62,6 @@ export function SequenceView({dataset, works, t, posters, medium = 'video', onSe
     badge={position} note={`${work.year ?? t('detail.yearUnknown')} · ${t(`format.${work.format}`)}${extra}`}/>;
 
   return <div className={`groups universe-blocks ${density}`}>
-    {calendars.length > 0 && onAxis && !read && <div className="segmented" role="group" aria-label={t('view.sequence')}>
-      <button className={!showAxis ? 'selected' : ''} aria-pressed={!showAxis} onClick={() => onAxis(false)}>{t('universe.lanes')}</button>
-      <button className={showAxis ? 'selected' : ''} aria-pressed={showAxis} onClick={() => onAxis(true)}>{t('view.axis')}</button>
-    </div>}
     <p>{t(read ? 'universe.readNote' : 'sequence.note')}</p>
     {showAxis && !hasDates && <div className="empty">{t('axis.none')}</div>}
     {blocks.map(block => {
@@ -74,12 +70,20 @@ export function SequenceView({dataset, works, t, posters, medium = 'video', onSe
         open={openByDefault || block.lanes.some(lane => lane.id === openId) || onAxisNow}>
         <summary>
           <strong>{block.name}</strong>
-          <small className="basis">{read ? '' : `${block.lanes.length} ${t('universe.lanesCount')} · `}{qty(t, block.members.length, 'noun.work', 'noun.works')}</small>
+          <small className="basis">{read ? '' : `${block.lanes.length} ${t(block.lanes.length === 1 ? 'universe.laneOne' : 'universe.lanesCount')} · `}{qty(t, block.members.length, 'noun.work', 'noun.works')}</small>
           {block.family && (dataset.families.find(family => family.id === block.id)?.theory
             ? <span className="badge proposal" title={t('universe.theoryHint')}>{t('universe.theory')}</span>
             : <span className="badge" title={t('universe.familyHint')}>{t('universe.family')}</span>)}
           {!read && <span className="badge proposal" title={t('sequence.badgeHint')}>{t('sequence.badge')}</span>}
         </summary>
+        {/* Only a universe with in-world dates (its own calendar) can switch; elsewhere there is nothing to switch to. */}
+        {block.calendar && onAxis && !read && <div className="axis-switch">
+          <div className="segmented" role="group" aria-label={t('view.sequence')}>
+            <button className={!onAxisNow ? 'selected' : ''} aria-pressed={!onAxisNow} onClick={() => onAxis(false)}>{t('universe.lanes')}</button>
+            <button className={onAxisNow ? 'selected' : ''} aria-pressed={onAxisNow} onClick={() => onAxis(true)}>{t('view.axis')}</button>
+          </div>
+          <span className="muted">{t('axis.toggleHint', {calendar: block.calendar.name})}</span>
+        </div>}
         {onAxisNow && block.calendar && <AxisView dataset={dataset} works={works} calendarId={block.calendar.id} posters={posters} t={t} onSelect={onSelect}/>}
         {!onAxisNow && <>
           {!block.calendar && !read && <p className="lane-note">{t('universe.noDates')}</p>}

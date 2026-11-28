@@ -617,3 +617,7 @@ a.brand { display: block; color: inherit; text-decoration: none; }
 /* Sort: two keys, each reversible */
 .sort-switch i { font-style: normal; color: var(--accent); margin-left: 4px; }
 .sort-switch button:not(.selected) i { color: var(--muted); }
+
+/* In-universe order: the Story lines / In-world date switch inside a universe that has its own calendar */
+.axis-switch { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 12px 0 4px; }
+.axis-switch .muted { max-width: 560px; }

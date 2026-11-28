@@ -66,8 +66,8 @@ Each door opens that catalogue's dashboard (`?media=video` or `?media=text`, alw
 older links still open one); the brand logo and "Atlas" in the breadcrumb return to the welcome page, and Back does
 too. The Watch | Read switch lives only there and in the sidebar (icons only on the narrow rail). The dashboard
 toolbar has search and the Remasters chip; **Display** (Posters / Text, Density) and **Sort** sit at the right of the
-view tabs. Format and franchise are not repeated there (they are in the sidebar, and on
-narrow screens Format and Universes become pill rows). **Sort** has two keys, Date and A–Z; clicking the active one
+view tabs. **Format** is a pill row under Location (its counts follow the chosen universe or franchise); the sidebar holds
+only the Watch | Read switch and the Universes list (on narrow screens Universes become a pill row too). **Sort** has two keys, Date and A–Z; clicking the active one
 reverses it (↑ / ↓; `?sort=releaseDesc`, `title`, `titleDesc`). In the sidebar only the Universes list scrolls.
 
 Five views share one toolbar and URL: cards, list/table, company hierarchy,
@@ -188,8 +188,9 @@ Many works were typed from knowledge and then compared with TMDB
 ## In-world chronology
 
 The release timeline orders works by real-world year; the **in-universe order** view
-orders them inside their story. For a universe with a calendar, a **Calendar axis**
-mode places works on that universe's own calendar. The pilot is Star Wars: BBY/ABY
+orders them inside their story, one **story line** per continuity. A universe with a calendar gets a switch inside
+its block, **Story lines | By in-world date**, that places works on that universe's own calendar (only universes
+with dates show it). The pilot is Star Wars: BBY/ABY
 (years before/after the Battle of Yavin), with the dates taken from Wookieepedia's
 canon timeline (`canon_timeline`/`timeline`, never Legends) and kept in the committed
 file `public/data/chronology/star-wars.json`. Each entry carries the page, its URL,
