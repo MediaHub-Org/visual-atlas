@@ -17,7 +17,8 @@ from it under the same licence.
 
 - `public/data/chronology/`: in-world dates taken from Wookieepedia (`star-wars.json`) and the Marvel Cinematic
   Universe Wiki (`mcu.json`) the DC Extended Universe Wiki (`dceu.json`) and the Harry Potter Wiki (`harry-potter.json`, an editorial
-  year map checked against it) and The One Wiki to Rule Them All (`middle-earth.json`), under
+  year map checked against it) The One Wiki to Rule Them All (`middle-earth.json`) and the
+  Jurassic Park Wiki (`jurassic.json`), under
   **CC BY-SA 3.0** (<https://creativecommons.org/licenses/by-sa/3.0/>), and from Memory Alpha (`star-trek.json`),
   under **CC BY-NC 4.0** (<https://creativecommons.org/licenses/by-nc/4.0/>), as stated inside each file. They
   keep those licences.

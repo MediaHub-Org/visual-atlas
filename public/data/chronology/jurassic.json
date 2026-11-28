@@ -1,0 +1,154 @@
+{
+  "source": {
+    "name": "Jurassic Park Wiki",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "note": "Years of the Timeline sections that say the events of each film happen; two films by an editorial year their section must still mention. Not independently verified."
+  },
+  "calendar": {
+    "id": "jurassic-earth",
+    "name": "Earth calendar (in-story years)",
+    "franchise": "jurassic",
+    "anchor_event": "",
+    "unit": "year",
+    "era_before": "BC",
+    "era_after": "",
+    "zero_year_exists": false
+  },
+  "generatedAt": "2026-11-28T21:27:24.219Z",
+  "entries": {
+    "film--jurassic-park--1993": {
+      "page": "Timeline",
+      "url": "https://jurassicpark.fandom.com/wiki/Timeline",
+      "work_page": "https://jurassicpark.fandom.com/wiki/Jurassic_Park_(film)",
+      "revision": 450041,
+      "retrievedAt": "2026-11-28T21:27:24.219Z",
+      "field": "events of",
+      "raw": "\"events of\" film 1 in 1993",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 1993,
+          "end": 1993,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--the-lost-world-jurassic-park--1997": {
+      "page": "Timeline",
+      "url": "https://jurassicpark.fandom.com/wiki/Timeline",
+      "work_page": "https://jurassicpark.fandom.com/wiki/The_Lost_World:_Jurassic_Park",
+      "revision": 450041,
+      "retrievedAt": "2026-11-28T21:27:24.219Z",
+      "field": "events of",
+      "raw": "\"events of\" film 2 in 1997",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 1997,
+          "end": 1997,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--jurassic-park-iii--2001": {
+      "page": "Timeline",
+      "url": "https://jurassicpark.fandom.com/wiki/Timeline",
+      "work_page": "https://jurassicpark.fandom.com/wiki/Jurassic_Park_III",
+      "revision": 450041,
+      "retrievedAt": "2026-11-28T21:27:24.219Z",
+      "field": "events of",
+      "raw": "\"events of\" film 3 in 2001",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2001,
+          "end": 2001,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--jurassic-world--2015": {
+      "page": "Timeline",
+      "url": "https://jurassicpark.fandom.com/wiki/Timeline",
+      "work_page": "https://jurassicpark.fandom.com/wiki/Jurassic_World_(film)",
+      "revision": 450041,
+      "retrievedAt": "2026-11-28T21:27:24.219Z",
+      "field": "editorial year",
+      "raw": "editorial year 2015; its section mentions \"Indominus\"",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2015,
+          "end": 2015,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--jurassic-world-fallen-kingdom--2018": {
+      "page": "Timeline",
+      "url": "https://jurassicpark.fandom.com/wiki/Timeline",
+      "work_page": "https://jurassicpark.fandom.com/wiki/Jurassic_World:_Fallen_Kingdom",
+      "revision": 450041,
+      "retrievedAt": "2026-11-28T21:27:24.219Z",
+      "field": "events of",
+      "raw": "\"events of\" film 5 in 2018",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2018,
+          "end": 2018,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--jurassic-world-dominion--2022": {
+      "page": "Timeline",
+      "url": "https://jurassicpark.fandom.com/wiki/Timeline",
+      "work_page": "https://jurassicpark.fandom.com/wiki/Jurassic_World_Dominion",
+      "revision": 450041,
+      "retrievedAt": "2026-11-28T21:27:24.219Z",
+      "field": "events of",
+      "raw": "\"events of\" film 6 in 2022",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2022,
+          "end": 2022,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--jurassic-world-rebirth--2025": {
+      "page": "Timeline",
+      "url": "https://jurassicpark.fandom.com/wiki/Timeline",
+      "work_page": "https://jurassicpark.fandom.com/wiki/Jurassic_World_Rebirth",
+      "revision": 450041,
+      "retrievedAt": "2026-11-28T21:27:24.219Z",
+      "field": "events of",
+      "raw": "\"events of\" film 7 in 2027",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2027,
+          "end": 2027,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    }
+  }
+}

@@ -70,8 +70,11 @@ together, so a universe shows its manga and its anime (Dragon Ball) or its comic
 It lives only on the welcome page and in the sidebar (icons only on the narrow rail).
 
 The sidebar is a short list: the switch and the **media groups** (the roots of the company tree: Skydance, Disney,
-Hitotsubashi Group...), the ten largest for the open catalogue and "+N more"; a group opens to its companies, and only
-that list scrolls. Groups that cover exactly the same works are one row (Pokemon's co-owners: Nintendo · The
+Hitotsubashi Group...), the ten largest for the open catalogue and "+N more"; a group opens to its companies (skipping a chain of single
+holding companies: Comcast opens on Universal, DreamWorks, Illumination), and only that list scrolls. A media group
+spans two or more franchises; a company tied to a single franchise is its producer or rights holder (Amblin for
+Jurassic Park, Danjaq for James Bond, Legendary for Godzilla) and sits in a folded **Producers & rights holders**
+list, since it already counts under the studio that owns the franchise. Groups that cover exactly the same works are one row (Pokemon's co-owners: Nintendo · The
 Pokemon Company · Game Freak · Creatures), and labels sit under their owners (TriStar and Ghost Corps under Sony
 Pictures, Summit under Lionsgate, United Artists under Amazon MGM, Blue Sky under 20th Century, Nickelodeon under
 Paramount, Eon under Danjaq; `needs_review` claims). One tree serves every catalogue: films and series hang from a company by franchise, comics and manga
@@ -254,6 +257,13 @@ counts **ages**: one continuous count (First Age y = y − 590, Second Age y = y
 when it links one ([[TA 3019]]: The Two Towers via the Battle of the Hornburg); otherwise a year page ("TA 2941")
 gives its title's year only while it mentions the film's clue. All 9 works are dated, from The Rings of Power
 (S.A. 1693–1701) to The Return of the King (T.A. 3019); refresh with `node scripts/fetch-middle-earth-dates.mjs`.
+
+The seventh is **Jurassic Park / Jurassic World** (`public/data/chronology/jurassic.json`, Jurassic Park Wiki,
+CC BY-SA 3.0). Its *Timeline* page has year sections (`===1993===`, `===May 1997===`), and a film is dated by the
+section that says its events happen ("The events of {{film|7}} occur", or a link to the film's page); a mere
+citation does not count. Jurassic World, which the page never says that of, keeps an editorial year (2015) only
+while that section mentions "Indominus". All 7 films are dated, from 1993 to Rebirth in 2027; refresh with
+`node scripts/fetch-jurassic-dates.mjs`.
 
 The Star Wars map covers the films and eleven series; works with no story-line position (the series) are listed
 open and ordered by in-world date in a universe that has a calendar. The Bad Batch stays undated ("19 BBY–During or

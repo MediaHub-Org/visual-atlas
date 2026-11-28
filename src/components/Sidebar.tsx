@@ -42,12 +42,12 @@ export function Sidebar({dataset, t, medium, onMedium, company, onCompany, onHom
   // Groups covering exactly the same works are one row: Pokemon is co-owned by Nintendo, The Pokemon Company,
   // Game Freak and Creatures, and none owns the others, so four identical rows would only repeat each other.
   const groups = useMemo(() => {
-    const rows = new Map<string, {id: string; ids: string[]; names: string[]; count: number}>();
+    const rows = new Map<string, {id: string; ids: string[]; names: string[]; count: number; franchises: number}>();
     for (const id of dataset.roots) {
       const works = (dataset.companies.get(id)?.subtreeWorkIds ?? []).filter(workId => shown.has(workId)).sort();
       if (works.length === 0) continue;
       const key = works.join('|');
-      const row = rows.get(key) ?? {id, ids: [], names: [], count: works.length};
+      const row = rows.get(key) ?? {id, ids: [], names: [], count: works.length, franchises: new Set(works.flatMap(workId => dataset.worksById.get(workId)?.memberships.map(m => m.franchiseId) ?? [])).size};
       row.ids.push(id);
       row.names.push(dataset.companies.get(id)?.name ?? id);
       rows.set(key, row);
@@ -56,6 +56,12 @@ export function Sidebar({dataset, t, medium, onMedium, company, onCompany, onHom
       .map(row => ({...row, name: row.names.join(' · ')}))
       .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
   }, [dataset, shown]);
+  // A media group spans two or more franchises (Comcast: Jurassic Park, Fast & Furious, Shrek...). A company
+  // tied to one franchise is its producer or rights holder (Amblin for Jurassic Park, Danjaq for James Bond), even
+  // with a label of its own: it already counts under the studio that owns the franchise, so it sits in a folded list.
+  const majors = groups.filter(group => group.franchises >= 2);
+  const producers = groups.filter(group => group.franchises < 2);
+  const [showProducers, setShowProducers] = useState(false);
   // The group holding the selected company stays visible and open.
   const rootOf = (id: string): string => {
     let current = dataset.companies.get(id);
@@ -63,8 +69,15 @@ export function Sidebar({dataset, t, medium, onMedium, company, onCompany, onHom
     return current?.id ?? id;
   };
   const selectedRoot = company ? rootOf(company) : '';
-  const visible = more ? groups : groups.filter((entry, index) => index < SHORT_LIST || entry.ids.includes(selectedRoot));
-  const children = (id: string) => (dataset.companies.get(id)?.childIds ?? [])
+  const visible = more ? majors : majors.filter((entry, index) => index < SHORT_LIST || entry.ids.includes(selectedRoot));
+  const producersOpen = showProducers || producers.some(entry => entry.ids.includes(selectedRoot));
+  // A chain of single holding companies (Comcast > NBCUniversal) is skipped down to where it branches, so a group
+  // opens straight onto its studios (Universal Pictures, Illumination, DreamWorks Animation).
+  const children = (id: string): {id: string; name: string; count: number}[] => {
+    const direct = directChildren(id);
+    return direct.length === 1 && directChildren(direct[0].id).length > 1 ? children(direct[0].id) : direct;
+  };
+  const directChildren = (id: string) => (dataset.companies.get(id)?.childIds ?? [])
     .map(child => ({id: child, name: dataset.companies.get(child)?.name ?? child, count: count(child)}))
     .filter(entry => entry.count > 0)
     .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
@@ -94,9 +107,17 @@ export function Sidebar({dataset, t, medium, onMedium, company, onCompany, onHom
               </button>)}
             </div>;
           })}
-          {groups.length > SHORT_LIST && <button className="side-link side-more" aria-expanded={more} onClick={() => setMore(value => !value)}>
-            <span>{more ? t('pills.fewer') : t('pills.more', {n: groups.length - SHORT_LIST})}</span>
+          {majors.length > SHORT_LIST && <button className="side-link side-more" aria-expanded={more} onClick={() => setMore(value => !value)}>
+            <span>{more ? t('pills.fewer') : t('pills.more', {n: majors.length - SHORT_LIST})}</span>
           </button>}
+          {producers.length > 0 && <>
+            <button className="side-section side-fold" aria-expanded={producersOpen} onClick={() => setShowProducers(value => !value)}>
+              <span className={`chevron small ${producersOpen ? 'open' : ''}`} aria-hidden="true"/> {t('nav.producers')} · {producers.length}
+            </button>
+            {producersOpen && producers.map(entry => <button key={entry.id} className={`side-link side-child ${entry.ids.includes(company) ? 'current' : ''}`} title={entry.ids.length > 1 ? t('nav.groupShared') : undefined} onClick={() => onCompany(entry.id)}>
+              <span>{entry.name}</span><small className="side-count">{entry.count}</small>
+            </button>)}
+          </>}
         </div>
         {company && <button className="side-link clear" onClick={() => onCompany(company)}>✕ <span>{dataset.companies.get(company)?.name ?? company}</span></button>}
       </div>

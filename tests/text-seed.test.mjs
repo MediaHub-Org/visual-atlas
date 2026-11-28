@@ -69,6 +69,17 @@ describe('the committed text seed', () => {
   });
 });
 
+describe('company claims of both seeds', () => {
+  it('give valid_from and valid_to as null or a full ISO date (the database column is a date)', () => {
+    for (const row of [...video.company_relationship_claims, ...(text.company_relationship_claims ?? [])]) {
+      for (const field of ['valid_from', 'valid_to']) {
+        const value = row[field];
+        assert.ok(value === null || value === undefined || /^\d{4}-\d{2}-\d{2}$/.test(value), `${row.id}.${field} = ${value}`);
+      }
+    }
+  });
+});
+
 describe('publicationOrder', () => {
   it('sorts by first year, ties by title, and puts a work with no year last', () => {
     const order = publicationOrder([{title: 'X-Men', year: 1963}, {title: 'Unknown', year: null}, {title: 'Fantastic Four', year: 1961}, {title: 'Avengers', year: 1963}]);

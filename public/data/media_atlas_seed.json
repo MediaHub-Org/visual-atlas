@@ -1215,6 +1215,18 @@
       "valid_to": null,
       "ownership_percentage": null,
       "notes": "Label or subsidiary of the parent; added to stop it showing as a separate media group. Not yet reviewed."
+    },
+    {
+      "id": "kadokawa--parent--daiei",
+      "review_status": "needs_review",
+      "source_ids": [],
+      "subject_company_id": "kadokawa",
+      "object_company_id": "daiei",
+      "relationship_type": "parent_company_claim",
+      "valid_from": null,
+      "valid_to": null,
+      "ownership_percentage": null,
+      "notes": "Daiei Film was absorbed by Kadokawa in 2002 (Kadokawa Daiei Studio). Not yet reviewed."
     }
   ],
   "franchises": [
