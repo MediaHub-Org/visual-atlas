@@ -10,7 +10,7 @@ their owners.
 |---|---|
 | Source code (`src/`, `scripts/`, `db/`, `tests/`, the build in `site/`) | GNU Affero General Public Licence v3.0 or later, see `LICENSE` |
 | Editorial data (`public/data/*_seed.json`, `universe_families.json`) | CC BY-NC-SA 4.0, see `LICENSE-DATA.md` |
-| In-world dates (`public/data/chronology/`) | CC BY-SA 3.0, from Wookieepedia, the Marvel Cinematic Universe Wiki and the DC Extended Universe Wiki |
+| In-world dates (`public/data/chronology/`) | CC BY-SA 3.0 from Wookieepedia, the Marvel Cinematic Universe Wiki and the DC Extended Universe Wiki; CC BY-NC 4.0 from Memory Alpha |
 
 The AGPL applies to the network use of the site too: whoever runs a modified copy for others must offer them its
 source. The published site links to this repository for that reason.
@@ -25,6 +25,7 @@ source. The published site links to this repository for that reason.
 - **Wookieepedia** (Fandom): Star Wars in-world dates, CC BY-SA 3.0.
 - **Marvel Cinematic Universe Wiki** (Fandom): MCU in-world dates from its Viewing Timeline, CC BY-SA 3.0.
 - **DC Extended Universe Wiki** (Fandom): DCEU in-world years from its event timeline, CC BY-SA 3.0.
+- **Memory Alpha** (Fandom): Star Trek in-world years from film and episode date fields, CC BY-NC 4.0.
 
 ## Open source packages
 

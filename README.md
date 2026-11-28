@@ -35,7 +35,8 @@ server is intended for local use only; do not expose it publicly.
 The code is **AGPL-3.0-or-later** (`LICENSE`): you can read, run, modify and share it, but a modified copy must stay
 open under the same licence, including when it is run as a website for others. The editorial data is
 **CC BY-NC-SA 4.0** (`LICENSE-DATA.md`): shareable with credit, not for commercial use, and under the same terms.
-The in-world dates keep their fan wikis' CC BY-SA 3.0 (Wookieepedia, Marvel Cinematic Universe Wiki, DC Extended Universe Wiki). See `NOTICE.md` for the third-party sources and why their
+The in-world dates keep their fan wikis' CC BY-SA 3.0 (Wookieepedia, Marvel Cinematic Universe Wiki, DC Extended Universe Wiki) or Memory Alpha's
+CC BY-NC 4.0 (Star Trek). See `NOTICE.md` for the third-party sources and why their
 images and credits are never published.
 
 ## Published site
@@ -221,6 +222,14 @@ entry stores those counts ("16 of 21 events tagged WW fall in 1918"); a tie or n
 Suicide Squad has no tagged events). Justice League pools the theatrical and Snyder-cut tags. 14 of the 15 DCEU films
 are dated; refresh with `node scripts/fetch-dceu-dates.mjs`. The other DC continuities (Burton, Nolan, Reeves,
 classic Superman, the DCAU, the 2025 DCU) have no such source and stay undated.
+
+The fourth is **Star Trek** (`public/data/chronology/star-trek.json`, Memory Alpha, **CC BY-NC 4.0**, compatible with
+the data's non-commercial licence and credited separately). Only years linked in the `date` field of a film or
+episode page count, never stardates; a linked decade ("[[2270s]]") is approximate (c. 2270–2279). A film is its
+page; a series spans from its first to its last episode, each end with fallback candidates (the Enterprise finale
+and the Strange New Worlds pilot link no year). Kelvin-timeline films carry that label. All 21 works are dated, from
+Enterprise (2151–2155) to Nemesis (2379); the map is `scripts/chronology/star-trek-pages.mjs`, refresh with
+`node scripts/fetch-memory-alpha-dates.mjs`.
 
 Refresh with `node scripts/fetch-wookieepedia-dates.mjs`. A second franchise needs a
 file like `scripts/chronology/star-wars-pages.mjs` (calendar block + reviewed page map),

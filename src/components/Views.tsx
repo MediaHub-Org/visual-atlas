@@ -57,9 +57,9 @@ export function SequenceView({dataset, works, t, posters, medium = 'video', onSe
   const inWorldOf = (work: Work) => {
     const calendar = work.inWorld && dataset.calendars.get(work.inWorld.calendarId);
     const period = work.inWorld && primaryOf(work.inWorld.periods);
-    const span = calendar && period ? formatSpan(period, calendar) : '';
+    const span = calendar && period ? `${period.qualifier === 'circa' ? 'c. ' : ''}${formatSpan(period, calendar)}` : '';
     // An alternate Earth (Fantastic Four: Earth-828) says so: it is not on the main timeline.
-    return span ? (period?.label ? `${span} · ${period.label}` : span) : undefined;
+    return span && period?.start !== null ? (period?.label ? `${span} · ${period.label}` : span) : undefined;
   };
   // The same cards as the release timeline; a lane card carries its position.
   const card = (work: Work | undefined, key: string, sequenceId = '', position?: number, extra = '') => work && <MiniWork key={key}

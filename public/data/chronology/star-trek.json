@@ -1,0 +1,470 @@
+{
+  "source": {
+    "name": "Memory Alpha",
+    "licence": "CC BY-NC 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "note": "In-world years linked in the date field of Memory Alpha (a fan wiki) film and episode pages; not independently verified."
+  },
+  "calendar": {
+    "id": "star-trek-earth",
+    "name": "Earth calendar (in-story years)",
+    "franchise": "star-trek",
+    "anchor_event": "",
+    "unit": "year",
+    "era_before": "BC",
+    "era_after": "",
+    "zero_year_exists": false
+  },
+  "generatedAt": "2026-11-28T19:52:13.514Z",
+  "entries": {
+    "film--star-trek-the-motion-picture--1979": {
+      "page": "Star Trek: The Motion Picture",
+      "url": "https://memory-alpha.fandom.com/wiki/Star_Trek:_The_Motion_Picture",
+      "revision": 3526017,
+      "revisions": {
+        "Star Trek: The Motion Picture": 3526017
+      },
+      "retrievedAt": "2026-11-28T19:52:13.514Z",
+      "field": "date",
+      "raw": "Star Trek: The Motion Picture: 7410.2&ndash;7414.1 ([[2270s]])<sup>[[#Dating|[1]]]</sup>",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2270,
+          "end": 2279,
+          "qualifier": "circa",
+          "primary": true
+        }
+      ]
+    },
+    "film--star-trek-ii-the-wrath-of-khan--1982": {
+      "page": "Star Trek II: The Wrath of Khan",
+      "url": "https://memory-alpha.fandom.com/wiki/Star_Trek_II:_The_Wrath_of_Khan",
+      "revision": 3525762,
+      "revisions": {
+        "Star Trek II: The Wrath of Khan": 3525762
+      },
+      "retrievedAt": "2026-11-28T19:52:13.514Z",
+      "field": "date",
+      "raw": "Star Trek II: The Wrath of Khan: 8130.3&ndash;8141.6 ({{dis|March|month}} [[2285]])",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2285,
+          "end": 2285,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--star-trek-iii-the-search-for-spock--1984": {
+      "page": "Star Trek III: The Search for Spock",
+      "url": "https://memory-alpha.fandom.com/wiki/Star_Trek_III:_The_Search_for_Spock",
+      "revision": 3518816,
+      "revisions": {
+        "Star Trek III: The Search for Spock": 3518816
+      },
+      "retrievedAt": "2026-11-28T19:52:13.514Z",
+      "field": "date",
+      "raw": "Star Trek III: The Search for Spock: 8210.3 ([[2285]])",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2285,
+          "end": 2285,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--star-trek-iv-the-voyage-home--1986": {
+      "page": "Star Trek IV: The Voyage Home",
+      "url": "https://memory-alpha.fandom.com/wiki/Star_Trek_IV:_The_Voyage_Home",
+      "revision": 3525769,
+      "revisions": {
+        "Star Trek IV: The Voyage Home": 3525769
+      },
+      "retrievedAt": "2026-11-28T19:52:13.514Z",
+      "field": "date",
+      "raw": "Star Trek IV: The Voyage Home: 8390.0 ([[2286]])",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2286,
+          "end": 2286,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--star-trek-v-the-final-frontier--1989": {
+      "page": "Star Trek V: The Final Frontier",
+      "url": "https://memory-alpha.fandom.com/wiki/Star_Trek_V:_The_Final_Frontier",
+      "revision": 3520246,
+      "revisions": {
+        "Star Trek V: The Final Frontier": 3520246
+      },
+      "retrievedAt": "2026-11-28T19:52:13.514Z",
+      "field": "date",
+      "raw": "Star Trek V: The Final Frontier: 8454.1 ([[2287]])",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2287,
+          "end": 2287,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--star-trek-vi-the-undiscovered-country--1991": {
+      "page": "Star Trek VI: The Undiscovered Country",
+      "url": "https://memory-alpha.fandom.com/wiki/Star_Trek_VI:_The_Undiscovered_Country",
+      "revision": 3524234,
+      "revisions": {
+        "Star Trek VI: The Undiscovered Country": 3524234
+      },
+      "retrievedAt": "2026-11-28T19:52:13.514Z",
+      "field": "date",
+      "raw": "Star Trek VI: The Undiscovered Country: 9521.6&ndash;9529.1 ([[2293]])",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2293,
+          "end": 2293,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--star-trek-generations--1994": {
+      "page": "Star Trek Generations",
+      "url": "https://memory-alpha.fandom.com/wiki/Star_Trek_Generations",
+      "revision": 3518824,
+      "revisions": {
+        "Star Trek Generations": 3518824
+      },
+      "retrievedAt": "2026-11-28T19:52:13.514Z",
+      "field": "date",
+      "raw": "Star Trek Generations: 48632.4-48650.1 ([[2371]])",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2371,
+          "end": 2371,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--star-trek-first-contact--1996": {
+      "page": "Star Trek: First Contact",
+      "url": "https://memory-alpha.fandom.com/wiki/Star_Trek:_First_Contact",
+      "revision": 3527979,
+      "revisions": {
+        "Star Trek: First Contact": 3527979
+      },
+      "retrievedAt": "2026-11-28T19:52:13.514Z",
+      "field": "date",
+      "raw": "Star Trek: First Contact: 50893.5 ([[2373]])",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2373,
+          "end": 2373,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--star-trek-insurrection--1998": {
+      "page": "Star Trek: Insurrection",
+      "url": "https://memory-alpha.fandom.com/wiki/Star_Trek:_Insurrection",
+      "revision": 3522566,
+      "revisions": {
+        "Star Trek: Insurrection": 3522566
+      },
+      "retrievedAt": "2026-11-28T19:52:13.514Z",
+      "field": "date",
+      "raw": "Star Trek: Insurrection: ''Unknown'' ([[2375]])",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2375,
+          "end": 2375,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--star-trek-nemesis--2002": {
+      "page": "Star Trek Nemesis",
+      "url": "https://memory-alpha.fandom.com/wiki/Star_Trek_Nemesis",
+      "revision": 3527307,
+      "revisions": {
+        "Star Trek Nemesis": 3527307
+      },
+      "retrievedAt": "2026-11-28T19:52:13.514Z",
+      "field": "date",
+      "raw": "Star Trek Nemesis: 56844.9 ([[2379]])",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2379,
+          "end": 2379,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--star-trek--2009": {
+      "page": "Star Trek (film)",
+      "url": "https://memory-alpha.fandom.com/wiki/Star_Trek_(film)",
+      "revision": 3519926,
+      "revisions": {
+        "Star Trek (film)": 3519926
+      },
+      "retrievedAt": "2026-11-28T19:52:13.514Z",
+      "field": "date",
+      "raw": "Star Trek (film): {{NIR}}: 2233.04&ndash;2258.42 ([[2258]])",
+      "parsed": true,
+      "periods": [
+        {
+          "label": "Kelvin timeline",
+          "start": 2258,
+          "end": 2258,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--star-trek-into-darkness--2013": {
+      "page": "Star Trek Into Darkness",
+      "url": "https://memory-alpha.fandom.com/wiki/Star_Trek_Into_Darkness",
+      "revision": 3518829,
+      "revisions": {
+        "Star Trek Into Darkness": 3518829
+      },
+      "retrievedAt": "2026-11-28T19:52:13.514Z",
+      "field": "date",
+      "raw": "Star Trek Into Darkness: {{NIR}}: 2259.55 {{small|([[Thursday]], [[February|February 24]], [[2259]])}}",
+      "parsed": true,
+      "periods": [
+        {
+          "label": "Kelvin timeline",
+          "start": 2259,
+          "end": 2259,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--star-trek-beyond--2016": {
+      "page": "Star Trek Beyond",
+      "url": "https://memory-alpha.fandom.com/wiki/Star_Trek_Beyond",
+      "revision": 3518830,
+      "revisions": {
+        "Star Trek Beyond": 3518830
+      },
+      "retrievedAt": "2026-11-28T19:52:13.514Z",
+      "field": "date",
+      "raw": "Star Trek Beyond: {{NIR}}: 2263.2 ([[2263]])",
+      "parsed": true,
+      "periods": [
+        {
+          "label": "Kelvin timeline",
+          "start": 2263,
+          "end": 2263,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "series--star-trek-the-original-series": {
+      "page": "The Man Trap (episode)",
+      "url": "https://memory-alpha.fandom.com/wiki/The_Man_Trap_(episode)",
+      "revision": 3513429,
+      "revisions": {
+        "The Man Trap (episode)": 3513429,
+        "Turnabout Intruder (episode)": 3526790
+      },
+      "retrievedAt": "2026-11-28T19:52:13.514Z",
+      "field": "date",
+      "raw": "The Man Trap (episode): 1513.1&ndash;1513.8 ([[2266]]) | Turnabout Intruder (episode): 5928.5-5930.3 ([[2269]])",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2266,
+          "end": 2269,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "series--star-trek-the-original-series-remastered": {
+      "page": "The Man Trap (episode)",
+      "url": "https://memory-alpha.fandom.com/wiki/The_Man_Trap_(episode)",
+      "revision": 3513429,
+      "revisions": {
+        "The Man Trap (episode)": 3513429,
+        "Turnabout Intruder (episode)": 3526790
+      },
+      "retrievedAt": "2026-11-28T19:52:13.514Z",
+      "field": "date",
+      "raw": "The Man Trap (episode): 1513.1&ndash;1513.8 ([[2266]]) | Turnabout Intruder (episode): 5928.5-5930.3 ([[2269]])",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2266,
+          "end": 2269,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "series--star-trek-the-next-generation": {
+      "page": "Encounter at Farpoint (episode)",
+      "url": "https://memory-alpha.fandom.com/wiki/Encounter_at_Farpoint_(episode)",
+      "revision": 3527114,
+      "revisions": {
+        "Encounter at Farpoint (episode)": 3527114,
+        "All Good Things... (episode)": 3512498
+      },
+      "retrievedAt": "2026-11-28T19:52:13.514Z",
+      "field": "date",
+      "raw": "Encounter at Farpoint (episode): 41153.7-41174.2 ([[2364]]) | All Good Things... (episode): 47988 ([[2370]])",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2364,
+          "end": 2370,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "series--star-trek-the-next-generation-remastered": {
+      "page": "Encounter at Farpoint (episode)",
+      "url": "https://memory-alpha.fandom.com/wiki/Encounter_at_Farpoint_(episode)",
+      "revision": 3527114,
+      "revisions": {
+        "Encounter at Farpoint (episode)": 3527114,
+        "All Good Things... (episode)": 3512498
+      },
+      "retrievedAt": "2026-11-28T19:52:13.514Z",
+      "field": "date",
+      "raw": "Encounter at Farpoint (episode): 41153.7-41174.2 ([[2364]]) | All Good Things... (episode): 47988 ([[2370]])",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2364,
+          "end": 2370,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "series--star-trek-deep-space-nine": {
+      "page": "Emissary (episode)",
+      "url": "https://memory-alpha.fandom.com/wiki/Emissary_(episode)",
+      "revision": 3484645,
+      "revisions": {
+        "Emissary (episode)": 3484645,
+        "What You Leave Behind (episode)": 3488715
+      },
+      "retrievedAt": "2026-11-28T19:52:13.514Z",
+      "field": "date",
+      "raw": "Emissary (episode): 46379.1-46393.1 ([[2369]]) | What You Leave Behind (episode): 52902.0 ([[2375]])",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2369,
+          "end": 2375,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "series--star-trek-voyager": {
+      "page": "Caretaker (episode)",
+      "url": "https://memory-alpha.fandom.com/wiki/Caretaker_(episode)",
+      "revision": 3502937,
+      "revisions": {
+        "Caretaker (episode)": 3502937,
+        "Endgame (episode)": 3526191
+      },
+      "retrievedAt": "2026-11-28T19:52:13.514Z",
+      "field": "date",
+      "raw": "Caretaker (episode): 48315.6-48317 ([[2371]]) | Endgame (episode): 54973.4 ([[2378]])",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2371,
+          "end": 2378,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "series--star-trek-enterprise": {
+      "page": "Broken Bow (episode)",
+      "url": "https://memory-alpha.fandom.com/wiki/Broken_Bow_(episode)",
+      "revision": 3527230,
+      "revisions": {
+        "Broken Bow (episode)": 3527230,
+        "Terra Prime (episode)": 3494924
+      },
+      "retrievedAt": "2026-11-28T19:52:13.514Z",
+      "field": "date",
+      "raw": "Broken Bow (episode): [[April|16 April]] [[2151]] | Terra Prime (episode): [[January|January 22]], [[2155]]",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2151,
+          "end": 2155,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "series--star-trek-strange-new-worlds": {
+      "page": "Children of the Comet (episode)",
+      "url": "https://memory-alpha.fandom.com/wiki/Children_of_the_Comet_(episode)",
+      "revision": 3513177,
+      "revisions": {
+        "Children of the Comet (episode)": 3513177,
+        "New Life and New Civilizations (episode)": 3512674
+      },
+      "retrievedAt": "2026-11-28T19:52:13.514Z",
+      "field": "date",
+      "raw": "Children of the Comet (episode): 2912.4 ([[2259]]) | New Life and New Civilizations (episode): 3165.2 ([[2261]])",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 2259,
+          "end": 2261,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    }
+  }
+}

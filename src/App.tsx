@@ -518,9 +518,12 @@ export default function App() {
                   <span className="footer-warning">{t('footer.warning')}</span>
                 </p>
                 <p className="footer-credits">
-                  {medium === 'video' && dataset.chronologySources.length > 0 && <span>{t('inworld.footer')} {dataset.chronologySources.map((source, index) => <span key={source.name}>
-                    {index > 0 && ', '}<a href={source.licenceUrl || undefined} target="_blank" rel="noreferrer">{source.name}</a>
-                  </span>)} (CC BY-SA 3.0)</span>}
+                  {/* Wikis grouped by licence: Memory Alpha is CC BY-NC, the others CC BY-SA. */}
+                  {medium === 'video' && dataset.chronologySources.length > 0 && <span>{t('inworld.footer')} {[...new Set(dataset.chronologySources.map(source => source.licence))].map((licence, group) => <span key={licence}>
+                    {group > 0 && '; '}{dataset.chronologySources.filter(source => source.licence === licence).map((source, index) => <span key={source.name}>
+                      {index > 0 && ', '}<a href={source.licenceUrl || undefined} target="_blank" rel="noreferrer">{source.name}</a>
+                    </span>)} ({licence})
+                  </span>)}</span>}
                   {medium === 'text' && dataset.textSources.map(source => <span key={source}><a href={source === 'anilist' ? 'https://anilist.co/' : 'https://comicvine.gamespot.com/'} target="_blank" rel="noreferrer">{t(`textSource.${source}`)}</a></span>)}
                   <span className="footer-tmdb"><a href="https://www.themoviedb.org/" target="_blank" rel="noreferrer"><img src={`${BASE}tmdb-logo.svg`} alt="TMDB" width="44"/></a> {t('poster.attribution')}</span>
                 </p>

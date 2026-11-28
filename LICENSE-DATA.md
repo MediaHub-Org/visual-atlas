@@ -17,8 +17,9 @@ from it under the same licence.
 
 - `public/data/chronology/`: in-world dates taken from Wookieepedia (`star-wars.json`) and the Marvel Cinematic
   Universe Wiki (`mcu.json`) and the DC Extended Universe Wiki (`dceu.json`), under
-  **CC BY-SA 3.0** (<https://creativecommons.org/licenses/by-sa/3.0/>), as stated inside each file. They keep
-  that licence.
+  **CC BY-SA 3.0** (<https://creativecommons.org/licenses/by-sa/3.0/>), and from Memory Alpha (`star-trek.json`),
+  under **CC BY-NC 4.0** (<https://creativecommons.org/licenses/by-nc/4.0/>), as stated inside each file. They
+  keep those licences.
 - Titles, names, posters, covers, credits and every other work of third parties belong to their owners. The
   titles and years are facts used to identify works; images and descriptions from TMDB, AniList, Comic Vine or
   Wikipedia are never in this repository or in the published site (their terms forbid redistributing them) and
