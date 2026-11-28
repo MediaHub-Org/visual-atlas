@@ -5,6 +5,7 @@ import {CompanyTree} from './CompanyTree';
 import {AxisView} from './AxisView';
 import {publicationOrder, type Medium} from '../medium';
 import {buildBlocks} from '../families';
+import {formatSpan, primaryOf} from '../chronology';
 import {MiniWork, type PosterLookup} from './WorkCard';
 
 export function SequenceView({dataset, works, t, posters, medium = 'video', onSelect, openId = '', focusWork = '', axis = false, onAxis}: {
@@ -52,12 +53,18 @@ export function SequenceView({dataset, works, t, posters, medium = 'video', onSe
   const orphans = works.filter(work => !placed.has(work.id) && !blocks.some(block => block.members.includes(work)));
   const openByDefault = blocks.length <= 3;
   const hasDates = calendars.some(calendar => works.some(work => work.inWorld?.calendarId === calendar.id));
+  // When the story happens, in the universe's own calendar; absent when no source dates it.
+  const inWorldOf = (work: Work) => {
+    const calendar = work.inWorld && dataset.calendars.get(work.inWorld.calendarId);
+    const period = work.inWorld && primaryOf(work.inWorld.periods);
+    return calendar && period ? formatSpan(period, calendar) || undefined : undefined;
+  };
   // The same cards as the release timeline; a lane card carries its position.
   const card = (work: Work | undefined, key: string, sequenceId = '', position?: number, extra = '') => work && <MiniWork key={key}
     work={work} t={t} posters={posters} onSelect={onSelect}
     id={sequenceId ? `seq-${sequenceId}-${work.id}` : undefined}
     focus={work.id === focusWork && sequenceId === openId}
-    badge={position} note={`${work.year ?? t('detail.yearUnknown')} · ${t(`format.${work.format}`)}${extra}`}/>;
+    badge={position} when={inWorldOf(work)} note={`${work.year ?? t('detail.yearUnknown')} · ${t(`format.${work.format}`)}${extra}`}/>;
 
   return <div className="groups universe-blocks">
     <p>{t(read ? 'universe.readNote' : 'sequence.note')}</p>

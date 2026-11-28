@@ -71,10 +71,12 @@ export function WorkCard({work, t, posters, onSelect}: {work: Work; t: TFn; post
   </button>;
 }
 
-export function MiniWork({work, t, posters, onSelect, id, focus = false, badge, note}: {
+export function MiniWork({work, t, posters, onSelect, id, focus = false, badge, note, when}: {
   work: Work; t: TFn; posters: PosterLookup; onSelect: (id: string) => void;
   /** DOM id (lanes scroll to it), highlight, a corner badge (position) and a line replacing the format. */
   id?: string; focus?: boolean; badge?: React.ReactNode; note?: string;
+  /** When the story happens (in-world year or epoch, e.g. "32 BBY"), shown above the title. */
+  when?: string;
 }) {
   const {cardStyle} = useSettings();
   const poster = posterUrl(work, posters);
@@ -85,6 +87,7 @@ export function MiniWork({work, t, posters, onSelect, id, focus = false, badge, 
       {poster ? <img src={poster} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={event => { event.currentTarget.style.display = 'none'; }}/> : <span>{work.title.slice(0, 2)}</span>}
     </span>}
     <span className="mini-text">
+      {when && <span className="mini-when" title={t('mini.whenHint')}>◷ {when}</span>}
       <strong>{work.title}</strong>
       <small>{note ?? `${work.year ?? t('detail.yearUnknown')} · ${t(`format.${work.format}`)}`}</small>
       {(work.remasterKind || work.announced) && <small><Marks work={work} t={t}/></small>}

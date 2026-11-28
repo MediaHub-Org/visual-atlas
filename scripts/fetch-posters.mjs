@@ -8,6 +8,7 @@
 //   node --env-file-if-exists=.env scripts/fetch-posters.mjs --dry-run --limit 20
 //   node --env-file-if-exists=.env scripts/fetch-posters.mjs --limit 100
 //   node --env-file-if-exists=.env scripts/fetch-posters.mjs --franchise "Star Wars" --force
+//   node --env-file-if-exists=.env scripts/fetch-posters.mjs --only film--pinocchio--1940 --force
 //
 // Requires TMDB_API_KEY in .env (or the environment). Do not commit the key.
 import {createHash} from 'node:crypto';
@@ -30,6 +31,8 @@ const force = flag('force');
 const deep = flag('deep');
 const limit = Number(value('limit') ?? 100);
 const franchiseFilter = value('franchise');
+/** One work id (repeat the flag or comma-separate for several): re-fetch just those. */
+const only = args.flatMap((arg, index) => args[index - 1] === '--only' ? arg.split(',') : []);
 const delayMs = Number(value('delay') ?? 260);
 
 const key = process.env.TMDB_API_KEY?.trim();
@@ -61,6 +64,11 @@ if (franchiseFilter) {
     process.exit(1);
   }
   works = works.filter(work => (memberships.get(work.id) ?? []).includes(franchiseId));
+}
+if (only.length) {
+  const unknown = only.filter(id => !works.some(work => work.id === id));
+  if (unknown.length) { console.error(`Unknown work id: ${unknown.join(', ')}`); process.exit(1); }
+  works = works.filter(work => only.includes(work.id));
 }
 
 async function api(path, params = {}) {

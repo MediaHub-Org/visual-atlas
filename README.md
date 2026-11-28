@@ -87,7 +87,7 @@ article, local-only cache like the others, never a logo), and `scripts/tmdb-ids.
 or renamed films so `fetch-posters.mjs` reads them directly; a remaster without its own poster or credits shows those
 of the work it re-releases. The Watch format filter is Film, Series, Anime and Cartoon (Anime and Cartoon are flags across film and series). Card size and year spacing are fixed (no density setting): the gap
 between years on the release timeline and the in-world date axis grows with the years between them, clamped. In
-In-universe order each story line is a wrapping grid read left to right and top to bottom (the badge is the
+In-universe timeline each story line is a wrapping grid read left to right and top to bottom (the badge is the
 position), never a sideways scroll. The timeline uses the full width for works released in the same year. Company groups come from the seed's unverified
 parent-company claims; they are labelled as claims, never as verified ownership.
 
@@ -151,7 +151,7 @@ catalogue (Watch: films, series and anime; Read: comics, manga and graphic novel
 Watch: Location, Format, **Publishers** (each work's original publisher, `work_company_credits` with role
 `original_publisher`; Shueisha and DC reuse the video seed's company rows) and **Collections** (eleven editorial
 tags such as Shōnen Jump Classics, Silver Age Marvel or European Comics). Every Read work has a first-publication
-year (of the series its curated creators name) and a location, all `needs_review`. Its In-universe order shows one
+year (of the series its curated creators name) and a location, all `needs_review`. Its In-universe timeline shows one
 **Publication order** line per universe (first year of each series), never a reading order. Text media is its own catalogue with its own franchises and is linked to
 video adaptations. The catalogue (96 titles in four batches: long-running
 manga and Marvel, DC, independent and European comics that have several sagas) lives in `public/data/media_text_seed.json`, same row shapes as the
@@ -161,7 +161,7 @@ video seed, all `needs_review`; titles and years are facts, no synopsis is copie
   to the work adapted from it, either direction. Seed links are certainty `unknown`
   (shown as "Editorial proposal · unverified"); the import refuses `confirmed`.
 - **Not in the pilot:** volumes, issues, arcs, reading order, publishers, regional
-  editions, in-world chronology. Read's "In-universe order" only groups works by series (Marvel and DC
+  editions, in-world chronology. Read's "In-universe timeline" only groups works by series (Marvel and DC
   as families), with no position; it never invents an order.
 - **Local enrichment:** `node --env-file-if-exists=.env scripts/fetch-text-metadata.mjs`
   (`--dry-run`, `--only <id>`, `--limit`) takes year, creators and a cover from AniList
