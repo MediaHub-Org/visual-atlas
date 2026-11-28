@@ -63,7 +63,7 @@ a { color: var(--accent); }
 .side-scroll { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .side-filters { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 /* Only the Universes list scrolls; the catalogue switch and Format list stay put. */
-.side-list { flex: 1; min-height: 0; overflow-y: auto; margin: 0 -6px; padding: 0 6px; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+.side-list { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; margin: 0 -6px; padding: 0 6px; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
 .side-list::-webkit-scrollbar { width: 6px; }
 .side-list::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 3px; }
 .side-section { font-size: 10px; letter-spacing: 1.6px; color: var(--muted); margin: 22px 8px 9px; }
@@ -657,3 +657,17 @@ a.brand { display: block; color: inherit; text-decoration: none; }
 /* Folded list of single-franchise producers and rights holders under the media groups */
 .side-fold { display: flex; align-items: center; gap: 6px; width: 100%; background: none; border: 0; cursor: pointer; text-align: left; padding: 0; }
 .side-fold:hover { color: var(--accent); }
+
+/* Search in the top bar, visible on every page */
+.topbar { gap: 20px; }
+.top-search { flex: 0 1 460px; height: 40px; border-radius: 999px; font-size: 18px; margin: 0 auto; }
+.top-search input { font-size: 14px; }
+.top-search input::-webkit-search-cancel-button { display: none; }
+.top-search:focus-within { border-color: var(--accent); }
+.search-clear { border: 0; background: none; color: var(--muted); font-size: 13px; padding: 0 2px; }
+.search-clear:hover { color: var(--accent); }
+.top-search kbd { font: 11px 'DM Sans', sans-serif; color: var(--muted); border: 1px solid var(--line-strong); border-radius: 4px; padding: 0 6px; }
+.top-search:focus-within kbd { display: none; }
+.topbar .crumb { white-space: nowrap; flex-shrink: 0; overflow: hidden; text-overflow: ellipsis; max-width: 34%; }
+@media (max-width: 1440px) { .top-note { display: none; } }
+@media (max-width: 620px) { .topbar .crumb { display: none; } .top-search { flex: 1 1 auto; } .top-search kbd { display: none; } }

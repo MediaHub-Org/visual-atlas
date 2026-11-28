@@ -7,6 +7,10 @@ export const tmdbIds = {
   'film--spiral--2021': 602734,
   // TMDB lists it as "Pokémon Horizons" (no ": The Series").
   'series--pokemon-horizons': 220150,
+  // Given by the owner (2026-11-28) with their TMDB links.
+  'film--avengers-doomsday--2026': 1003596,
+  'film--the-hunger-games-sunrise-on-the-reaping--2026': 1300968,
+  'series--the-flash-2014': 60735,
   'film--crayon-shin-chan-action-mask-vs-leotard-devil--1993': 128868,
   'film--crayon-shin-chan-battle-of-supernatural-powers-flying-sushi--2023': 1059572,
   'film--crayon-shin-chan-blitzkrieg-pig-s-hoof-s-secret-mission--1998': 128875,

@@ -132,6 +132,18 @@ export default function App() {
 
   // Entering or leaving the welcome page is a new history entry, so Back returns to it; filters replace.
   const lastWelcome = useRef(welcome);
+  // "/" focuses the search from anywhere, unless the user is already typing in a field.
+  const searchRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement;
+      if (event.key !== '/' || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName) || target.isContentEditable) return;
+      event.preventDefault();
+      searchRef.current?.focus();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
   useEffect(() => {
     const params = new URLSearchParams();
     const page = lastWelcome.current !== welcome ? 'pushState' : 'replaceState';
@@ -377,6 +389,14 @@ export default function App() {
             <strong>{companyName ?? (franchise === 'All' ? (family?.name ?? t('nav.explore')) : franchise)}</strong>
           </>}
         </div>
+        {/* Search lives in the top bar, on every page: typing on the welcome page opens the results. */}
+        <label className="search top-search">
+          <span aria-hidden="true">⌕</span>
+          <input ref={searchRef} type="search" aria-label={t('search.label')} placeholder={t('search.placeholder')} value={query}
+            onChange={event => { setQuery(event.target.value); if (welcome && event.target.value) { setWelcome(false); setView('cards'); setSelected(''); } }}/>
+          {query && <button type="button" className="search-clear" aria-label={t('search.clear')} onClick={() => { setQuery(''); searchRef.current?.focus(); }}>✕</button>}
+          <kbd aria-hidden="true">/</kbd>
+        </label>
         <div className="top-actions">
           <span className="top-note">{t('top.note')} <b>✳</b></span>
           <button className="icon-button settings-button" aria-label={t('nav.settings')} title={t('nav.settings')} onClick={() => setSettingsOpen(true)}>⚙</button>
@@ -408,14 +428,11 @@ export default function App() {
                   </div>
                 </div>
 
-                <div className="toolbar">
-                  <label className="search">⌕
-                    <input aria-label={t('search.label')} placeholder={t('search.placeholder')} value={query} onChange={event => setQuery(event.target.value)}/>
-                  </label>
-                  {medium !== 'text' && remasterCount > 0 && <button className={`chip ${settings.remasters ? 'active' : ''}`} aria-pressed={settings.remasters} title={t('remaster.hint')} onClick={() => settings.set({remasters: !settings.remasters})}>
+                {medium !== 'text' && remasterCount > 0 && <div className="toolbar">
+                  <button className={`chip ${settings.remasters ? 'active' : ''}`} aria-pressed={settings.remasters} title={t('remaster.hint')} onClick={() => settings.set({remasters: !settings.remasters})}>
                     {t('remaster.label')}: {t(settings.remasters ? 'remaster.on' : 'remaster.off')} ({remasterCount})
-                  </button>}
-                </div>
+                  </button>
+                </div>}
 
                 <div className="pill-row" role="group" aria-label={t('filter.setting')}>
                   <span className="pill-label">{t('filter.setting')}</span>

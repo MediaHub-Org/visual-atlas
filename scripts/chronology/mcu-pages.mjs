@@ -59,4 +59,16 @@ export const works = {
   'series--wandavision': {episodes: '^WandaVision: \\d+\\.\\d+', page: 'WandaVision'},
   'series--loki': {episodes: '^Loki: \\d+\\.\\d+', page: 'Loki (TV series)'},
   'series--daredevil': {episodes: '^Daredevil: \\d+\\.\\d+', page: 'Daredevil (TV series)'},
+  // Not on the Viewing Timeline until it is released: mapped, so it is dated once the wiki lists it.
+  'film--avengers-doomsday--2026': {page: 'Avengers: Doomsday'},
+  'series--the-falcon-and-the-winter-soldier': {episodes: '^The Falcon and The Winter Soldier: \\d+\\.\\d+', page: 'The Falcon and The Winter Soldier'},
+  'series--hawkeye': {episodes: '^Hawkeye: \\d+\\.\\d+', page: 'Hawkeye (TV series)'},
+  'series--moon-knight': {episodes: '^Moon Knight: \\d+\\.\\d+', page: 'Moon Knight (TV series)'},
+  'series--ms-marvel': {episodes: '^Ms\\. Marvel: \\d+\\.\\d+', page: 'Ms. Marvel (TV series)'},
+  'series--she-hulk-attorney-at-law': {episodes: '^She-Hulk: Attorney at Law: \\d+\\.\\d+', page: 'She-Hulk: Attorney at Law'},
+  'series--secret-invasion': {episodes: '^Secret Invasion: \\d+\\.\\d+', page: 'Secret Invasion'},
+  'series--echo': {episodes: '^Echo: \\d+\\.\\d+', page: 'Echo (TV series)'},
+  'series--agatha-all-along': {episodes: '^Agatha All Along: \\d+\\.\\d+', page: 'Agatha All Along'},
+  'series--daredevil-born-again': {episodes: '^Daredevil: Born Again: \\d+\\.\\d+', page: 'Daredevil: Born Again'},
+  'series--ironheart': {episodes: '^Ironheart: \\d+\\.\\d+', page: 'Ironheart (TV series)'},
 };

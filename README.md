@@ -79,8 +79,9 @@ Pokemon Company · Game Freak · Creatures), and labels sit under their owners (
 Pictures, Summit under Lionsgate, United Artists under Amazon MGM, Blue Sky under 20th Century, Nickelodeon under
 Paramount, Eon under Danjaq; `needs_review` claims). One tree serves every catalogue: films and series hang from a company by franchise, comics and manga
 by their original publisher, and the text seed links publishers to their groups (Disney → Marvel Comics, Warner Bros.
-→ DC, Hitotsubashi Group → Shueisha, Shogakukan and Hakusensha; `needs_review` claims). The dashboard toolbar has
-search and the Remasters chip; **Display** (Posters / Text) and **Sort** sit at the right of the view tabs. Location,
+→ DC, Hitotsubashi Group → Shueisha, Shogakukan and Hakusensha; `needs_review` claims). **Search** sits in the top bar on
+every page (the welcome page too, where typing opens the results; "/" focuses it from anywhere); the dashboard keeps
+only the Remasters chip above its filters. **Display** (Posters / Text) and **Sort** sit at the right of the view tabs. Location,
 **Format** (its counts follow the chosen universe or franchise), **Universes** (families first, then the largest
 franchises, "+N more") and Collections are pill rows; on narrow screens the media groups become a pill row too.
 **Sort** has two keys, Date and A–Z; clicking the active one reverses it (↑ / ↓; `?sort=releaseDesc`, `title`,
@@ -264,6 +265,11 @@ section that says its events happen ("The events of {{film|7}} occur", or a link
 citation does not count. Jurassic World, which the page never says that of, keeps an editorial year (2015) only
 while that section mentions "Indominus". All 7 films are dated, from 1993 to Rebirth in 2027; refresh with
 `node scripts/fetch-jurassic-dates.mjs`.
+
+**Godzilla** has no in-world dates on purpose. Wikizilla does not answer automated clients, and the Godzilla Wiki's
+year pages cite most films once, often for a backstory (Final Wars would land in 1964, King of the Monsters in
+2002) or not at all (Minus One, Shin Godzilla); its MonsterVerse timeline stops in the 1950s. A rule on that data
+would publish wrong years, so the films keep only their release years.
 
 The Star Wars map covers the films and eleven series; works with no story-line position (the series) are listed
 open and ordered by in-world date in a universe that has a calendar. The Bad Batch stays undated ("19 BBY–During or
