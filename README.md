@@ -63,21 +63,26 @@ The bare address opens a **welcome page** without the sidebar: a hero with a col
 catalogue's years (each opens its work), a stats strip, the **Watch** and **Read** doors, the eight largest
 universes (each opens its filtered dashboard), the three views, and a works-per-decade chart
 (`src/components/Welcome.tsx`). Settings open only from the gear at the top right.
-Each door opens that catalogue's dashboard (`?media=video` or `?media=text`, always present on a dashboard, so
+Each door opens that catalogue's dashboard (`?media=all`, `video` or `text`, always present on a dashboard, so
 older links still open one); the brand logo and "Atlas" in the breadcrumb return to the welcome page, and Back does
-too. The Watch | Read switch lives only there and in the sidebar (icons only on the narrow rail). The dashboard
-toolbar has search and the Remasters chip; **Display** (Posters / Text) and **Sort** sit at the right of the
-view tabs. **Format** is a pill row under Location (its counts follow the chosen universe or franchise); the sidebar holds
-only the Watch | Read switch and the Universes list (on narrow screens Universes become a pill row too). **Sort** has two keys, Date and A–Z; clicking the active one
-reverses it (↑ / ↓; `?sort=releaseDesc`, `title`, `titleDesc`). In the sidebar only the Universes list scrolls.
+too. The catalogue switch is **All | Watch | Read**, All first and the default: films, series, anime, comics and manga
+together, so a universe shows its manga and its anime (Dragon Ball) or its comics and its films (Marvel) side by side.
+It lives only on the welcome page and in the sidebar (icons only on the narrow rail).
+
+The sidebar is a short list: the switch and the **media groups** (the roots of the company tree: Skydance, Disney,
+Hitotsubashi Group...), the ten largest for the open catalogue and "+N more"; a group opens to its companies, and only
+that list scrolls. One tree serves every catalogue: films and series hang from a company by franchise, comics and manga
+by their original publisher, and the text seed links publishers to their groups (Disney → Marvel Comics, Warner Bros.
+→ DC, Hitotsubashi Group → Shueisha, Shogakukan and Hakusensha; `needs_review` claims). The dashboard toolbar has
+search and the Remasters chip; **Display** (Posters / Text) and **Sort** sit at the right of the view tabs. Location,
+**Format** (its counts follow the chosen universe or franchise), **Universes** (families first, then the largest
+franchises, "+N more") and Collections are pill rows; on narrow screens the media groups become a pill row too.
+**Sort** has two keys, Date and A–Z; clicking the active one reverses it (↑ / ↓; `?sort=releaseDesc`, `title`,
+`titleDesc`).
 
 Five views share one toolbar and URL: cards, list/table, company hierarchy,
-narrative sequences and a vertical release timeline. The sidebar offers Format and
-**Universes**: a family (Marvel, DC, Disney / Pixar) opens to its franchises, the rest
-stand alone, and the two lists narrow each other. **Companies** and editorial
-**collections** (tags from the seed) are pills above the results (on narrow screens the
-universes get a pill row too); they are collections, not ownership or verified influence
-claims. Remasters (3D re-releases of Disney and Fox films, special editions, restored series) are separate works that
+narrative sequences and a vertical release timeline. Editorial **collections** (tags from the seed) are
+collections, not ownership or verified influence claims. Remasters (3D re-releases of Disney and Fox films, special editions, restored series) are separate works that
 re-release a film or series; the **Remasters** chip in Watch shows or hides them (hidden by default, saved) and
 they carry a mark next to the title. Announced works (Bond 26, the HBO Harry Potter series) carry an "Announced" mark.
 Comics and manga have no remasters. Curated `creators` and `release_year` in `media_text_seed.json` win over the
@@ -147,7 +152,7 @@ labels such as «Doctor Who: original series» or «Doraemon: 1979 series».
 
 ## Text media (comics & manga)
 
-A **Watch | Read** switch (sidebar and welcome page, `?media=text`) swaps the whole
+The **Watch** and **Read** catalogues (`?media=video`, `?media=text`) narrow the whole
 catalogue (Watch: films, series and anime; Read: comics, manga and graphic novels). Read has the same filters as
 Watch: Location, Format, **Publishers** (each work's original publisher, `work_company_credits` with role
 `original_publisher`; Shueisha and DC reuse the video seed's company rows) and **Collections** (eleven editorial

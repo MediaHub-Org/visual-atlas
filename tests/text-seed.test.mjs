@@ -58,6 +58,9 @@ describe('the committed text seed', () => {
     assert.equal(merged.work_company_credits.length, text.work_company_credits.length);
     assert.equal(merged.tags.length, video.tags.length + text.tags.length);
     assert.equal(merged.work_tags.length, video.work_tags.length + text.work_tags.length);
+    // Publisher parent links (Disney -> Marvel Comics) join the video claims, both ends known.
+    assert.equal(merged.company_relationship_claims.length, video.company_relationship_claims.length + text.company_relationship_claims.length);
+    assert.ok(merged.company_relationship_claims.some(row => row.subject_company_id === 'disney' && row.object_company_id === 'marvel-comics'));
   });
   it('tags only text works, with collections that exist', () => {
     const tags = new Set(text.tags.map(row => row.id));

@@ -3,7 +3,7 @@ import type {Dataset, Work} from '../data';
 import {qty, type TFn} from '../i18n';
 import {CompanyTree} from './CompanyTree';
 import {AxisView} from './AxisView';
-import {publicationOrder, type Medium} from '../medium';
+import {publicationOrder, type Catalogue} from '../medium';
 import {buildBlocks} from '../families';
 import {formatSpan, primaryOf} from '../chronology';
 import {MiniWork, type PosterLookup} from './WorkCard';
@@ -14,7 +14,7 @@ export function SequenceView({dataset, works, t, posters, medium = 'video', onSe
   t: TFn;
   posters: PosterLookup;
   /** Read mode has no in-world order yet: it lists works grouped by series, unordered. */
-  medium?: Medium;
+  medium?: Catalogue;
   onSelect: (id: string) => void;
   /** Show each universe on its own calendar axis instead of the editorial lists. */
   axis?: boolean;
@@ -45,12 +45,14 @@ export function SequenceView({dataset, works, t, posters, medium = 'video', onSe
     const ids = new Set(block.franchiseIds);
     const lanes = block.franchiseIds.flatMap(id => sequences.filter(sequence => sequence.franchiseId === id));
     const members = works.filter(work => work.memberships.some(m => ids.has(m.franchiseId)));
-    const unplaced = members.filter(work => !placed.has(work.id));
+    // Comics and manga have no story order: they get a publication-order line, in Read and in All alike.
+    const printed = members.filter(work => work.medium === 'text');
+    const unplaced = members.filter(work => !placed.has(work.id) && work.medium !== 'text');
     const calendar = calendars.find(entry => block.franchiseIds.some(id => franchiseOf.get(id)?.name === entry.franchise));
     const notes = new Map((dataset.families.find(family => family.id === block.id)?.sameWorld ?? []).map(note => [note.continuityId, note.asContinuityId]));
-    return {...block, lanes, members, unplaced, calendar, notes};
+    return {...block, lanes, members, unplaced, printed, calendar, notes};
   }).filter(block => block.members.length > 0 || block.lanes.length > 0);
-  const orphans = works.filter(work => !placed.has(work.id) && !blocks.some(block => block.members.includes(work)));
+  const orphans = works.filter(work => work.medium !== 'text' && !placed.has(work.id) && !blocks.some(block => block.members.includes(work)));
   const openByDefault = blocks.length <= 3;
   const hasDates = calendars.some(calendar => works.some(work => work.inWorld?.calendarId === calendar.id));
   // When the story happens, in the universe's own calendar; absent when no source dates it.
@@ -106,9 +108,9 @@ export function SequenceView({dataset, works, t, posters, medium = 'video', onSe
             })}
           </div>
           {/* Read has no story order: one line per universe in publication order (first year of each series). */}
-          {read && <section className="lane open">
-            <h4>{t('universe.publicationOrder')}<small className="basis plain">{t('universe.publicationBasis')} · {block.unplaced.length}</small></h4>
-            <div className="lane-works">{publicationOrder(block.unplaced).map((work, index) => card(work, work.id, '', index + 1))}</div>
+          {block.printed.length > 0 && <section className="lane open">
+            <h4>{t('universe.publicationOrder')}<small className="basis plain">{t('universe.publicationBasis')} · {block.printed.length}</small></h4>
+            <div className="lane-works">{publicationOrder(block.printed).map((work, index) => card(work, work.id, '', index + 1))}</div>
           </section>}
           {!read && block.unplaced.length > 0 && <details>
             <summary>{t('sequence.unpositioned')} · {block.unplaced.length}</summary>

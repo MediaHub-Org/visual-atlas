@@ -14,9 +14,10 @@ describe('mediumOfFormat', () => {
 });
 
 describe('parseMedium', () => {
-  it('reads "text" and defaults everything else to video', () => {
+  it('reads "video" and "text", and opens both catalogues for anything else', () => {
     assert.equal(parseMedium('text'), 'text');
-    for (const raw of ['video', '', null, 'TEXT', 'comics']) assert.equal(parseMedium(raw), 'video', String(raw));
+    assert.equal(parseMedium('video'), 'video');
+    for (const raw of ['all', '', null, 'TEXT', 'comics']) assert.equal(parseMedium(raw), 'all', String(raw));
   });
 });
 
@@ -34,6 +35,9 @@ describe('catalogueFranchises', () => {
   it('hides a text-only franchise in video mode and the reverse', () => {
     assert.ok(!catalogueFranchises(franchises, works, 'video').some(f => f.id === 'maus'));
     assert.ok(!catalogueFranchises(franchises, works, 'text').some(f => f.id === 'godzilla'));
+  });
+  it('lists the franchises of both media in the all catalogue', () => {
+    assert.deepEqual(catalogueFranchises(franchises, works, 'all').map(f => f.id), ['dragon-ball', 'maus', 'godzilla']);
   });
   it('copes with no works', () => {
     assert.deepEqual(catalogueFranchises(franchises, [], 'text'), []);

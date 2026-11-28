@@ -1,11 +1,11 @@
 import {useMemo} from 'react';
 import type {Dataset, Work} from '../data';
 import type {TFn} from '../i18n';
-import type {Medium} from '../medium';
+import type {Catalogue} from '../medium';
 import {posterUrl, type PosterLookup} from './WorkCard';
 import {MEDIUM_ICON} from './Sidebar';
 
-export type WelcomeTarget = {medium: Medium; view?: 'cards' | 'sequence' | 'timeline'; universe?: string; franchise?: string};
+export type WelcomeTarget = {medium: Catalogue; view?: 'cards' | 'sequence' | 'timeline'; universe?: string; franchise?: string};
 
 /** `count` items spread evenly over `list` (first and last included), so a sample spans the whole range. */
 function spread<T>(list: T[], count: number): T[] {
@@ -45,9 +45,9 @@ export function Welcome({dataset, posters, t, onEnter, onWork}: {
     // Universes: families (Marvel, DC...) and the franchises outside them, the largest first.
     const inFamily = new Set(dataset.families.flatMap(family => family.franchiseIds));
     const universes = [
-      ...dataset.families.map(family => ({key: `family:${family.id}`, name: family.name, target: {medium: 'video' as const, universe: family.id},
+      ...dataset.families.map(family => ({key: `family:${family.id}`, name: family.name, target: {medium: 'all' as const, universe: family.id},
         works: video.filter(work => work.memberships.some(m => family.franchiseIds.includes(m.franchiseId)))})),
-      ...dataset.franchises.filter(franchise => !inFamily.has(franchise.id)).map(franchise => ({key: `franchise:${franchise.id}`, name: franchise.name, target: {medium: 'video' as const, franchise: franchise.name},
+      ...dataset.franchises.filter(franchise => !inFamily.has(franchise.id)).map(franchise => ({key: `franchise:${franchise.id}`, name: franchise.name, target: {medium: 'all' as const, franchise: franchise.name},
         works: video.filter(work => work.memberships.some(m => m.franchiseId === franchise.id))})),
     ].filter(entry => entry.works.length > 0)
       .sort((a, b) => b.works.length - a.works.length || a.name.localeCompare(b.name))
@@ -89,7 +89,7 @@ export function Welcome({dataset, posters, t, onEnter, onWork}: {
         <h1>{t('hero.title')}<br/><em>{t('hero.titleEm')}</em></h1>
         <p>{t('welcome.body')}</p>
         <div className="w-cta">
-          {(['video', 'text'] as const).map(option => <button key={option} className={option === 'video' ? 'w-btn primary' : 'w-btn'} onClick={() => onEnter({medium: option})}>
+          {(['all', 'video', 'text'] as const).map(option => <button key={option} className={option === 'all' ? 'w-btn primary' : 'w-btn'} onClick={() => onEnter({medium: option})}>
             <i aria-hidden="true">{MEDIUM_ICON[option]}</i> {t(`media.${option}`)}
           </button>)}
         </div>
@@ -133,7 +133,7 @@ export function Welcome({dataset, posters, t, onEnter, onWork}: {
       <div className="eyebrow"><span/>{t('welcome.waysEyebrow')}</div>
       <h2>{t('welcome.waysTitle')}</h2>
       <div className="w-ways">
-        {([['cards', '◈'], ['sequence', '↝'], ['timeline', '◷']] as const).map(([view, icon]) => <button key={view} className="w-way" onClick={() => onEnter({medium: 'video', view})}>
+        {([['cards', '◈'], ['sequence', '↝'], ['timeline', '◷']] as const).map(([view, icon]) => <button key={view} className="w-way" onClick={() => onEnter({medium: 'all', view})}>
           <span className="w-way-icon" aria-hidden="true">{icon}</span>
           <strong>{t(`view.${view}`)}</strong>
           <span>{t(`welcome.way.${view}`)}</span>
@@ -145,7 +145,7 @@ export function Welcome({dataset, posters, t, onEnter, onWork}: {
       <div className="eyebrow"><span/>{t('welcome.decadesEyebrow')}</div>
       <h2>{t('welcome.decadesTitle')}</h2>
       <div className="w-decades" role="img" aria-label={t('welcome.decadesTitle')}>
-        {data.decades.map(entry => <button key={entry.decade} className="w-decade" title={`${entry.decade}s · ${t('media.video')} ${entry.video} · ${t('media.text')} ${entry.text}`} onClick={() => onEnter({medium: 'video', view: 'timeline'})}>
+        {data.decades.map(entry => <button key={entry.decade} className="w-decade" title={`${entry.decade}s · ${t('media.video')} ${entry.video} · ${t('media.text')} ${entry.text}`} onClick={() => onEnter({medium: 'all', view: 'timeline'})}>
           <span className="w-bar" style={{height: `${(entry.video + entry.text) / data.peak * 100}%`}}>
             <span className="w-bar-text" style={{height: `${entry.text / Math.max(entry.video + entry.text, 1) * 100}%`}}/>
           </span>

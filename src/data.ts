@@ -64,6 +64,8 @@ export type Company = {
   childIds: string[];
   franchiseIds: string[];
   subtreeFranchiseIds: string[];
+  /** Every work under this company and its children: films and series by franchise, comics and manga by publisher. */
+  subtreeWorkIds: string[];
   depth: number;
 };
 export type Franchise = { id: string; name: string; companyIds: string[]; workIds: string[] };
@@ -334,8 +336,18 @@ export function buildDataset(videoSeed: Seed, metadata?: ImportedMetadata | null
     }
   }
 
-  // Only companies that reach a franchise are part of the browsing tree.
+  // Only companies that reach a franchise or publish a work are part of the browsing tree.
   const companyNames = new Map(seed.companies.map(c => [c.id, c.name]));
+  // Direct works: video works of the company's franchises (a franchise link never claims a comic: Sony makes
+  // Spider-Man films, Marvel Comics publishes the comic), and the text works it publishes.
+  const directWorks = new Map<string, Set<string>>();
+  const addWork = (companyId: string, workId: string) => {
+    const set = directWorks.get(companyId) ?? new Set<string>();
+    set.add(workId);
+    directWorks.set(companyId, set);
+  };
+  for (const franchise of franchises) for (const companyId of franchise.companyIds) for (const workId of franchise.workIds) addWork(companyId, workId);
+  for (const [workId, companyId] of publisherOf) addWork(companyId, workId);
   const directFranchises = new Map<string, string[]>();
   for (const franchise of franchises) {
     for (const companyId of franchise.companyIds) {
@@ -345,7 +357,7 @@ export function buildDataset(videoSeed: Seed, metadata?: ImportedMetadata | null
     }
   }
   const needed = new Set<string>();
-  for (const companyId of directFranchises.keys()) {
+  for (const companyId of new Set([...directFranchises.keys(), ...directWorks.keys()])) {
     let current: string | undefined = companyId;
     const guard = new Set<string>();
     while (current && !guard.has(current)) {
@@ -364,6 +376,7 @@ export function buildDataset(videoSeed: Seed, metadata?: ImportedMetadata | null
       childIds: [],
       franchiseIds: directFranchises.get(companyId) ?? [],
       subtreeFranchiseIds: [],
+      subtreeWorkIds: [],
       depth: 0,
     });
   }
@@ -381,8 +394,13 @@ export function buildDataset(videoSeed: Seed, metadata?: ImportedMetadata | null
     if (!company || seen.has(id)) return [];
     seen.add(id);
     const ids = new Set(company.franchiseIds);
-    for (const child of company.childIds) for (const franchiseId of collect(child, seen)) ids.add(franchiseId);
+    const workIds = new Set(directWorks.get(id) ?? []);
+    for (const child of company.childIds) {
+      for (const franchiseId of collect(child, seen)) ids.add(franchiseId);
+      for (const workId of companies.get(child)?.subtreeWorkIds ?? []) workIds.add(workId);
+    }
     company.subtreeFranchiseIds = [...ids];
+    company.subtreeWorkIds = [...workIds];
     return company.subtreeFranchiseIds;
   };
   const roots: string[] = [];

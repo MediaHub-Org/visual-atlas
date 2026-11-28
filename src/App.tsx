@@ -2,7 +2,7 @@ import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {loadAtlas, type Dataset, type Work} from './data';
 import {useSettings} from './settings';
 import {qty} from './i18n';
-import {adaptationsFor, catalogueFranchises, clampFormat, facetLists, clampView, FORMATS_BY_MEDIUM, matchesFormat, matchesSetting, parseMedium, parseSetting, settingCounts, withoutRemasters, type Medium, type SettingFilter} from './medium';
+import {adaptationsFor, catalogueFranchises, clampFormat, facetLists, clampView, FORMATS_BY_MEDIUM, matchesFormat, matchesSetting, parseMedium, parseSetting, settingCounts, withoutRemasters, inCatalogue, type Catalogue, type Medium, type SettingFilter} from './medium';
 import {Sidebar} from './components/Sidebar';
 import {Welcome, type WelcomeTarget} from './components/Welcome';
 import {WorkCard, type PosterLookup} from './components/WorkCard';
@@ -15,9 +15,9 @@ import {SettingsPanel} from './components/SettingsPanel';
 type View = 'cards' | 'hierarchy' | 'sequence' | 'timeline';
 type Sort = 'releaseAsc' | 'releaseDesc' | 'title' | 'titleDesc';
 type Format = 'All' | 'Film' | 'Series' | 'Anime' | 'Cartoon' | 'Comic' | 'Manga' | 'Graphic novel';
-const FORMATS = FORMATS_BY_MEDIUM as Record<Medium, Exclude<Format, 'All'>[]>;
+const FORMATS = FORMATS_BY_MEDIUM as Record<Catalogue, Exclude<Format, 'All'>[]>;
 /** Tabs per catalogue: text media has no in-world order yet. */
-const VIEWS_BY_MEDIUM: Record<Medium, View[]> = {video: ['cards', 'sequence', 'timeline'], text: ['cards', 'sequence', 'timeline']};
+const VIEWS_BY_MEDIUM: Record<Catalogue, View[]> = {all: ['cards', 'sequence', 'timeline'], video: ['cards', 'sequence', 'timeline'], text: ['cards', 'sequence', 'timeline']};
 
 /** The dashboard's tabs. Hierarchy is no longer a tab: only the sidebar's "+N more" companies link opens it. */
 const VIEWS: View[] = ['cards', 'sequence', 'timeline'];
@@ -91,11 +91,10 @@ export default function App() {
   const [seq, setSeq] = useState(initial.seq);
   const [at, setAt] = useState(initial.at);
   const [axis, setAxis] = useState(initial.axis);
-  const [medium, setMedium] = useState<Medium>(initial.media);
+  const [medium, setMedium] = useState<Catalogue>(initial.media);
   const [format, setFormat] = useState<Format>(initial.format);
   const [sort, setSort] = useState<Sort>(initial.sort);
   const [view, setView] = useState<View>(initial.view);
-  const [allCompanies, setAllCompanies] = useState(false);
   const [selected, setSelected] = useState(initial.work);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [posters, setPosters] = useState<PosterLookup>({ids: new Set(), version: 0});
@@ -176,7 +175,7 @@ export default function App() {
 
   /** Open one universe's in-world order at a work, clearing filters that would hide part of it. */
   function openOrder(sequenceId: string, workId: string) {
-    setWelcome(false); setMedium('video'); setSeq(sequenceId); setAt(workId); setAxis(false); setView('sequence'); setSelected('');
+    setWelcome(false); setMedium(current => current === 'text' ? 'all' : current); setSeq(sequenceId); setAt(workId); setAxis(false); setView('sequence'); setSelected('');
     setQuery(''); setFranchise('All'); setCompany(''); setUniverse(''); setSetting('All'); setTag(''); setPerson(''); setFormat('All');
   }
   // A link or reload can name a work or franchise of the other catalogue: follow the work's medium
@@ -184,7 +183,7 @@ export default function App() {
   useEffect(() => {
     if (!dataset) return;
     const work = selected ? dataset.worksById.get(selected) : undefined;
-    const next = work ? work.medium : medium;
+    const next: Catalogue = work && !inCatalogue(work.medium, medium) ? work.medium : medium;
     if (next !== medium) setMedium(next);
     if (franchise !== 'All' && !catalogueFranchises(dataset.franchises, dataset.works, next).some(entry => entry.name === franchise)) setFranchise('All');
     setView(current => clampView(current, next) as View);
@@ -193,14 +192,14 @@ export default function App() {
   /** The brand link: back to the welcome page, as a fresh visit (no filters). */
   function goHome() {
     setWelcome(true);
-    setMedium('video'); setQuery(''); setFranchise('All'); setCompany(''); setUniverse(''); setSetting('All'); setTag(''); setPerson(''); setFormat('All');
+    setMedium('all'); setQuery(''); setFranchise('All'); setCompany(''); setUniverse(''); setSetting('All'); setTag(''); setPerson(''); setFormat('All');
     setSeq(''); setAt(''); setAxis(false); setSort('releaseAsc'); setView('cards'); setSelected('');
     setSettingsOpen(false);
     window.scrollTo({top: 0});
   }
 
   /** Open a catalogue's dashboard (from the welcome page or the sidebar switch). */
-  function enter(next: Medium) {
+  function enter(next: Catalogue) {
     setWelcome(false);
     switchMedium(next);
     window.scrollTo({top: 0});
@@ -215,7 +214,7 @@ export default function App() {
   }
 
   /** Switch catalogue: filters of the other catalogue no longer apply, and a hidden view falls back to cards. */
-  function switchMedium(next: Medium) {
+  function switchMedium(next: Catalogue) {
     if (next === medium) return;
     setMedium(next);
     setFranchise('All'); setCompany(''); setUniverse(''); setTag(''); setPerson(''); setFormat('All');
@@ -226,29 +225,27 @@ export default function App() {
   function openAdaptation(id: string) {
     const target = dataset?.worksById.get(id);
     if (!target) return;
-    if (target.medium !== medium) switchMedium(target.medium);
+    if (!inCatalogue(target.medium, medium)) switchMedium(target.medium);
     setWelcome(false);
     setSelected(id);
   }
   const closeSettings = useCallback(() => setSettingsOpen(false), []);
 
-  // Watch filters by the company tree (owners of franchises); Read by a comic or manga's original publisher.
-  const companyNode = company && medium === 'video' ? dataset?.companies.get(company) : undefined;
-  const publisher = company && medium === 'text' ? dataset?.publishers.find(entry => entry.id === company) : undefined;
-  const companyName = companyNode?.name ?? publisher?.name;
+  // One company tree for every catalogue: films and series hang from it by franchise, comics and manga by publisher.
+  const companyNode = company ? dataset?.companies.get(company) : undefined;
+  const companyName = companyNode?.name;
   const family = dataset?.families.find(entry => entry.id === universe);
-  const allowedFranchises = useMemo(() => companyNode ? new Set(companyNode.subtreeFranchiseIds) : null, [companyNode]);
+  const companyWorks = useMemo(() => companyNode ? new Set(companyNode.subtreeWorkIds) : null, [companyNode]);
 
   const filtered = useMemo(() => {
     if (!dataset) return [] as Work[];
     const needle = query.trim().toLowerCase();
     return dataset.works
       .filter(work =>
-        work.medium === medium &&
+        inCatalogue(work.medium, medium) &&
         (franchise === 'All' || work.memberships.some(m => m.franchise === franchise)) &&
         (!family || work.memberships.some(m => family.franchiseIds.includes(m.franchiseId))) &&
-        (!allowedFranchises || work.memberships.some(m => allowedFranchises.has(m.franchiseId))) &&
-        (!publisher || publisher.workIds.includes(work.id)) &&
+        (!companyWorks || companyWorks.has(work.id)) &&
         matchesFormat(work, format) &&
         matchesSetting(work, setting) &&
         (!tag || dataset.workTags.get(work.id)?.includes(tag)) &&
@@ -262,32 +259,37 @@ export default function App() {
         if (b.year === null) return -1;
         return sort === 'releaseDesc' ? b.year - a.year : a.year - b.year;
       });
-  }, [dataset, medium, query, franchise, family, allowedFranchises, format, setting, tag, person, sort, publisher]);
+  }, [dataset, medium, query, franchise, family, companyWorks, format, setting, tag, person, sort]);
 
-  // Universe families as pills: the sidebar list is hidden on narrow screens (see .narrow-only).
+  // Universes as pills: families (Marvel, DC, Disney / Pixar) first, then every other franchise, largest first.
+  // In All a franchise counts its manga or comic and its anime or films together.
   const universePills = useMemo(() => {
     if (!dataset) return [];
-    return dataset.families.map(entry => ({id: entry.id, name: entry.name, count: dataset.works.filter(work => work.medium === medium && work.memberships.some(m => entry.franchiseIds.includes(m.franchiseId))).length})).filter(entry => entry.count > 0);
+    const inCat = dataset.works.filter(work => inCatalogue(work.medium, medium));
+    const count = (ids: string[]) => inCat.filter(work => work.memberships.some(m => ids.includes(m.franchiseId))).length;
+    const inFamily = new Set(dataset.families.flatMap(entry => entry.franchiseIds));
+    const families = dataset.families.map(entry => ({kind: 'family' as const, id: entry.id, name: entry.name, count: count(entry.franchiseIds)}));
+    const singles = dataset.franchises.filter(entry => !inFamily.has(entry.id)).map(entry => ({kind: 'franchise' as const, id: entry.id, name: entry.name, count: count([entry.id])}));
+    return [...families, ...singles.sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))].filter(entry => entry.count > 0);
+  }, [dataset, medium]);
+  const [allUniverses, setAllUniverses] = useState(false);
+  // Media groups for the narrow screen, where the sidebar rail has no room for their list.
+  const groupPills = useMemo(() => {
+    if (!dataset) return [];
+    const shown = new Set(dataset.works.filter(work => inCatalogue(work.medium, medium)).map(work => work.id));
+    return dataset.roots.map(id => dataset.companies.get(id)!).filter(Boolean)
+      .map(node => ({id: node.id, name: node.name, count: node.subtreeWorkIds.filter(id => shown.has(id)).length}))
+      .filter(entry => entry.count > 0).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name)).slice(0, 10);
   }, [dataset, medium]);
 
   const formatPills = useMemo(() => dataset ? facetLists(dataset.works, medium, format, franchise, family?.franchiseIds ?? null).formats : [], [dataset, medium, format, franchise, family]);
 
   // How many works of this catalogue fall under each setting (labels of the filter).
-  const settingTotals = useMemo(() => settingCounts((dataset?.works ?? []).filter(work => work.medium === medium)), [dataset, medium]);
-
-  // Companies: in Watch the top-level owners, each with the number of works under it; in Read the publishers.
-  const companyPills = useMemo(() => {
-    if (!dataset) return [];
-    if (medium === 'text') return dataset.publishers.map(entry => ({id: entry.id, name: entry.name, count: entry.workIds.length}));
-    return dataset.roots.map(id => dataset.companies.get(id)).filter(Boolean).map(node => {
-      const ids = new Set(node!.subtreeFranchiseIds);
-      return {id: node!.id, name: node!.name, count: dataset.works.filter(work => work.medium === 'video' && work.memberships.some(m => ids.has(m.franchiseId))).length};
-    }).filter(entry => entry.count > 0).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
-  }, [dataset, medium]);
+  const settingTotals = useMemo(() => settingCounts((dataset?.works ?? []).filter(work => inCatalogue(work.medium, medium))), [dataset, medium]);
 
   const tagOptions = useMemo(() => {
     if (!dataset) return [];
-    const inMedium = [...dataset.workTags.entries()].filter(([id]) => dataset.worksById.get(id)?.medium === medium).map(([, list]) => list);
+    const inMedium = [...dataset.workTags.entries()].filter(([id]) => { const work = dataset.worksById.get(id); return !!work && inCatalogue(work.medium, medium); }).map(([, list]) => list);
     return dataset.tags
       .map(entry => ({...entry, count: inMedium.filter(list => list.includes(entry.id)).length}))
       .filter(entry => entry.count > 0);
@@ -357,15 +359,11 @@ export default function App() {
     {!welcome && <Sidebar
       dataset={dataset ?? {works: [], worksById: new Map(), people: new Map(), calendars: new Map(), families: [], adaptations: [], textSources: [], chronologySources: [], franchises: [], companies: new Map(), roots: [], sequences: [], tags: [], workTags: new Map(), publishers: [], stats: {films: 0, series: 0, textWorks: 0, franchises: 0, companies: 0}}}
       t={t}
-      franchise={franchise}
-      universe={universe}
-      onUniverse={id => { setWelcome(false); setUniverse(id); setFranchise('All'); setCompany(''); setView('cards'); setSelected(''); }}
       medium={medium}
-      welcome={welcome}
       onMedium={enter}
-      format={format}
+      company={company}
+      onCompany={pickCompany}
       onHome={goHome}
-      onFranchise={pickFranchise}
     />}
     <main>
       <header className="topbar">
@@ -404,6 +402,7 @@ export default function App() {
                         : [
                           qty(t, filtered.filter(work => work.format === 'Film').length, 'noun.film', 'noun.films'),
                           qty(t, filtered.filter(work => work.format === 'Series').length, 'noun.seriesOne', 'noun.seriesMany'),
+                          ...(medium === 'all' ? [`${filtered.filter(work => work.medium === 'text').length} ${t('stats.textWorks').toLowerCase()}`] : []),
                         ]),
                     ].join(' · ') : t('collection.body')}</p>
                   </div>
@@ -413,7 +412,7 @@ export default function App() {
                   <label className="search">⌕
                     <input aria-label={t('search.label')} placeholder={t('search.placeholder')} value={query} onChange={event => setQuery(event.target.value)}/>
                   </label>
-                  {medium === 'video' && remasterCount > 0 && <button className={`chip ${settings.remasters ? 'active' : ''}`} aria-pressed={settings.remasters} title={t('remaster.hint')} onClick={() => settings.set({remasters: !settings.remasters})}>
+                  {medium !== 'text' && remasterCount > 0 && <button className={`chip ${settings.remasters ? 'active' : ''}`} aria-pressed={settings.remasters} title={t('remaster.hint')} onClick={() => settings.set({remasters: !settings.remasters})}>
                     {t('remaster.label')}: {t(settings.remasters ? 'remaster.on' : 'remaster.off')} ({remasterCount})
                   </button>}
                 </div>
@@ -433,21 +432,26 @@ export default function App() {
                   </button>)}
                 </div>
 
-                {/* The narrow sidebar rail has no labelled lists: Universes come here as pills. */}
-
-                {universePills.length > 0 && <div className="pill-row narrow-only" role="group" aria-label={t('nav.universes')}>
+                {/* Universes: families first, then the largest; the rest behind "+N more". */}
+                {universePills.length > 0 && <div className="pill-row universe-pills" role="group" aria-label={t('nav.universes')}>
                   <span className="pill-label">{t('nav.universes')}</span>
-                  {universePills.map(entry => <button key={entry.id} className={`chip ${universe === entry.id ? 'active' : ''}`} aria-pressed={universe === entry.id} onClick={() => { setUniverse(universe === entry.id ? '' : entry.id); setFranchise('All'); setCompany(''); }}>
-                    {entry.name} <span>{entry.count}</span>
-                  </button>)}
+                  {(allUniverses ? universePills : universePills.filter((entry, index) => index < 16 || entry.id === universe || entry.name === franchise)).map(entry => {
+                    const active = entry.kind === 'family' ? universe === entry.id && franchise === 'All' : franchise === entry.name;
+                    return <button key={`${entry.kind}:${entry.id}`} className={`chip ${entry.kind === 'family' ? 'family' : ''} ${active ? 'active' : ''}`} aria-pressed={active}
+                      onClick={() => entry.kind === 'family'
+                        ? (setUniverse(active ? '' : entry.id), setFranchise('All'), setCompany(''))
+                        : pickFranchise(entry.name)}>
+                      {entry.name} <span>{entry.count}</span>
+                    </button>;
+                  })}
+                  {universePills.length > 16 && <button className="chip" aria-expanded={allUniverses} onClick={() => setAllUniverses(value => !value)}>{allUniverses ? t('pills.fewer') : t('pills.more', {n: universePills.length - 16})}</button>}
                 </div>}
 
-                {companyPills.length > 0 && <div className="pill-row" role="group" aria-label={t(medium === 'text' ? 'nav.publishers' : 'nav.companies')}>
-                  <span className="pill-label">{t(medium === 'text' ? 'nav.publishers' : 'nav.companies')}</span>
-                  {(allCompanies ? companyPills : companyPills.filter((entry, index) => index < 12 || entry.id === company)).map(entry => <button key={entry.id} className={`chip ${company === entry.id ? 'active' : ''}`} aria-pressed={company === entry.id} onClick={() => pickCompany(entry.id)}>
+                {groupPills.length > 0 && <div className="pill-row narrow-only" role="group" aria-label={t('nav.groups')}>
+                  <span className="pill-label">{t('nav.groups')}</span>
+                  {groupPills.map(entry => <button key={entry.id} className={`chip ${company === entry.id ? 'active' : ''}`} aria-pressed={company === entry.id} onClick={() => pickCompany(entry.id)}>
                     {entry.name} <span>{entry.count}</span>
                   </button>)}
-                  {companyPills.length > 12 && <button className="chip" aria-expanded={allCompanies} onClick={() => setAllCompanies(value => !value)}>{allCompanies ? t('pills.fewer') : t('pills.more', {n: companyPills.length - 12})}</button>}
                 </div>}
 
                 {tagOptions.length > 0 && <div className="pill-row" role="group" aria-label={t('nav.collections')}>
@@ -519,12 +523,12 @@ export default function App() {
                 </p>
                 <p className="footer-credits">
                   {/* Wikis grouped by licence: Memory Alpha is CC BY-NC, the others CC BY-SA. */}
-                  {medium === 'video' && dataset.chronologySources.length > 0 && <span>{t('inworld.footer')} {[...new Set(dataset.chronologySources.map(source => source.licence))].map((licence, group) => <span key={licence}>
+                  {medium !== 'text' && dataset.chronologySources.length > 0 && <span>{t('inworld.footer')} {[...new Set(dataset.chronologySources.map(source => source.licence))].map((licence, group) => <span key={licence}>
                     {group > 0 && '; '}{dataset.chronologySources.filter(source => source.licence === licence).map((source, index) => <span key={source.name}>
                       {index > 0 && ', '}<a href={source.licenceUrl || undefined} target="_blank" rel="noreferrer">{source.name}</a>
                     </span>)} ({licence})
                   </span>)}</span>}
-                  {medium === 'text' && dataset.textSources.map(source => <span key={source}><a href={source === 'anilist' ? 'https://anilist.co/' : 'https://comicvine.gamespot.com/'} target="_blank" rel="noreferrer">{t(`textSource.${source}`)}</a></span>)}
+                  {medium !== 'video' && dataset.textSources.map(source => <span key={source}><a href={source === 'anilist' ? 'https://anilist.co/' : 'https://comicvine.gamespot.com/'} target="_blank" rel="noreferrer">{t(`textSource.${source}`)}</a></span>)}
                   <span className="footer-tmdb"><a href="https://www.themoviedb.org/" target="_blank" rel="noreferrer"><img src={`${BASE}tmdb-logo.svg`} alt="TMDB" width="44"/></a> {t('poster.attribution')}</span>
                 </p>
               </footer>

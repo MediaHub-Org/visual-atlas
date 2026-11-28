@@ -1,79 +1,92 @@
+import {useMemo, useState} from 'react';
 import type {Dataset} from '../data';
 import {BASE} from '../base';
 import type {TFn} from '../i18n';
-import {facetLists, matchesFormat, type Medium} from '../medium';
+import {inCatalogue, type Catalogue} from '../medium';
 
 /** Icon of each catalogue, shown alone on the narrow sidebar rail. */
-export const MEDIUM_ICON: Record<Medium, string> = {video: '▶', text: '❏'};
+export const MEDIUM_ICON: Record<Catalogue, string> = {all: '✳', video: '▶', text: '❏'};
+const CATALOGUES: Catalogue[] = ['all', 'video', 'text'];
+/** How many media groups the sidebar lists before "More". */
+const SHORT_LIST = 10;
 
-/** Watch | Read catalogue switch. It lives only in the sidebar and on the welcome page. */
-export function MediaSwitch({medium, onMedium, t}: {medium: Medium | null; onMedium: (medium: Medium) => void; t: TFn}) {
+/** All | Watch | Read catalogue switch. It lives only in the sidebar and on the welcome page. */
+export function MediaSwitch({medium, onMedium, t}: {medium: Catalogue | null; onMedium: (medium: Catalogue) => void; t: TFn}) {
   return <div className="segmented media-switch" role="group" aria-label={t('media.label')}>
-    {(['video', 'text'] as const).map(option => <button key={option} className={medium === option ? 'selected' : ''} aria-pressed={medium === option} aria-label={t(`media.${option}`)} title={t(`media.${option}Hint`)} onClick={() => onMedium(option)}>
+    {CATALOGUES.map(option => <button key={option} className={medium === option ? 'selected' : ''} aria-pressed={medium === option} aria-label={t(`media.${option}`)} title={t(`media.${option}Hint`)} onClick={() => onMedium(option)}>
       <i aria-hidden="true">{MEDIUM_ICON[option]}</i><b>{t(`media.${option}`)}</b>
     </button>)}
   </div>;
 }
 
-export function Sidebar({dataset, t, franchise, universe, onUniverse, medium, welcome, onMedium, format, onHome, onFranchise}: {
+/**
+ * The sidebar is a short list: the catalogue switch and the media groups (Disney, Warner Bros., Sony,
+ * Hitotsubashi...) that own the works on show, largest first. A group opens to its companies (studios and
+ * publishers); universes are pills on the dashboard, not a sidebar list.
+ */
+export function Sidebar({dataset, t, medium, onMedium, company, onCompany, onHome}: {
   dataset: Dataset;
   t: TFn;
-  franchise: string;
-  /** Family id (Marvel, DC) or '' for none. */
-  universe: string;
-  onUniverse: (id: string) => void;
-  medium: Medium;
-  /** On the welcome page no catalogue is open yet: the switch shows none as selected. */
-  welcome: boolean;
-  onMedium: (medium: Medium) => void;
-  /** The dashboard's format filter: it narrows the universe counts here. */
-  format: string;
+  medium: Catalogue;
+  onMedium: (medium: Catalogue) => void;
+  /** Selected company id, or '' for none. */
+  company: string;
+  onCompany: (id: string) => void;
   onHome: () => void;
-  onFranchise: (name: string) => void;
 }) {
-  // Watch and Read share one structure: Discover, Format, Series & sagas. The two lists narrow
-  // each other, so choosing a format changes the series list and the reverse. Companies and
-  // collections and companies are pills above the results, not sidebar lists.
-  const family = dataset.families.find(entry => entry.id === universe);
-  const facets = facetLists(dataset.works, medium, format, franchise, family?.franchiseIds ?? null);
-  // Universe list: a family (Marvel, DC) groups its franchises; the rest stand alone.
-  const inFamily = new Set(dataset.families.flatMap(entry => entry.franchiseIds));
-  const groups = dataset.families.map(entry => {
-    const children = facets.franchises.filter(item => entry.franchiseIds.includes(item.id));
-    const count = dataset.works.filter(work => work.medium === medium && matchesFormat(work, format) && work.memberships.some(m => entry.franchiseIds.includes(m.franchiseId))).length;
-    return {entry, children, count};
-  }).filter(group => group.count > 0 || group.entry.id === universe);
-  const single = facets.franchises.filter(item => !inFamily.has(item.id));
-  const row = (item: {id: string; name: string; count: number}, child = false) =>
-    <button key={item.id} className={`side-link ${child ? 'side-child' : ''} ${franchise === item.name ? 'current' : ''}`} onClick={() => onFranchise(item.name)}>
-      <span>{item.name}</span><small className="side-count">{item.count}</small>
-    </button>;
+  const [more, setMore] = useState(false);
+  const [open, setOpen] = useState<string>('');
+  // Works of the open catalogue, to count each company's share.
+  const shown = useMemo(() => new Set(dataset.works.filter(work => inCatalogue(work.medium, medium)).map(work => work.id)), [dataset, medium]);
+  const count = (id: string) => (dataset.companies.get(id)?.subtreeWorkIds ?? []).filter(workId => shown.has(workId)).length;
+  const groups = useMemo(() => dataset.roots
+    .map(id => ({id, name: dataset.companies.get(id)?.name ?? id, count: count(id)}))
+    .filter(entry => entry.count > 0)
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name)), [dataset, shown]); // eslint-disable-line react-hooks/exhaustive-deps
+  // The group holding the selected company stays visible and open.
+  const rootOf = (id: string): string => {
+    let current = dataset.companies.get(id);
+    while (current?.parentId && dataset.companies.has(current.parentId)) current = dataset.companies.get(current.parentId);
+    return current?.id ?? id;
+  };
+  const selectedRoot = company ? rootOf(company) : '';
+  const visible = more ? groups : groups.filter((entry, index) => index < SHORT_LIST || entry.id === selectedRoot);
+  const children = (id: string) => (dataset.companies.get(id)?.childIds ?? [])
+    .map(child => ({id: child, name: dataset.companies.get(child)?.name ?? child, count: count(child)}))
+    .filter(entry => entry.count > 0)
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+
   return <aside className="sidebar">
     <a className="brand" href={BASE} aria-label={t('nav.home')} onClick={event => { event.preventDefault(); onHome(); }}><span className="brand-icon">✳</span> FRAME<span className="brand-dot">.</span></a>
     <div className="sidebar-label">{t('brand.sub')}</div>
 
     <div className="side-scroll">
-      <MediaSwitch medium={welcome ? null : medium} onMedium={onMedium} t={t}/>
+      <MediaSwitch medium={medium} onMedium={onMedium} t={t}/>
 
       <div className="side-filters">
-        <div className="side-section">{t('nav.universes')}</div>
+        <div className="side-section">{t('nav.groups')}</div>
         {/* The only part of the sidebar that scrolls. */}
         <div className="side-list">
-          {groups.map(({entry, children, count}) => {
-            const open = universe === entry.id || children.some(item => item.name === franchise);
-            return <div key={entry.id}>
-              <button className={`side-link side-family ${universe === entry.id && franchise === 'All' ? 'current' : ''}`} aria-expanded={open} onClick={() => onUniverse(universe === entry.id ? '' : entry.id)}>
-                <span className={`chevron small ${open ? 'open' : ''}`} aria-hidden="true"/>
-                <span>{entry.name}</span><small className="side-count">{count}</small>
+          {visible.map(group => {
+            const kids = children(group.id);
+            const expanded = open === group.id || selectedRoot === group.id;
+            return <div key={group.id}>
+              <button className={`side-link side-family ${company === group.id ? 'current' : ''}`} aria-expanded={kids.length ? expanded : undefined}
+                onClick={() => { onCompany(group.id); setOpen(expanded && company === group.id ? '' : group.id); }}>
+                {kids.length > 0 ? <span className={`chevron small ${expanded ? 'open' : ''}`} aria-hidden="true"/> : <span className="chevron-space" aria-hidden="true"/>}
+                <span>{group.name}</span><small className="side-count">{group.count}</small>
               </button>
-              {open && children.map(item => row(item, true))}
+              {expanded && kids.map(kid => <button key={kid.id} className={`side-link side-child ${company === kid.id ? 'current' : ''}`} onClick={() => onCompany(kid.id)}>
+                <span>{kid.name}</span><small className="side-count">{kid.count}</small>
+              </button>)}
             </div>;
           })}
-          {single.map(item => row(item))}
+          {groups.length > SHORT_LIST && <button className="side-link side-more" aria-expanded={more} onClick={() => setMore(value => !value)}>
+            <span>{more ? t('pills.fewer') : t('pills.more', {n: groups.length - SHORT_LIST})}</span>
+          </button>}
         </div>
-        {(franchise !== 'All' || universe) && <button className="side-link clear" onClick={() => { onUniverse(''); onFranchise('All'); }}>✕ <span>{franchise !== 'All' ? franchise : family?.name}</span></button>}
+        {company && <button className="side-link clear" onClick={() => onCompany(company)}>✕ <span>{dataset.companies.get(company)?.name ?? company}</span></button>}
       </div>
     </div>
-
   </aside>;
 }

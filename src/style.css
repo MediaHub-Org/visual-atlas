@@ -637,3 +637,10 @@ a.brand { display: block; color: inherit; text-decoration: none; }
   .axis-row { grid-template-columns: 1fr; gap: 8px; }
   .axis-year { flex-direction: row; align-items: baseline; gap: 10px; padding-top: 2px; }
 }
+
+/* Sidebar groups: a short list with a spacer where a group has no companies to open */
+.chevron-space { display: inline-block; width: 8px; flex-shrink: 0; }
+.side-more { color: var(--accent); font-size: 12px; }
+/* Universe pills: families (Marvel, DC, Disney / Pixar) stand out from single franchises */
+.chip.family { border-color: color-mix(in srgb, var(--accent) 55%, var(--line-strong)); font-weight: 600; }
+.sidebar .media-switch button { padding: 7px 10px; }

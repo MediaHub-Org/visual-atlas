@@ -3,6 +3,13 @@
 // directly (tests/medium.test.mjs).
 
 export type Medium = 'video' | 'text';
+/** What the dashboard shows: one medium, or both together ('all', the default). */
+export type Catalogue = Medium | 'all';
+
+/** Whether a work of `medium` belongs to the open catalogue. */
+export function inCatalogue(medium: Medium, catalogue: Catalogue): boolean {
+  return catalogue === 'all' || medium === catalogue;
+}
 export type Adaptation = {
   id: string;
   sourceId: string;
@@ -18,20 +25,20 @@ export function mediumOfFormat(format: string): Medium {
   return TEXT_FORMATS.has(format) ? 'text' : 'video';
 }
 
-/** The `media` URL parameter: only "text" selects the text catalogue. */
-export function parseMedium(raw: string | null): Medium {
-  return raw === 'text' ? 'text' : 'video';
+/** The `media` URL parameter: "video" or "text" open one catalogue; anything else (or nothing) opens both. */
+export function parseMedium(raw: string | null): Catalogue {
+  return raw === 'text' || raw === 'video' ? raw : 'all';
 }
 
 /** Franchises with at least one work of the given medium. */
 export function catalogueFranchises<T extends { id: string }>(
   franchises: T[],
   works: { id: string; medium: Medium; memberships: { franchiseId: string }[] }[],
-  medium: Medium,
+  medium: Catalogue,
 ): T[] {
   const present = new Set<string>();
   for (const work of works) {
-    if (work.medium !== medium) continue;
+    if (!inCatalogue(work.medium, medium)) continue;
     for (const membership of work.memberships) present.add(membership.franchiseId);
   }
   return franchises.filter(franchise => present.has(franchise.id));
@@ -64,7 +71,7 @@ const KINDS = ['anime', 'film', 'live_action', 'series', 'comic', 'novelisation'
  * returns the very same video seed; a bad text row is dropped, never fatal, and a
  * text id that the video seed already uses never replaces the video row.
  */
-export function mergeTextSeed<S extends { works: Row[]; franchises: Row[]; continuities: Row[]; memberships: Row[]; companies?: Row[]; work_company_credits?: Row[]; tags?: Row[]; work_tags?: Row[] }>(
+export function mergeTextSeed<S extends { works: Row[]; franchises: Row[]; continuities: Row[]; memberships: Row[]; companies?: Row[]; company_relationship_claims?: Row[]; work_company_credits?: Row[]; tags?: Row[]; work_tags?: Row[] }>(
   seed: S,
   raw: unknown,
 ): { seed: S; adaptations: Adaptation[] } {
@@ -98,6 +105,10 @@ export function mergeTextSeed<S extends { works: Row[]; franchises: Row[]; conti
     companyIds.add(row.id);
     return true;
   });
+  // Parent links of publishers (Disney -> Marvel Comics): both ends must be known companies.
+  const claims = rowsOf(raw.company_relationship_claims).filter(row =>
+    isText(row.subject_company_id) && companyIds.has(row.subject_company_id) && isText(row.object_company_id) && companyIds.has(row.object_company_id)
+    && row.relationship_type === 'parent_company_claim');
   const credits = rowsOf(raw.work_company_credits).filter(row =>
     isText(row.work_id) && textWorkIds.has(row.work_id) && isText(row.company_id) && companyIds.has(row.company_id) && isText(row.role));
   const tagIds = new Set((seed.tags ?? []).map(row => row.id));
@@ -127,7 +138,7 @@ export function mergeTextSeed<S extends { works: Row[]; franchises: Row[]; conti
       certainty: (row.certainty ?? 'unknown') as Adaptation['certainty'],
     }));
 
-  if (works.length + franchises.length + continuities.length + memberships.length + companies.length + credits.length + tags.length + workTags.length === 0) return { seed, adaptations };
+  if (works.length + franchises.length + continuities.length + memberships.length + companies.length + claims.length + credits.length + tags.length + workTags.length === 0) return { seed, adaptations };
   return {
     seed: {
       ...seed,
@@ -136,6 +147,7 @@ export function mergeTextSeed<S extends { works: Row[]; franchises: Row[]; conti
       continuities: [...seed.continuities, ...continuities],
       memberships: [...seed.memberships, ...memberships],
       companies: [...(seed.companies ?? []), ...companies],
+      company_relationship_claims: [...(seed.company_relationship_claims ?? []), ...claims],
       work_company_credits: [...(seed.work_company_credits ?? []), ...credits],
       tags: [...(seed.tags ?? []), ...tags],
       work_tags: [...(seed.work_tags ?? []), ...workTags],
@@ -176,23 +188,25 @@ export function franchiseWorkIds(
 }
 
 /** Views a URL may open in each catalogue (text media has no in-world order or company tree yet). */
-const VIEWS_BY_MEDIUM: Record<Medium, string[]> = {
+const VIEWS_BY_MEDIUM: Record<Catalogue, string[]> = {
+  all: ['cards', 'sequence', 'timeline', 'hierarchy'],
   video: ['cards', 'sequence', 'timeline', 'hierarchy'],
   text: ['cards', 'sequence', 'timeline'],
 };
 /** Format filter values of each catalogue. */
-export const FORMATS_BY_MEDIUM: Record<Medium, string[]> = {
+export const FORMATS_BY_MEDIUM: Record<Catalogue, string[]> = {
+  all: ['Film', 'Series', 'Anime', 'Cartoon', 'Manga', 'Comic', 'Graphic novel'],
   video: ['Film', 'Series', 'Anime', 'Cartoon'],
   text: ['Manga', 'Comic', 'Graphic novel'],
 };
 
 /** A view the medium does not offer (or an unknown one) becomes 'cards'. */
-export function clampView(view: string, medium: Medium): string {
+export function clampView(view: string, medium: Catalogue): string {
   return VIEWS_BY_MEDIUM[medium].includes(view) ? view : 'cards';
 }
 
 /** A format filter the medium does not offer becomes 'All'. */
-export function clampFormat(format: string, medium: Medium): string {
+export function clampFormat(format: string, medium: Catalogue): string {
   return FORMATS_BY_MEDIUM[medium].includes(format) ? format : 'All';
 }
 
@@ -212,13 +226,13 @@ export function matchesFormat(work: { format: string; anime?: boolean; cartoon?:
  */
 export function facetLists(
   works: { medium: Medium; format: string; anime?: boolean; cartoon?: boolean; memberships: { franchiseId: string; franchise: string }[] }[],
-  medium: Medium,
+  medium: Catalogue,
   format: string,
   franchise: string,
   /** Franchise ids of the chosen universe family (Marvel, DC), or null for none. */
   universeIds: string[] | null = null,
 ): { formats: { id: string; count: number }[]; franchises: { id: string; name: string; count: number }[] } {
-  const inMedium = works.filter(work => work.medium === medium);
+  const inMedium = works.filter(work => inCatalogue(work.medium, medium));
   const inUniverse = universeIds ? inMedium.filter(work => work.memberships.some(m => universeIds.includes(m.franchiseId))) : inMedium;
   const inFranchise = inUniverse.filter(work => franchise === 'All' || work.memberships.some(m => m.franchise === franchise));
   const inFormat = inMedium.filter(work => matchesFormat(work, format));

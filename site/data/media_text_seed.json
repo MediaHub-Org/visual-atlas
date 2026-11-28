@@ -2797,6 +2797,12 @@
       "review_status": "needs_review",
       "source_ids": [],
       "name": "Quality Communications"
+    },
+    {
+      "id": "hitotsubashi-group",
+      "review_status": "needs_review",
+      "source_ids": [],
+      "name": "Hitotsubashi Group"
     }
   ],
   "work_company_credits": [
@@ -3857,6 +3863,68 @@
     {
       "work_id": "text--blankets",
       "tag_id": "read-graphic-memoir"
+    }
+  ],
+  "company_relationship_claims": [
+    {
+      "id": "disney--parent--marvel-comics",
+      "review_status": "needs_review",
+      "source_ids": [],
+      "subject_company_id": "disney",
+      "object_company_id": "marvel-comics",
+      "relationship_type": "parent_company_claim",
+      "valid_from": null,
+      "valid_to": null,
+      "ownership_percentage": null,
+      "notes": "Publisher ownership stated by hand; not yet reviewed."
+    },
+    {
+      "id": "warner-bros--parent--dc",
+      "review_status": "needs_review",
+      "source_ids": [],
+      "subject_company_id": "warner-bros",
+      "object_company_id": "dc",
+      "relationship_type": "parent_company_claim",
+      "valid_from": null,
+      "valid_to": null,
+      "ownership_percentage": null,
+      "notes": "Publisher ownership stated by hand; not yet reviewed."
+    },
+    {
+      "id": "hitotsubashi-group--parent--shueisha",
+      "review_status": "needs_review",
+      "source_ids": [],
+      "subject_company_id": "hitotsubashi-group",
+      "object_company_id": "shueisha",
+      "relationship_type": "parent_company_claim",
+      "valid_from": null,
+      "valid_to": null,
+      "ownership_percentage": null,
+      "notes": "Publisher ownership stated by hand; not yet reviewed."
+    },
+    {
+      "id": "hitotsubashi-group--parent--shogakukan",
+      "review_status": "needs_review",
+      "source_ids": [],
+      "subject_company_id": "hitotsubashi-group",
+      "object_company_id": "shogakukan",
+      "relationship_type": "parent_company_claim",
+      "valid_from": null,
+      "valid_to": null,
+      "ownership_percentage": null,
+      "notes": "Publisher ownership stated by hand; not yet reviewed."
+    },
+    {
+      "id": "hitotsubashi-group--parent--hakusensha",
+      "review_status": "needs_review",
+      "source_ids": [],
+      "subject_company_id": "hitotsubashi-group",
+      "object_company_id": "hakusensha",
+      "relationship_type": "parent_company_claim",
+      "valid_from": null,
+      "valid_to": null,
+      "ownership_percentage": null,
+      "notes": "Publisher ownership stated by hand; not yet reviewed."
     }
   ]
 }
