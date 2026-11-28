@@ -3,6 +3,8 @@
 // from the id directly (no title guessing), and fetch-credits.mjs finds the id in the poster's sidecar.
 // An id is not an image: nothing here is TMDB content, and the cache stays local and expiring.
 export const tmdbIds = {
+  // Seed title "Spiral" also matched an unrelated 2021 film (#940997); this is the Saw film.
+  'film--spiral--2021': 602734,
   'film--crayon-shin-chan-action-mask-vs-leotard-devil--1993': 128868,
   'film--crayon-shin-chan-battle-of-supernatural-powers-flying-sushi--2023': 1059572,
   'film--crayon-shin-chan-blitzkrieg-pig-s-hoof-s-secret-mission--1998': 128875,

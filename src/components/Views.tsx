@@ -63,6 +63,9 @@ export function SequenceView({dataset, works, t, posters, medium = 'video', onSe
     // An alternate Earth (Fantastic Four: Earth-828) says so: it is not on the main timeline.
     return span && period?.start !== null ? (period?.label ? `${span} · ${period.label}` : span) : undefined;
   };
+  // Undated works go last; ties keep the release order.
+  const byInWorldStart = (list: Work[]) => [...list].sort((a, b) =>
+    (primaryOf(a.inWorld?.periods ?? [])?.start ?? Infinity) - (primaryOf(b.inWorld?.periods ?? [])?.start ?? Infinity) || (a.year ?? 0) - (b.year ?? 0));
   // The same cards as the release timeline; a lane card carries its position.
   const card = (work: Work | undefined, key: string, sequenceId = '', position?: number, extra = '') => work && <MiniWork key={key}
     work={work} t={t} posters={posters} onSelect={onSelect}
@@ -112,9 +115,11 @@ export function SequenceView({dataset, works, t, posters, medium = 'video', onSe
             <h4>{t('universe.publicationOrder')}<small className="basis plain">{t('universe.publicationBasis')} · {block.printed.length}</small></h4>
             <div className="lane-works">{publicationOrder(block.printed).map((work, index) => card(work, work.id, '', index + 1))}</div>
           </section>}
-          {!read && block.unplaced.length > 0 && <details>
-            <summary>{t('sequence.unpositioned')} · {block.unplaced.length}</summary>
-            <div className="lane-works wide">{block.unplaced.map(work => card(work, work.id, '', undefined, ` · ${t('sequence.positionUnknown')}`))}</div>
+          {/* Works with no story-line position (series, mostly): in a universe with in-world dates they are
+              shown open, ordered by when they happen; elsewhere they stay folded away. */}
+          {!read && block.unplaced.length > 0 && <details open={block.calendar !== undefined}>
+            <summary>{t(block.calendar ? 'sequence.unpositionedDated' : 'sequence.unpositioned')} · {block.unplaced.length}</summary>
+            <div className="lane-works wide">{(block.calendar ? byInWorldStart(block.unplaced) : block.unplaced).map(work => card(work, work.id, '', undefined, block.calendar ? '' : ` · ${t('sequence.positionUnknown')}`))}</div>
           </details>}
         </>}
       </details>;

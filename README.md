@@ -71,7 +71,10 @@ It lives only on the welcome page and in the sidebar (icons only on the narrow r
 
 The sidebar is a short list: the switch and the **media groups** (the roots of the company tree: Skydance, Disney,
 Hitotsubashi Group...), the ten largest for the open catalogue and "+N more"; a group opens to its companies, and only
-that list scrolls. One tree serves every catalogue: films and series hang from a company by franchise, comics and manga
+that list scrolls. Groups that cover exactly the same works are one row (Pokemon's co-owners: Nintendo · The
+Pokemon Company · Game Freak · Creatures), and labels sit under their owners (TriStar and Ghost Corps under Sony
+Pictures, Summit under Lionsgate, United Artists under Amazon MGM, Blue Sky under 20th Century, Nickelodeon under
+Paramount, Eon under Danjaq; `needs_review` claims). One tree serves every catalogue: films and series hang from a company by franchise, comics and manga
 by their original publisher, and the text seed links publishers to their groups (Disney → Marvel Comics, Warner Bros.
 → DC, Hitotsubashi Group → Shueisha, Shogakukan and Hakusensha; `needs_review` claims). The dashboard toolbar has
 search and the Remasters chip; **Display** (Posters / Text) and **Sort** sit at the right of the view tabs. Location,
@@ -236,7 +239,9 @@ and the Strange New Worlds pilot link no year). Kelvin-timeline films carry that
 Enterprise (2151–2155) to Nemesis (2379); the map is `scripts/chronology/star-trek-pages.mjs`, refresh with
 `node scripts/fetch-memory-alpha-dates.mjs`.
 
-Refresh with `node scripts/fetch-wookieepedia-dates.mjs`. A second franchise needs a
+The Star Wars map covers the films and eleven series; works with no story-line position (the series) are listed
+open and ordered by in-world date in a universe that has a calendar. The Bad Batch stays undated ("19 BBY–During or
+after 18 BBY" is not an accepted shape). Refresh with `node scripts/fetch-wookieepedia-dates.mjs`. A second franchise needs a
 file like `scripts/chronology/star-wars-pages.mjs` (calendar block + reviewed page map),
 a fetch run and its name added to `CHRONOLOGY_FILES` in `src/data.ts`. A date the
 parser cannot read is stored raw with no value, never guessed.

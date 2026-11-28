@@ -39,10 +39,23 @@ export function Sidebar({dataset, t, medium, onMedium, company, onCompany, onHom
   // Works of the open catalogue, to count each company's share.
   const shown = useMemo(() => new Set(dataset.works.filter(work => inCatalogue(work.medium, medium)).map(work => work.id)), [dataset, medium]);
   const count = (id: string) => (dataset.companies.get(id)?.subtreeWorkIds ?? []).filter(workId => shown.has(workId)).length;
-  const groups = useMemo(() => dataset.roots
-    .map(id => ({id, name: dataset.companies.get(id)?.name ?? id, count: count(id)}))
-    .filter(entry => entry.count > 0)
-    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name)), [dataset, shown]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Groups covering exactly the same works are one row: Pokemon is co-owned by Nintendo, The Pokemon Company,
+  // Game Freak and Creatures, and none owns the others, so four identical rows would only repeat each other.
+  const groups = useMemo(() => {
+    const rows = new Map<string, {id: string; ids: string[]; names: string[]; count: number}>();
+    for (const id of dataset.roots) {
+      const works = (dataset.companies.get(id)?.subtreeWorkIds ?? []).filter(workId => shown.has(workId)).sort();
+      if (works.length === 0) continue;
+      const key = works.join('|');
+      const row = rows.get(key) ?? {id, ids: [], names: [], count: works.length};
+      row.ids.push(id);
+      row.names.push(dataset.companies.get(id)?.name ?? id);
+      rows.set(key, row);
+    }
+    return [...rows.values()]
+      .map(row => ({...row, name: row.names.join(' · ')}))
+      .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+  }, [dataset, shown]);
   // The group holding the selected company stays visible and open.
   const rootOf = (id: string): string => {
     let current = dataset.companies.get(id);
@@ -50,7 +63,7 @@ export function Sidebar({dataset, t, medium, onMedium, company, onCompany, onHom
     return current?.id ?? id;
   };
   const selectedRoot = company ? rootOf(company) : '';
-  const visible = more ? groups : groups.filter((entry, index) => index < SHORT_LIST || entry.id === selectedRoot);
+  const visible = more ? groups : groups.filter((entry, index) => index < SHORT_LIST || entry.ids.includes(selectedRoot));
   const children = (id: string) => (dataset.companies.get(id)?.childIds ?? [])
     .map(child => ({id: child, name: dataset.companies.get(child)?.name ?? child, count: count(child)}))
     .filter(entry => entry.count > 0)
@@ -68,10 +81,10 @@ export function Sidebar({dataset, t, medium, onMedium, company, onCompany, onHom
         {/* The only part of the sidebar that scrolls. */}
         <div className="side-list">
           {visible.map(group => {
-            const kids = children(group.id);
-            const expanded = open === group.id || selectedRoot === group.id;
+            const kids = group.ids.length === 1 ? children(group.id) : [];
+            const expanded = open === group.id || group.ids.includes(selectedRoot);
             return <div key={group.id}>
-              <button className={`side-link side-family ${company === group.id ? 'current' : ''}`} aria-expanded={kids.length ? expanded : undefined}
+              <button className={`side-link side-family ${group.ids.includes(company) ? 'current' : ''}`} title={group.ids.length > 1 ? t('nav.groupShared') : undefined} aria-expanded={kids.length ? expanded : undefined}
                 onClick={() => { onCompany(group.id); setOpen(expanded && company === group.id ? '' : group.id); }}>
                 {kids.length > 0 ? <span className={`chevron small ${expanded ? 'open' : ''}`} aria-hidden="true"/> : <span className="chevron-space" aria-hidden="true"/>}
                 <span>{group.name}</span><small className="side-count">{group.count}</small>

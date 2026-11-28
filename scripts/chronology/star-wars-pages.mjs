@@ -31,4 +31,10 @@ export const pages = {
   'series--the-mandalorian': 'Star Wars: The Mandalorian',
   'series--andor': 'Star Wars: Andor',
   'series--ahsoka': 'Star Wars: Ahsoka',
+  'series--the-book-of-boba-fett': 'Star Wars: The Book of Boba Fett',
+  'series--obi-wan-kenobi': 'Star Wars: Obi-Wan Kenobi',
+  'series--star-wars-the-bad-batch': 'Star Wars: The Bad Batch',
+  'series--the-acolyte': 'Star Wars: The Acolyte',
+  'series--star-wars-skeleton-crew': 'Star Wars: Skeleton Crew',
+  'series--star-wars-resistance': 'Star Wars Resistance',
 };

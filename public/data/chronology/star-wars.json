@@ -15,13 +15,13 @@
     "era_after": "ABY",
     "zero_year_exists": true
   },
-  "generatedAt": "2026-11-24T18:29:32.633Z",
+  "generatedAt": "2026-11-28T20:22:58.688Z",
   "entries": {
     "film--the-phantom-menace--1999": {
       "page": "Star Wars: Episode I The Phantom Menace",
       "url": "https://starwars.fandom.com/wiki/Star_Wars:_Episode_I_The_Phantom_Menace",
       "revision": 15861153,
-      "retrievedAt": "2026-11-24T18:29:22.101Z",
+      "retrievedAt": "2026-11-28T20:22:44.997Z",
       "field": "canon_timeline",
       "raw": "[[32 BBY]]",
       "parsed": true,
@@ -39,7 +39,7 @@
       "page": "Star Wars: Episode II Attack of the Clones",
       "url": "https://starwars.fandom.com/wiki/Star_Wars:_Episode_II_Attack_of_the_Clones",
       "revision": 15825814,
-      "retrievedAt": "2026-11-24T18:29:22.660Z",
+      "retrievedAt": "2026-11-28T20:22:45.589Z",
       "field": "canon_timeline",
       "raw": "[[22 BBY]]",
       "parsed": true,
@@ -57,7 +57,7 @@
       "page": "Star Wars: The Clone Wars (film)",
       "url": "https://starwars.fandom.com/wiki/Star_Wars:_The_Clone_Wars_(film)",
       "revision": 15877145,
-      "retrievedAt": "2026-11-24T18:29:23.251Z",
+      "retrievedAt": "2026-11-28T20:22:46.164Z",
       "field": "canon_timeline",
       "raw": "[[22 BBY]]",
       "parsed": true,
@@ -75,7 +75,7 @@
       "page": "Star Wars: Episode III Revenge of the Sith",
       "url": "https://starwars.fandom.com/wiki/Star_Wars:_Episode_III_Revenge_of_the_Sith",
       "revision": 15825600,
-      "retrievedAt": "2026-11-24T18:29:23.840Z",
+      "retrievedAt": "2026-11-28T20:22:46.829Z",
       "field": "canon_timeline",
       "raw": "[[19 BBY]]",
       "parsed": true,
@@ -93,7 +93,7 @@
       "page": "Solo: A Star Wars Story",
       "url": "https://starwars.fandom.com/wiki/Solo:_A_Star_Wars_Story",
       "revision": 15869938,
-      "retrievedAt": "2026-11-24T18:29:24.503Z",
+      "retrievedAt": "2026-11-28T20:22:47.416Z",
       "field": "timeline",
       "raw": "*[[10 BBY]] {{C|Main story}}\n*[[13 BBY]] {{C|Prologue}}",
       "parsed": true,
@@ -118,7 +118,7 @@
       "page": "Rogue One: A Star Wars Story",
       "url": "https://starwars.fandom.com/wiki/Rogue_One:_A_Star_Wars_Story",
       "revision": 15876555,
-      "retrievedAt": "2026-11-24T18:29:25.120Z",
+      "retrievedAt": "2026-11-28T20:22:47.990Z",
       "field": "timeline",
       "raw": "*[[1 BBY]], days before [[Star Wars: Episode IV A New Hope|''A New Hope'']] {{C|Main story}}\n*[[13 BBY]] {{C|Prologue}}",
       "parsed": true,
@@ -143,7 +143,7 @@
       "page": "Star Wars: Episode IV A New Hope",
       "url": "https://starwars.fandom.com/wiki/Star_Wars:_Episode_IV_A_New_Hope",
       "revision": 15861389,
-      "retrievedAt": "2026-11-24T18:29:25.722Z",
+      "retrievedAt": "2026-11-28T20:22:48.611Z",
       "field": "canon_timeline",
       "raw": "[[1 BBY]]&ndash;[[0 ABY]]",
       "parsed": true,
@@ -160,8 +160,8 @@
     "film--the-empire-strikes-back--1980": {
       "page": "Star Wars: Episode V The Empire Strikes Back",
       "url": "https://starwars.fandom.com/wiki/Star_Wars:_Episode_V_The_Empire_Strikes_Back",
-      "revision": 15869269,
-      "retrievedAt": "2026-11-24T18:29:26.304Z",
+      "revision": 15881220,
+      "retrievedAt": "2026-11-28T20:22:49.232Z",
       "field": "canon_timeline",
       "raw": "[[3 ABY]]",
       "parsed": true,
@@ -179,7 +179,7 @@
       "page": "Star Wars: Episode VI Return of the Jedi",
       "url": "https://starwars.fandom.com/wiki/Star_Wars:_Episode_VI_Return_of_the_Jedi",
       "revision": 15869326,
-      "retrievedAt": "2026-11-24T18:29:26.883Z",
+      "retrievedAt": "2026-11-28T20:22:49.812Z",
       "field": "canon_timeline",
       "raw": "[[4 ABY]]",
       "parsed": true,
@@ -197,7 +197,7 @@
       "page": "Star Wars: The Mandalorian and Grogu",
       "url": "https://starwars.fandom.com/wiki/Star_Wars:_The_Mandalorian_and_Grogu",
       "revision": 15870218,
-      "retrievedAt": "2026-11-24T18:29:27.500Z",
+      "retrievedAt": "2026-11-28T20:22:50.366Z",
       "field": "timeline",
       "raw": "c. [[14 ABY]]",
       "parsed": true,
@@ -215,7 +215,7 @@
       "page": "Star Wars: Episode VII The Force Awakens",
       "url": "https://starwars.fandom.com/wiki/Star_Wars:_Episode_VII_The_Force_Awakens",
       "revision": 15866651,
-      "retrievedAt": "2026-11-24T18:29:28.084Z",
+      "retrievedAt": "2026-11-28T20:22:50.952Z",
       "field": "timeline",
       "raw": "[[34 ABY]]",
       "parsed": true,
@@ -233,7 +233,7 @@
       "page": "Star Wars: Episode VIII The Last Jedi",
       "url": "https://starwars.fandom.com/wiki/Star_Wars:_Episode_VIII_The_Last_Jedi",
       "revision": 15873849,
-      "retrievedAt": "2026-11-24T18:29:28.695Z",
+      "retrievedAt": "2026-11-28T20:22:51.529Z",
       "field": "timeline",
       "raw": "[[34 ABY]]",
       "parsed": true,
@@ -251,7 +251,7 @@
       "page": "Star Wars: Episode IX The Rise of Skywalker",
       "url": "https://starwars.fandom.com/wiki/Star_Wars:_Episode_IX_The_Rise_of_Skywalker",
       "revision": 15866704,
-      "retrievedAt": "2026-11-24T18:29:29.284Z",
+      "retrievedAt": "2026-11-28T20:22:52.112Z",
       "field": "timeline",
       "raw": "[[35 ABY]]",
       "parsed": true,
@@ -269,7 +269,7 @@
       "page": "Star Wars: The Clone Wars",
       "url": "https://starwars.fandom.com/wiki/Star_Wars:_The_Clone_Wars",
       "revision": 15861207,
-      "retrievedAt": "2026-11-24T18:29:29.955Z",
+      "retrievedAt": "2026-11-28T20:22:52.734Z",
       "field": "timeline",
       "raw": "[[22 BBY]]&ndash;[[19 BBY]]",
       "parsed": true,
@@ -287,7 +287,7 @@
       "page": "Star Wars Rebels",
       "url": "https://starwars.fandom.com/wiki/Star_Wars_Rebels",
       "revision": 15762028,
-      "retrievedAt": "2026-11-24T18:29:30.531Z",
+      "retrievedAt": "2026-11-28T20:22:53.291Z",
       "field": "timeline",
       "raw": "*[[5 BBY]] - [[1 BBY]]\n*c. [[9 ABY]] {{C|Epilogue}}",
       "parsed": true,
@@ -312,7 +312,7 @@
       "page": "Star Wars: The Mandalorian",
       "url": "https://starwars.fandom.com/wiki/Star_Wars:_The_Mandalorian",
       "revision": 15870013,
-      "retrievedAt": "2026-11-24T18:29:31.098Z",
+      "retrievedAt": "2026-11-28T20:22:53.862Z",
       "field": "timeline",
       "raw": "[[9 ABY]]",
       "parsed": true,
@@ -330,7 +330,7 @@
       "page": "Star Wars: Andor",
       "url": "https://starwars.fandom.com/wiki/Star_Wars:_Andor",
       "revision": 15825795,
-      "retrievedAt": "2026-11-24T18:29:31.700Z",
+      "retrievedAt": "2026-11-28T20:22:54.439Z",
       "field": "timeline",
       "raw": "[[5 BBY]]&ndash;[[1 BBY]]",
       "parsed": true,
@@ -348,7 +348,7 @@
       "page": "Star Wars: Ahsoka",
       "url": "https://starwars.fandom.com/wiki/Star_Wars:_Ahsoka",
       "revision": 15846849,
-      "retrievedAt": "2026-11-24T18:29:32.328Z",
+      "retrievedAt": "2026-11-28T20:22:54.988Z",
       "field": "timeline",
       "raw": "During or after [[9 ABY]]",
       "parsed": true,
@@ -358,6 +358,106 @@
           "start": 9,
           "end": null,
           "qualifier": "open_after",
+          "primary": true
+        }
+      ]
+    },
+    "series--the-book-of-boba-fett": {
+      "page": "Star Wars: The Book of Boba Fett",
+      "url": "https://starwars.fandom.com/wiki/Star_Wars:_The_Book_of_Boba_Fett",
+      "revision": 15575070,
+      "retrievedAt": "2026-11-28T20:22:55.625Z",
+      "field": "timeline",
+      "raw": "[[9 ABY]]",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 9,
+          "end": 9,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "series--obi-wan-kenobi": {
+      "page": "Star Wars: Obi-Wan Kenobi",
+      "url": "https://starwars.fandom.com/wiki/Star_Wars:_Obi-Wan_Kenobi",
+      "revision": 15791100,
+      "retrievedAt": "2026-11-28T20:22:56.186Z",
+      "field": "timeline",
+      "raw": "[[9 BBY]]",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": -9,
+          "end": -9,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "series--star-wars-the-bad-batch": {
+      "page": "Star Wars: The Bad Batch",
+      "url": "https://starwars.fandom.com/wiki/Star_Wars:_The_Bad_Batch",
+      "revision": 15655465,
+      "retrievedAt": "2026-11-28T20:22:56.703Z",
+      "field": "timeline",
+      "raw": "[[19 BBY]]-During or after [[18 BBY]]",
+      "parsed": false,
+      "periods": []
+    },
+    "series--the-acolyte": {
+      "page": "Star Wars: The Acolyte",
+      "url": "https://starwars.fandom.com/wiki/Star_Wars:_The_Acolyte",
+      "revision": 15881106,
+      "retrievedAt": "2026-11-28T20:22:57.307Z",
+      "field": "timeline",
+      "raw": "[[132 BBY]]",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": -132,
+          "end": -132,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "series--star-wars-skeleton-crew": {
+      "page": "Star Wars: Skeleton Crew",
+      "url": "https://starwars.fandom.com/wiki/Star_Wars:_Skeleton_Crew",
+      "revision": 15866772,
+      "retrievedAt": "2026-11-28T20:22:57.827Z",
+      "field": "timeline",
+      "raw": "c. [[9 ABY]]",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 9,
+          "end": 9,
+          "qualifier": "circa",
+          "primary": true
+        }
+      ]
+    },
+    "series--star-wars-resistance": {
+      "page": "Star Wars Resistance",
+      "url": "https://starwars.fandom.com/wiki/Star_Wars_Resistance",
+      "revision": 15762033,
+      "retrievedAt": "2026-11-28T20:22:58.388Z",
+      "field": "timeline",
+      "raw": "[[34 ABY]]",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 34,
+          "end": 34,
+          "qualifier": "exact",
           "primary": true
         }
       ]

@@ -53,10 +53,14 @@ export function DetailPanel({work, t, tags, onPerson, calendar, universe, onOpen
   return <div className="overlay" onClick={onClose}>
     <aside className="detail" role="dialog" aria-modal="true" aria-labelledby="detail-title" onClick={event => event.stopPropagation()}>
       <button ref={closeRef} className="close" aria-label={t('detail.close')} onClick={onClose}>✕</button>
-      <div className="detail-art" style={{'--poster': work.color} as React.CSSProperties}>
+      <div className={`detail-art ${poster ? 'has-poster' : ''}`} style={{'--poster': work.color} as React.CSSProperties}>
+        {/* The poster twice: blurred as the backdrop, and whole (portrait, uncropped) beside the title. */}
         {poster && <img className="detail-poster" src={poster} alt="" decoding="async" referrerPolicy="no-referrer"/>}
-        <span>FRAME / {work.format.toUpperCase()}</span>
-        <strong>{work.title}</strong>
+        {poster && <img className="detail-portrait" src={poster} alt={work.title} decoding="async" referrerPolicy="no-referrer"/>}
+        <div className="detail-art-text">
+          <span>FRAME / {work.format.toUpperCase()}</span>
+          <strong>{work.title}</strong>
+        </div>
         {DEV && work.medium === 'text' && <CoverUpload work={work} t={t} onSaved={onPosterSaved}/>}
       </div>
       <div className="detail-body">
