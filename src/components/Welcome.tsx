@@ -5,7 +5,7 @@ import type {Catalogue} from '../medium';
 import {posterUrl, type PosterLookup} from './WorkCard';
 import {MEDIUM_ICON} from './Sidebar';
 
-export type WelcomeTarget = {medium: Catalogue; view?: 'cards' | 'sequence' | 'timeline'; universe?: string; franchise?: string};
+export type WelcomeTarget = {medium: Catalogue; view?: 'cards' | 'sequence' | 'timeline'; universe?: string; franchise?: string; decade?: number};
 
 /** `count` items spread evenly over `list` (first and last included), so a sample spans the whole range. */
 function spread<T>(list: T[], count: number): T[] {
@@ -145,7 +145,7 @@ export function Welcome({dataset, posters, t, onEnter, onWork}: {
       <div className="eyebrow"><span/>{t('welcome.decadesEyebrow')}</div>
       <h2>{t('welcome.decadesTitle')}</h2>
       <div className="w-decades" role="img" aria-label={t('welcome.decadesTitle')}>
-        {data.decades.map(entry => <button key={entry.decade} className="w-decade" title={`${entry.decade}s · ${t('media.video')} ${entry.video} · ${t('media.text')} ${entry.text}`} onClick={() => onEnter({medium: 'all', view: 'timeline'})}>
+        {data.decades.map(entry => <button key={entry.decade} className="w-decade" title={`${entry.decade}s · ${t('media.video')} ${entry.video} · ${t('media.text')} ${entry.text}`} aria-label={t('welcome.decadeLabel', {decade: entry.decade, video: entry.video, text: entry.text})} onClick={() => onEnter({medium: 'all', view: 'timeline', decade: entry.decade})}>
           <span className="w-bar" style={{height: `${(entry.video + entry.text) / data.peak * 100}%`}}>
             <span className="w-bar-text" style={{height: `${entry.text / Math.max(entry.video + entry.text, 1) * 100}%`}}/>
           </span>

@@ -49,6 +49,7 @@ function readUrl() {
     person: params.get('person') ?? '',
     seq: params.get('seq') ?? '',
     at: params.get('at') ?? '',
+    decade: /^\d{3}0$/.test(params.get('decade') ?? '') ? Number(params.get('decade')) : null,
     axis: params.get('axis') === '1',
     media,
     format: clampFormat(format ?? 'All', media) as Format,
@@ -90,6 +91,7 @@ export default function App() {
   const [person, setPerson] = useState(initial.person);
   const [seq, setSeq] = useState(initial.seq);
   const [at, setAt] = useState(initial.at);
+  const [decade, setDecade] = useState<number | null>(initial.decade);
   const [axis, setAxis] = useState(initial.axis);
   const [medium, setMedium] = useState<Catalogue>(initial.media);
   const [format, setFormat] = useState<Format>(initial.format);
@@ -162,6 +164,7 @@ export default function App() {
     if (person) params.set('person', person);
     if (seq) params.set('seq', seq);
     if (at) params.set('at', at);
+    if (decade !== null) params.set('decade', String(decade));
     if (axis) params.set('axis', '1');
     if (format !== 'All') params.set('format', format);
     if (sort !== 'releaseAsc') params.set('sort', sort);
@@ -169,13 +172,13 @@ export default function App() {
     if (selected) params.set('work', selected);
     const next = `${location.pathname}${params.size ? `?${params}` : ''}`;
     if (next !== `${location.pathname}${location.search}`) history[page](null, '', next);
-  }, [welcome, query, franchise, company, universe, setting, tag, person, seq, at, axis, medium, format, sort, view, selected]);
+  }, [welcome, query, franchise, company, universe, setting, tag, person, seq, at, decade, axis, medium, format, sort, view, selected]);
 
   useEffect(() => {
     const onPop = () => {
       const next = readUrl();
       lastWelcome.current = next.welcome;
-      setWelcome(next.welcome); setQuery(next.query); setFranchise(next.franchise); setCompany(next.company); setUniverse(next.universe); setSetting(next.setting); setTag(next.tag); setPerson(next.person); setSeq(next.seq); setAt(next.at); setAxis(next.axis);
+      setWelcome(next.welcome); setQuery(next.query); setFranchise(next.franchise); setCompany(next.company); setUniverse(next.universe); setSetting(next.setting); setTag(next.tag); setPerson(next.person); setSeq(next.seq); setAt(next.at); setDecade(next.decade); setAxis(next.axis);
       setMedium(next.media); setFormat(next.format); setSort(next.sort); setView(next.view);
       setSelected(next.work);
     };
@@ -206,6 +209,7 @@ export default function App() {
     setWelcome(true);
     setMedium('all'); setQuery(''); setFranchise('All'); setCompany(''); setUniverse(''); setSetting('All'); setTag(''); setPerson(''); setFormat('All');
     setSeq(''); setAt(''); setAxis(false); setSort('releaseAsc'); setView('cards'); setSelected('');
+    setDecade(null);
     setSettingsOpen(false);
     window.scrollTo({top: 0});
   }
@@ -221,6 +225,7 @@ export default function App() {
   function openFromWelcome(target: WelcomeTarget) {
     enter(target.medium);
     setView(target.view ?? 'cards');
+    setDecade(target.decade ?? null);
     if (target.universe) { setUniverse(target.universe); setFranchise('All'); }
     if (target.franchise) { setFranchise(target.franchise); setUniverse(''); }
   }
@@ -255,6 +260,7 @@ export default function App() {
     return dataset.works
       .filter(work =>
         inCatalogue(work.medium, medium) &&
+        (decade === null || (work.year !== null && work.year >= decade && work.year < decade + 10)) &&
         (franchise === 'All' || work.memberships.some(m => m.franchise === franchise)) &&
         (!family || work.memberships.some(m => family.franchiseIds.includes(m.franchiseId))) &&
         (!companyWorks || companyWorks.has(work.id)) &&
@@ -271,7 +277,7 @@ export default function App() {
         if (b.year === null) return -1;
         return sort === 'releaseDesc' ? b.year - a.year : a.year - b.year;
       });
-  }, [dataset, medium, query, franchise, family, companyWorks, format, setting, tag, person, sort]);
+  }, [dataset, medium, query, franchise, family, companyWorks, format, setting, tag, person, decade, sort]);
 
   // Universes as pills: families (Marvel, DC, Disney / Pixar) first, then every other franchise, largest first.
   // In All a franchise counts its manga or comic and its anime or films together.
@@ -410,7 +416,7 @@ export default function App() {
             ? <div className="state"><p>{t('common.loading')}</p></div>
             : <>
               {welcome ? <Welcome dataset={dataset} posters={posters} t={t} onEnter={openFromWelcome}
-                onWork={id => { const work = dataset.worksById.get(id); if (work) { enter(work.medium); setSelected(id); } }}/> :               <section className="collection">
+                onWork={id => { const work = dataset.worksById.get(id); if (work) { enter(work.medium); setDecade(null); setSelected(id); } }}/> :               <section className="collection">
                 <div className="section-heading">
                   <div>
                     <div className="eyebrow"><span/>{t(`media.${medium}`).toUpperCase()} · {t('collection.eyebrow')}</div>
@@ -478,7 +484,8 @@ export default function App() {
                   </button>)}
                 </div>}
 
-                {(companyName || family || franchise !== 'All' || tag || person) && <div className="active-filters">
+                {(companyName || family || franchise !== 'All' || tag || person || decade !== null) && <div className="active-filters">
+                  {decade !== null && <button className="chip active" onClick={() => setDecade(null)}>{t('filter.decade', {decade})} ✕</button>}
                   {family && <button className="chip active" onClick={() => setUniverse('')}>{family.name} ✕</button>}
                   {companyName && <button className="chip active" onClick={() => setCompany('')}>{companyName} ✕</button>}
                   {franchise !== 'All' && <button className="chip active" onClick={() => setFranchise('All')}>{franchise} ✕</button>}
