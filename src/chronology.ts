@@ -16,10 +16,18 @@ export type Calendar = {
   eraBefore: string;
   eraAfter: string;
   anchorEvent: string;
+  /**
+   * A calendar counted in ages (Middle-earth): values are one continuous count, and each age prints its own
+   * year from `from` onwards: value - offset. T.A. 2941 is stored as 3441 + 2941.
+   */
+  ages?: { label: string; from: number; offset: number }[];
 };
 
-/** -32 -> "32 BBY", 0 -> "0 ABY", 9 -> "9 ABY"; with no era after (MCU), 2012 -> "2012" and -1260 -> "1260 BC". */
+/** -32 -> "32 BBY", 0 -> "0 ABY", 9 -> "9 ABY"; with no era after (MCU), 2012 -> "2012" and -1260 -> "1260 BC";
+ *  in ages, 6382 -> "T.A. 2941". */
 export function formatYear(value: number, cal: Calendar): string {
+  const age = cal.ages?.filter(entry => value >= entry.from).sort((a, b) => b.from - a.from)[0];
+  if (age) return `${age.label} ${value - age.offset}`;
   if (value < 0) return `${-value} ${cal.eraBefore}`;
   return cal.eraAfter ? `${value} ${cal.eraAfter}` : String(value);
 }

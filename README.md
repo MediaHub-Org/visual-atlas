@@ -247,6 +247,14 @@ that page mentions every clue listed for it (Goblet of Fire: "Triwizard Tourname
 are an editorial map rather than the wiki's claim (`source.method: "editorial-map"`). All 11 films are dated, from
 Fantastic Beasts (1926) to Deathly Hallows: Part 2 (1998); the documentary and the HBO series stay undated.
 
+The sixth is **Middle-earth** (`public/data/chronology/middle-earth.json`, The One Wiki to Rule Them All on Fandom,
+CC BY-SA 3.0; Tolkien Gateway answers automated clients with a browser challenge, so it is not used). Its calendar
+counts **ages**: one continuous count (First Age y = y − 590, Second Age y = y, Third Age y = 3441 + y) printed per age
+("T.A. 2941", "S.A. 1693"; `calendar.ages`, read by `formatYear`). An event page's infobox `date` gives the years
+when it links one ([[TA 3019]]: The Two Towers via the Battle of the Hornburg); otherwise a year page ("TA 2941")
+gives its title's year only while it mentions the film's clue. All 9 works are dated, from The Rings of Power
+(S.A. 1693–1701) to The Return of the King (T.A. 3019); refresh with `node scripts/fetch-middle-earth-dates.mjs`.
+
 The Star Wars map covers the films and eleven series; works with no story-line position (the series) are listed
 open and ordered by in-world date in a universe that has a calendar. The Bad Batch stays undated ("19 BBY–During or
 after 18 BBY" is not an accepted shape). Refresh with `node scripts/fetch-wookieepedia-dates.mjs`. A second franchise needs a

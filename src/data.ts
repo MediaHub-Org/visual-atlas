@@ -169,11 +169,11 @@ const loadImportedCredits = () => DEV ? loadLocalJson<ImportedCredits>(`${BASE}d
 /** The shape of public/data/chronology/<franchise>.json (see scripts/fetch-wookieepedia-dates.mjs). */
 export type ChronologyFile = {
   source?: { name?: string; licence?: string; licence_url?: string; method?: string };
-  calendar?: { id?: string; name?: string; franchise?: string; anchor_event?: string; era_before?: string; era_after?: string };
+  calendar?: { id?: string; name?: string; franchise?: string; anchor_event?: string; era_before?: string; era_after?: string; ages?: unknown };
   entries?: Record<string, { parsed?: boolean; page?: string; url?: string; revision?: number | null; periods?: unknown }>;
 };
 
-const CHRONOLOGY_FILES = ['star-wars', 'mcu', 'dceu', 'star-trek', 'harry-potter'];
+const CHRONOLOGY_FILES = ['star-wars', 'mcu', 'dceu', 'star-trek', 'harry-potter', 'middle-earth'];
 const QUALIFIERS: Qualifier[] = ['exact', 'circa', 'open_after', 'days_before'];
 
 async function loadChronology(): Promise<ChronologyFile[]> {
@@ -240,6 +240,9 @@ export function buildDataset(videoSeed: Seed, metadata?: ImportedMetadata | null
       eraBefore: calendar.era_before,
       eraAfter: calendar.era_after,
       anchorEvent: calendar.anchor_event ?? '',
+      ...(Array.isArray(calendar.ages) ? {ages: (calendar.ages as {label?: unknown; from?: unknown; offset?: unknown}[])
+        .filter(age => typeof age.label === 'string' && Number.isInteger(age.from) && Number.isInteger(age.offset))
+        .map(age => ({label: age.label as string, from: age.from as number, offset: age.offset as number}))} : {}),
       franchise: franchiseNames.get(calendar.franchise ?? '') ?? calendar.franchise ?? '',
     });
     if (file.source?.name && file.source.licence) {

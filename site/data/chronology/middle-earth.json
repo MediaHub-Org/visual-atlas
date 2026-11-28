@@ -1,0 +1,229 @@
+{
+  "source": {
+    "name": "The One Wiki to Rule Them All",
+    "licence": "CC BY-SA 3.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "note": "Middle-earth years linked in the date field of event pages, or the year of a year page that mentions the film (an editorial choice). Not independently verified."
+  },
+  "calendar": {
+    "id": "middle-earth-ages",
+    "name": "Years of the Sun, by age",
+    "franchise": "middle-earth",
+    "anchor_event": "",
+    "unit": "year",
+    "era_before": "F.A.",
+    "era_after": "",
+    "zero_year_exists": false,
+    "ages": [
+      {
+        "label": "F.A.",
+        "from": -589,
+        "offset": -590
+      },
+      {
+        "label": "S.A.",
+        "from": 1,
+        "offset": 0
+      },
+      {
+        "label": "T.A.",
+        "from": 3442,
+        "offset": 3441
+      }
+    ]
+  },
+  "generatedAt": "2026-11-28T20:55:28.451Z",
+  "entries": {
+    "film--the-lord-of-the-rings-the-war-of-the-rohirrim--2024": {
+      "page": "TA 2758",
+      "url": "https://lotr.fandom.com/wiki/TA_2758",
+      "revision": 381169,
+      "revisions": {
+        "TA 2758": 381169,
+        "TA 2759": 381173
+      },
+      "retrievedAt": "2026-11-28T20:55:28.451Z",
+      "field": "date / editorial year page",
+      "raw": "TA 2758 (year page, mentions Helm) | TA 2759 (year page, mentions Helm)",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 6199,
+          "end": 6200,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--the-hobbit-an-unexpected-journey--2012": {
+      "page": "TA 2941",
+      "url": "https://lotr.fandom.com/wiki/TA_2941",
+      "revision": 335972,
+      "revisions": {
+        "TA 2941": 335972
+      },
+      "retrievedAt": "2026-11-28T20:55:28.451Z",
+      "field": "date / editorial year page",
+      "raw": "TA 2941 (year page, mentions Bilbo)",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 6382,
+          "end": 6382,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--the-hobbit-the-desolation-of-smaug--2013": {
+      "page": "TA 2941",
+      "url": "https://lotr.fandom.com/wiki/TA_2941",
+      "revision": 335972,
+      "revisions": {
+        "TA 2941": 335972
+      },
+      "retrievedAt": "2026-11-28T20:55:28.451Z",
+      "field": "date / editorial year page",
+      "raw": "TA 2941 (year page, mentions Smaug)",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 6382,
+          "end": 6382,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--the-hobbit-the-battle-of-the-five-armies--2014": {
+      "page": "Battle of Five Armies",
+      "url": "https://lotr.fandom.com/wiki/Battle_of_Five_Armies",
+      "revision": 375396,
+      "revisions": {
+        "Battle of Five Armies": 375396
+      },
+      "retrievedAt": "2026-11-28T20:55:28.451Z",
+      "field": "date",
+      "raw": "Battle of Five Armies: date [[November 23]], [[TA 2941|2941]]",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 6382,
+          "end": 6382,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--the-lord-of-the-rings-the-fellowship-of-the-ring--2001": {
+      "page": "TA 3018",
+      "url": "https://lotr.fandom.com/wiki/TA_3018",
+      "revision": 381389,
+      "revisions": {
+        "TA 3018": 381389
+      },
+      "retrievedAt": "2026-11-28T20:55:28.451Z",
+      "field": "date / editorial year page",
+      "raw": "TA 3018 (year page, mentions Rivendell)",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 6459,
+          "end": 6459,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--the-lord-of-the-rings-the-two-towers--2002": {
+      "page": "Battle of the Hornburg",
+      "url": "https://lotr.fandom.com/wiki/Battle_of_the_Hornburg",
+      "revision": 377071,
+      "revisions": {
+        "Battle of the Hornburg": 377071
+      },
+      "retrievedAt": "2026-11-28T20:55:28.451Z",
+      "field": "date",
+      "raw": "Battle of the Hornburg: date [[March 3]] - [[March 4|4]], [[TA 3019]]",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 6460,
+          "end": 6460,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--the-lord-of-the-rings-the-return-of-the-king--2003": {
+      "page": "Battle of the Pelennor Fields",
+      "url": "https://lotr.fandom.com/wiki/Battle_of_the_Pelennor_Fields",
+      "revision": 383686,
+      "revisions": {
+        "Battle of the Pelennor Fields": 383686
+      },
+      "retrievedAt": "2026-11-28T20:55:28.451Z",
+      "field": "date",
+      "raw": "Battle of the Pelennor Fields: date [[March 15]], [[TA 3019]]",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 6460,
+          "end": 6460,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "film--the-lord-of-the-rings--1978": {
+      "page": "TA 3018",
+      "url": "https://lotr.fandom.com/wiki/TA_3018",
+      "revision": 381389,
+      "revisions": {
+        "TA 3018": 381389,
+        "Battle of the Hornburg": 377071
+      },
+      "retrievedAt": "2026-11-28T20:55:28.451Z",
+      "field": "date / editorial year page",
+      "raw": "TA 3018 (year page, mentions Frodo) | Battle of the Hornburg: date [[March 3]] - [[March 4|4]], [[TA 3019]]",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 6459,
+          "end": 6460,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    },
+    "series--the-lord-of-the-rings-the-rings-of-power": {
+      "page": "War of the Elves and Sauron",
+      "url": "https://lotr.fandom.com/wiki/War_of_the_Elves_and_Sauron",
+      "revision": 360187,
+      "revisions": {
+        "War of the Elves and Sauron": 360187
+      },
+      "retrievedAt": "2026-11-28T20:55:28.451Z",
+      "field": "date",
+      "raw": "War of the Elves and Sauron: date [[SA 1693]] - [[SA 1701]]",
+      "parsed": true,
+      "periods": [
+        {
+          "label": null,
+          "start": 1693,
+          "end": 1701,
+          "qualifier": "exact",
+          "primary": true
+        }
+      ]
+    }
+  }
+}

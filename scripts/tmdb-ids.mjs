@@ -5,6 +5,8 @@
 export const tmdbIds = {
   // Seed title "Spiral" also matched an unrelated 2021 film (#940997); this is the Saw film.
   'film--spiral--2021': 602734,
+  // TMDB lists it as "Pokémon Horizons" (no ": The Series").
+  'series--pokemon-horizons': 220150,
   'film--crayon-shin-chan-action-mask-vs-leotard-devil--1993': 128868,
   'film--crayon-shin-chan-battle-of-supernatural-powers-flying-sushi--2023': 1059572,
   'film--crayon-shin-chan-blitzkrieg-pig-s-hoof-s-secret-mission--1998': 128875,

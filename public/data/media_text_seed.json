@@ -1572,6 +1572,40 @@
         }
       ],
       "setting": "earth"
+    },
+    {
+      "id": "text--pokemon-pocket-monsters-manga",
+      "review_status": "needs_review",
+      "source_ids": [],
+      "format": "manga_series",
+      "title": "Pokémon Pocket Monsters",
+      "original_title": null,
+      "release_year": 1996,
+      "release_precision": "year",
+      "creators": [
+        {
+          "name": "Kosaku Anakubo",
+          "role": "Story & Art"
+        }
+      ],
+      "setting": "fictional_world"
+    },
+    {
+      "id": "text--electric-tale-of-pikachu-manga",
+      "review_status": "needs_review",
+      "source_ids": [],
+      "format": "manga_series",
+      "title": "Pokémon: The Electric Tale of Pikachu",
+      "original_title": null,
+      "release_year": 1997,
+      "release_precision": "year",
+      "creators": [
+        {
+          "name": "Toshihiro Ono",
+          "role": "Story & Art"
+        }
+      ],
+      "setting": "fictional_world"
     }
   ],
   "franchises": [
@@ -2553,6 +2587,20 @@
       "franchise_id": "persepolis",
       "continuity_id": null,
       "source_ids": []
+    },
+    {
+      "id": "text-m-pokemon-pocket-monsters-manga",
+      "work_id": "text--pokemon-pocket-monsters-manga",
+      "franchise_id": "pokemon",
+      "continuity_id": null,
+      "source_ids": []
+    },
+    {
+      "id": "text-m-electric-tale-of-pikachu-manga",
+      "work_id": "text--electric-tale-of-pikachu-manga",
+      "franchise_id": "pokemon",
+      "continuity_id": null,
+      "source_ids": []
     }
   ],
   "adaptations": [
@@ -3474,6 +3522,20 @@
     {
       "work_id": "text--persepolis",
       "company_id": "l-association",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--pokemon-pocket-monsters-manga",
+      "company_id": "shogakukan",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--electric-tale-of-pikachu-manga",
+      "company_id": "shogakukan",
       "role": "original_publisher",
       "review_status": "needs_review",
       "source_ids": []
