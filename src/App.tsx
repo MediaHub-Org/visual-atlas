@@ -235,7 +235,10 @@ export default function App() {
   }
   const closeSettings = useCallback(() => setSettingsOpen(false), []);
 
-  const companyNode = company ? dataset?.companies.get(company) : undefined;
+  // Watch filters by the company tree (owners of franchises); Read by a comic or manga's original publisher.
+  const companyNode = company && medium === 'video' ? dataset?.companies.get(company) : undefined;
+  const publisher = company && medium === 'text' ? dataset?.publishers.find(entry => entry.id === company) : undefined;
+  const companyName = companyNode?.name ?? publisher?.name;
   const family = dataset?.families.find(entry => entry.id === universe);
   const allowedFranchises = useMemo(() => companyNode ? new Set(companyNode.subtreeFranchiseIds) : null, [companyNode]);
 
@@ -248,6 +251,7 @@ export default function App() {
         (franchise === 'All' || work.memberships.some(m => m.franchise === franchise)) &&
         (!family || work.memberships.some(m => family.franchiseIds.includes(m.franchiseId))) &&
         (!allowedFranchises || work.memberships.some(m => allowedFranchises.has(m.franchiseId))) &&
+        (!publisher || publisher.workIds.includes(work.id)) &&
         matchesFormat(work, format) &&
         matchesSetting(work, setting) &&
         (!tag || dataset.workTags.get(work.id)?.includes(tag)) &&
@@ -261,7 +265,7 @@ export default function App() {
         if (b.year === null) return -1;
         return sort === 'releaseDesc' ? b.year - a.year : a.year - b.year;
       });
-  }, [dataset, medium, query, franchise, family, allowedFranchises, format, setting, tag, person, sort]);
+  }, [dataset, medium, query, franchise, family, allowedFranchises, format, setting, tag, person, sort, publisher]);
 
   // Universe families as pills: the sidebar list is hidden on narrow screens (see .narrow-only).
   const universePills = useMemo(() => {
@@ -274,14 +278,15 @@ export default function App() {
   // How many works of this catalogue fall under each setting (labels of the filter).
   const settingTotals = useMemo(() => settingCounts((dataset?.works ?? []).filter(work => work.medium === medium)), [dataset, medium]);
 
-  // Companies: the top-level owners, each with the number of works under it (Watch only).
+  // Companies: in Watch the top-level owners, each with the number of works under it; in Read the publishers.
   const companyPills = useMemo(() => {
     if (!dataset) return [];
+    if (medium === 'text') return dataset.publishers.map(entry => ({id: entry.id, name: entry.name, count: entry.workIds.length}));
     return dataset.roots.map(id => dataset.companies.get(id)).filter(Boolean).map(node => {
       const ids = new Set(node!.subtreeFranchiseIds);
       return {id: node!.id, name: node!.name, count: dataset.works.filter(work => work.medium === 'video' && work.memberships.some(m => ids.has(m.franchiseId))).length};
     }).filter(entry => entry.count > 0).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
-  }, [dataset]);
+  }, [dataset, medium]);
 
   const tagOptions = useMemo(() => {
     if (!dataset) return [];
@@ -353,7 +358,7 @@ export default function App() {
 
   return <div className={`app ${welcome ? 'is-welcome' : ''}`}>
     {!welcome && <Sidebar
-      dataset={dataset ?? {works: [], worksById: new Map(), people: new Map(), calendars: new Map(), families: [], adaptations: [], textSources: [], chronologySources: [], franchises: [], companies: new Map(), roots: [], sequences: [], tags: [], workTags: new Map(), stats: {films: 0, series: 0, textWorks: 0, franchises: 0, companies: 0}}}
+      dataset={dataset ?? {works: [], worksById: new Map(), people: new Map(), calendars: new Map(), families: [], adaptations: [], textSources: [], chronologySources: [], franchises: [], companies: new Map(), roots: [], sequences: [], tags: [], workTags: new Map(), publishers: [], stats: {films: 0, series: 0, textWorks: 0, franchises: 0, companies: 0}}}
       t={t}
       franchise={franchise}
       universe={universe}
@@ -374,7 +379,7 @@ export default function App() {
             <span>/</span>
             <button onClick={() => { setFranchise('All'); setUniverse(''); setCompany(''); setView('cards'); }}>{t(`media.${medium}`)}</button>
             <span>/</span>
-            <strong>{companyNode?.name ?? (franchise === 'All' ? (family?.name ?? t('nav.explore')) : franchise)}</strong>
+            <strong>{companyName ?? (franchise === 'All' ? (family?.name ?? t('nav.explore')) : franchise)}</strong>
           </>}
         </div>
         <div className="top-actions">
@@ -394,7 +399,7 @@ export default function App() {
                 <div className="section-heading">
                   <div>
                     <div className="eyebrow"><span/>{t(`media.${medium}`).toUpperCase()} · {t('collection.eyebrow')}</div>
-                    <h2>{companyNode?.name ?? (franchise === 'All' ? (family?.name ?? t('collection.title')) : franchise)}</h2>
+                    <h2>{companyName ?? (franchise === 'All' ? (family?.name ?? t('collection.title')) : franchise)}</h2>
                     <p aria-live="polite">{filtered.length ? [
                       qty(t, filtered.length, 'noun.work', 'noun.works'),
                       ...(medium === 'text'
@@ -440,8 +445,8 @@ export default function App() {
                   </button>)}
                 </div>}
 
-                {medium === 'video' && companyPills.length > 0 && <div className="pill-row" role="group" aria-label={t('nav.companies')}>
-                  <span className="pill-label">{t('nav.companies')}</span>
+                {companyPills.length > 0 && <div className="pill-row" role="group" aria-label={t(medium === 'text' ? 'nav.publishers' : 'nav.companies')}>
+                  <span className="pill-label">{t(medium === 'text' ? 'nav.publishers' : 'nav.companies')}</span>
                   {(allCompanies ? companyPills : companyPills.filter((entry, index) => index < 12 || entry.id === company)).map(entry => <button key={entry.id} className={`chip ${company === entry.id ? 'active' : ''}`} aria-pressed={company === entry.id} onClick={() => pickCompany(entry.id)}>
                     {entry.name} <span>{entry.count}</span>
                   </button>)}
@@ -455,9 +460,9 @@ export default function App() {
                   </button>)}
                 </div>}
 
-                {(companyNode || family || franchise !== 'All' || tag || person) && <div className="active-filters">
+                {(companyName || family || franchise !== 'All' || tag || person) && <div className="active-filters">
                   {family && <button className="chip active" onClick={() => setUniverse('')}>{family.name} ✕</button>}
-                  {companyNode && <button className="chip active" onClick={() => setCompany('')}>{companyNode.name} ✕</button>}
+                  {companyName && <button className="chip active" onClick={() => setCompany('')}>{companyName} ✕</button>}
                   {franchise !== 'All' && <button className="chip active" onClick={() => setFranchise('All')}>{franchise} ✕</button>}
                   {tag && <button className="chip active" onClick={() => setTag('')}>{tagOptions.find(entry => entry.id === tag)?.name ?? tag} ✕</button>}
                   {person && <button className="chip active" onClick={() => setPerson('')}>{dataset.people.get(Number(person)) ?? person} ✕</button>}

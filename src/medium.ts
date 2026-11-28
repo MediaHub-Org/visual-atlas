@@ -58,12 +58,13 @@ const CERTAINTIES = ['unknown', 'estimated'];
 const KINDS = ['anime', 'film', 'live_action', 'series', 'comic', 'novelisation', 'other'];
 
 /**
- * The video seed plus the text seed's works, franchises, continuities and
- * memberships, and the validated adaptation links. A malformed or absent text seed
+ * The video seed plus the text seed's works, franchises, continuities, memberships,
+ * publishers (companies + work_company_credits) and collections (tags + work_tags), and
+ * the validated adaptation links. A malformed or absent text seed
  * returns the very same video seed; a bad text row is dropped, never fatal, and a
  * text id that the video seed already uses never replaces the video row.
  */
-export function mergeTextSeed<S extends { works: Row[]; franchises: Row[]; continuities: Row[]; memberships: Row[] }>(
+export function mergeTextSeed<S extends { works: Row[]; franchises: Row[]; continuities: Row[]; memberships: Row[]; companies?: Row[]; work_company_credits?: Row[]; tags?: Row[]; work_tags?: Row[] }>(
   seed: S,
   raw: unknown,
 ): { seed: S; adaptations: Adaptation[] } {
@@ -90,6 +91,22 @@ export function mergeTextSeed<S extends { works: Row[]; franchises: Row[]; conti
   });
   const memberships = rowsOf(raw.memberships).filter(row =>
     isText(row.work_id) && textWorkIds.has(row.work_id) && isText(row.franchise_id) && franchiseIds.has(row.franchise_id));
+  // Publishers: a text company id that the video seed already has (Shueisha, DC) reuses that row.
+  const companyIds = new Set((seed.companies ?? []).map(row => row.id));
+  const companies = rowsOf(raw.companies).filter(row => {
+    if (!isText(row.id) || !isText(row.name) || companyIds.has(row.id)) return false;
+    companyIds.add(row.id);
+    return true;
+  });
+  const credits = rowsOf(raw.work_company_credits).filter(row =>
+    isText(row.work_id) && textWorkIds.has(row.work_id) && isText(row.company_id) && companyIds.has(row.company_id) && isText(row.role));
+  const tagIds = new Set((seed.tags ?? []).map(row => row.id));
+  const tags = rowsOf(raw.tags).filter(row => {
+    if (!isText(row.id) || !isText(row.name) || tagIds.has(row.id)) return false;
+    tagIds.add(row.id);
+    return true;
+  });
+  const workTags = rowsOf(raw.work_tags).filter(row => isText(row.work_id) && textWorkIds.has(row.work_id) && isText(row.tag_id) && tagIds.has(row.tag_id));
   const seenLinks = new Set<string>();
   const adaptations = rowsOf(raw.adaptations)
     .filter(row => {
@@ -110,7 +127,7 @@ export function mergeTextSeed<S extends { works: Row[]; franchises: Row[]; conti
       certainty: (row.certainty ?? 'unknown') as Adaptation['certainty'],
     }));
 
-  if (works.length + franchises.length + continuities.length + memberships.length === 0) return { seed, adaptations };
+  if (works.length + franchises.length + continuities.length + memberships.length + companies.length + credits.length + tags.length + workTags.length === 0) return { seed, adaptations };
   return {
     seed: {
       ...seed,
@@ -118,6 +135,10 @@ export function mergeTextSeed<S extends { works: Row[]; franchises: Row[]; conti
       franchises: [...seed.franchises, ...franchises],
       continuities: [...seed.continuities, ...continuities],
       memberships: [...seed.memberships, ...memberships],
+      companies: [...(seed.companies ?? []), ...companies],
+      work_company_credits: [...(seed.work_company_credits ?? []), ...credits],
+      tags: [...(seed.tags ?? []), ...tags],
+      work_tags: [...(seed.work_tags ?? []), ...workTags],
     },
     adaptations,
   };
@@ -266,4 +287,9 @@ export function settingCounts(works: { setting?: string }[]): Record<Setting, nu
   const counts: Record<Setting, number> = { earth: 0, earth_fantasy: 0, fictional_world: 0, unknown: 0 };
   for (const work of works) counts[settingOf(work)] += 1;
   return counts;
+}
+
+/** Comics and manga by first publication year; a work with no year goes last, ties by title. */
+export function publicationOrder<W extends { year: number | null; title: string }>(works: W[]): W[] {
+  return [...works].sort((a, b) => (a.year ?? Infinity) - (b.year ?? Infinity) || a.title.localeCompare(b.title));
 }

@@ -147,7 +147,12 @@ labels such as «Doctor Who: original series» or «Doraemon: 1979 series».
 ## Text media (comics & manga)
 
 A **Watch | Read** switch (sidebar and welcome page, `?media=text`) swaps the whole
-catalogue (Watch: films, series and anime; Read: comics, manga and graphic novels). Read mode has the same sidebar minus Companies. Text media is its own catalogue with its own franchises and is linked to
+catalogue (Watch: films, series and anime; Read: comics, manga and graphic novels). Read has the same filters as
+Watch: Location, Format, **Publishers** (each work's original publisher, `work_company_credits` with role
+`original_publisher`; Shueisha and DC reuse the video seed's company rows) and **Collections** (eleven editorial
+tags such as Shōnen Jump Classics, Silver Age Marvel or European Comics). Every Read work has a first-publication
+year (of the series its curated creators name) and a location, all `needs_review`. Its In-universe order shows one
+**Publication order** line per universe (first year of each series), never a reading order. Text media is its own catalogue with its own franchises and is linked to
 video adaptations. The catalogue (96 titles in four batches: long-running
 manga and Marvel, DC, independent and European comics that have several sagas) lives in `public/data/media_text_seed.json`, same row shapes as the
 video seed, all `needs_review`; titles and years are facts, no synopsis is copied.

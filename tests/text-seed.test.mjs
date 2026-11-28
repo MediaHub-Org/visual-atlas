@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
-import { mergeTextSeed, mediumOfFormat } from '../src/medium.ts';
+import { mergeTextSeed, mediumOfFormat, publicationOrder } from '../src/medium.ts';
 
 const read = name => JSON.parse(readFileSync(new URL(`../public/data/${name}`, import.meta.url), 'utf8'));
 const video = read('media_atlas_seed.json');
@@ -39,5 +39,36 @@ describe('the committed text seed', () => {
     const merged = mergeTextSeed(video, text);
     assert.equal(merged.adaptations.length, text.adaptations.length);
     assert.equal(merged.seed.works.length, video.works.length + text.works.length);
+  });
+  it('gives every text work a year, a location and one original publisher that exists', () => {
+    const companies = new Set([...video.companies, ...text.companies].map(row => row.id));
+    for (const work of text.works) {
+      assert.ok(Number.isInteger(work.release_year) && work.release_year > 1800 && work.release_year < 2100, `${work.id} has no year`);
+      assert.ok(['earth', 'earth_fantasy', 'fictional_world'].includes(work.setting), `${work.id} has no location`);
+      const credits = text.work_company_credits.filter(row => row.work_id === work.id && row.role === 'original_publisher');
+      assert.equal(credits.length, 1, `${work.id} needs exactly one publisher`);
+      assert.ok(companies.has(credits[0].company_id), `${work.id}: ${credits[0].company_id}`);
+    }
+  });
+  it('never redefines a video company, and keeps publishers and collections through the merge', () => {
+    const videoCompanies = new Set(video.companies.map(row => row.id));
+    for (const row of text.companies) assert.ok(!videoCompanies.has(row.id), `${row.id} is already a video company`);
+    const merged = mergeTextSeed(video, text).seed;
+    assert.equal(merged.companies.length, video.companies.length + text.companies.length);
+    assert.equal(merged.work_company_credits.length, text.work_company_credits.length);
+    assert.equal(merged.tags.length, video.tags.length + text.tags.length);
+    assert.equal(merged.work_tags.length, video.work_tags.length + text.work_tags.length);
+  });
+  it('tags only text works, with collections that exist', () => {
+    const tags = new Set(text.tags.map(row => row.id));
+    const works = new Set(text.works.map(row => row.id));
+    for (const row of text.work_tags) assert.ok(tags.has(row.tag_id) && works.has(row.work_id), `${row.work_id} / ${row.tag_id}`);
+  });
+});
+
+describe('publicationOrder', () => {
+  it('sorts by first year, ties by title, and puts a work with no year last', () => {
+    const order = publicationOrder([{title: 'X-Men', year: 1963}, {title: 'Unknown', year: null}, {title: 'Fantastic Four', year: 1961}, {title: 'Avengers', year: 1963}]);
+    assert.deepEqual(order.map(work => work.title), ['Fantastic Four', 'Avengers', 'X-Men', 'Unknown']);
   });
 });

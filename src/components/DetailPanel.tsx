@@ -69,6 +69,7 @@ export function DetailPanel({work, t, tags, onPerson, calendar, universe, onOpen
         {work.announced && <p className="muted"><span className="mark">{t('status.announced')}</span> {t('status.announcedHint')}</p>}
         {work.yearImported && <p className="muted">{t(work.medium === 'text' ? 'detail.yearImportedText' : 'detail.yearImported')}</p>}
         {work.medium === 'text' && !work.creators.startsWith('Not supplied') && <p className="muted">{t('detail.creators')}: {work.creators}</p>}
+        {work.publisher && <p className="muted">{t('detail.publisher')}: {work.publisher}</p>}
         {work.memberships.filter(m => work.medium === 'video' || m.continuity !== 'Continuity not specified').map(membership => <p key={`${membership.franchise}/${membership.continuity}`}>
           <span className="badge">{membership.franchise} / {membership.continuity}</span>
         </p>)}

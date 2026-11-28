@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "metadata": {
     "title": "Text media (comics and manga) - editorial seed",
-    "note": "Same row shapes as media_atlas_seed.json. Titles and years are facts; no synopsis is copied from any source. Every row is needs_review and every adaptation certainty is unknown until a person reviews it. A null release_year means no source stated it yet: the local AniList / Comic Vine cache may fill it in the app, marked as imported."
+    "note": "Same row shapes as media_atlas_seed.json. Titles, years and original publishers are facts stated by hand (first publication of the series each entry names), not copied from a source; no synopsis is copied either. Every row is needs_review and every adaptation certainty is unknown until a person reviews it. Settings and collections are editorial judgements. A null release_year means nobody stated it yet: the local AniList / Comic Vine cache may fill it in the app, marked as imported."
   },
   "works": [
     {
@@ -13,7 +13,8 @@
       "title": "Dragon Ball",
       "original_title": null,
       "release_year": 1984,
-      "release_precision": "year"
+      "release_precision": "year",
+      "setting": "earth_fantasy"
     },
     {
       "id": "text--one-piece-manga",
@@ -66,7 +67,8 @@
           "name": "Mato",
           "role": "Art"
         }
-      ]
+      ],
+      "setting": "fictional_world"
     },
     {
       "id": "text--vagabond-manga",
@@ -76,7 +78,8 @@
       "title": "Vagabond",
       "original_title": null,
       "release_year": 1998,
-      "release_precision": "year"
+      "release_precision": "year",
+      "setting": "earth"
     },
     {
       "id": "text--amazing-spider-man-comic",
@@ -85,8 +88,8 @@
       "format": "comic_series",
       "title": "The Amazing Spider-Man",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1963,
+      "release_precision": "year",
       "creators": [
         {
           "name": "Stan Lee",
@@ -106,8 +109,8 @@
       "format": "comic_series",
       "title": "Batman",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1940,
+      "release_precision": "year",
       "creators": [
         {
           "name": "Bob Kane",
@@ -127,8 +130,8 @@
       "format": "comic_series",
       "title": "Teenage Mutant Ninja Turtles",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1984,
+      "release_precision": "year",
       "creators": [
         {
           "name": "Kevin Eastman",
@@ -165,8 +168,8 @@
       "format": "comic_series",
       "title": "Saga",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 2012,
+      "release_precision": "year",
       "creators": [
         {
           "name": "Brian K. Vaughan",
@@ -186,8 +189,8 @@
       "format": "graphic_novel",
       "title": "Blankets",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 2003,
+      "release_precision": "year",
       "creators": [
         {
           "name": "Craig Thompson",
@@ -203,8 +206,8 @@
       "format": "comic_series",
       "title": "Love and Rockets",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1982,
+      "release_precision": "year",
       "creators": [
         {
           "name": "Gilbert Hernandez",
@@ -228,8 +231,8 @@
       "format": "manga_series",
       "title": "Naruto",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1999,
+      "release_precision": "year",
       "setting": "fictional_world"
     },
     {
@@ -239,8 +242,8 @@
       "format": "manga_series",
       "title": "Bleach",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 2001,
+      "release_precision": "year",
       "setting": "earth_fantasy"
     },
     {
@@ -267,8 +270,8 @@
       "format": "manga_series",
       "title": "Hunter x Hunter",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1998,
+      "release_precision": "year",
       "setting": "fictional_world"
     },
     {
@@ -278,8 +281,8 @@
       "format": "manga_series",
       "title": "Berserk",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1989,
+      "release_precision": "year",
       "setting": "fictional_world"
     },
     {
@@ -289,8 +292,8 @@
       "format": "manga_series",
       "title": "Fullmetal Alchemist",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 2001,
+      "release_precision": "year",
       "setting": "fictional_world"
     },
     {
@@ -300,8 +303,8 @@
       "format": "manga_series",
       "title": "Attack on Titan",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 2009,
+      "release_precision": "year",
       "setting": "fictional_world"
     },
     {
@@ -311,8 +314,9 @@
       "format": "manga_series",
       "title": "Saint Seiya",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null
+      "release_year": 1986,
+      "release_precision": "year",
+      "setting": "earth_fantasy"
     },
     {
       "id": "text--sailor-moon-manga",
@@ -321,8 +325,8 @@
       "format": "manga_series",
       "title": "Sailor Moon",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1991,
+      "release_precision": "year",
       "setting": "earth_fantasy"
     },
     {
@@ -332,8 +336,9 @@
       "format": "manga_series",
       "title": "Astro Boy",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null
+      "release_year": 1952,
+      "release_precision": "year",
+      "setting": "earth_fantasy"
     },
     {
       "id": "text--fist-of-the-north-star-manga",
@@ -342,8 +347,9 @@
       "format": "manga_series",
       "title": "Fist of the North Star",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null
+      "release_year": 1983,
+      "release_precision": "year",
+      "setting": "earth_fantasy"
     },
     {
       "id": "text--avengers-comic",
@@ -352,8 +358,8 @@
       "format": "comic_series",
       "title": "The Avengers",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1963,
+      "release_precision": "year",
       "creators": [
         {
           "name": "Stan Lee",
@@ -373,8 +379,8 @@
       "format": "comic_series",
       "title": "Fantastic Four",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1961,
+      "release_precision": "year",
       "creators": [
         {
           "name": "Stan Lee",
@@ -394,8 +400,8 @@
       "format": "comic_series",
       "title": "X-Men",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1963,
+      "release_precision": "year",
       "creators": [
         {
           "name": "Stan Lee",
@@ -415,8 +421,8 @@
       "format": "comic_series",
       "title": "Captain America",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1941,
+      "release_precision": "year",
       "creators": [
         {
           "name": "Joe Simon",
@@ -436,8 +442,8 @@
       "format": "comic_series",
       "title": "Iron Man",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1968,
+      "release_precision": "year",
       "creators": [
         {
           "name": "Stan Lee",
@@ -465,8 +471,8 @@
       "format": "comic_series",
       "title": "Thor",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1966,
+      "release_precision": "year",
       "creators": [
         {
           "name": "Stan Lee",
@@ -490,8 +496,8 @@
       "format": "comic_series",
       "title": "Daredevil",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1964,
+      "release_precision": "year",
       "creators": [
         {
           "name": "Stan Lee",
@@ -511,8 +517,8 @@
       "format": "comic_series",
       "title": "The Incredible Hulk",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1962,
+      "release_precision": "year",
       "creators": [
         {
           "name": "Stan Lee",
@@ -532,8 +538,8 @@
       "format": "comic_series",
       "title": "Superman",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1939,
+      "release_precision": "year",
       "creators": [
         {
           "name": "Jerry Siegel",
@@ -553,8 +559,8 @@
       "format": "comic_series",
       "title": "Wonder Woman",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1942,
+      "release_precision": "year",
       "creators": [
         {
           "name": "William Moulton Marston",
@@ -574,8 +580,8 @@
       "format": "comic_series",
       "title": "Justice League",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1960,
+      "release_precision": "year",
       "creators": [
         {
           "name": "Gardner Fox",
@@ -591,8 +597,8 @@
       "format": "comic_series",
       "title": "The Flash",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1959,
+      "release_precision": "year",
       "creators": [
         {
           "name": "Robert Kanigher",
@@ -612,8 +618,8 @@
       "format": "comic_series",
       "title": "Green Lantern",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1941,
+      "release_precision": "year",
       "creators": [
         {
           "name": "Bill Finger",
@@ -633,8 +639,8 @@
       "format": "comic_series",
       "title": "The Sandman",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1989,
+      "release_precision": "year",
       "creators": [
         {
           "name": "Neil Gaiman",
@@ -650,8 +656,8 @@
       "format": "comic_series",
       "title": "The Walking Dead",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 2003,
+      "release_precision": "year",
       "creators": [
         {
           "name": "Robert Kirkman",
@@ -768,8 +774,8 @@
       "format": "manga_series",
       "title": "Slam Dunk",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1990,
+      "release_precision": "year",
       "setting": "earth"
     },
     {
@@ -779,8 +785,8 @@
       "format": "manga_series",
       "title": "Death Note",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 2003,
+      "release_precision": "year",
       "setting": "earth_fantasy"
     },
     {
@@ -790,8 +796,9 @@
       "format": "manga_series",
       "title": "Akira",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null
+      "release_year": 1982,
+      "release_precision": "year",
+      "setting": "earth_fantasy"
     },
     {
       "id": "text--rurouni-kenshin-manga",
@@ -800,8 +807,8 @@
       "format": "manga_series",
       "title": "Rurouni Kenshin",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1994,
+      "release_precision": "year",
       "setting": "earth"
     },
     {
@@ -811,8 +818,8 @@
       "format": "manga_series",
       "title": "Yu Yu Hakusho",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1990,
+      "release_precision": "year",
       "setting": "earth_fantasy"
     },
     {
@@ -822,8 +829,9 @@
       "format": "manga_series",
       "title": "Ranma ½",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null
+      "release_year": 1987,
+      "release_precision": "year",
+      "setting": "earth_fantasy"
     },
     {
       "id": "text--captain-tsubasa-manga",
@@ -832,8 +840,8 @@
       "format": "manga_series",
       "title": "Captain Tsubasa",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1981,
+      "release_precision": "year",
       "setting": "earth"
     },
     {
@@ -860,8 +868,8 @@
       "format": "manga_series",
       "title": "Demon Slayer: Kimetsu no Yaiba",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 2016,
+      "release_precision": "year",
       "setting": "earth_fantasy"
     },
     {
@@ -871,8 +879,8 @@
       "format": "manga_series",
       "title": "Jujutsu Kaisen",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 2018,
+      "release_precision": "year",
       "setting": "earth_fantasy"
     },
     {
@@ -882,8 +890,8 @@
       "format": "manga_series",
       "title": "Chainsaw Man",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 2018,
+      "release_precision": "year",
       "setting": "earth_fantasy"
     },
     {
@@ -893,8 +901,9 @@
       "format": "manga_series",
       "title": "Monster",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null
+      "release_year": 1994,
+      "release_precision": "year",
+      "setting": "earth"
     },
     {
       "id": "text--20th-century-boys-manga",
@@ -903,8 +912,8 @@
       "format": "manga_series",
       "title": "20th Century Boys",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1999,
+      "release_precision": "year",
       "setting": "earth"
     },
     {
@@ -914,8 +923,8 @@
       "format": "manga_series",
       "title": "Fairy Tail",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 2006,
+      "release_precision": "year",
       "setting": "fictional_world"
     },
     {
@@ -925,8 +934,8 @@
       "format": "comic_series",
       "title": "Doctor Strange",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1968,
+      "release_precision": "year",
       "creators": [
         {
           "name": "Steve Ditko",
@@ -946,8 +955,8 @@
       "format": "comic_series",
       "title": "Deadpool",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1993,
+      "release_precision": "year",
       "creators": [
         {
           "name": "Fabian Nicieza",
@@ -967,8 +976,8 @@
       "format": "comic_series",
       "title": "Wolverine",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1982,
+      "release_precision": "year",
       "creators": [
         {
           "name": "Len Wein",
@@ -992,8 +1001,8 @@
       "format": "comic_series",
       "title": "Guardians of the Galaxy",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1990,
+      "release_precision": "year",
       "creators": [
         {
           "name": "Arnold Drake",
@@ -1003,7 +1012,8 @@
           "name": "Gene Colan",
           "role": "Creator"
         }
-      ]
+      ],
+      "setting": "fictional_world"
     },
     {
       "id": "text--punisher-comic",
@@ -1012,8 +1022,8 @@
       "format": "comic_series",
       "title": "The Punisher",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1986,
+      "release_precision": "year",
       "creators": [
         {
           "name": "Gerry Conway",
@@ -1037,8 +1047,8 @@
       "format": "comic_series",
       "title": "Aquaman",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1962,
+      "release_precision": "year",
       "creators": [
         {
           "name": "Paul Norris",
@@ -1058,8 +1068,8 @@
       "format": "comic_series",
       "title": "Teen Titans",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1966,
+      "release_precision": "year",
       "creators": [
         {
           "name": "Bob Haney",
@@ -1079,8 +1089,8 @@
       "format": "comic_series",
       "title": "Spawn",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1992,
+      "release_precision": "year",
       "creators": [
         {
           "name": "Todd McFarlane",
@@ -1096,8 +1106,8 @@
       "format": "comic_series",
       "title": "Invincible",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 2003,
+      "release_precision": "year",
       "creators": [
         {
           "name": "Robert Kirkman",
@@ -1134,8 +1144,8 @@
       "format": "graphic_novel",
       "title": "Watchmen",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1986,
+      "release_precision": "year",
       "creators": [
         {
           "name": "Alan Moore",
@@ -1155,8 +1165,8 @@
       "format": "graphic_novel",
       "title": "V for Vendetta",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1982,
+      "release_precision": "year",
       "creators": [
         {
           "name": "Alan Moore",
@@ -1176,8 +1186,8 @@
       "format": "manga_series",
       "title": "Gintama",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 2003,
+      "release_precision": "year",
       "setting": "earth_fantasy"
     },
     {
@@ -1187,8 +1197,8 @@
       "format": "manga_series",
       "title": "Hajime no Ippo",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1989,
+      "release_precision": "year",
       "setting": "earth"
     },
     {
@@ -1198,8 +1208,8 @@
       "format": "manga_series",
       "title": "Dr. Stone",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 2017,
+      "release_precision": "year",
       "setting": "earth_fantasy"
     },
     {
@@ -1209,8 +1219,8 @@
       "format": "manga_series",
       "title": "Haikyu!!",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 2012,
+      "release_precision": "year",
       "setting": "earth"
     },
     {
@@ -1220,8 +1230,9 @@
       "format": "manga_series",
       "title": "Spy x Family",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null
+      "release_year": 2019,
+      "release_precision": "year",
+      "setting": "fictional_world"
     },
     {
       "id": "text--vinland-saga-manga",
@@ -1230,8 +1241,8 @@
       "format": "manga_series",
       "title": "Vinland Saga",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 2005,
+      "release_precision": "year",
       "setting": "earth"
     },
     {
@@ -1241,8 +1252,8 @@
       "format": "manga_series",
       "title": "Tokyo Ghoul",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 2011,
+      "release_precision": "year",
       "setting": "earth_fantasy"
     },
     {
@@ -1252,8 +1263,8 @@
       "format": "manga_series",
       "title": "Black Jack",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1973,
+      "release_precision": "year",
       "setting": "earth"
     },
     {
@@ -1263,8 +1274,8 @@
       "format": "manga_series",
       "title": "City Hunter",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1985,
+      "release_precision": "year",
       "setting": "earth"
     },
     {
@@ -1274,8 +1285,8 @@
       "format": "manga_series",
       "title": "Initial D",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1995,
+      "release_precision": "year",
       "setting": "earth"
     },
     {
@@ -1285,8 +1296,8 @@
       "format": "manga_series",
       "title": "Cardcaptor Sakura",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1996,
+      "release_precision": "year",
       "setting": "earth_fantasy"
     },
     {
@@ -1296,8 +1307,8 @@
       "format": "manga_series",
       "title": "Fruits Basket",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1998,
+      "release_precision": "year",
       "setting": "earth_fantasy"
     },
     {
@@ -1307,8 +1318,8 @@
       "format": "manga_series",
       "title": "Lone Wolf and Cub",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1970,
+      "release_precision": "year",
       "setting": "earth"
     },
     {
@@ -1318,8 +1329,9 @@
       "format": "manga_series",
       "title": "Ghost in the Shell",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null
+      "release_year": 1989,
+      "release_precision": "year",
+      "setting": "earth"
     },
     {
       "id": "text--black-panther-comic",
@@ -1328,8 +1340,8 @@
       "format": "comic_series",
       "title": "Black Panther",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1977,
+      "release_precision": "year",
       "creators": [
         {
           "name": "Stan Lee",
@@ -1349,8 +1361,8 @@
       "format": "comic_series",
       "title": "Ghost Rider",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1973,
+      "release_precision": "year",
       "creators": [
         {
           "name": "Gary Friedrich",
@@ -1374,8 +1386,8 @@
       "format": "comic_series",
       "title": "Silver Surfer",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1968,
+      "release_precision": "year",
       "creators": [
         {
           "name": "Jack Kirby",
@@ -1385,7 +1397,8 @@
           "name": "Stan Lee",
           "role": "Creator"
         }
-      ]
+      ],
+      "setting": "fictional_world"
     },
     {
       "id": "text--shazam-comic",
@@ -1394,8 +1407,8 @@
       "format": "comic_series",
       "title": "Shazam!",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1973,
+      "release_precision": "year",
       "creators": [
         {
           "name": "Bill Parker",
@@ -1415,8 +1428,8 @@
       "format": "comic_series",
       "title": "Swamp Thing",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1972,
+      "release_precision": "year",
       "creators": [
         {
           "name": "Len Wein",
@@ -1436,8 +1449,8 @@
       "format": "comic_series",
       "title": "Hellblazer",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1988,
+      "release_precision": "year",
       "creators": [
         {
           "name": "Jamie Delano",
@@ -1478,8 +1491,8 @@
       "format": "comic_series",
       "title": "Preacher",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1995,
+      "release_precision": "year",
       "creators": [
         {
           "name": "Garth Ennis",
@@ -1499,8 +1512,8 @@
       "format": "comic_series",
       "title": "Fables",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 2002,
+      "release_precision": "year",
       "creators": [
         {
           "name": "Bill Willingham",
@@ -1533,8 +1546,8 @@
       "format": "comic_series",
       "title": "Bone",
       "original_title": null,
-      "release_year": null,
-      "release_precision": null,
+      "release_year": 1991,
+      "release_precision": "year",
       "creators": [
         {
           "name": "Jeff Smith",
@@ -2662,6 +2675,1188 @@
       "kind": "anime",
       "certainty": "unknown",
       "notes": "editorial proposal, unverified"
+    }
+  ],
+  "companies": [
+    {
+      "id": "marvel-comics",
+      "review_status": "needs_review",
+      "source_ids": [],
+      "name": "Marvel Comics"
+    },
+    {
+      "id": "kodansha",
+      "review_status": "needs_review",
+      "source_ids": [],
+      "name": "Kodansha"
+    },
+    {
+      "id": "hakusensha",
+      "review_status": "needs_review",
+      "source_ids": [],
+      "name": "Hakusensha"
+    },
+    {
+      "id": "square-enix",
+      "review_status": "needs_review",
+      "source_ids": [],
+      "name": "Square Enix"
+    },
+    {
+      "id": "kobunsha",
+      "review_status": "needs_review",
+      "source_ids": [],
+      "name": "Kobunsha"
+    },
+    {
+      "id": "akita-shoten",
+      "review_status": "needs_review",
+      "source_ids": [],
+      "name": "Akita Shoten"
+    },
+    {
+      "id": "image-comics",
+      "review_status": "needs_review",
+      "source_ids": [],
+      "name": "Image Comics"
+    },
+    {
+      "id": "dark-horse-comics",
+      "review_status": "needs_review",
+      "source_ids": [],
+      "name": "Dark Horse Comics"
+    },
+    {
+      "id": "mirage-studios",
+      "review_status": "needs_review",
+      "source_ids": [],
+      "name": "Mirage Studios"
+    },
+    {
+      "id": "cartoon-books",
+      "review_status": "needs_review",
+      "source_ids": [],
+      "name": "Cartoon Books"
+    },
+    {
+      "id": "top-shelf",
+      "review_status": "needs_review",
+      "source_ids": [],
+      "name": "Top Shelf Productions"
+    },
+    {
+      "id": "fantagraphics",
+      "review_status": "needs_review",
+      "source_ids": [],
+      "name": "Fantagraphics"
+    },
+    {
+      "id": "oni-press",
+      "review_status": "needs_review",
+      "source_ids": [],
+      "name": "Oni Press"
+    },
+    {
+      "id": "raw-books",
+      "review_status": "needs_review",
+      "source_ids": [],
+      "name": "Raw Books"
+    },
+    {
+      "id": "l-association",
+      "review_status": "needs_review",
+      "source_ids": [],
+      "name": "L'Association"
+    },
+    {
+      "id": "casterman",
+      "review_status": "needs_review",
+      "source_ids": [],
+      "name": "Casterman"
+    },
+    {
+      "id": "dargaud",
+      "review_status": "needs_review",
+      "source_ids": [],
+      "name": "Dargaud"
+    },
+    {
+      "id": "dupuis",
+      "review_status": "needs_review",
+      "source_ids": [],
+      "name": "Dupuis"
+    },
+    {
+      "id": "bruguera",
+      "review_status": "needs_review",
+      "source_ids": [],
+      "name": "Editorial Bruguera"
+    },
+    {
+      "id": "quality-communications",
+      "review_status": "needs_review",
+      "source_ids": [],
+      "name": "Quality Communications"
+    }
+  ],
+  "work_company_credits": [
+    {
+      "work_id": "text--dragon-ball-manga",
+      "company_id": "shueisha",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--one-piece-manga",
+      "company_id": "shueisha",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--detective-conan-manga",
+      "company_id": "shogakukan",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--doraemon-manga",
+      "company_id": "shogakukan",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--pokemon-adventures-manga",
+      "company_id": "shogakukan",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--vagabond-manga",
+      "company_id": "kodansha",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--amazing-spider-man-comic",
+      "company_id": "marvel-comics",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--batman-comic",
+      "company_id": "dc",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--tmnt-mirage-comic",
+      "company_id": "mirage-studios",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--maus",
+      "company_id": "raw-books",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--saga-comic",
+      "company_id": "image-comics",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--blankets",
+      "company_id": "top-shelf",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--love-and-rockets",
+      "company_id": "fantagraphics",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--naruto-manga",
+      "company_id": "shueisha",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--bleach-manga",
+      "company_id": "shueisha",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--jojo-manga",
+      "company_id": "shueisha",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--hunter-x-hunter-manga",
+      "company_id": "shueisha",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--berserk-manga",
+      "company_id": "hakusensha",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--fullmetal-alchemist-manga",
+      "company_id": "square-enix",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--attack-on-titan-manga",
+      "company_id": "kodansha",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--saint-seiya-manga",
+      "company_id": "shueisha",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--sailor-moon-manga",
+      "company_id": "kodansha",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--astro-boy-manga",
+      "company_id": "kobunsha",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--fist-of-the-north-star-manga",
+      "company_id": "shueisha",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--avengers-comic",
+      "company_id": "marvel-comics",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--fantastic-four-comic",
+      "company_id": "marvel-comics",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--x-men-comic",
+      "company_id": "marvel-comics",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--captain-america-comic",
+      "company_id": "marvel-comics",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--iron-man-comic",
+      "company_id": "marvel-comics",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--thor-comic",
+      "company_id": "marvel-comics",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--daredevil-comic",
+      "company_id": "marvel-comics",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--hulk-comic",
+      "company_id": "marvel-comics",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--superman-comic",
+      "company_id": "dc",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--wonder-woman-comic",
+      "company_id": "dc",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--justice-league-comic",
+      "company_id": "dc",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--flash-comic",
+      "company_id": "dc",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--green-lantern-comic",
+      "company_id": "dc",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--sandman-comic",
+      "company_id": "dc",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--walking-dead-comic",
+      "company_id": "image-comics",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--hellboy-comic",
+      "company_id": "dark-horse-comics",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--asterix-comic",
+      "company_id": "dargaud",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--tintin-comic",
+      "company_id": "casterman",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--mortadelo-y-filemon-comic",
+      "company_id": "bruguera",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--lucky-luke-comic",
+      "company_id": "dupuis",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--slam-dunk-manga",
+      "company_id": "shueisha",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--death-note-manga",
+      "company_id": "shueisha",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--akira-manga",
+      "company_id": "kodansha",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--rurouni-kenshin-manga",
+      "company_id": "shueisha",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--yu-yu-hakusho-manga",
+      "company_id": "shueisha",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--ranma-manga",
+      "company_id": "shogakukan",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--captain-tsubasa-manga",
+      "company_id": "shueisha",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--my-hero-academia-manga",
+      "company_id": "shueisha",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--demon-slayer-manga",
+      "company_id": "shueisha",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--jujutsu-kaisen-manga",
+      "company_id": "shueisha",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--chainsaw-man-manga",
+      "company_id": "shueisha",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--monster-manga",
+      "company_id": "shogakukan",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--20th-century-boys-manga",
+      "company_id": "shogakukan",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--fairy-tail-manga",
+      "company_id": "kodansha",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--doctor-strange-comic",
+      "company_id": "marvel-comics",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--deadpool-comic",
+      "company_id": "marvel-comics",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--wolverine-comic",
+      "company_id": "marvel-comics",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--guardians-of-the-galaxy-comic",
+      "company_id": "marvel-comics",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--punisher-comic",
+      "company_id": "marvel-comics",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--aquaman-comic",
+      "company_id": "dc",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--teen-titans-comic",
+      "company_id": "dc",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--spawn-comic",
+      "company_id": "image-comics",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--invincible-comic",
+      "company_id": "image-comics",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--sin-city-comic",
+      "company_id": "dark-horse-comics",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--watchmen",
+      "company_id": "dc",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--v-for-vendetta",
+      "company_id": "quality-communications",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--gintama-manga",
+      "company_id": "shueisha",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--hajime-no-ippo-manga",
+      "company_id": "kodansha",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--dr-stone-manga",
+      "company_id": "shueisha",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--haikyu-manga",
+      "company_id": "shueisha",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--spy-x-family-manga",
+      "company_id": "shueisha",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--vinland-saga-manga",
+      "company_id": "kodansha",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--tokyo-ghoul-manga",
+      "company_id": "shueisha",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--black-jack-manga",
+      "company_id": "akita-shoten",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--city-hunter-manga",
+      "company_id": "shueisha",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--initial-d-manga",
+      "company_id": "kodansha",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--cardcaptor-sakura-manga",
+      "company_id": "kodansha",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--fruits-basket-manga",
+      "company_id": "hakusensha",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--lone-wolf-and-cub-manga",
+      "company_id": "futabasha",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--ghost-in-the-shell-manga",
+      "company_id": "kodansha",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--black-panther-comic",
+      "company_id": "marvel-comics",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--ghost-rider-comic",
+      "company_id": "marvel-comics",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--silver-surfer-comic",
+      "company_id": "marvel-comics",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--shazam-comic",
+      "company_id": "dc",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--swamp-thing-comic",
+      "company_id": "dc",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--hellblazer-comic",
+      "company_id": "dc",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--the-boys-comic",
+      "company_id": "dc",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--preacher-comic",
+      "company_id": "dc",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--fables-comic",
+      "company_id": "dc",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--scott-pilgrim-comic",
+      "company_id": "oni-press",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--bone-comic",
+      "company_id": "cartoon-books",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "work_id": "text--persepolis",
+      "company_id": "l-association",
+      "role": "original_publisher",
+      "review_status": "needs_review",
+      "source_ids": []
+    }
+  ],
+  "tags": [
+    {
+      "id": "read-jump-classics",
+      "name": "Shōnen Jump Classics",
+      "tag_type": "editorial_collection",
+      "selection_rationale": "Editorial proposal for the Read catalogue (magazine demographic, era or publishing line); not yet reviewed."
+    },
+    {
+      "id": "read-modern-shonen",
+      "name": "Modern Shōnen",
+      "tag_type": "editorial_collection",
+      "selection_rationale": "Editorial proposal for the Read catalogue (magazine demographic, era or publishing line); not yet reviewed."
+    },
+    {
+      "id": "read-seinen",
+      "name": "Seinen",
+      "tag_type": "editorial_collection",
+      "selection_rationale": "Editorial proposal for the Read catalogue (magazine demographic, era or publishing line); not yet reviewed."
+    },
+    {
+      "id": "read-shojo",
+      "name": "Shōjo",
+      "tag_type": "editorial_collection",
+      "selection_rationale": "Editorial proposal for the Read catalogue (magazine demographic, era or publishing line); not yet reviewed."
+    },
+    {
+      "id": "read-manga-pioneers",
+      "name": "Manga Pioneers",
+      "tag_type": "editorial_collection",
+      "selection_rationale": "Editorial proposal for the Read catalogue (magazine demographic, era or publishing line); not yet reviewed."
+    },
+    {
+      "id": "read-dc-golden-age",
+      "name": "DC Golden Age",
+      "tag_type": "editorial_collection",
+      "selection_rationale": "Editorial proposal for the Read catalogue (magazine demographic, era or publishing line); not yet reviewed."
+    },
+    {
+      "id": "read-silver-age-marvel",
+      "name": "Silver Age Marvel",
+      "tag_type": "editorial_collection",
+      "selection_rationale": "Editorial proposal for the Read catalogue (magazine demographic, era or publishing line); not yet reviewed."
+    },
+    {
+      "id": "read-mature-readers",
+      "name": "Mature Readers",
+      "tag_type": "editorial_collection",
+      "selection_rationale": "Editorial proposal for the Read catalogue (magazine demographic, era or publishing line); not yet reviewed."
+    },
+    {
+      "id": "read-creator-owned",
+      "name": "Creator-Owned",
+      "tag_type": "editorial_collection",
+      "selection_rationale": "Editorial proposal for the Read catalogue (magazine demographic, era or publishing line); not yet reviewed."
+    },
+    {
+      "id": "read-european",
+      "name": "European Comics",
+      "tag_type": "editorial_collection",
+      "selection_rationale": "Editorial proposal for the Read catalogue (magazine demographic, era or publishing line); not yet reviewed."
+    },
+    {
+      "id": "read-graphic-memoir",
+      "name": "Graphic Memoir",
+      "tag_type": "editorial_collection",
+      "selection_rationale": "Editorial proposal for the Read catalogue (magazine demographic, era or publishing line); not yet reviewed."
+    }
+  ],
+  "work_tags": [
+    {
+      "work_id": "text--dragon-ball-manga",
+      "tag_id": "read-jump-classics"
+    },
+    {
+      "work_id": "text--saint-seiya-manga",
+      "tag_id": "read-jump-classics"
+    },
+    {
+      "work_id": "text--fist-of-the-north-star-manga",
+      "tag_id": "read-jump-classics"
+    },
+    {
+      "work_id": "text--slam-dunk-manga",
+      "tag_id": "read-jump-classics"
+    },
+    {
+      "work_id": "text--yu-yu-hakusho-manga",
+      "tag_id": "read-jump-classics"
+    },
+    {
+      "work_id": "text--rurouni-kenshin-manga",
+      "tag_id": "read-jump-classics"
+    },
+    {
+      "work_id": "text--captain-tsubasa-manga",
+      "tag_id": "read-jump-classics"
+    },
+    {
+      "work_id": "text--city-hunter-manga",
+      "tag_id": "read-jump-classics"
+    },
+    {
+      "work_id": "text--jojo-manga",
+      "tag_id": "read-jump-classics"
+    },
+    {
+      "work_id": "text--one-piece-manga",
+      "tag_id": "read-modern-shonen"
+    },
+    {
+      "work_id": "text--naruto-manga",
+      "tag_id": "read-modern-shonen"
+    },
+    {
+      "work_id": "text--bleach-manga",
+      "tag_id": "read-modern-shonen"
+    },
+    {
+      "work_id": "text--hunter-x-hunter-manga",
+      "tag_id": "read-modern-shonen"
+    },
+    {
+      "work_id": "text--my-hero-academia-manga",
+      "tag_id": "read-modern-shonen"
+    },
+    {
+      "work_id": "text--demon-slayer-manga",
+      "tag_id": "read-modern-shonen"
+    },
+    {
+      "work_id": "text--jujutsu-kaisen-manga",
+      "tag_id": "read-modern-shonen"
+    },
+    {
+      "work_id": "text--chainsaw-man-manga",
+      "tag_id": "read-modern-shonen"
+    },
+    {
+      "work_id": "text--dr-stone-manga",
+      "tag_id": "read-modern-shonen"
+    },
+    {
+      "work_id": "text--haikyu-manga",
+      "tag_id": "read-modern-shonen"
+    },
+    {
+      "work_id": "text--spy-x-family-manga",
+      "tag_id": "read-modern-shonen"
+    },
+    {
+      "work_id": "text--attack-on-titan-manga",
+      "tag_id": "read-modern-shonen"
+    },
+    {
+      "work_id": "text--fairy-tail-manga",
+      "tag_id": "read-modern-shonen"
+    },
+    {
+      "work_id": "text--tokyo-ghoul-manga",
+      "tag_id": "read-modern-shonen"
+    },
+    {
+      "work_id": "text--berserk-manga",
+      "tag_id": "read-seinen"
+    },
+    {
+      "work_id": "text--vagabond-manga",
+      "tag_id": "read-seinen"
+    },
+    {
+      "work_id": "text--monster-manga",
+      "tag_id": "read-seinen"
+    },
+    {
+      "work_id": "text--20th-century-boys-manga",
+      "tag_id": "read-seinen"
+    },
+    {
+      "work_id": "text--vinland-saga-manga",
+      "tag_id": "read-seinen"
+    },
+    {
+      "work_id": "text--akira-manga",
+      "tag_id": "read-seinen"
+    },
+    {
+      "work_id": "text--ghost-in-the-shell-manga",
+      "tag_id": "read-seinen"
+    },
+    {
+      "work_id": "text--lone-wolf-and-cub-manga",
+      "tag_id": "read-seinen"
+    },
+    {
+      "work_id": "text--initial-d-manga",
+      "tag_id": "read-seinen"
+    },
+    {
+      "work_id": "text--sailor-moon-manga",
+      "tag_id": "read-shojo"
+    },
+    {
+      "work_id": "text--cardcaptor-sakura-manga",
+      "tag_id": "read-shojo"
+    },
+    {
+      "work_id": "text--fruits-basket-manga",
+      "tag_id": "read-shojo"
+    },
+    {
+      "work_id": "text--astro-boy-manga",
+      "tag_id": "read-manga-pioneers"
+    },
+    {
+      "work_id": "text--black-jack-manga",
+      "tag_id": "read-manga-pioneers"
+    },
+    {
+      "work_id": "text--doraemon-manga",
+      "tag_id": "read-manga-pioneers"
+    },
+    {
+      "work_id": "text--lone-wolf-and-cub-manga",
+      "tag_id": "read-manga-pioneers"
+    },
+    {
+      "work_id": "text--superman-comic",
+      "tag_id": "read-dc-golden-age"
+    },
+    {
+      "work_id": "text--batman-comic",
+      "tag_id": "read-dc-golden-age"
+    },
+    {
+      "work_id": "text--wonder-woman-comic",
+      "tag_id": "read-dc-golden-age"
+    },
+    {
+      "work_id": "text--green-lantern-comic",
+      "tag_id": "read-dc-golden-age"
+    },
+    {
+      "work_id": "text--fantastic-four-comic",
+      "tag_id": "read-silver-age-marvel"
+    },
+    {
+      "work_id": "text--amazing-spider-man-comic",
+      "tag_id": "read-silver-age-marvel"
+    },
+    {
+      "work_id": "text--x-men-comic",
+      "tag_id": "read-silver-age-marvel"
+    },
+    {
+      "work_id": "text--avengers-comic",
+      "tag_id": "read-silver-age-marvel"
+    },
+    {
+      "work_id": "text--hulk-comic",
+      "tag_id": "read-silver-age-marvel"
+    },
+    {
+      "work_id": "text--thor-comic",
+      "tag_id": "read-silver-age-marvel"
+    },
+    {
+      "work_id": "text--daredevil-comic",
+      "tag_id": "read-silver-age-marvel"
+    },
+    {
+      "work_id": "text--iron-man-comic",
+      "tag_id": "read-silver-age-marvel"
+    },
+    {
+      "work_id": "text--doctor-strange-comic",
+      "tag_id": "read-silver-age-marvel"
+    },
+    {
+      "work_id": "text--silver-surfer-comic",
+      "tag_id": "read-silver-age-marvel"
+    },
+    {
+      "work_id": "text--sandman-comic",
+      "tag_id": "read-mature-readers"
+    },
+    {
+      "work_id": "text--hellblazer-comic",
+      "tag_id": "read-mature-readers"
+    },
+    {
+      "work_id": "text--preacher-comic",
+      "tag_id": "read-mature-readers"
+    },
+    {
+      "work_id": "text--fables-comic",
+      "tag_id": "read-mature-readers"
+    },
+    {
+      "work_id": "text--swamp-thing-comic",
+      "tag_id": "read-mature-readers"
+    },
+    {
+      "work_id": "text--watchmen",
+      "tag_id": "read-mature-readers"
+    },
+    {
+      "work_id": "text--v-for-vendetta",
+      "tag_id": "read-mature-readers"
+    },
+    {
+      "work_id": "text--the-boys-comic",
+      "tag_id": "read-mature-readers"
+    },
+    {
+      "work_id": "text--saga-comic",
+      "tag_id": "read-creator-owned"
+    },
+    {
+      "work_id": "text--walking-dead-comic",
+      "tag_id": "read-creator-owned"
+    },
+    {
+      "work_id": "text--spawn-comic",
+      "tag_id": "read-creator-owned"
+    },
+    {
+      "work_id": "text--invincible-comic",
+      "tag_id": "read-creator-owned"
+    },
+    {
+      "work_id": "text--bone-comic",
+      "tag_id": "read-creator-owned"
+    },
+    {
+      "work_id": "text--love-and-rockets",
+      "tag_id": "read-creator-owned"
+    },
+    {
+      "work_id": "text--tmnt-mirage-comic",
+      "tag_id": "read-creator-owned"
+    },
+    {
+      "work_id": "text--hellboy-comic",
+      "tag_id": "read-creator-owned"
+    },
+    {
+      "work_id": "text--sin-city-comic",
+      "tag_id": "read-creator-owned"
+    },
+    {
+      "work_id": "text--scott-pilgrim-comic",
+      "tag_id": "read-creator-owned"
+    },
+    {
+      "work_id": "text--tintin-comic",
+      "tag_id": "read-european"
+    },
+    {
+      "work_id": "text--asterix-comic",
+      "tag_id": "read-european"
+    },
+    {
+      "work_id": "text--lucky-luke-comic",
+      "tag_id": "read-european"
+    },
+    {
+      "work_id": "text--mortadelo-y-filemon-comic",
+      "tag_id": "read-european"
+    },
+    {
+      "work_id": "text--persepolis",
+      "tag_id": "read-european"
+    },
+    {
+      "work_id": "text--maus",
+      "tag_id": "read-graphic-memoir"
+    },
+    {
+      "work_id": "text--persepolis",
+      "tag_id": "read-graphic-memoir"
+    },
+    {
+      "work_id": "text--blankets",
+      "tag_id": "read-graphic-memoir"
     }
   ]
 }

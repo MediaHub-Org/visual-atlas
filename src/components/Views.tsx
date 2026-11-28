@@ -4,7 +4,7 @@ import {qty, type TFn} from '../i18n';
 import {CompanyTree} from './CompanyTree';
 import {AxisView} from './AxisView';
 import {useSettings} from '../settings';
-import type {Medium} from '../medium';
+import {publicationOrder, type Medium} from '../medium';
 import {buildBlocks} from '../families';
 import {MiniWork, type PosterLookup} from './WorkCard';
 
@@ -98,8 +98,11 @@ export function SequenceView({dataset, works, t, posters, medium = 'video', onSe
               </section>;
             })}
           </div>
-          {/* Read mode has no order at all, so its works are the content, not a hidden leftover. */}
-          {read && <div className="lane-works wide">{block.unplaced.map(work => card(work, work.id))}</div>}
+          {/* Read has no story order: one line per universe in publication order (first year of each series). */}
+          {read && <section className="lane open">
+            <h4>{t('universe.publicationOrder')}<small className="basis plain">{t('universe.publicationBasis')} · {block.unplaced.length}</small></h4>
+            <div className="lane-works">{publicationOrder(block.unplaced).map((work, index) => card(work, work.id, '', index + 1))}</div>
+          </section>}
           {!read && block.unplaced.length > 0 && <details>
             <summary>{t('sequence.unpositioned')} · {block.unplaced.length}</summary>
             <div className="lane-works wide">{block.unplaced.map(work => card(work, work.id, '', undefined, ` · ${t('sequence.positionUnknown')}`))}</div>

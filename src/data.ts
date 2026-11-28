@@ -41,6 +41,8 @@ export type Work = {
   cartoon: boolean;
   animated: boolean;
   creators: string;
+  /** Original publisher of a comic or manga (a seed claim, needs_review); absent on films and series. */
+  publisher?: string;
   /** Where the story is set; 'unknown' until the owner classifies it. */
   setting: 'earth' | 'earth_fantasy' | 'fictional_world' | 'unknown';
   /** Announced and not released yet (the year, when there is one, is the announced window). */
@@ -96,6 +98,8 @@ export type Dataset = {
   }[];
   tags: EditorialTag[];
   workTags: Map<string, string[]>;
+  /** Original publishers of comics and manga (the Read catalogue's companies), largest first. */
+  publishers: { id: string; name: string; workIds: string[] }[];
   stats: { films: number; series: number; textWorks: number; franchises: number; companies: number };
 };
 
@@ -128,6 +132,8 @@ type Seed = {
   sequence_items: { sequence_id: string; work_id: string; position: number }[];
   tags: { id: string; name: string; selection_rationale: string | null }[];
   work_tags: { work_id: string; tag_id: string }[];
+  /** A comic or manga's original publisher (role 'original_publisher'); empty in the video seed. */
+  work_company_credits?: { work_id: string; company_id: string; role: string }[];
 };
 
 const COLORS = ['#94674f', '#4b6877', '#a28255', '#707856', '#687481', '#566653', '#706479', '#a36b59'];
@@ -267,6 +273,10 @@ export function buildDataset(videoSeed: Seed, metadata?: ImportedMetadata | null
     linkCount.set(link.sourceId, (linkCount.get(link.sourceId) ?? 0) + 1);
     linkCount.set(link.adaptedId, (linkCount.get(link.adaptedId) ?? 0) + 1);
   }
+  const companyName = new Map(seed.companies.map(company => [company.id, company.name]));
+  const publisherOf = new Map((seed.work_company_credits ?? [])
+    .filter(credit => credit.role === 'original_publisher' && companyName.has(credit.company_id))
+    .map(credit => [credit.work_id, credit.company_id]));
   const works: Work[] = seed.works.map((work, index) => {
     const imported = metadata?.entries?.[work.id];
     const importedYear = imported?.year;
@@ -293,6 +303,7 @@ export function buildDataset(videoSeed: Seed, metadata?: ImportedMetadata | null
         const people = mediumOfFormat(work.format) === 'text' ? creatorsOf(work.creators, text?.creators ?? []) : [];
         return people.length ? people.map(entry => entry.role ? `${entry.name} (${entry.role})` : entry.name).join(', ') : 'Not supplied in seed';
       })(),
+      publisher: companyName.get(publisherOf.get(work.id) ?? ''),
       setting: work.setting === 'earth' || work.setting === 'earth_fantasy' || work.setting === 'fictional_world' ? work.setting : 'unknown',
       announced: work.release_status === 'announced',
       remasterOf: work.remaster_of,
@@ -441,6 +452,9 @@ export function buildDataset(videoSeed: Seed, metadata?: ImportedMetadata | null
     sequences,
     tags,
     workTags,
+    publishers: [...new Set(publisherOf.values())]
+      .map(id => ({id, name: companyName.get(id)!, workIds: works.filter(work => publisherOf.get(work.id) === id).map(work => work.id)}))
+      .sort((a, b) => b.workIds.length - a.workIds.length || a.name.localeCompare(b.name)),
     stats: {
       films: works.filter(work => work.format === 'Film').length,
       series: works.filter(work => work.format === 'Series').length,
