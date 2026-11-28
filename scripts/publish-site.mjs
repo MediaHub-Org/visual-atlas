@@ -6,9 +6,10 @@
 //   npm run site:build        build, copy, check
 //   node scripts/publish-site.mjs --check   check the committed site/ without rebuilding
 import {spawnSync} from 'node:child_process';
-import {cp, mkdir, readdir, rm, stat, writeFile} from 'node:fs/promises';
+import {cp, mkdir, readFile, readdir, rm, stat, writeFile} from 'node:fs/promises';
 import {join, relative, sep} from 'node:path';
 import {forbiddenFiles, missingFiles} from './publish-guard.mjs';
+import {cleanUrl, posterLinks} from './poster-links.mjs';
 
 const root = process.cwd();
 const dist = join(root, 'dist');
@@ -33,6 +34,17 @@ if (!checkOnly) {
   await cp(dist, site, {recursive: true});
   // Pages must serve the files as they are, not run them through Jekyll.
   await writeFile(join(site, '.nojekyll'), '');
+  // Covers are linked from their source's CDN, never copied: only id -> URL goes into the site.
+  const posterDir = join(root, 'public', 'posters');
+  const sidecars = [];
+  for (const file of (await readdir(posterDir).catch(() => [])).filter(name => /^(film|series|text)--[a-z0-9-]+\.(jpg|png|webp)\.json$/.test(name))) {
+    const meta = await readFile(join(posterDir, file), 'utf8').then(JSON.parse).catch(() => null);
+    sidecars.push({id: file.replace(/\.(jpg|png|webp)\.json$/, ''), meta});
+  }
+  const textCovers = await readFile(join(root, 'public', 'data', 'text_metadata.json'), 'utf8').then(text => JSON.parse(text).entries ?? {}).catch(() => ({}));
+  const links = posterLinks(sidecars, textCovers);
+  await writeFile(join(site, 'data', 'poster_links.json'), `${JSON.stringify(links, null, 1)}\n`);
+  console.log(`Linked ${Object.keys(links).length} covers from their source CDNs (no image files copied).`);
 }
 
 const files = await listFiles(site).catch(() => []);
@@ -43,6 +55,10 @@ if (bad.length || missing.length) {
   if (missing.length) console.error(`Missing from the site:\n  ${missing.join('\n  ')}`);
   process.exit(1);
 }
+// The link map may only point at the allowed cover CDNs, over https.
+const linkMap = await readFile(join(site, 'data', 'poster_links.json'), 'utf8').then(JSON.parse).catch(() => ({}));
+const badLinks = Object.entries(linkMap).filter(([, url]) => typeof url !== 'string' || cleanUrl(url) !== url);
+if (badLinks.length) { console.error(`poster_links.json has links outside the allowed CDNs:\n  ${badLinks.map(([id]) => id).join('\n  ')}`); process.exit(1); }
 let bytes = 0;
 for (const file of files) bytes += (await stat(join(site, file))).size;
 console.log(`site/ is ready: ${files.length} files, ${(bytes / 1024 / 1024).toFixed(1)} MB, nothing forbidden.`);

@@ -54,7 +54,7 @@ export function DetailPanel({work, t, tags, onPerson, calendar, universe, onOpen
     <aside className="detail" role="dialog" aria-modal="true" aria-labelledby="detail-title" onClick={event => event.stopPropagation()}>
       <button ref={closeRef} className="close" aria-label={t('detail.close')} onClick={onClose}>✕</button>
       <div className="detail-art" style={{'--poster': work.color} as React.CSSProperties}>
-        {poster && <img className="detail-poster" src={poster} alt=""/>}
+        {poster && <img className="detail-poster" src={poster} alt="" decoding="async" referrerPolicy="no-referrer"/>}
         <span>FRAME / {work.format.toUpperCase()}</span>
         <strong>{work.title}</strong>
         {DEV && work.medium === 'text' && <CoverUpload work={work} t={t} onSaved={onPosterSaved}/>}

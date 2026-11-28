@@ -22,7 +22,8 @@ has no backend, database, admin authentication or editing. See
   re-fetch them.
 - **No redistribution.** The cache (`public/posters/`,
   `public/data/tmdb_metadata.json`, `public/data/tmdb_credits.json`) is ignored by Git, and `npm run build` strips
-  it from `dist/`, so neither the repo nor a build ever contains TMDB data.
+  it from `dist/`, so neither the repo nor a build ever contains TMDB images or cached metadata. The published
+  site only links to posters on TMDB's image CDN (see *Published site*).
 
 `db/schema.sql` contains a proposed data model, not an applied migration. The
 frontend does not yet use a database. Its invariants are tested against a real
@@ -47,8 +48,11 @@ The site is **static and prebuilt**: `npm run site:build` builds the app with re
 AniList and Comic Vine caches, `.env`; the rules are in `scripts/publish-guard.mjs` and tested). The workflow
 `.github/workflows/pages.yml` only uploads `site/`: it installs nothing and builds nothing, so no npm runs on
 GitHub and what is published is exactly what was built and checked here. `npm run site:check` re-checks the
-committed `site/`. The published site has no posters or credits (their terms forbid redistribution), so its cards
-default to the text style; run the app locally with `npm run dev` to see them.
+committed `site/`. The published site hosts no poster or cover files and no credits (their terms forbid
+redistribution). Instead `site:build` writes `site/data/poster_links.json`, a map from work id to the cover's URL on
+its source's own CDN (`image.tmdb.org`, Wikimedia, AniList, Comic Vine; `scripts/poster-links.mjs`, tested). The page
+loads each cover from there. Expired cache entries and owner-supplied covers are left out, and the check refuses any
+link to another host. Run `npm run dev` to see credits and owner-supplied covers.
 
 To publish a change: `npm run test`, `npm run site:build`, commit `site/` with the change, push to `main`.
 

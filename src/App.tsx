@@ -104,8 +104,17 @@ export default function App() {
   }, [attempt]);
 
   const refreshPosters = useCallback(() => {
-    // The poster endpoints exist only under `npm run dev`; the published site has no local covers.
-    if (!DEV) return;
+    // The poster endpoints exist only under `npm run dev`. The published site hosts no covers: it
+    // links to each one on its source's CDN (data/poster_links.json, written by site:build).
+    if (!DEV) {
+      fetch(`${BASE}data/poster_links.json`)
+        .then(response => response.ok ? response.json() : null)
+        .then((urls: Record<string, string> | null) => {
+          if (urls) setPosters({ids: new Set(Object.keys(urls)), urls, version: 0});
+        })
+        .catch(() => {});
+      return;
+    }
     fetch(`${BASE}api/posters/status`)
       .then(response => response.ok ? response.json() : null)
       .then(data => {

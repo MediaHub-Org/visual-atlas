@@ -4,12 +4,20 @@ import {factsOf} from '../facts';
 import {useSettings} from '../settings';
 import {BASE} from '../base';
 
-export type PosterLookup = { ids: Set<string>; version: number; /** File type of a cover that is not a JPEG (png, webp). */ types?: Record<string, string> };
+export type PosterLookup = {
+  ids: Set<string>;
+  version: number;
+  /** File type of a cover that is not a JPEG (png, webp). */
+  types?: Record<string, string>;
+  /** Published site: the cover's URL on its source's CDN (TMDB, Wikimedia, AniList, Comic Vine). */
+  urls?: Record<string, string>;
+};
 
 /** The work's own poster; a remaster without one shows the poster of the film or series it re-releases. */
 export function posterUrl(work: {id: string; remasterOf?: string}, posters: PosterLookup) {
   const id = posters.ids.has(work.id) ? work.id : work.remasterOf && posters.ids.has(work.remasterOf) ? work.remasterOf : null;
-  return id ? `${BASE}posters/${id}.${posters.types?.[id] ?? 'jpg'}?v=${posters.version}` : null;
+  if (!id) return null;
+  return posters.urls?.[id] ?? `${BASE}posters/${id}.${posters.types?.[id] ?? 'jpg'}?v=${posters.version}`;
 }
 
 /** A remaster (3D, restoration, special edition) or an announced work says so next to its title. */
@@ -51,7 +59,7 @@ export function WorkCard({work, t, posters, onSelect}: {work: Work; t: TFn; post
   }
   return <button className="card" onClick={() => onSelect(work.id)}>
     <span className="poster" style={{'--poster': work.color} as React.CSSProperties}>
-      {poster && <img className="local-poster" src={poster} alt="" loading="lazy" onError={event => { event.currentTarget.style.display = 'none'; }}/>}
+      {poster && <img className="local-poster" src={poster} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={event => { event.currentTarget.style.display = 'none'; }}/>}
       <span className="poster-top">FRAME / {work.format.toUpperCase()}</span>
       <span className="poster-title">{work.title}</span>
       <span className="poster-bottom">{work.year ?? '—'} <span>✳</span></span>
@@ -74,7 +82,7 @@ export function MiniWork({work, t, posters, onSelect, id, focus = false, badge, 
   return <button id={id} className={`mini-work ${focus ? 'focus' : ''} ${textOnly ? 'text-only' : ''}`} onClick={() => onSelect(work.id)}>
     {badge !== undefined && <span className="mini-badge">{badge}</span>}
     {!textOnly && <span className="mini-poster" style={{'--poster': work.color} as React.CSSProperties}>
-      {poster ? <img src={poster} alt="" loading="lazy" onError={event => { event.currentTarget.style.display = 'none'; }}/> : <span>{work.title.slice(0, 2)}</span>}
+      {poster ? <img src={poster} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={event => { event.currentTarget.style.display = 'none'; }}/> : <span>{work.title.slice(0, 2)}</span>}
     </span>}
     <span className="mini-text">
       <strong>{work.title}</strong>

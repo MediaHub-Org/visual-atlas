@@ -87,7 +87,6 @@ export function Sidebar({dataset, t, franchise, universe, onUniverse, medium, on
 
     <div className="sidebar-footer">
       <button className="side-link settings-link" onClick={onSettings}>⚙ <span>{t('nav.settings')}</span></button>
-      <div className="footer-note"><span>✳</span><div>{t('side.footer')}<small>{t('side.footerSub')}</small></div></div>
     </div>
   </aside>;
 }

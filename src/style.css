@@ -60,7 +60,11 @@ a { color: var(--accent); }
 .brand-icon, .brand-dot { color: var(--accent); }
 .brand-icon { font-size: 23px; margin-right: 6px; }
 .sidebar-label { font-size: 9px; letter-spacing: 2px; color: var(--muted); margin: 8px 0 14px 6px; }
-.side-scroll { flex: 1; overflow-y: auto; margin: 0 -6px; padding: 0 6px; scrollbar-width: thin; }
+.side-scroll { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+/* Only the Format and Universe lists scroll; the switch and Discover links stay put. */
+.side-filters { flex: 1; min-height: 0; overflow-y: auto; margin: 0 -6px; padding: 0 6px; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+.side-filters::-webkit-scrollbar { width: 6px; }
+.side-filters::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 3px; }
 .side-section { font-size: 9px; letter-spacing: 1.6px; color: var(--muted); margin: 22px 8px 9px; }
 .side-link {
   border: 0; background: none; color: var(--text-soft); text-align: left;
@@ -80,11 +84,8 @@ a { color: var(--accent); }
 }
 .side-sub button:hover { color: var(--accent); background: var(--panel-2); }
 .side-more { color: var(--muted); font-size: 10px; }
-.sidebar-footer { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 10px; }
+.sidebar-footer { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 8px; }
 .settings-link { color: var(--muted); }
-.footer-note { display: flex; gap: 9px; font-size: 10px; color: var(--text-soft); padding: 10px 8px 0; }
-.footer-note > span { color: var(--accent); font-size: 18px; }
-.footer-note small { display: block; color: var(--muted); margin-top: 3px; }
 
 /* Top bar */
 main { min-width: 0; flex: 1; }
@@ -324,7 +325,7 @@ footer p { margin: 8px 0 14px; font-size: 8px; }
   .sidebar { width: 68px; padding: 20px 8px; }
   .brand { font-size: 0; padding: 0; text-align: center; }
   .brand-icon { font-size: 22px; margin: 0; }
-  .brand-dot, .sidebar-label, .side-section, .side-sub, .footer-note, .side-link > span, .side-link small { display: none; }
+  .brand-dot, .sidebar-label, .side-section, .side-sub, .side-link > span, .side-link small { display: none; }
   .side-link { justify-content: center; }
   .side-company .chevron { display: none; }
   /* The narrow rail has no room for labelled lists: Format and Franchise stay in the toolbar, the Watch/Read switch in the page. */

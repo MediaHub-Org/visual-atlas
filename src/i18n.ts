@@ -3,8 +3,6 @@ export type Language = 'en' | 'es';
 const en = {
   'brand.sub': 'THE VISUAL ATLAS',
   'top.note': 'A WORLD OF STORIES, CONNECTED',
-  'side.footer': 'Stories are connected.',
-  'side.footerSub': 'Find your way through them.',
   'nav.discover': 'DISCOVER',
   'nav.explore': 'Explore all',
   'nav.sequences': 'In-universe order',
@@ -240,8 +238,6 @@ export type TFn = (key: MessageKey, values?: Record<string, string | number>) =>
 const es: Record<MessageKey, string> = {
   'brand.sub': 'EL ATLAS VISUAL',
   'top.note': 'UN MUNDO DE HISTORIAS, CONECTADAS',
-  'side.footer': 'Las historias están conectadas.',
-  'side.footerSub': 'Encuentra tu camino entre ellas.',
   'nav.discover': 'DESCUBRIR',
   'nav.explore': 'Explorar todo',
   'nav.sequences': 'Orden en el universo',

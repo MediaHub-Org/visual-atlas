@@ -1,6 +1,5 @@
 import {createContext, useContext, useEffect, useMemo, useState, type ReactNode} from 'react';
 import {translate, type Language, type MessageKey} from './i18n';
-import {DEV} from './base';
 
 export type Theme = 'dark' | 'light' | 'system';
 export type CalendarId = 'gregory' | 'hebrew' | 'islamic-civil' | 'islamic-umalqura' | 'islamic-tbla';
@@ -29,7 +28,7 @@ export const CALENDARS: {id: CalendarId; en: string; es: string}[] = [
   {id: 'islamic-tbla', en: 'Islamic astronomical tabular', es: 'Islámico astronómico tabular'},
 ];
 
-const DEFAULTS: Preferences = {language: 'en', theme: 'dark', calendar: 'gregory', timelineScale: 'proportional', cardStyle: DEV ? 'poster' : 'text', density: 'comfortable', remasters: false};
+const DEFAULTS: Preferences = {language: 'en', theme: 'dark', calendar: 'gregory', timelineScale: 'proportional', cardStyle: 'poster', density: 'comfortable', remasters: false};
 const STORAGE_KEY = 'atlas.preferences.v1';
 
 function readPreferences(): Preferences {
