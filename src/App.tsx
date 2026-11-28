@@ -11,7 +11,6 @@ import {HierarchyView, SequenceView} from './components/Views';
 import {DetailPanel} from './components/DetailPanel';
 import {BASE, DEV} from './base';
 import {SettingsPanel} from './components/SettingsPanel';
-import {DensityPanel} from './components/DensityPanel';
 
 type View = 'cards' | 'hierarchy' | 'sequence' | 'timeline';
 type Sort = 'releaseAsc' | 'releaseDesc' | 'title' | 'titleDesc';
@@ -96,8 +95,6 @@ export default function App() {
   const [format, setFormat] = useState<Format>(initial.format);
   const [sort, setSort] = useState<Sort>(initial.sort);
   const [view, setView] = useState<View>(initial.view);
-  const density = settings.density;
-  const [densityOpen, setDensityOpen] = useState(false);
   const [allCompanies, setAllCompanies] = useState(false);
   const [selected, setSelected] = useState(initial.work);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -482,9 +479,6 @@ export default function App() {
                           {t(`card.${option}`)}
                         </button>)}
                       </div>
-                      <button className="chip" aria-haspopup="dialog" title={`${t(`density.${density}`)} · ${t(`timeline.${settings.timelineScale}`)}`} onClick={() => setDensityOpen(true)}>
-                        {t('density.label')}: {t(`density.${density}`)}
-                      </button>
                     </div>
                     <div className="control-group" role="group" aria-label={t('filter.sort')}>
                       <span className="pill-label">{t('filter.sort')}</span>
@@ -506,7 +500,7 @@ export default function App() {
                 {filtered.length === 0
                   ? <div className="empty">{t('common.empty')}</div>
                   : view === 'cards'
-                    ? <div className={`grid ${density} ${settings.cardStyle === 'text' ? 'text-style' : ''}`}>{filtered.map(work => <WorkCard key={work.id} work={work} t={t} posters={posters} onSelect={setSelected}/>)}</div>
+                    ? <div className={`grid ${settings.cardStyle === 'text' ? 'text-style' : ''}`}>{filtered.map(work => <WorkCard key={work.id} work={work} t={t} posters={posters} onSelect={setSelected}/>)}</div>
                     : view === 'timeline'
                       ? <TimelineView works={filtered} t={t} posters={posters} onSelect={setSelected}/>
                       : view === 'sequence'
@@ -551,7 +545,6 @@ export default function App() {
       onPosterSaved={refreshPosters}
       onClose={closeDetail}
     />}
-    {densityOpen && <DensityPanel t={t} onClose={() => setDensityOpen(false)}/>}
     {settingsOpen && <SettingsPanel onClose={closeSettings} posterCount={posters.ids.size} configured={tmdbConfigured}/>}
   </div>;
 }

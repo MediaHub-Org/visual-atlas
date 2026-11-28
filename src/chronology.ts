@@ -60,9 +60,7 @@ export function axisGroups<T extends { id: string; periods: Period[] }>(
 }
 
 /** Vertical gap in pixels between two rows `delta` years apart (timeline and calendar axis). */
-export function gapFor(delta: number, scale: 'equal' | 'proportional' | 'log'): number {
-  if (scale === 'equal') return 30;
-  if (scale === 'log') return Math.min(260, Math.max(24, Math.log2(delta + 1) * 46));
+export function gapFor(delta: number): number {
   return Math.min(340, Math.max(24, delta * 16));
 }
 

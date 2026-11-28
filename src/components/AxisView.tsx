@@ -1,7 +1,6 @@
 import type {Dataset, Work} from '../data';
 import type {TFn} from '../i18n';
 import {MiniWork, type PosterLookup} from './WorkCard';
-import {useSettings} from '../settings';
 import {axisGroups, formatSpan, formatYear, gapFor, orderConflicts, primaryOf, type Period} from '../chronology';
 
 
@@ -19,7 +18,6 @@ export function AxisView({dataset, works, calendarId, t, posters, onSelect}: {
   t: TFn;
   onSelect: (id: string) => void;
 }) {
-  const {timelineScale: scale} = useSettings();
   const calendar = dataset.calendars.get(calendarId);
   if (!calendar) return null;
   const members = works.filter(work => work.memberships.some(m => m.franchise === calendar.franchise));
@@ -59,7 +57,7 @@ export function AxisView({dataset, works, calendarId, t, posters, onSelect}: {
     {groups.length === 0 ? <div className="empty">{t('axis.empty')}</div> : <div className="axis-track">
       {groups.map((group, index) => {
         const delta = index === 0 ? 0 : group.start - groups[index - 1].start;
-        return <section className="axis-row" key={group.start} style={{marginTop: gapFor(delta, scale)}}>
+        return <section className="axis-row" key={group.start} style={{marginTop: gapFor(delta)}}>
           <div className="axis-year"><span className="tl-dot" aria-hidden="true"/><strong>{formatYear(group.start, calendar)}</strong>
             {group.ids.length > 1 && <small>{t('axis.tie', {n: group.ids.length})}</small>}
           </div>
@@ -69,7 +67,7 @@ export function AxisView({dataset, works, calendarId, t, posters, onSelect}: {
             const span = period.end !== null && period.start !== null ? Math.max(0, period.end - period.start) : 0;
             const note = `${period.qualifier === 'circa' ? 'c. ' : ''}${formatSpan(period, calendar)}${period.qualifier === 'open_after' ? ` ${t('inworld.openAfter')}` : ''} · ${t(`format.${work.format}`)}`;
             return <div key={id} className="axis-item">
-              <span className="axis-bar" aria-hidden="true" style={{height: 10 + (scale === 'proportional' ? span * 10 : Math.min(span, 1) * 14), opacity: period.qualifier === 'open_after' ? 0.45 : 1}}/>
+              <span className="axis-bar" aria-hidden="true" style={{height: 10 + span * 10, opacity: period.qualifier === 'open_after' ? 0.45 : 1}}/>
               <MiniWork work={work} t={t} posters={posters} onSelect={onSelect} note={note}/>
             </div>;
           })}</div>

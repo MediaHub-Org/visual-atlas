@@ -3,7 +3,6 @@ import type {Dataset, Work} from '../data';
 import {qty, type TFn} from '../i18n';
 import {CompanyTree} from './CompanyTree';
 import {AxisView} from './AxisView';
-import {useSettings} from '../settings';
 import {publicationOrder, type Medium} from '../medium';
 import {buildBlocks} from '../families';
 import {MiniWork, type PosterLookup} from './WorkCard';
@@ -34,7 +33,6 @@ export function SequenceView({dataset, works, t, posters, medium = 'video', onSe
     .filter(sequence => sequence.items.length > 0);
   const placed = new Set(sequences.flatMap(sequence => sequence.items.map(item => item.workId)));
   const calendars = [...dataset.calendars.values()];
-  const {density} = useSettings();
   const read = medium === 'text';
   const showAxis = axis && calendars.length > 0 && !read;
   const franchiseOf = new Map(dataset.franchises.map(franchise => [franchise.id, franchise]));
@@ -61,7 +59,7 @@ export function SequenceView({dataset, works, t, posters, medium = 'video', onSe
     focus={work.id === focusWork && sequenceId === openId}
     badge={position} note={`${work.year ?? t('detail.yearUnknown')} · ${t(`format.${work.format}`)}${extra}`}/>;
 
-  return <div className={`groups universe-blocks ${density}`}>
+  return <div className="groups universe-blocks">
     <p>{t(read ? 'universe.readNote' : 'sequence.note')}</p>
     {showAxis && !hasDates && <div className="empty">{t('axis.none')}</div>}
     {blocks.map(block => {

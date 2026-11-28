@@ -3,19 +3,14 @@ import {translate, type Language, type MessageKey} from './i18n';
 
 export type Theme = 'dark' | 'light' | 'system';
 export type CalendarId = 'gregory' | 'hebrew' | 'islamic-civil' | 'islamic-umalqura' | 'islamic-tbla';
-export type TimelineScale = 'equal' | 'proportional' | 'log';
 /** How every work card looks, in every tab: with a poster, or text only with extra facts and icons. */
 export type CardStyle = 'poster' | 'text';
-/** Card size in Cards, In-universe order and Release timeline. */
-export type Density = 'comfortable' | 'compact';
 
 export type Preferences = {
   language: Language;
   theme: Theme;
   calendar: CalendarId;
-  timelineScale: TimelineScale;
   cardStyle: CardStyle;
-  density: Density;
   /** Show remasters (3D re-releases, restorations, special editions) in Watch; hidden by default. */
   remasters: boolean;
 };
@@ -28,7 +23,7 @@ export const CALENDARS: {id: CalendarId; en: string; es: string}[] = [
   {id: 'islamic-tbla', en: 'Islamic astronomical tabular', es: 'Islámico astronómico tabular'},
 ];
 
-const DEFAULTS: Preferences = {language: 'en', theme: 'dark', calendar: 'gregory', timelineScale: 'proportional', cardStyle: 'poster', density: 'comfortable', remasters: false};
+const DEFAULTS: Preferences = {language: 'en', theme: 'dark', calendar: 'gregory', cardStyle: 'poster', remasters: false};
 const STORAGE_KEY = 'atlas.preferences.v1';
 
 function readPreferences(): Preferences {
@@ -40,10 +35,8 @@ function readPreferences(): Preferences {
       language: parsed.language === 'es' ? 'es' : 'en',
       theme: parsed.theme === 'light' || parsed.theme === 'system' ? parsed.theme : 'dark',
       calendar: CALENDARS.some(entry => entry.id === parsed.calendar) ? parsed.calendar! : DEFAULTS.calendar,
-      timelineScale: parsed.timelineScale === 'equal' || parsed.timelineScale === 'log' ? parsed.timelineScale : 'proportional',
       // The published site has no posters, so its default card is the text one; a saved choice wins.
       cardStyle: parsed.cardStyle === 'text' ? 'text' : parsed.cardStyle === 'poster' ? 'poster' : DEFAULTS.cardStyle,
-      density: parsed.density === 'compact' ? 'compact' : 'comfortable',
       remasters: parsed.remasters === true,
     };
   } catch {

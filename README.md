@@ -65,7 +65,7 @@ universes (each opens its filtered dashboard), the three views, and a works-per-
 Each door opens that catalogue's dashboard (`?media=video` or `?media=text`, always present on a dashboard, so
 older links still open one); the brand logo and "Atlas" in the breadcrumb return to the welcome page, and Back does
 too. The Watch | Read switch lives only there and in the sidebar (icons only on the narrow rail). The dashboard
-toolbar has search and the Remasters chip; **Display** (Posters / Text, Density) and **Sort** sit at the right of the
+toolbar has search and the Remasters chip; **Display** (Posters / Text) and **Sort** sit at the right of the
 view tabs. **Format** is a pill row under Location (its counts follow the chosen universe or franchise); the sidebar holds
 only the Watch | Read switch and the Universes list (on narrow screens Universes become a pill row too). **Sort** has two keys, Date and A–Z; clicking the active one
 reverses it (↑ / ↓; `?sort=releaseDesc`, `title`, `titleDesc`). In the sidebar only the Universes list scrolls.
@@ -85,14 +85,14 @@ nobody has classified stays "Not classified" rather than being guessed. Covers t
 could not match are backfilled by `node scripts/fetch-wikipedia-covers.mjs` (the lead image of a hand-listed Wikipedia
 article, local-only cache like the others, never a logo), and `scripts/tmdb-ids.mjs` lists the TMDB ids of translated
 or renamed films so `fetch-posters.mjs` reads them directly; a remaster without its own poster or credits shows those
-of the work it re-releases. The Watch format filter is Film, Series, Anime and Cartoon (Anime and Cartoon are flags across film and series). The **Density** chip opens a right-hand panel: card size (comfortable or compact)
-for Cards, In-universe order and Release timeline, and the spacing of years
-(equal, proportional or logarithmic) on the release timeline and the calendar axis; both are saved
-preferences. The timeline uses the full width for works released in the same year. Company groups come from the seed's unverified
+of the work it re-releases. The Watch format filter is Film, Series, Anime and Cartoon (Anime and Cartoon are flags across film and series). Card size and year spacing are fixed (no density setting): the gap
+between years on the release timeline and the in-world date axis grows with the years between them, clamped. In
+In-universe order each story line is a wrapping grid read left to right and top to bottom (the badge is the
+position), never a sideways scroll. The timeline uses the full width for works released in the same year. Company groups come from the seed's unverified
 parent-company claims; they are labelled as claims, never as verified ownership.
 
 Settings (gear icon) store language (English/Spanish), theme (dark/light/system),
-base calendar and default timeline spacing in `localStorage`. The base calendar
+and base calendar in `localStorage`. The base calendar
 is a display preference: year-only releases are never converted. The converter
 accepts complete Gregorian dates and offers Gregorian, Hebrew and three named
 Islamic variants through the browser's `Intl` implementation.

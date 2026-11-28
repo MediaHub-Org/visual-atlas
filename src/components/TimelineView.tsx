@@ -1,7 +1,6 @@
 import {useState} from 'react';
 import type {Work} from '../data';
 import {qty, type TFn} from '../i18n';
-import {useSettings} from '../settings';
 import {gapFor} from '../chronology';
 import {MiniWork, type PosterLookup} from './WorkCard';
 
@@ -11,7 +10,6 @@ export function TimelineView({works, t, posters, onSelect}: {
   posters: PosterLookup;
   onSelect: (id: string) => void;
 }) {
-  const {timelineScale: scale, density} = useSettings();
   const dated = works.filter((work): work is Work & {year: number} => work.year !== null);
   const years = [...new Set(dated.map(work => work.year))].sort((a, b) => a - b);
   const undated = works.filter(work => work.year === null);
@@ -22,7 +20,7 @@ export function TimelineView({works, t, posters, onSelect}: {
     return next;
   });
 
-  return <section className={`timeline ${density}`}>
+  return <section className="timeline">
     <header className="timeline-head">
       <p>{t('timeline.note')}</p>
     </header>
@@ -34,7 +32,7 @@ export function TimelineView({works, t, posters, onSelect}: {
           const yearWorks = dated.filter(work => work.year === year);
           const expanded = openYears.has(year);
           const visible = expanded ? yearWorks : yearWorks.slice(0, 6);
-          return <section className="tl-row" key={year} style={{marginTop: gapFor(delta, scale)}}>
+          return <section className="tl-row" key={year} style={{marginTop: gapFor(delta)}}>
             {delta > 0 && <span className="tl-delta" aria-hidden="true">{t('timeline.gap', {n: delta})}</span>}
             <div className="tl-year">
               <span className="tl-dot" aria-hidden="true"/>
