@@ -65,7 +65,8 @@ universes (each opens its filtered dashboard), the three views, and a works-per-
 Each door opens that catalogue's dashboard (`?media=video` or `?media=text`, always present on a dashboard, so
 older links still open one); the brand logo and "Atlas" in the breadcrumb return to the welcome page, and Back does
 too. The Watch | Read switch lives only there and in the sidebar (icons only on the narrow rail). The dashboard
-toolbar has search, sort and chips; Format and franchise are not repeated there (they are in the sidebar, and on
+toolbar has search and the Remasters chip; **Display** (Posters / Text, Density) and **Sort** sit at the right of the
+view tabs. Format and franchise are not repeated there (they are in the sidebar, and on
 narrow screens Format and Universes become pill rows). **Sort** has two keys, Date and A–Z; clicking the active one
 reverses it (↑ / ↓; `?sort=releaseDesc`, `title`, `titleDesc`). In the sidebar only the Universes list scrolls.
 
@@ -134,8 +135,7 @@ every 25 works and writes saved, ambiguous and unmatched results to
 `public/posters/manifest.json`. Review the ambiguous list in the app; each work
 also has its own manual search box.
 
-The toolbar has a «No poster yet» toggle for reviewing what the automatic matcher
-left behind. Runs on 2026-11-19 cached **871 of 909 posters (~82 MB)**; 38 works
+Runs on 2026-11-19 cached **871 of 909 posters (~82 MB)**; 38 works
 remain, almost all *Crayon Shin-chan* and *Doraemon* films whose English titles
 differ on TMDB. The matcher accepts an exact title, a contained title with the
 exact year, or an exact alternative title; it allows a ±2 year window only for an
@@ -167,7 +167,7 @@ video seed, all `needs_review`; titles and years are facts, no synopsis is copie
   `public/data/text_adaptation_proposals.json` for you to review; they never enter the
   seed on their own. AniList forbids hoarding data and branding with its name; the footer
   credits each source in use.
-- **Covers:** the script saves JPEG, PNG or WebP covers (`public/posters/<id>.<ext>`); in a comic or manga's card, "Add cover…" lets you pick your own image file (local server only, no expiry). "No poster yet" lists the works still without one.
+- **Covers:** the script saves JPEG, PNG or WebP covers (`public/posters/<id>.<ext>`); in a comic or manga's card, "Add cover…" lets you pick your own image file (local server only, no expiry).
 - **Add a title:** add the work, its franchise membership (an existing franchise id or a
   new franchise) and, if a video work really adapts it, an `unknown` adaptation to
   `media_text_seed.json`; run `npm test` and `npm run db:import -- --dry-run`.

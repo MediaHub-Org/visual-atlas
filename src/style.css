@@ -161,7 +161,12 @@ select { padding: 0 26px 0 11px; font-size: 11px; max-width: 190px; }
 .chip:hover { border-color: var(--accent); color: var(--text); }
 .chip.active { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
 
-.viewbar { display: flex; justify-content: space-between; align-items: center; gap: 14px; border-bottom: 1px solid var(--line); margin: 16px 0 20px; }
+.viewbar { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px 24px; flex-wrap: wrap; border-bottom: 1px solid var(--line); margin: 16px 0 20px; }
+/* Display and Sort sit on the tabs' line, right-aligned */
+.view-controls { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; padding-bottom: 8px; margin-left: auto; }
+.control-group { display: flex; align-items: center; gap: 8px; }
+.control-group .pill-label { margin-right: 0; }
+.control-group .chip { font-size: 11px; }
 .views { display: flex; gap: 18px; flex-wrap: wrap; }
 .views button { background: none; border: 0; color: var(--muted); font-size: 11px; padding: 0 1px 11px; }
 .views button.selected { color: var(--accent); border-bottom: 2px solid var(--accent); }

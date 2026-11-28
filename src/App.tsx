@@ -56,7 +56,6 @@ function readUrl() {
     sort: sort && SORTS.includes(sort) ? sort : 'releaseAsc' as Sort,
     view: clampView(view && ROUTABLE.includes(view) ? view : 'cards', media) as View,
     work: params.get('work') ?? '',
-    needsPoster: params.get('noposter') === '1',
   };
 }
 
@@ -101,7 +100,6 @@ export default function App() {
   const [densityOpen, setDensityOpen] = useState(false);
   const [allCompanies, setAllCompanies] = useState(false);
   const [selected, setSelected] = useState(initial.work);
-  const [needsPoster, setNeedsPoster] = useState(initial.needsPoster);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [posters, setPosters] = useState<PosterLookup>({ids: new Set(), version: 0});
   const [tmdbConfigured, setTmdbConfigured] = useState(false);
@@ -161,10 +159,9 @@ export default function App() {
     if (sort !== 'releaseAsc') params.set('sort', sort);
     if (view !== 'cards') params.set('view', view);
     if (selected) params.set('work', selected);
-    if (needsPoster) params.set('noposter', '1');
     const next = `${location.pathname}${params.size ? `?${params}` : ''}`;
     if (next !== `${location.pathname}${location.search}`) history[page](null, '', next);
-  }, [welcome, query, franchise, company, universe, setting, tag, person, seq, at, axis, medium, format, sort, view, selected, needsPoster]);
+  }, [welcome, query, franchise, company, universe, setting, tag, person, seq, at, axis, medium, format, sort, view, selected]);
 
   useEffect(() => {
     const onPop = () => {
@@ -172,7 +169,7 @@ export default function App() {
       lastWelcome.current = next.welcome;
       setWelcome(next.welcome); setQuery(next.query); setFranchise(next.franchise); setCompany(next.company); setUniverse(next.universe); setSetting(next.setting); setTag(next.tag); setPerson(next.person); setSeq(next.seq); setAt(next.at); setAxis(next.axis);
       setMedium(next.media); setFormat(next.format); setSort(next.sort); setView(next.view);
-      setSelected(next.work); setNeedsPoster(next.needsPoster);
+      setSelected(next.work);
     };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
@@ -183,7 +180,7 @@ export default function App() {
   /** Open one universe's in-world order at a work, clearing filters that would hide part of it. */
   function openOrder(sequenceId: string, workId: string) {
     setWelcome(false); setMedium('video'); setSeq(sequenceId); setAt(workId); setAxis(false); setView('sequence'); setSelected('');
-    setQuery(''); setFranchise('All'); setCompany(''); setUniverse(''); setSetting('All'); setTag(''); setPerson(''); setFormat('All'); setNeedsPoster(false);
+    setQuery(''); setFranchise('All'); setCompany(''); setUniverse(''); setSetting('All'); setTag(''); setPerson(''); setFormat('All');
   }
   // A link or reload can name a work or franchise of the other catalogue: follow the work's medium
   // and drop a franchise this catalogue does not have, once the data is known.
@@ -200,7 +197,7 @@ export default function App() {
   function goHome() {
     setWelcome(true);
     setMedium('video'); setQuery(''); setFranchise('All'); setCompany(''); setUniverse(''); setSetting('All'); setTag(''); setPerson(''); setFormat('All');
-    setSeq(''); setAt(''); setAxis(false); setSort('releaseAsc'); setView('cards'); setSelected(''); setNeedsPoster(false);
+    setSeq(''); setAt(''); setAxis(false); setSort('releaseAsc'); setView('cards'); setSelected('');
     setSettingsOpen(false);
     window.scrollTo({top: 0});
   }
@@ -224,7 +221,7 @@ export default function App() {
   function switchMedium(next: Medium) {
     if (next === medium) return;
     setMedium(next);
-    setFranchise('All'); setCompany(''); setUniverse(''); setTag(''); setPerson(''); setFormat('All'); setNeedsPoster(false);
+    setFranchise('All'); setCompany(''); setUniverse(''); setTag(''); setPerson(''); setFormat('All');
     setSeq(''); setAt(''); setAxis(false); setSelected('');
     if (!VIEWS_BY_MEDIUM[next].includes(view)) setView('cards');
   }
@@ -255,7 +252,6 @@ export default function App() {
         matchesSetting(work, setting) &&
         (!tag || dataset.workTags.get(work.id)?.includes(tag)) &&
         (!person || hasPerson(work, Number(person))) &&
-        (!needsPoster || !posters.ids.has(work.id)) &&
         (!needle || searchText(work).includes(needle)))
       .sort((a, b) => {
         if (sort === 'title') return a.title.localeCompare(b.title);
@@ -265,7 +261,7 @@ export default function App() {
         if (b.year === null) return -1;
         return sort === 'releaseDesc' ? b.year - a.year : a.year - b.year;
       });
-  }, [dataset, medium, query, franchise, family, allowedFranchises, format, setting, tag, person, needsPoster, posters, sort]);
+  }, [dataset, medium, query, franchise, family, allowedFranchises, format, setting, tag, person, sort]);
 
   // Universe families as pills: the sidebar list is hidden on narrow screens (see .narrow-only).
   const universePills = useMemo(() => {
@@ -414,29 +410,9 @@ export default function App() {
                   <label className="search">⌕
                     <input aria-label={t('search.label')} placeholder={t('search.placeholder')} value={query} onChange={event => setQuery(event.target.value)}/>
                   </label>
-                  <div className="segmented sort-switch" role="group" aria-label={t('filter.sort')}>
-                    {SORT_KEYS.map(option => {
-                      const active = sort === option.up || sort === option.down;
-                      const down = sort === option.down;
-                      return <button key={option.key} className={active ? 'selected' : ''} aria-pressed={active}
-                        title={t(`sort.${option.key}Hint`)}
-                        onClick={() => setSort(active ? (down ? option.up : option.down) : option.up)}>
-                        {t(`sort.${option.key}`)} <i aria-label={t(down ? 'sort.descending' : 'sort.ascending')}>{active ? (down ? '↓' : '↑') : '↕'}</i>
-                      </button>;
-                    })}
-                  </div>
-                  {(DEV || needsPoster) && <button className={`chip ${needsPoster ? 'active' : ''}`} aria-pressed={needsPoster} onClick={() => setNeedsPoster(value => !value)}>
-                    {t('filter.noPoster')}
-                  </button>}
                   {medium === 'video' && remasterCount > 0 && <button className={`chip ${settings.remasters ? 'active' : ''}`} aria-pressed={settings.remasters} title={t('remaster.hint')} onClick={() => settings.set({remasters: !settings.remasters})}>
                     {t('remaster.label')}: {t(settings.remasters ? 'remaster.on' : 'remaster.off')} ({remasterCount})
                   </button>}
-                  <button className="chip" onClick={() => settings.set({cardStyle: settings.cardStyle === 'text' ? 'poster' : 'text'})}>
-                    {t('card.style')}: {t(`card.${settings.cardStyle}`)}
-                  </button>
-                  <button className="chip" aria-haspopup="dialog" onClick={() => setDensityOpen(true)}>
-                    {t('density.label')}: {t(`density.${density}`)} · {t(`timeline.${settings.timelineScale}`)}
-                  </button>
                 </div>
 
                 <div className="pill-row" role="group" aria-label={t('filter.setting')}>
@@ -489,6 +465,33 @@ export default function App() {
                     {VIEWS_BY_MEDIUM[medium].map(option => <button key={option} className={view === option ? 'selected' : ''} aria-pressed={view === option} onClick={() => setView(option)}>
                       {t(`view.${option}`)}
                     </button>)}
+                  </div>
+                  <div className="view-controls">
+                    <div className="control-group" role="group" aria-label={t('control.display')}>
+                      <span className="pill-label">{t('control.display')}</span>
+                      <div className="segmented">
+                        {(['poster', 'text'] as const).map(option => <button key={option} className={settings.cardStyle === option ? 'selected' : ''} aria-pressed={settings.cardStyle === option} onClick={() => settings.set({cardStyle: option})}>
+                          {t(`card.${option}`)}
+                        </button>)}
+                      </div>
+                      <button className="chip" aria-haspopup="dialog" title={`${t(`density.${density}`)} · ${t(`timeline.${settings.timelineScale}`)}`} onClick={() => setDensityOpen(true)}>
+                        {t('density.label')}: {t(`density.${density}`)}
+                      </button>
+                    </div>
+                    <div className="control-group" role="group" aria-label={t('filter.sort')}>
+                      <span className="pill-label">{t('filter.sort')}</span>
+                      <div className="segmented sort-switch">
+                        {SORT_KEYS.map(option => {
+                          const active = sort === option.up || sort === option.down;
+                          const down = sort === option.down;
+                          return <button key={option.key} className={active ? 'selected' : ''} aria-pressed={active}
+                            title={t(`sort.${option.key}Hint`)}
+                            onClick={() => setSort(active ? (down ? option.up : option.down) : option.up)}>
+                            {t(`sort.${option.key}`)} <i aria-label={t(down ? 'sort.descending' : 'sort.ascending')}>{active ? (down ? '↓' : '↑') : '↕'}</i>
+                          </button>;
+                        })}
+                      </div>
+                    </div>
                   </div>
                 </div>
 
