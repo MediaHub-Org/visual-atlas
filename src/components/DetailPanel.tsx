@@ -69,6 +69,7 @@ export function DetailPanel({work, t, tags, onPerson, calendar, universe, onOpen
         <p className="detail-meta">
           {work.year ?? t('detail.yearUnknown')} · {t(`format.${work.format}`)}{work.anime && ` · ${t('format.Anime')}`}{work.cartoon && ` · ${t('format.Cartoon')}`}
         </p>
+        {work.format !== 'Film' && work.format !== 'Graphic novel' && <p className="muted">{t('card.finish')}: {work.finish ? <><a href={work.finish.source} target="_blank" rel="noreferrer">{work.finish.year}</a> ({t('card.finishSource')})</> : work.announced ? t('card.pending') : t('card.unknown')}</p>}
         {work.remasterKind && <p className="muted">{t(`remaster.${work.remasterKind}`)}{remasterOriginal && <> · {t('remaster.of')} <button className="linklike" onClick={() => onWork(remasterOriginal.id)}>{remasterOriginal.title}</button></>}. {t('remaster.hint')}</p>}
         {work.announced && <p className="muted"><span className="mark">{t('status.announced')}</span> {t('status.announcedHint')}</p>}
         {work.yearImported && <p className="muted">{t(work.medium === 'text' ? 'detail.yearImportedText' : 'detail.yearImported')}</p>}

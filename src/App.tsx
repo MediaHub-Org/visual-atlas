@@ -508,6 +508,7 @@ export default function App() {
                         </button>)}
                       </div>
                     </div>
+                    {view === 'cards' && <button className="chip" aria-pressed={settings.cardTags} onClick={() => settings.set({cardTags: !settings.cardTags})}>{t('card.tags')}: {settings.cardTags ? t('remaster.on') : t('remaster.off')}</button>}
                     <div className="control-group" role="group" aria-label={t('filter.sort')}>
                       <span className="pill-label">{t('filter.sort')}</span>
                       <div className="segmented sort-switch">

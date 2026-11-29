@@ -42,32 +42,35 @@ function Facts({work, t}: {work: Work; t: TFn}) {
 }
 
 export function WorkCard({work, t, posters, onSelect}: {work: Work; t: TFn; posters: PosterLookup; onSelect: (id: string) => void}) {
-  const {cardStyle} = useSettings();
+  const {cardStyle, cardTags} = useSettings();
   const poster = posterUrl(work, posters);
   const unspecified = work.memberships[0]?.continuity === 'Continuity not specified';
-  const continuity = work.medium === 'text' && unspecified ? undefined : work.memberships[0]?.continuity;
+  const continuity = unspecified ? undefined : work.memberships[0]?.continuity;
+  const franchise = work.memberships[0]?.franchise;
   const yearMark = work.yearImported && <span className="imported-mark" title={t(work.medium === 'text' ? 'detail.yearImportedText' : 'detail.yearImported')}>*</span>;
+  const dates = <span className="card-dates">{t('card.release')}: {work.year ?? t('detail.yearUnknown')}{yearMark}{work.format !== 'Film' && work.format !== 'Graphic novel' && <> · {t('card.finish')}: {work.finish?.year ?? (work.announced ? t('card.pending') : t('card.unknown'))}</>}</span>;
+  const tag = cardTags && <span className="card-tag">{continuity ? <span className="badge">{continuity}</span> : <span className="badge badge-empty">{t('card.noContinuity')}</span>}</span>;
   if (cardStyle === 'text') {
-    const franchise = work.memberships[0]?.franchise;
     return <button className="card text-card" onClick={() => onSelect(work.id)}>
-      <span className="card-title">{work.title} <span>
-        {work.year === null ? `(${t('detail.yearUnknown').toLowerCase()})` : <> ({work.year}{yearMark})</>}
-      </span> <Marks work={work} t={t}/></span>
-      {franchise && <span className="text-franchise">{franchise}{!unspecified ? ` / ${work.memberships[0].continuity}` : ''}</span>}
+      <span className="card-title">{work.title} <Marks work={work} t={t}/></span>
+      {dates}
+      {franchise && <span className="text-franchise">{franchise}</span>}
       <Facts work={work} t={t}/>
+      {tag}
     </button>;
   }
   return <button className="card" onClick={() => onSelect(work.id)}>
     <span className="poster" style={{'--poster': work.color} as React.CSSProperties}>
-      {poster && <img className="local-poster" src={poster} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={event => { event.currentTarget.style.display = 'none'; }}/>}
+      {poster && <img className="local-poster" src={poster} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={event => { event.currentTarget.hidden = true; }}/>}
       <span className="poster-top">FRAME / {work.format.toUpperCase()}</span>
       <span className="poster-title">{work.title}</span>
       <span className="poster-bottom">{work.year ?? '—'} <span>✳</span></span>
     </span>
-    <span className="card-title">{work.title} <span>
-      {work.year === null ? `(${t('detail.yearUnknown').toLowerCase()})` : <> ({work.year}{yearMark})</>}
-    </span> <Marks work={work} t={t}/></span>
-    {continuity && <span className="badge">{continuity}</span>}
+    <span className="card-title">{work.title} <Marks work={work} t={t}/></span>
+    {dates}
+    {franchise && <span className="text-franchise">{franchise}</span>}
+    <Facts work={work} t={t}/>
+    {tag}
   </button>;
 }
 
@@ -84,7 +87,8 @@ export function MiniWork({work, t, posters, onSelect, id, focus = false, badge, 
   return <button id={id} className={`mini-work ${focus ? 'focus' : ''} ${textOnly ? 'text-only' : ''}`} onClick={() => onSelect(work.id)}>
     {badge !== undefined && <span className="mini-badge">{badge}</span>}
     {!textOnly && <span className="mini-poster" style={{'--poster': work.color} as React.CSSProperties}>
-      {poster ? <img src={poster} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={event => { event.currentTarget.style.display = 'none'; }}/> : <span>{work.title.slice(0, 2)}</span>}
+      <span>{work.title.slice(0, 2)}</span>
+      {poster && <img src={poster} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={event => { event.currentTarget.hidden = true; }}/>}
     </span>}
     <span className="mini-text">
       {when && <span className="mini-when" title={t('mini.whenHint')}>◷ {when}</span>}

@@ -30,6 +30,8 @@ export type Work = {
   year: number | null;
   /** True when the year came from imported TMDB metadata, not the curated seed. */
   yearImported?: boolean;
+  /** A sourced end year for this particular run, where available. */
+  finish?: {year: number; source: string};
   format: 'Film' | 'Series' | 'Comic' | 'Manga' | 'Graphic novel';
   /** Derived from the format: video (films, series) or text (comics, manga). */
   medium: Medium;
@@ -299,6 +301,7 @@ export function buildDataset(videoSeed: Seed, metadata?: ImportedMetadata | null
       title: work.title,
       year: useImported ? importedYear! : (textYear ?? work.release_year),
       yearImported: useImported || textYear !== null || undefined,
+      finish: work.id === 'text--dragon-ball-manga' ? {year: 1995, source: 'https://en.dragon-ball-official.com/news/01_962.html'} : undefined,
       format: FORMATS[work.format] ?? 'Series',
       medium: mediumOfFormat(work.format),
       links: linkCount.get(work.id) ?? 0,

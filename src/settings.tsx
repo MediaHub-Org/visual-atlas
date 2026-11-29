@@ -11,6 +11,7 @@ export type Preferences = {
   theme: Theme;
   calendar: CalendarId;
   cardStyle: CardStyle;
+  cardTags: boolean;
   /** Show remasters (3D re-releases, restorations, special editions) in Watch; hidden by default. */
   remasters: boolean;
 };
@@ -23,7 +24,7 @@ export const CALENDARS: {id: CalendarId; en: string; es: string}[] = [
   {id: 'islamic-tbla', en: 'Islamic astronomical tabular', es: 'Islámico astronómico tabular'},
 ];
 
-const DEFAULTS: Preferences = {language: 'en', theme: 'dark', calendar: 'gregory', cardStyle: 'poster', remasters: false};
+const DEFAULTS: Preferences = {language: 'en', theme: 'dark', calendar: 'gregory', cardStyle: 'poster', cardTags: true, remasters: false};
 const STORAGE_KEY = 'atlas.preferences.v1';
 
 function readPreferences(): Preferences {
@@ -37,6 +38,7 @@ function readPreferences(): Preferences {
       calendar: CALENDARS.some(entry => entry.id === parsed.calendar) ? parsed.calendar! : DEFAULTS.calendar,
       // The published site has no posters, so its default card is the text one; a saved choice wins.
       cardStyle: parsed.cardStyle === 'text' ? 'text' : parsed.cardStyle === 'poster' ? 'poster' : DEFAULTS.cardStyle,
+      cardTags: parsed.cardTags !== false,
       remasters: parsed.remasters === true,
     };
   } catch {
