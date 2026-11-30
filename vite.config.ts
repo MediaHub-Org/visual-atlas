@@ -36,23 +36,29 @@ function localPosters(): Plugin {
             const files = await readdir(dir).catch(() => [] as string[]);
             const posters: string[] = [];
             const types: Record<string, string> = {};
-            for (const file of files.filter(f => /^(film|series|text)--[a-z0-9-]+\.(jpg|png|webp)$/.test(f))) {
+            const images = files.filter(f => /^(film|series|short|text|tv)--[a-z0-9-]+\.(jpg|png|webp)$/.test(f));
+            // Metadata reads are independent. Sequential reads can keep every poster
+            // invisible for minutes on Windows/cloud-backed folders.
+            for (let offset = 0; offset < images.length; offset += 64) {
+              await Promise.all(images.slice(offset, offset + 64).map(async file => {
               const path = join(dir, file);
               try {
-                const meta = JSON.parse(await readFile(`${path}.json`, 'utf8')) as {expires: string; sha256: string};
+                const meta = JSON.parse(await readFile(`${path}.json`, 'utf8')) as {expires: string; sha256: string; suppressed?: boolean};
+                if (meta.suppressed) return;
                 if (Date.now() >= Date.parse(meta.expires)) {
                   const digest = createHash('sha256').update(await readFile(path)).digest('hex');
                   // Never remove an image changed independently since our download.
                   if (digest === meta.sha256) {await unlink(path); await unlink(`${path}.json`);}
-                  continue;
+                  return;
                 }
               } catch (error) {
-                if ((error as NodeJS.ErrnoException).code !== 'ENOENT') continue;
+                if ((error as NodeJS.ErrnoException).code !== 'ENOENT') return;
               }
               const id = file.slice(0, file.lastIndexOf('.'));
               const ext = file.slice(file.lastIndexOf('.') + 1);
               if (!posters.includes(id)) posters.push(id);
               if (ext !== 'jpg') types[id] = ext;
+              }));
             }
             statusCache = {at: Date.now(), body: {configured: !!process.env.TMDB_API_KEY, posters, types}};
             return send(200, statusCache.body);
@@ -100,6 +106,9 @@ function stripTmdbCache(): Plugin {
       await rm(join(outDir, 'posters'), {recursive: true, force: true});
       await rm(join(outDir, 'data', 'tmdb_metadata.json'), {force: true});
       await rm(join(outDir, 'data', 'tmdb_credits.json'), {force: true});
+      await rm(join(outDir, 'data', 'tmdb_runtimes.json'), {force: true});
+      await rm(join(outDir, 'data', 'tmdb_titles.json'), {force: true});
+      await rm(join(outDir, 'data', 'tmdb_tv_details.json'), {force: true});
       await rm(join(outDir, 'data', 'text_metadata.json'), {force: true});
       await rm(join(outDir, 'data', 'text_adaptation_proposals.json'), {force: true});
     },

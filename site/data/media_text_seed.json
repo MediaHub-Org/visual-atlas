@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "metadata": {
     "title": "Text media (comics and manga) - editorial seed",
-    "note": "Same row shapes as media_atlas_seed.json. Titles, years and original publishers are facts stated by hand (first publication of the series each entry names), not copied from a source; no synopsis is copied either. Every row is needs_review and every adaptation certainty is unknown until a person reviews it. Settings and collections are editorial judgements. A null release_year means nobody stated it yet: the local AniList / Comic Vine cache may fill it in the app, marked as imported."
+    "note": "Same row shapes as media_atlas_seed.json. Titles, years and original publishers are facts stated by hand (first publication of the series each entry names), not copied from a source; no synopsis is copied either. Every row is needs_review and every adaptation certainty is unknown until a person reviews it. Settings and collections are editorial judgements. A null release_year means nobody stated it yet: the local AniList / Comic Vine cache may fill it in the app, marked as imported. Additional reading candidates are provisional; years, publishers, continuity and adaptation links are not assumed."
   },
   "works": [
     {
@@ -1606,6 +1606,766 @@
         }
       ],
       "setting": "fictional_world"
+    },
+    {
+      "id": "text--one-punch-man",
+      "title": "One-Punch Man",
+      "format": "manga_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--black-clover",
+      "title": "Black Clover",
+      "format": "manga_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--blue-lock",
+      "title": "Blue Lock",
+      "format": "manga_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--tokyo-revengers",
+      "title": "Tokyo Revengers",
+      "format": "manga_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--oshi-no-ko",
+      "title": "Oshi no Ko",
+      "format": "manga_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--dandadan",
+      "title": "Dandadan",
+      "format": "manga_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--frieren-beyond-journey-s-end",
+      "title": "Frieren: Beyond Journey’s End",
+      "format": "manga_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--kaiju-no-8",
+      "title": "Kaiju No. 8",
+      "format": "manga_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--the-promised-neverland",
+      "title": "The Promised Neverland",
+      "format": "manga_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--assassination-classroom",
+      "title": "Assassination Classroom",
+      "format": "manga_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--mob-psycho-100",
+      "title": "Mob Psycho 100",
+      "format": "manga_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--soul-eater",
+      "title": "Soul Eater",
+      "format": "manga_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--fire-force",
+      "title": "Fire Force",
+      "format": "manga_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--the-seven-deadly-sins",
+      "title": "The Seven Deadly Sins",
+      "format": "manga_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--black-butler",
+      "title": "Black Butler",
+      "format": "manga_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--d-gray-man",
+      "title": "D.Gray-man",
+      "format": "manga_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--inuyasha",
+      "title": "Inuyasha",
+      "format": "manga_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--dr-slump",
+      "title": "Dr. Slump",
+      "format": "manga_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--hikaru-no-go",
+      "title": "Hikaru no Go",
+      "format": "manga_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--trigun",
+      "title": "Trigun",
+      "format": "manga_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--baki-the-grappler",
+      "title": "Baki the Grappler",
+      "format": "manga_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--kingdom",
+      "title": "Kingdom",
+      "format": "manga_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--golden-kamuy",
+      "title": "Golden Kamuy",
+      "format": "manga_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--made-in-abyss",
+      "title": "Made in Abyss",
+      "format": "manga_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--the-apothecary-diaries",
+      "title": "The Apothecary Diaries",
+      "format": "manga_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--delicious-in-dungeon",
+      "title": "Delicious in Dungeon",
+      "format": "manga_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--pluto",
+      "title": "Pluto",
+      "format": "manga_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--parasyte",
+      "title": "Parasyte",
+      "format": "manga_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--beastars",
+      "title": "Beastars",
+      "format": "manga_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--dorohedoro",
+      "title": "Dorohedoro",
+      "format": "manga_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--claymore",
+      "title": "Claymore",
+      "format": "manga_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--nana",
+      "title": "Nana",
+      "format": "manga_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--natsume-s-book-of-friends",
+      "title": "Natsume’s Book of Friends",
+      "format": "manga_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--kaguya-sama-love-is-war",
+      "title": "Kaguya-sama: Love Is War",
+      "format": "manga_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--sakamoto-days",
+      "title": "Sakamoto Days",
+      "format": "manga_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--the-umbrella-academy",
+      "title": "The Umbrella Academy",
+      "format": "comic_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--locke-key",
+      "title": "Locke & Key",
+      "format": "comic_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--paper-girls",
+      "title": "Paper Girls",
+      "format": "comic_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--y-the-last-man",
+      "title": "Y: The Last Man",
+      "format": "comic_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--transmetropolitan",
+      "title": "Transmetropolitan",
+      "format": "comic_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--the-crow",
+      "title": "The Crow",
+      "format": "comic_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--30-days-of-night",
+      "title": "30 Days of Night",
+      "format": "comic_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--the-wicked-the-divine",
+      "title": "The Wicked + The Divine",
+      "format": "comic_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--monstress",
+      "title": "Monstress",
+      "format": "comic_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--chew",
+      "title": "Chew",
+      "format": "comic_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--east-of-west",
+      "title": "East of West",
+      "format": "comic_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--sex-criminals",
+      "title": "Sex Criminals",
+      "format": "comic_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--the-invisibles",
+      "title": "The Invisibles",
+      "format": "comic_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--the-league-of-extraordinary-gentlemen",
+      "title": "The League of Extraordinary Gentlemen",
+      "format": "comic_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--the-authority",
+      "title": "The Authority",
+      "format": "comic_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--lucifer",
+      "title": "Lucifer",
+      "format": "comic_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--harley-quinn",
+      "title": "Harley Quinn",
+      "format": "comic_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--moon-knight",
+      "title": "Moon Knight",
+      "format": "comic_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--ms-marvel",
+      "title": "Ms. Marvel",
+      "format": "comic_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--jessica-jones",
+      "title": "Jessica Jones",
+      "format": "comic_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--luke-cage",
+      "title": "Luke Cage",
+      "format": "comic_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--the-witcher",
+      "title": "The Witcher",
+      "format": "comic_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--mafalda",
+      "title": "Mafalda",
+      "format": "comic_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--condorito",
+      "title": "Condorito",
+      "format": "comic_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--el-eternauta",
+      "title": "El Eternauta",
+      "format": "comic_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--corto-maltese",
+      "title": "Corto Maltese",
+      "format": "comic_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--blacksad",
+      "title": "Blacksad",
+      "format": "comic_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--superlopez",
+      "title": "Superlópez",
+      "format": "comic_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--zipi-y-zape",
+      "title": "Zipi y Zape",
+      "format": "comic_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--13-rue-del-percebe",
+      "title": "13, Rue del Percebe",
+      "format": "comic_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--el-capitan-trueno",
+      "title": "El Capitán Trueno",
+      "format": "comic_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--valerian-and-laureline",
+      "title": "Valérian and Laureline",
+      "format": "comic_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--the-smurfs",
+      "title": "The Smurfs",
+      "format": "comic_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--batman-the-dark-knight-returns",
+      "title": "Batman: The Dark Knight Returns",
+      "format": "graphic_novel",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--batman-the-killing-joke",
+      "title": "Batman: The Killing Joke",
+      "format": "graphic_novel",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--batman-the-long-halloween",
+      "title": "Batman: The Long Halloween",
+      "format": "graphic_novel",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--from-hell",
+      "title": "From Hell",
+      "format": "graphic_novel",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--fun-home",
+      "title": "Fun Home",
+      "format": "graphic_novel",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--daytripper",
+      "title": "Daytripper",
+      "format": "graphic_novel",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--the-incal",
+      "title": "The Incal",
+      "format": "graphic_novel",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "text--the-arrival",
+      "title": "The Arrival",
+      "format": "graphic_novel",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": []
     }
   ],
   "franchises": [
@@ -1912,6 +2672,298 @@
     {
       "id": "persepolis",
       "name": "Persepolis"
+    },
+    {
+      "id": "one-punch-man",
+      "name": "One-Punch Man"
+    },
+    {
+      "id": "black-clover",
+      "name": "Black Clover"
+    },
+    {
+      "id": "blue-lock",
+      "name": "Blue Lock"
+    },
+    {
+      "id": "tokyo-revengers",
+      "name": "Tokyo Revengers"
+    },
+    {
+      "id": "oshi-no-ko",
+      "name": "Oshi no Ko"
+    },
+    {
+      "id": "dandadan",
+      "name": "Dandadan"
+    },
+    {
+      "id": "frieren-beyond-journey-s-end",
+      "name": "Frieren: Beyond Journey’s End"
+    },
+    {
+      "id": "kaiju-no-8",
+      "name": "Kaiju No. 8"
+    },
+    {
+      "id": "the-promised-neverland",
+      "name": "The Promised Neverland"
+    },
+    {
+      "id": "assassination-classroom",
+      "name": "Assassination Classroom"
+    },
+    {
+      "id": "mob-psycho-100",
+      "name": "Mob Psycho 100"
+    },
+    {
+      "id": "soul-eater",
+      "name": "Soul Eater"
+    },
+    {
+      "id": "fire-force",
+      "name": "Fire Force"
+    },
+    {
+      "id": "the-seven-deadly-sins",
+      "name": "The Seven Deadly Sins"
+    },
+    {
+      "id": "black-butler",
+      "name": "Black Butler"
+    },
+    {
+      "id": "d-gray-man",
+      "name": "D.Gray-man"
+    },
+    {
+      "id": "inuyasha",
+      "name": "Inuyasha"
+    },
+    {
+      "id": "dr-slump",
+      "name": "Dr. Slump"
+    },
+    {
+      "id": "hikaru-no-go",
+      "name": "Hikaru no Go"
+    },
+    {
+      "id": "trigun",
+      "name": "Trigun"
+    },
+    {
+      "id": "baki-the-grappler",
+      "name": "Baki the Grappler"
+    },
+    {
+      "id": "kingdom",
+      "name": "Kingdom"
+    },
+    {
+      "id": "golden-kamuy",
+      "name": "Golden Kamuy"
+    },
+    {
+      "id": "made-in-abyss",
+      "name": "Made in Abyss"
+    },
+    {
+      "id": "the-apothecary-diaries",
+      "name": "The Apothecary Diaries"
+    },
+    {
+      "id": "delicious-in-dungeon",
+      "name": "Delicious in Dungeon"
+    },
+    {
+      "id": "pluto",
+      "name": "Pluto"
+    },
+    {
+      "id": "parasyte",
+      "name": "Parasyte"
+    },
+    {
+      "id": "beastars",
+      "name": "Beastars"
+    },
+    {
+      "id": "dorohedoro",
+      "name": "Dorohedoro"
+    },
+    {
+      "id": "claymore",
+      "name": "Claymore"
+    },
+    {
+      "id": "nana",
+      "name": "Nana"
+    },
+    {
+      "id": "natsume-s-book-of-friends",
+      "name": "Natsume’s Book of Friends"
+    },
+    {
+      "id": "kaguya-sama-love-is-war",
+      "name": "Kaguya-sama: Love Is War"
+    },
+    {
+      "id": "sakamoto-days",
+      "name": "Sakamoto Days"
+    },
+    {
+      "id": "the-umbrella-academy",
+      "name": "The Umbrella Academy"
+    },
+    {
+      "id": "locke-key",
+      "name": "Locke & Key"
+    },
+    {
+      "id": "paper-girls",
+      "name": "Paper Girls"
+    },
+    {
+      "id": "y-the-last-man",
+      "name": "Y: The Last Man"
+    },
+    {
+      "id": "transmetropolitan",
+      "name": "Transmetropolitan"
+    },
+    {
+      "id": "the-crow",
+      "name": "The Crow"
+    },
+    {
+      "id": "30-days-of-night",
+      "name": "30 Days of Night"
+    },
+    {
+      "id": "the-wicked-the-divine",
+      "name": "The Wicked + The Divine"
+    },
+    {
+      "id": "monstress",
+      "name": "Monstress"
+    },
+    {
+      "id": "chew",
+      "name": "Chew"
+    },
+    {
+      "id": "east-of-west",
+      "name": "East of West"
+    },
+    {
+      "id": "sex-criminals",
+      "name": "Sex Criminals"
+    },
+    {
+      "id": "the-invisibles",
+      "name": "The Invisibles"
+    },
+    {
+      "id": "the-league-of-extraordinary-gentlemen",
+      "name": "The League of Extraordinary Gentlemen"
+    },
+    {
+      "id": "the-authority",
+      "name": "The Authority"
+    },
+    {
+      "id": "lucifer",
+      "name": "Lucifer"
+    },
+    {
+      "id": "harley-quinn",
+      "name": "Harley Quinn"
+    },
+    {
+      "id": "moon-knight",
+      "name": "Moon Knight"
+    },
+    {
+      "id": "ms-marvel",
+      "name": "Ms. Marvel"
+    },
+    {
+      "id": "jessica-jones",
+      "name": "Jessica Jones"
+    },
+    {
+      "id": "luke-cage",
+      "name": "Luke Cage"
+    },
+    {
+      "id": "the-witcher",
+      "name": "The Witcher"
+    },
+    {
+      "id": "mafalda",
+      "name": "Mafalda"
+    },
+    {
+      "id": "condorito",
+      "name": "Condorito"
+    },
+    {
+      "id": "el-eternauta",
+      "name": "El Eternauta"
+    },
+    {
+      "id": "corto-maltese",
+      "name": "Corto Maltese"
+    },
+    {
+      "id": "blacksad",
+      "name": "Blacksad"
+    },
+    {
+      "id": "superlopez",
+      "name": "Superlópez"
+    },
+    {
+      "id": "zipi-y-zape",
+      "name": "Zipi y Zape"
+    },
+    {
+      "id": "13-rue-del-percebe",
+      "name": "13, Rue del Percebe"
+    },
+    {
+      "id": "el-capitan-trueno",
+      "name": "El Capitán Trueno"
+    },
+    {
+      "id": "valerian-and-laureline",
+      "name": "Valérian and Laureline"
+    },
+    {
+      "id": "the-smurfs",
+      "name": "The Smurfs"
+    },
+    {
+      "id": "from-hell",
+      "name": "From Hell"
+    },
+    {
+      "id": "fun-home",
+      "name": "Fun Home"
+    },
+    {
+      "id": "daytripper",
+      "name": "Daytripper"
+    },
+    {
+      "id": "the-incal",
+      "name": "The Incal"
+    },
+    {
+      "id": "the-arrival",
+      "name": "The Arrival"
     }
   ],
   "continuities": [],
@@ -2601,6 +3653,614 @@
       "franchise_id": "pokemon",
       "continuity_id": null,
       "source_ids": []
+    },
+    {
+      "id": "text-m-one-punch-man",
+      "work_id": "text--one-punch-man",
+      "franchise_id": "one-punch-man",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-black-clover",
+      "work_id": "text--black-clover",
+      "franchise_id": "black-clover",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-blue-lock",
+      "work_id": "text--blue-lock",
+      "franchise_id": "blue-lock",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-tokyo-revengers",
+      "work_id": "text--tokyo-revengers",
+      "franchise_id": "tokyo-revengers",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-oshi-no-ko",
+      "work_id": "text--oshi-no-ko",
+      "franchise_id": "oshi-no-ko",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-dandadan",
+      "work_id": "text--dandadan",
+      "franchise_id": "dandadan",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-frieren-beyond-journey-s-end",
+      "work_id": "text--frieren-beyond-journey-s-end",
+      "franchise_id": "frieren-beyond-journey-s-end",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-kaiju-no-8",
+      "work_id": "text--kaiju-no-8",
+      "franchise_id": "kaiju-no-8",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-the-promised-neverland",
+      "work_id": "text--the-promised-neverland",
+      "franchise_id": "the-promised-neverland",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-assassination-classroom",
+      "work_id": "text--assassination-classroom",
+      "franchise_id": "assassination-classroom",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-mob-psycho-100",
+      "work_id": "text--mob-psycho-100",
+      "franchise_id": "mob-psycho-100",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-soul-eater",
+      "work_id": "text--soul-eater",
+      "franchise_id": "soul-eater",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-fire-force",
+      "work_id": "text--fire-force",
+      "franchise_id": "fire-force",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-the-seven-deadly-sins",
+      "work_id": "text--the-seven-deadly-sins",
+      "franchise_id": "the-seven-deadly-sins",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-black-butler",
+      "work_id": "text--black-butler",
+      "franchise_id": "black-butler",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-d-gray-man",
+      "work_id": "text--d-gray-man",
+      "franchise_id": "d-gray-man",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-inuyasha",
+      "work_id": "text--inuyasha",
+      "franchise_id": "inuyasha",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-dr-slump",
+      "work_id": "text--dr-slump",
+      "franchise_id": "dr-slump",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-hikaru-no-go",
+      "work_id": "text--hikaru-no-go",
+      "franchise_id": "hikaru-no-go",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-trigun",
+      "work_id": "text--trigun",
+      "franchise_id": "trigun",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-baki-the-grappler",
+      "work_id": "text--baki-the-grappler",
+      "franchise_id": "baki-the-grappler",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-kingdom",
+      "work_id": "text--kingdom",
+      "franchise_id": "kingdom",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-golden-kamuy",
+      "work_id": "text--golden-kamuy",
+      "franchise_id": "golden-kamuy",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-made-in-abyss",
+      "work_id": "text--made-in-abyss",
+      "franchise_id": "made-in-abyss",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-the-apothecary-diaries",
+      "work_id": "text--the-apothecary-diaries",
+      "franchise_id": "the-apothecary-diaries",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-delicious-in-dungeon",
+      "work_id": "text--delicious-in-dungeon",
+      "franchise_id": "delicious-in-dungeon",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-pluto",
+      "work_id": "text--pluto",
+      "franchise_id": "pluto",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-parasyte",
+      "work_id": "text--parasyte",
+      "franchise_id": "parasyte",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-beastars",
+      "work_id": "text--beastars",
+      "franchise_id": "beastars",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-dorohedoro",
+      "work_id": "text--dorohedoro",
+      "franchise_id": "dorohedoro",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-claymore",
+      "work_id": "text--claymore",
+      "franchise_id": "claymore",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-nana",
+      "work_id": "text--nana",
+      "franchise_id": "nana",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-natsume-s-book-of-friends",
+      "work_id": "text--natsume-s-book-of-friends",
+      "franchise_id": "natsume-s-book-of-friends",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-kaguya-sama-love-is-war",
+      "work_id": "text--kaguya-sama-love-is-war",
+      "franchise_id": "kaguya-sama-love-is-war",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-sakamoto-days",
+      "work_id": "text--sakamoto-days",
+      "franchise_id": "sakamoto-days",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-the-umbrella-academy",
+      "work_id": "text--the-umbrella-academy",
+      "franchise_id": "the-umbrella-academy",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-locke-key",
+      "work_id": "text--locke-key",
+      "franchise_id": "locke-key",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-paper-girls",
+      "work_id": "text--paper-girls",
+      "franchise_id": "paper-girls",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-y-the-last-man",
+      "work_id": "text--y-the-last-man",
+      "franchise_id": "y-the-last-man",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-transmetropolitan",
+      "work_id": "text--transmetropolitan",
+      "franchise_id": "transmetropolitan",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-the-crow",
+      "work_id": "text--the-crow",
+      "franchise_id": "the-crow",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-30-days-of-night",
+      "work_id": "text--30-days-of-night",
+      "franchise_id": "30-days-of-night",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-the-wicked-the-divine",
+      "work_id": "text--the-wicked-the-divine",
+      "franchise_id": "the-wicked-the-divine",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-monstress",
+      "work_id": "text--monstress",
+      "franchise_id": "monstress",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-chew",
+      "work_id": "text--chew",
+      "franchise_id": "chew",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-east-of-west",
+      "work_id": "text--east-of-west",
+      "franchise_id": "east-of-west",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-sex-criminals",
+      "work_id": "text--sex-criminals",
+      "franchise_id": "sex-criminals",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-the-invisibles",
+      "work_id": "text--the-invisibles",
+      "franchise_id": "the-invisibles",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-the-league-of-extraordinary-gentlemen",
+      "work_id": "text--the-league-of-extraordinary-gentlemen",
+      "franchise_id": "the-league-of-extraordinary-gentlemen",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-the-authority",
+      "work_id": "text--the-authority",
+      "franchise_id": "the-authority",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-lucifer",
+      "work_id": "text--lucifer",
+      "franchise_id": "lucifer",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-harley-quinn",
+      "work_id": "text--harley-quinn",
+      "franchise_id": "harley-quinn",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-moon-knight",
+      "work_id": "text--moon-knight",
+      "franchise_id": "moon-knight",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-ms-marvel",
+      "work_id": "text--ms-marvel",
+      "franchise_id": "ms-marvel",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-jessica-jones",
+      "work_id": "text--jessica-jones",
+      "franchise_id": "jessica-jones",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-luke-cage",
+      "work_id": "text--luke-cage",
+      "franchise_id": "luke-cage",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-the-witcher",
+      "work_id": "text--the-witcher",
+      "franchise_id": "the-witcher",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-mafalda",
+      "work_id": "text--mafalda",
+      "franchise_id": "mafalda",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-condorito",
+      "work_id": "text--condorito",
+      "franchise_id": "condorito",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-el-eternauta",
+      "work_id": "text--el-eternauta",
+      "franchise_id": "el-eternauta",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-corto-maltese",
+      "work_id": "text--corto-maltese",
+      "franchise_id": "corto-maltese",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-blacksad",
+      "work_id": "text--blacksad",
+      "franchise_id": "blacksad",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-superlopez",
+      "work_id": "text--superlopez",
+      "franchise_id": "superlopez",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-zipi-y-zape",
+      "work_id": "text--zipi-y-zape",
+      "franchise_id": "zipi-y-zape",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-13-rue-del-percebe",
+      "work_id": "text--13-rue-del-percebe",
+      "franchise_id": "13-rue-del-percebe",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-el-capitan-trueno",
+      "work_id": "text--el-capitan-trueno",
+      "franchise_id": "el-capitan-trueno",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-valerian-and-laureline",
+      "work_id": "text--valerian-and-laureline",
+      "franchise_id": "valerian-and-laureline",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-the-smurfs",
+      "work_id": "text--the-smurfs",
+      "franchise_id": "the-smurfs",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-batman-the-dark-knight-returns",
+      "work_id": "text--batman-the-dark-knight-returns",
+      "franchise_id": "batman",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-batman-the-killing-joke",
+      "work_id": "text--batman-the-killing-joke",
+      "franchise_id": "batman",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-batman-the-long-halloween",
+      "work_id": "text--batman-the-long-halloween",
+      "franchise_id": "batman",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-from-hell",
+      "work_id": "text--from-hell",
+      "franchise_id": "from-hell",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-fun-home",
+      "work_id": "text--fun-home",
+      "franchise_id": "fun-home",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-daytripper",
+      "work_id": "text--daytripper",
+      "franchise_id": "daytripper",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-the-incal",
+      "work_id": "text--the-incal",
+      "franchise_id": "the-incal",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-the-arrival",
+      "work_id": "text--the-arrival",
+      "franchise_id": "the-arrival",
+      "continuity_id": null,
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
     }
   ],
   "adaptations": [

@@ -8,7 +8,7 @@ Run `npm install`, then `npm run dev`. `npm run build` checks types and builds;
 publishable catalogue. Posters and imported years come from a local TMDB cache
 (see below); without it the cards fall back to generated artwork. This prototype
 has no backend, database, admin authentication or editing. See
-`docs/agent/HANDOFF.md` for scope and next steps.
+the central roadmap in `AgenticHub/workspace-panel/working/ROADMAP.md` for scope and next steps.
 
 ## TMDB terms (what this repo does about them)
 
@@ -291,6 +291,24 @@ Run `node --env-file-if-exists=.env scripts/fetch-credits.mjs` (`--limit N`,
 the search box also matches them. Nothing here is verified.
 
 ## Imported metadata
+
+TV-format logos and national-version posters can be fetched with `npm run tv-artwork:fetch`.
+Only unambiguous TMDB matches with a matching year and country are used; missing artwork
+shows a neutral icon. These images use the same local cache, expiration and published
+CDN-link rules as other covers, and individual programme titles remain in their local form.
+The same command caches provisional TV season and episode counts in
+`tmdb_tv_details.json`, which is displayed locally and excluded from published builds.
+
+Film and short-film durations can be refreshed with `npm run runtimes:fetch`.
+The script uses existing poster matches and checks the release year against TMDB;
+ambiguous or missing matches and re-releases are skipped. Durations are provisional,
+can vary by edition, expire after 150 days, and are displayed only in local development.
+The `tmdb_runtimes.json` cache is ignored by Git and excluded from published builds.
+
+`npm run titles:fetch` refreshes explicit English and Spain-Spanish TMDB titles for
+film and series IDs already matched by a poster and checked against the release year.
+The interface falls back to the seed title when a translation is unavailable or expired;
+the `tmdb_titles.json` cache is local-only and is not included in published builds.
 
 `scripts/fetch-metadata.mjs` fills only release years the seed leaves empty and
 writes `public/data/tmdb_metadata.json` (a local cache, ignored by Git; each

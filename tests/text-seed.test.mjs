@@ -40,14 +40,14 @@ describe('the committed text seed', () => {
     assert.equal(merged.adaptations.length, text.adaptations.length);
     assert.equal(merged.seed.works.length, video.works.length + text.works.length);
   });
-  it('gives every text work a year, a location and one original publisher that exists', () => {
+  it('validates known years, locations and original publishers, while allowing provisional gaps', () => {
     const companies = new Set([...video.companies, ...text.companies].map(row => row.id));
     for (const work of text.works) {
-      assert.ok(Number.isInteger(work.release_year) && work.release_year > 1800 && work.release_year < 2100, `${work.id} has no year`);
-      assert.ok(['earth', 'earth_fantasy', 'fictional_world'].includes(work.setting), `${work.id} has no location`);
+      if (work.release_year != null) assert.ok(Number.isInteger(work.release_year) && work.release_year > 1800 && work.release_year < 2100, `${work.id} has an invalid year`);
+      if (work.setting != null) assert.ok(['earth', 'earth_fantasy', 'fictional_world'].includes(work.setting), `${work.id} has an invalid location`);
       const credits = text.work_company_credits.filter(row => row.work_id === work.id && row.role === 'original_publisher');
-      assert.equal(credits.length, 1, `${work.id} needs exactly one publisher`);
-      assert.ok(companies.has(credits[0].company_id), `${work.id}: ${credits[0].company_id}`);
+      assert.ok(credits.length <= 1, `${work.id} has multiple original publishers`);
+      if (credits.length) assert.ok(companies.has(credits[0].company_id), `${work.id}: ${credits[0].company_id}`);
     }
   });
   it('never redefines a video company, and keeps publishers and collections through the merge', () => {

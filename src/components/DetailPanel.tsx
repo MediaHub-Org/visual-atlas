@@ -1,19 +1,24 @@
 import {useEffect, useRef, useState} from 'react';
 import type {Work} from '../data';
 import type {TFn} from '../i18n';
-import {posterUrl, type PosterLookup} from './WorkCard';
+import {MiniWork, posterUrl, type PosterLookup} from './WorkCard';
 import {formatSpan, type Calendar} from '../chronology';
 import {DEV} from '../base';
+import {placesOf} from '../locations';
+import {useSettings} from '../settings';
+import {formatRuntime} from '../runtime';
 
 export type AdaptationLink = {workId: string; title: string; year: number | null; kind: string; certainty: 'unknown' | 'estimated' | 'confirmed'};
 
-export function DetailPanel({work, t, tags, onPerson, calendar, universe, onOpenOrder, onWork, links, onAdaptation, posters, remasterOriginal, onPosterSaved, onClose}: {
+export function DetailPanel({work, t, tags, onPerson, calendar, universe, franchiseGroups, onFranchise, onOpenOrder, onWork, links, onAdaptation, posters, remasterOriginal, onPosterSaved, onClose}: {
   work: Work;
   t: TFn;
   tags: {id: string; name: string}[];
   onPerson: (id: number) => void;
   calendar?: Calendar;
   universe: {id: string; label: string; position: number; total: number; prev?: {id: string; title: string}; next?: {id: string; title: string}}[];
+  franchiseGroups: {id: string; name: string; works: Work[]}[];
+  onFranchise: (name: string) => void;
   onOpenOrder: (sequenceId: string, workId: string) => void;
   onWork: (id: string) => void;
   links: {asSource: AdaptationLink[]; asAdapted: AdaptationLink[]};
@@ -50,6 +55,8 @@ export function DetailPanel({work, t, tags, onPerson, calendar, universe, onOpen
   }, [onClose]);
 
   const poster = posterUrl(work, posters);
+  const {language} = useSettings();
+  const places = placesOf(work.id);
   return <div className="overlay" onClick={onClose}>
     <aside className="detail" role="dialog" aria-modal="true" aria-labelledby="detail-title" onClick={event => event.stopPropagation()}>
       <button ref={closeRef} className="close" aria-label={t('detail.close')} onClick={onClose}>✕</button>
@@ -66,18 +73,28 @@ export function DetailPanel({work, t, tags, onPerson, calendar, universe, onOpen
       <div className="detail-body">
         <span className="eyebrow">{t('detail.collection')} / {t('detail.seed')}</span>
         <h2 id="detail-title">{work.title}</h2>
+        {work.sourceTitle && work.sourceTitle !== work.title && <p className="muted">{t('title.catalogue')}: {work.sourceTitle} · {t('title.imported')}</p>}
         <p className="detail-meta">
           {work.year ?? t('detail.yearUnknown')} · {t(`format.${work.format}`)}{work.anime && ` · ${t('format.Anime')}`}{work.cartoon && ` · ${t('format.Cartoon')}`}
+          {work.runtime && <> · {formatRuntime(work.runtime)}</>}
         </p>
-        {work.format !== 'Film' && work.format !== 'Graphic novel' && <p className="muted">{t('card.finish')}: {work.finish ? <><a href={work.finish.source} target="_blank" rel="noreferrer">{work.finish.year}</a> ({t('card.finishSource')})</> : work.announced ? t('card.pending') : t('card.unknown')}</p>}
+        {work.runtime && <p className="muted">{t('runtime.source')}</p>}
+        {work.format !== 'Film' && work.format !== 'Short film' && work.format !== 'Graphic novel' && <p className="muted">{t('card.finish')}: {work.finish ? <><a href={work.finish.source} target="_blank" rel="noreferrer">{work.finish.year}</a> ({t('card.finishSource')})</> : work.announced ? t('card.pending') : t('card.unknown')}</p>}
+        {places.length > 0 && <p className="muted">{t('filter.city')}: {places.map((place, index) => <span key={place.id}>{index > 0 && ', '}<a href={place.url} target="_blank" rel="noreferrer">{language === 'es' ? place.nameEs : place.name}</a>{place.fictional && ` (${t('city.fictional')})`}</span>)}</p>}
         {work.remasterKind && <p className="muted">{t(`remaster.${work.remasterKind}`)}{remasterOriginal && <> · {t('remaster.of')} <button className="linklike" onClick={() => onWork(remasterOriginal.id)}>{remasterOriginal.title}</button></>}. {t('remaster.hint')}</p>}
         {work.announced && <p className="muted"><span className="mark">{t('status.announced')}</span> {t('status.announcedHint')}</p>}
         {work.yearImported && <p className="muted">{t(work.medium === 'text' ? 'detail.yearImportedText' : 'detail.yearImported')}</p>}
         {work.medium === 'text' && !work.creators.startsWith('Not supplied') && <p className="muted">{t('detail.creators')}: {work.creators}</p>}
         {work.publisher && <p className="muted">{t('detail.publisher')}: {work.publisher}</p>}
-        {work.memberships.filter(m => work.medium === 'video' || m.continuity !== 'Continuity not specified').map(membership => <p key={`${membership.franchise}/${membership.continuity}`}>
-          <span className="badge">{membership.franchise} / {membership.continuity}</span>
-        </p>)}
+        {franchiseGroups.length > 0 && <section className="detail-groups">
+          <h3>{t('detail.franchises')}</h3>
+          {franchiseGroups.map(group => <div className="detail-group" key={group.id}>
+            <div className="detail-group-head"><strong>{group.name}</strong><span className="muted">{t('detail.groupCount', {n: group.works.length})}</span></div>
+            <div className="detail-group-preview">{group.works.slice(0, 4).map(item => <MiniWork key={item.id} work={item} t={t} posters={posters} onSelect={onWork} focus={item.id === work.id}/>)}</div>
+            <button className="chip detail-group-open" onClick={() => onFranchise(group.name)}>{t('detail.openFranchise', {name: group.name})} →</button>
+          </div>)}
+          <p className="muted">{t('detail.groupsNote')}</p>
+        </section>}
         {work.inWorld && calendar && <InWorldDates work={work} calendar={calendar} t={t}/>}
         {universe.length > 0 && <section className="universe">
           <h3>{t('universe.title')}</h3>

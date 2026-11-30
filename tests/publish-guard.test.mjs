@@ -8,8 +8,8 @@ describe('publish guard: nothing that may not be redistributed goes into the pub
     assert.deepEqual(bad, ['posters/film--a.jpg', 'posters/manifest.json', 'x/posters/text--b.png']);
   });
   it('refuses the local TMDB, AniList and Comic Vine caches', () => {
-    const bad = forbiddenFiles(['data/tmdb_metadata.json', 'data/tmdb_credits.json', 'data/text_metadata.json', 'data/text_adaptation_proposals.json', 'data/media_atlas_seed.json']);
-    assert.deepEqual(bad, ['data/tmdb_metadata.json', 'data/tmdb_credits.json', 'data/text_metadata.json', 'data/text_adaptation_proposals.json']);
+    const bad = forbiddenFiles(['data/tmdb_metadata.json', 'data/tmdb_credits.json', 'data/tmdb_runtimes.json', 'data/tmdb_titles.json', 'data/tmdb_tv_details.json', 'data/text_metadata.json', 'data/text_adaptation_proposals.json', 'data/media_atlas_seed.json']);
+    assert.deepEqual(bad, ['data/tmdb_metadata.json', 'data/tmdb_credits.json', 'data/tmdb_runtimes.json', 'data/tmdb_titles.json', 'data/tmdb_tv_details.json', 'data/text_metadata.json', 'data/text_adaptation_proposals.json']);
   });
   it('refuses secrets, local databases and dependencies', () => {
     const bad = forbiddenFiles(['.env', '.env.local', 'db/.data/base/1', 'node_modules/react/index.js', 'poster.jpg.json']);

@@ -37,7 +37,7 @@ if (!checkOnly) {
   // Covers are linked from their source's CDN, never copied: only id -> URL goes into the site.
   const posterDir = join(root, 'public', 'posters');
   const sidecars = [];
-  for (const file of (await readdir(posterDir).catch(() => [])).filter(name => /^(film|series|text)--[a-z0-9-]+\.(jpg|png|webp)\.json$/.test(name))) {
+  for (const file of (await readdir(posterDir).catch(() => [])).filter(name => /^(film|series|short|text|tv)--[a-z0-9-]+\.(jpg|png|webp)\.json$/.test(name))) {
     const meta = await readFile(join(posterDir, file), 'utf8').then(JSON.parse).catch(() => null);
     sidecars.push({id: file.replace(/\.(jpg|png|webp)\.json$/, ''), meta});
   }

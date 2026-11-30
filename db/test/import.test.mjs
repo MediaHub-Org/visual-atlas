@@ -79,7 +79,7 @@ describe('migrations', () => {
       const applied = await db.query('select name from schema_migrations order by name');
       assert.deepEqual(
         applied.rows.map((row) => row.name),
-        ['001_review_and_seed_key.sql', '002_relations_and_claims.sql', '003_sequences.sql', '004_inworld_chronology.sql', '005_text_media.sql', '006_setting.sql', '007_remasters_and_announced.sql', '008_setting_earth_fantasy.sql', 'base:schema.sql']
+        ['001_review_and_seed_key.sql', '002_relations_and_claims.sql', '003_sequences.sql', '004_inworld_chronology.sql', '005_text_media.sql', '006_setting.sql', '007_remasters_and_announced.sql', '008_setting_earth_fantasy.sql', '009_short_films.sql', 'base:schema.sql']
       );
     });
   });
@@ -411,6 +411,15 @@ describe('seed import', () => {
 
 describe('in-world chronology import', () => {
   const load = (db) => importSeed(db, seed, { chronology: [chronology] });
+
+  it('imports the Pixar source dates with an approximate Luca interval', async () => {
+    const pixar = JSON.parse(readFileSync(new URL('../../public/data/chronology/pixar.json', import.meta.url), 'utf8'));
+    await withDb(async db => {
+      await importSeed(db, seed, {chronology: [pixar]});
+      const result = await db.query("select start_value, end_value, qualifier, certainty from narrative_periods where seed_key = 'film--luca--2021#0'");
+      assert.deepEqual(result.rows[0], {start_value: 1955, end_value: 1964, qualifier: 'circa', certainty: 'estimated'});
+    });
+  });
 
   it('creates the calendar and one draft period per parsed date', async () => {
     await withDb(async (db) => {

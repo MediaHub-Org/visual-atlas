@@ -2,6 +2,8 @@ import type { Calendar, Period, Qualifier } from './chronology';
 import { parseFamilies, type Family } from './families';
 import { BASE, DEV } from './base';
 import { catalogueFranchises, creatorsOf, franchiseWorkIds, mediumOfFormat, mergeTextSeed, textMetadataFor, type Adaptation, type Medium } from './medium';
+import {runtimeMinutes, type RuntimeEntry} from './runtime';
+import type {LocalizedTitleEntry} from './localized-title';
 
 export type Person = { id: number; name: string };
 export type Credits = {
@@ -27,12 +29,17 @@ export type Membership = { franchiseId: string; franchise: string; continuity: s
 export type Work = {
   id: string;
   title: string;
+  /** The seed title remains available to search if a localized title is displayed. */
+  sourceTitle?: string;
+  localizedTitle?: LocalizedTitleEntry;
   year: number | null;
   /** True when the year came from imported TMDB metadata, not the curated seed. */
   yearImported?: boolean;
+  /** Approximate duration of this film, from the local TMDB cache, while fresh. */
+  runtime?: number;
   /** A sourced end year for this particular run, where available. */
   finish?: {year: number; source: string};
-  format: 'Film' | 'Series' | 'Comic' | 'Manga' | 'Graphic novel';
+  format: 'Film' | 'Series' | 'Short film' | 'Comic' | 'Manga' | 'Graphic novel';
   /** Derived from the format: video (films, series) or text (comics, manga). */
   medium: Medium;
   /** Adaptation links to or from this work (both directions). */
@@ -149,6 +156,8 @@ type ImportedCredits = {entries?: Record<string, ImportedCreditsEntry>};
 type ImportedMetadata = {
   entries?: Record<string, {year?: number; date?: string; title?: string; origin?: string; expires?: string}>;
 };
+type ImportedRuntimes = {entries?: Record<string, RuntimeEntry>};
+type ImportedTitles = {entries?: Record<string, LocalizedTitleEntry>};
 
 /**
  * The local TMDB years cache, or null. It is optional (ignored by Git, stripped
@@ -175,7 +184,7 @@ export type ChronologyFile = {
   entries?: Record<string, { parsed?: boolean; page?: string; url?: string; revision?: number | null; periods?: unknown }>;
 };
 
-const CHRONOLOGY_FILES = ['star-wars', 'mcu', 'dceu', 'star-trek', 'harry-potter', 'middle-earth', 'jurassic'];
+const CHRONOLOGY_FILES = ['star-wars', 'mcu', 'dceu', 'star-trek', 'harry-potter', 'middle-earth', 'jurassic', 'pixar'];
 const QUALIFIERS: Qualifier[] = ['exact', 'circa', 'open_after', 'days_before'];
 
 async function loadChronology(): Promise<ChronologyFile[]> {
@@ -204,9 +213,9 @@ function validPeriod(raw: unknown): Period | null {
 }
 
 export async function loadAtlas(url = `${BASE}data/media_atlas_seed.json`): Promise<Dataset> {
-  const [seedResponse, metadata, credits, chronology, familiesFile, textSeed, textCache] = await Promise.all([fetch(url), loadImportedMetadata(), loadImportedCredits(), loadChronology(), loadLocalJson<unknown>(`${BASE}data/universe_families.json`), loadLocalJson<unknown>(`${BASE}data/media_text_seed.json`), (DEV ? loadLocalJson<unknown>(`${BASE}data/text_metadata.json`) : Promise.resolve(null))]);
+  const [seedResponse, metadata, credits, chronology, familiesFile, textSeed, textCache, runtimes, titles] = await Promise.all([fetch(url), loadImportedMetadata(), loadImportedCredits(), loadChronology(), loadLocalJson<unknown>(`${BASE}data/universe_families.json`), loadLocalJson<unknown>(`${BASE}data/media_text_seed.json`), (DEV ? loadLocalJson<unknown>(`${BASE}data/text_metadata.json`) : Promise.resolve(null)), (DEV ? loadLocalJson<ImportedRuntimes>(`${BASE}data/tmdb_runtimes.json`) : Promise.resolve(null)), (DEV ? loadLocalJson<ImportedTitles>(`${BASE}data/tmdb_titles.json`) : Promise.resolve(null))]);
   if (!seedResponse.ok) throw new Error(`Unable to load the atlas dataset (${seedResponse.status}).`);
-  return buildDataset(await seedResponse.json() as Seed, metadata, credits, chronology, parseFamilies(familiesFile), textSeed, textCache);
+  return buildDataset(await seedResponse.json() as Seed, metadata, credits, chronology, parseFamilies(familiesFile), textSeed, textCache, runtimes, titles);
 }
 
 /** Credits past their cache limit are not shown; fetch-credits.mjs re-fetches them. */
@@ -222,9 +231,9 @@ function freshCredits(entry?: ImportedCreditsEntry): Credits | undefined {
   };
 }
 
-const FORMATS: Record<string, Work['format']> = { film: 'Film', comic_series: 'Comic', manga_series: 'Manga', graphic_novel: 'Graphic novel' };
+const FORMATS: Record<string, Work['format']> = { film: 'Film', short_film: 'Short film', comic_series: 'Comic', manga_series: 'Manga', graphic_novel: 'Graphic novel' };
 
-export function buildDataset(videoSeed: Seed, metadata?: ImportedMetadata | null, credits?: ImportedCredits | null, chronology: ChronologyFile[] = [], families: Family[] = [], textSeed?: unknown, textCache?: unknown): Dataset {
+export function buildDataset(videoSeed: Seed, metadata?: ImportedMetadata | null, credits?: ImportedCredits | null, chronology: ChronologyFile[] = [], families: Family[] = [], textSeed?: unknown, textCache?: unknown, runtimes?: ImportedRuntimes | null, titles?: ImportedTitles | null): Dataset {
   // Comics and manga ride in the same arrays; with no (or a malformed) text seed this is the video seed itself.
   const { seed, adaptations } = mergeTextSeed(videoSeed, textSeed);
   const franchiseNames = new Map(seed.franchises.map(f => [f.id, f.name]));
@@ -299,8 +308,10 @@ export function buildDataset(videoSeed: Seed, metadata?: ImportedMetadata | null
     return {
       id: work.id,
       title: work.title,
+      localizedTitle: !work.remaster_of ? titles?.entries?.[work.id] : undefined,
       year: useImported ? importedYear! : (textYear ?? work.release_year),
       yearImported: useImported || textYear !== null || undefined,
+      runtime: (work.format === 'film' || work.format === 'short_film') && !work.remaster_of ? runtimeMinutes(runtimes?.entries?.[work.id]) : undefined,
       finish: work.id === 'text--dragon-ball-manga' ? {year: 1995, source: 'https://en.dragon-ball-official.com/news/01_962.html'} : undefined,
       format: FORMATS[work.format] ?? 'Series',
       medium: mediumOfFormat(work.format),

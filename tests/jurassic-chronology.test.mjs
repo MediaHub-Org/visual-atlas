@@ -40,8 +40,9 @@ describe('Jurassic Park Wiki Timeline', () => {
     const gone = buildEntry('film--jurassic-world--2015', sections('===2015===\n*Nothing here.'), 3, now);
     assert.equal(gone.parsed, false);
   });
-  it('maps every Jurassic work of the seed; the committed file is well-formed', () => {
-    const ids = seed.memberships.filter(m => m.franchise_id === 'jurassic').map(m => m.work_id).sort();
+  it('maps every original Jurassic work of the seed; the committed file is well-formed', () => {
+    const originals = new Set(seed.works.filter(work => !work.remaster_of).map(work => work.id));
+    const ids = seed.memberships.filter(m => m.franchise_id === 'jurassic' && originals.has(m.work_id)).map(m => m.work_id).sort();
     assert.deepEqual(Object.keys(works).sort(), ids);
     assert.equal(committed.calendar.franchise, 'jurassic');
     for (const [id, entry] of Object.entries(committed.entries)) if (entry.parsed) assert.equal(entry.periods.filter(p => p.primary).length, 1, id);

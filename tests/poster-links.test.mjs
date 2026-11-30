@@ -2,6 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {posterLinks, cleanUrl} from '../scripts/poster-links.mjs';
 
+test('suppressed doubtful artwork is not published', () => {
+  assert.deepEqual(posterLinks([{id: 'text--example', meta: {source: 'TMDB', poster: '/example.jpg', suppressed: true}}]), {});
+});
+
 const now = Date.parse('2026-11-28T00:00:00Z');
 const future = '2027-04-01T00:00:00Z';
 const past = '2026-01-01T00:00:00Z';

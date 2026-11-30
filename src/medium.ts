@@ -195,8 +195,8 @@ const VIEWS_BY_MEDIUM: Record<Catalogue, string[]> = {
 };
 /** Format filter values of each catalogue. */
 export const FORMATS_BY_MEDIUM: Record<Catalogue, string[]> = {
-  all: ['Film', 'Series', 'Anime', 'Cartoon', 'Manga', 'Comic', 'Graphic novel'],
-  video: ['Film', 'Series', 'Anime', 'Cartoon'],
+  all: ['Film', 'Series', 'Short film', 'Anime', 'Cartoon', 'Manga', 'Comic', 'Graphic novel'],
+  video: ['Film', 'Series', 'Short film', 'Anime', 'Cartoon'],
   text: ['Manga', 'Comic', 'Graphic novel'],
 };
 

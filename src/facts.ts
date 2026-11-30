@@ -4,6 +4,7 @@
 
 export const FORMAT_ICONS: Record<string, string> = {
   Film: '▶',
+  'Short film': '▶',
   Series: '◫',
   Comic: '❖',
   Manga: '✎',

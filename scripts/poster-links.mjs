@@ -37,7 +37,7 @@ export function cleanUrl(raw) {
 export function posterLinks(sidecars, textCovers = {}, now = Date.now()) {
   const links = {};
   for (const {id, meta} of sidecars) {
-    if (!meta || !live(meta.expires, now)) continue;
+    if (!meta || meta.suppressed || !live(meta.expires, now)) continue;
     let raw = null;
     if (meta.source === 'TMDB' && typeof meta.poster === 'string' && /^\/[\w.-]+$/.test(meta.poster)) {
       raw = `https://image.tmdb.org/t/p/${TMDB_SIZE}${meta.poster}`;

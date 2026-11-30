@@ -24,7 +24,7 @@ export function MediaSwitch({medium, onMedium, t}: {medium: Catalogue | null; on
  * Hitotsubashi...) that own the works on show, largest first. A group opens to its companies (studios and
  * publishers); universes are pills on the dashboard, not a sidebar list.
  */
-export function Sidebar({dataset, t, medium, onMedium, company, onCompany, onHome}: {
+export function Sidebar({dataset, t, medium, onMedium, company, onCompany, onHome, onTv}: {
   dataset: Dataset;
   t: TFn;
   medium: Catalogue;
@@ -33,6 +33,7 @@ export function Sidebar({dataset, t, medium, onMedium, company, onCompany, onHom
   company: string;
   onCompany: (id: string) => void;
   onHome: () => void;
+  onTv: () => void;
 }) {
   const [more, setMore] = useState(false);
   const [open, setOpen] = useState<string>('');
@@ -88,6 +89,7 @@ export function Sidebar({dataset, t, medium, onMedium, company, onCompany, onHom
 
     <div className="side-scroll">
       <MediaSwitch medium={medium} onMedium={onMedium} t={t}/>
+      <button className="chip tv-side-entry" title={t('tv.entry')} aria-label={t('tv.entry')} onClick={onTv}><span aria-hidden="true">▣</span><b>{t('tv.entry')}</b></button>
 
       <div className="side-filters">
         <div className="side-section">{t('nav.groups')}</div>

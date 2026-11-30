@@ -16,7 +16,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { normalise } from './match.mjs';
-import { adaptationProposals, chooseTitle, imageType, parseAniListMedia, parseComicVineSearch } from './text-sources.mjs';
+import { adaptationProposals, chooseTitle, imageType, isSerializedManga, parseAniListMedia, parseComicVineSearch } from './text-sources.mjs';
 import { tmdbExpiry } from './tmdb-cache.mjs';
 
 const args = process.argv.slice(2);
@@ -43,8 +43,8 @@ cache.note = 'Imported from AniList and Comic Vine for local use only. Not indep
 const proposals = JSON.parse(await readFile(proposalsPath, 'utf8').catch(() => '{"proposals":[]}'));
 
 const ANILIST_QUERY = `query ($id: Int, $search: String) {
-  Media(id: $id, search: $search, type: MANGA) {
-    id title { romaji english native } startDate { year } status coverImage { large }
+  Media(id: $id, search: $search, type: MANGA, format: MANGA) {
+    id format title { romaji english native } startDate { year } status coverImage { large }
     staff(perPage: 6) { edges { role node { name { full } } } }
     relations { edges { relationType node { id type format title { romaji english } } } }
   }
@@ -62,6 +62,8 @@ async function aniList(work) {
   if (!response.ok) throw new Error(`AniList ${response.status}`);
   const media = parseAniListMedia(await response.json());
   if (!media) return null;
+  // A one-shot prototype can have the same title as a later serialized manga.
+  if (!isSerializedManga(media)) return null;
   // A fuzzy search can return a different series: require an exact title on one variant.
   if (!id && !media.titles.some((title) => normalise(title) === normalise(work.title))) return null;
   return { source: 'anilist', sourceId: media.id, title: media.titles[0] ?? work.title, year: media.year, creators: media.creators, coverUrl: media.coverUrl, media };
@@ -72,11 +74,17 @@ async function aniList(work) {
 const ORIGINAL_PUBLISHERS = ['Marvel', 'DC Comics', 'Image', 'Dark Horse Comics', 'Fantagraphics', 'Top Shelf', 'Top Shelf Productions', 'Vertigo'];
 
 async function comicVine(work) {
+  // Without a known first-publication year we cannot distinguish an original
+  // run from a later volume or collected edition returned by title search.
+  if (!Number.isInteger(work.release_year)) return null;
   const url = new URL('https://comicvine.gamespot.com/api/search/');
   url.search = new URLSearchParams({ api_key: comicVineKey, format: 'json', resources: 'volume', query: work.title, limit: '20', field_list: 'id,name,start_year,publisher,image,count_of_issues' });
   const response = await fetch(url, { headers: { 'User-Agent': USER_AGENT }, signal: AbortSignal.timeout(15000) });
   if (!response.ok) throw new Error(`Comic Vine ${response.status}`);
-  const row = chooseTitle(parseComicVineSearch(await response.json()), work.title, work.release_year ?? null, ORIGINAL_PUBLISHERS);
+  // An exact title can still be a later volume or reprint; without a known year
+  // we cannot identify the original run reliably from a limited search page.
+  const row = chooseTitle(parseComicVineSearch(await response.json()), work.title, work.release_year, ORIGINAL_PUBLISHERS);
+  if (row && row.year !== work.release_year) return null;
   if (!row) return null;
   return { source: 'comicvine', sourceId: row.id, title: row.title, year: ORIGINAL_PUBLISHERS.includes(row.publisher) ? row.year : null, creators: [], coverUrl: row.coverUrl, publisher: row.publisher, media: null };
 }
@@ -113,6 +121,7 @@ for (const work of seed.works ?? []) {
   if (cached?.expires && Date.parse(cached.expires) > Date.now() && !only) continue;
 
   const manga = work.format === 'manga_series';
+  if (!manga && !Number.isInteger(work.release_year)) { skipped += 1; continue; }
   if (!manga && !comicVineKey) { console.log(`${work.title}: COMICVINE_API_KEY not set, skipped`); skipped += 1; continue; }
   let result = null;
   try {

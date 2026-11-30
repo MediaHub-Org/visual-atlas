@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { adaptationProposals, chooseTitle, imageType, parseAniListMedia, parseComicVineSearch } from '../scripts/text-sources.mjs';
+import { adaptationProposals, chooseTitle, imageType, isSerializedManga, parseAniListMedia, parseComicVineSearch } from '../scripts/text-sources.mjs';
 import { textMetadataFor } from '../src/medium.ts';
 
 const aniList = {
@@ -23,6 +23,11 @@ const aniList = {
 };
 
 describe('parseAniListMedia', () => {
+  it('does not accept a same-title one-shot as the serialized manga', () => {
+    assert.equal(isSerializedManga({format: 'MANGA'}), true);
+    assert.equal(isSerializedManga({format: 'ONE_SHOT'}), false);
+    assert.equal(isSerializedManga(null), false);
+  });
   it('reads year, creators, cover and relations from a full response', () => {
     const media = parseAniListMedia(aniList);
     assert.equal(media.id, 30042);

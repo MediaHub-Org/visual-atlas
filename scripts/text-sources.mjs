@@ -12,6 +12,8 @@ const plausibleYear = (value) => {
 /** Staff who made the work (story, art, original creator); translators, assistants and editors are left out. */
 const MAKER_ROLE = /\b(story|art|original creator|creator)\b/i;
 const isObject = (value) => typeof value === 'object' && value !== null && !Array.isArray(value);
+/** A similarly named one-shot or novel is not the serialized manga. */
+export const isSerializedManga = media => media?.format === 'MANGA';
 
 /**
  * AniList `Media` response -> {id, titles, year, status, creators, coverUrl, relations}
@@ -25,6 +27,7 @@ export function parseAniListMedia(json) {
   const edges = (list) => (isObject(list) && Array.isArray(list.edges) ? list.edges.filter(isObject) : []);
   return {
     id: media.id,
+    format: typeof media.format === 'string' ? media.format : null,
     titles: [title.romaji, title.english, title.native].filter((text) => typeof text === 'string' && text),
     year: plausibleYear(isObject(media.startDate) ? media.startDate.year : null),
     status: typeof media.status === 'string' ? media.status : null,

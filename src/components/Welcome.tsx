@@ -24,12 +24,13 @@ function Cover({work, posters, className = ''}: {work: Work; posters: PosterLook
   </span>;
 }
 
-export function Welcome({dataset, posters, t, onEnter, onWork}: {
+export function Welcome({dataset, posters, t, onEnter, onWork, onTv}: {
   dataset: Dataset;
   posters: PosterLookup;
   t: TFn;
   onEnter: (target: WelcomeTarget) => void;
   onWork: (id: string) => void;
+  onTv: () => void;
 }) {
   const data = useMemo(() => {
     const withCover = (work: Work) => posterUrl(work, posters) !== null;
@@ -92,6 +93,7 @@ export function Welcome({dataset, posters, t, onEnter, onWork}: {
           {(['all', 'video', 'text'] as const).map(option => <button key={option} className={option === 'all' ? 'w-btn primary' : 'w-btn'} onClick={() => onEnter({medium: option})}>
             <i aria-hidden="true">{MEDIUM_ICON[option]}</i> {t(`media.${option}`)}
           </button>)}
+          <button className="w-btn" onClick={onTv}>▣ {t('tv.entry')}</button>
         </div>
       </div>
       <div className="w-collage">

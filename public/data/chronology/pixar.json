@@ -1,0 +1,11 @@
+{
+  "source": {"name": "Pixar chronology sources (see individual works)", "licence": "Source attribution", "method": "source-claims"},
+  "calendar": {"id": "pixar-earth", "name": "Earth calendar (in-story years)", "franchise": "pixar", "unit": "year", "era_before": "BC", "era_after": "", "anchor_event": "Common Era", "zero_year_exists": false},
+  "entries": {
+    "film--turning-red--2022": {"parsed": true, "page": "Turning Red production notes", "url": "https://lumiere-a.akamaihd.net/v1/documents/turning_red_production_notes_disney_c0dcd9b7.pdf", "raw": "2002", "periods": [{"label": null, "start": 2002, "end": 2002, "qualifier": "exact", "primary": true}]},
+    "film--luca--2021": {"parsed": true, "page": "Luca production notes", "url": "https://lumiere-a.akamaihd.net/v1/documents/luca_press_kit_final_06-04-21_9b5cc33b.pdf", "raw": "late 1950s–early 1960s", "periods": [{"label": "Late 1950s–early 1960s (approximate bounds)", "start": 1955, "end": 1964, "qualifier": "circa", "primary": true}]},
+    "film--brave--2012": {"parsed": true, "page": "The Independent: Brave", "url": "https://www.independent.co.uk/arts-entertainment/films/features/the-highland-hijinks-of-pixar-s-latest-8001674.html", "raw": "10th-century Scotland", "periods": [{"label": "10th century; press report", "start": 901, "end": 1000, "qualifier": "circa", "primary": true}]},
+    "film--the-incredibles--2004": {"parsed": true, "page": "TheWrap: The Incredibles timeline", "url": "https://www.thewrap.com/the-incredibles-2-what-year-does-the-series-take-place-in/", "raw": "1962 newspaper; director did not specify exact year", "periods": [{"label": "1962 newspaper clue; not confirmed by director", "start": 1962, "end": 1962, "qualifier": "circa", "primary": true}]},
+    "film--incredibles-2--2018": {"parsed": true, "page": "Incredibles 2 filmmakers interview", "url": "https://www.blackfilm.com/read/talking-with-incredibles-2-writer-director-brad-bird-producers-nicole-grindle-john-walker/", "raw": "follows first film; estimated from 1962 newspaper clue", "periods": [{"label": "Estimated from the first film; exact year unconfirmed", "start": 1962, "end": 1962, "qualifier": "circa", "primary": true}]}
+  }
+}

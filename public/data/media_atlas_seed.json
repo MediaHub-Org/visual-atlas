@@ -91,6 +91,122 @@
       "url": null,
       "retrieved_at": null,
       "verification_status": "not_independently_verified"
+    },
+    {
+      "id": "wallace-and-gromit-official",
+      "source_type": "website",
+      "title": "Wallace & Gromit: Films",
+      "url": "https://wallaceandgromit.com/films",
+      "retrieved_at": null,
+      "verification_status": "needs_review"
+    },
+    {
+      "id": "source--torrente",
+      "source_type": "website",
+      "title": "Torrente: source",
+      "url": "https://www.lacartelera.com/es/saga/torrente/",
+      "retrieved_at": null,
+      "verification_status": "needs_review"
+    },
+    {
+      "id": "source--ip-man-donnie-yen",
+      "source_type": "website",
+      "title": "Ip Man (Donnie Yen): source",
+      "url": "https://en.wikipedia.org/wiki/Ip_Man_(film_series)",
+      "retrieved_at": null,
+      "verification_status": "needs_review"
+    },
+    {
+      "id": "source--golmaal",
+      "source_type": "website",
+      "title": "Golmaal: source",
+      "url": "https://en.wikipedia.org/wiki/Golmaal_(film_series)",
+      "retrieved_at": null,
+      "verification_status": "needs_review"
+    },
+    {
+      "id": "source--fack-ju-gohte",
+      "source_type": "website",
+      "title": "Fack ju Göhte: source",
+      "url": "https://www.joyn.de/bts/themen/filme/fack-ju-goehte3-laeuft-heute-in-sat1-so-schaust-du-die-comedy-filme-in-der-richtigen-reihenfolge-6500",
+      "retrieved_at": null,
+      "verification_status": "needs_review"
+    },
+    {
+      "id": "source--turma-da-monica",
+      "source_type": "website",
+      "title": "Turma da Mônica: source",
+      "url": "https://www.cnnbrasil.com.br/pop/cinema/confira-a-ordem-cronologica-dos-filmes-e-series-da-turma-da-monica/",
+      "retrieved_at": null,
+      "verification_status": "needs_review"
+    },
+    {
+      "id": "source--jenifa",
+      "source_type": "website",
+      "title": "Jenifa: source",
+      "url": "https://en.wikipedia.org/wiki/Jenifa_(film_series)",
+      "retrieved_at": null,
+      "verification_status": "needs_review"
+    },
+    {
+      "id": "source--huevos",
+      "source_type": "website",
+      "title": "Huevos: source",
+      "url": "https://en.wikipedia.org/wiki/Huevos_(film_series)",
+      "retrieved_at": null,
+      "verification_status": "needs_review"
+    },
+    {
+      "id": "source--pixar-ciao-alberto",
+      "source_type": "website",
+      "title": "Pixar short films",
+      "url": "https://www.pixar.com/short-films",
+      "verification_status": "needs_review"
+    },
+    {
+      "id": "source--jurassic-park-3d-universal",
+      "source_type": "website",
+      "title": "Universal Pictures: Jurassic Park 3D",
+      "url": "https://www.prnewswire.com/news-releases/from-universal-studios-home-entertainment-jurassic-park-3d-202999591.html",
+      "verification_status": "needs_review"
+    },
+    {
+      "id": "source--rec",
+      "source_type": "website",
+      "title": "[REC]: source",
+      "url": "https://www.ecartelera.com/noticias/la-saga-rec-de-peor-a-mejor-70925/",
+      "retrieved_at": null,
+      "verification_status": "needs_review"
+    },
+    {
+      "id": "source--padre-no-hay-mas-que-uno",
+      "source_type": "website",
+      "title": "Padre no hay más que uno: source",
+      "url": "https://www.atresmedia.com/prensa/notas/cine/padre-hay-mas-que-uno-5-ultima-entrega-saga-santiago-segura-estrena-cines-jueves-26-junio_2025062368593e1af68fe227a84715bd.html",
+      "retrieved_at": null,
+      "verification_status": "needs_review"
+    },
+    {
+      "id": "source--tadeo-jones",
+      "source_type": "website",
+      "title": "Tadeo Jones: source",
+      "url": "https://www.ecartelera.com/sagas/tadeo-jones/",
+      "retrieved_at": null,
+      "verification_status": "needs_review"
+    },
+    {
+      "id": "source--mortadelo-classics",
+      "source_type": "website",
+      "title": "ICAA: El armario del tiempo",
+      "url": "https://sede.mcu.gob.es/CatalogoICAA/es-es/Peliculas/Detalle?Pelicula=345350",
+      "verification_status": "needs_review"
+    },
+    {
+      "id": "source--mortadelo-festivals",
+      "source_type": "website",
+      "title": "Mortadelo y Filemón: animated adaptations",
+      "url": "https://radixanimacion.com/articulos/mortadelo-filemon-donde-ver-adaptaciones-animadas/",
+      "verification_status": "needs_review"
     }
   ],
   "companies": [
@@ -2651,6 +2767,105 @@
       "description": null,
       "loaded_unique_film_count": 15,
       "count_claim_matches_loaded": true
+    },
+    {
+      "id": "wallace-and-gromit",
+      "name": "Wallace & Gromit",
+      "review_status": "needs_review",
+      "source_ids": [
+        "wallace-and-gromit-official"
+      ],
+      "description": null
+    },
+    {
+      "id": "torrente",
+      "name": "Torrente",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--torrente"
+      ],
+      "description": null
+    },
+    {
+      "id": "ip-man-donnie-yen",
+      "name": "Ip Man (Donnie Yen)",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--ip-man-donnie-yen"
+      ],
+      "description": null
+    },
+    {
+      "id": "golmaal",
+      "name": "Golmaal",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--golmaal"
+      ],
+      "description": null
+    },
+    {
+      "id": "fack-ju-gohte",
+      "name": "Fack ju Göhte",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--fack-ju-gohte"
+      ],
+      "description": null
+    },
+    {
+      "id": "turma-da-monica",
+      "name": "Turma da Mônica",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--turma-da-monica"
+      ],
+      "description": null
+    },
+    {
+      "id": "jenifa",
+      "name": "Jenifa",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--jenifa"
+      ],
+      "description": null
+    },
+    {
+      "id": "huevos",
+      "name": "Huevos",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--huevos"
+      ],
+      "description": null
+    },
+    {
+      "id": "rec",
+      "name": "[REC]",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--rec"
+      ],
+      "description": null
+    },
+    {
+      "id": "padre-no-hay-mas-que-uno",
+      "name": "Padre no hay más que uno",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--padre-no-hay-mas-que-uno"
+      ],
+      "description": null
+    },
+    {
+      "id": "tadeo-jones",
+      "name": "Tadeo Jones",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--tadeo-jones"
+      ],
+      "description": null
     }
   ],
   "franchise_company_associations": [
@@ -31741,6 +31956,1183 @@
       "episode_count": null,
       "release_status": "announced",
       "setting": "earth_fantasy"
+    },
+    {
+      "id": "short--wallace-gromit-a-grand-day-out--1989",
+      "title": "A Grand Day Out",
+      "format": "short_film",
+      "release_year": 1989,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "wallace-and-gromit-official"
+      ],
+      "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "short--wallace-gromit-the-wrong-trousers--1993",
+      "title": "The Wrong Trousers",
+      "format": "short_film",
+      "release_year": 1993,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "wallace-and-gromit-official"
+      ],
+      "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "short--wallace-gromit-a-close-shave--1995",
+      "title": "A Close Shave",
+      "format": "short_film",
+      "release_year": 1995,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "wallace-and-gromit-official"
+      ],
+      "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--wallace-gromit-the-curse-of-the-were-rabbit--2005",
+      "title": "The Curse of the Were-Rabbit",
+      "format": "film",
+      "release_year": 2005,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "wallace-and-gromit-official"
+      ],
+      "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "short--wallace-gromit-a-matter-of-loaf-and-death--2008",
+      "title": "A Matter of Loaf and Death",
+      "format": "short_film",
+      "release_year": 2008,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "wallace-and-gromit-official"
+      ],
+      "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--wallace-gromit-vengeance-most-fowl--2024",
+      "title": "Vengeance Most Fowl",
+      "format": "film",
+      "release_year": 2024,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "wallace-and-gromit-official"
+      ],
+      "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--torrente--torrente-el-brazo-tonto-de-la-ley--1998",
+      "title": "Torrente, el brazo tonto de la ley",
+      "format": "film",
+      "release_year": 1998,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--torrente"
+      ],
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--torrente--torrente-2-mision-en-marbella--2001",
+      "title": "Torrente 2: Misión en Marbella",
+      "format": "film",
+      "release_year": 2001,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--torrente"
+      ],
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--torrente--torrente-3-el-protector--2005",
+      "title": "Torrente 3: El protector",
+      "format": "film",
+      "release_year": 2005,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--torrente"
+      ],
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--torrente--torrente-4-lethal-crisis--2011",
+      "title": "Torrente 4: Lethal Crisis",
+      "format": "film",
+      "release_year": 2011,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--torrente"
+      ],
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--torrente--torrente-5-operacion-eurovegas--2014",
+      "title": "Torrente 5: Operación Eurovegas",
+      "format": "film",
+      "release_year": 2014,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--torrente"
+      ],
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--torrente--torrente-presidente--2026",
+      "title": "Torrente Presidente",
+      "format": "film",
+      "release_year": 2026,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--torrente"
+      ],
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--ip-man-donnie-yen--ip-man--2008",
+      "title": "Ip Man",
+      "format": "film",
+      "release_year": 2008,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--ip-man-donnie-yen"
+      ],
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--ip-man-donnie-yen--ip-man-2--2010",
+      "title": "Ip Man 2",
+      "format": "film",
+      "release_year": 2010,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--ip-man-donnie-yen"
+      ],
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--ip-man-donnie-yen--ip-man-3--2015",
+      "title": "Ip Man 3",
+      "format": "film",
+      "release_year": 2015,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--ip-man-donnie-yen"
+      ],
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--ip-man-donnie-yen--master-z-ip-man-legacy--2018",
+      "title": "Master Z: Ip Man Legacy",
+      "format": "film",
+      "release_year": 2018,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--ip-man-donnie-yen"
+      ],
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--ip-man-donnie-yen--ip-man-4-the-finale--2019",
+      "title": "Ip Man 4: The Finale",
+      "format": "film",
+      "release_year": 2019,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--ip-man-donnie-yen"
+      ],
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--golmaal--golmaal-fun-unlimited--2006",
+      "title": "Golmaal: Fun Unlimited",
+      "format": "film",
+      "release_year": 2006,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--golmaal"
+      ],
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--golmaal--golmaal-returns--2008",
+      "title": "Golmaal Returns",
+      "format": "film",
+      "release_year": 2008,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--golmaal"
+      ],
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--golmaal--golmaal-3--2010",
+      "title": "Golmaal 3",
+      "format": "film",
+      "release_year": 2010,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--golmaal"
+      ],
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--golmaal--golmaal-again--2017",
+      "title": "Golmaal Again",
+      "format": "film",
+      "release_year": 2017,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--golmaal"
+      ],
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--fack-ju-gohte--fack-ju-gohte--2013",
+      "title": "Fack ju Göhte",
+      "format": "film",
+      "release_year": 2013,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--fack-ju-gohte"
+      ],
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--fack-ju-gohte--fack-ju-gohte-2--2015",
+      "title": "Fack ju Göhte 2",
+      "format": "film",
+      "release_year": 2015,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--fack-ju-gohte"
+      ],
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--fack-ju-gohte--fack-ju-gohte-3--2017",
+      "title": "Fack ju Göhte 3",
+      "format": "film",
+      "release_year": 2017,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--fack-ju-gohte"
+      ],
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--fack-ju-gohte--chantal-im-marchenland--2024",
+      "title": "Chantal im Märchenland",
+      "format": "film",
+      "release_year": 2024,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--fack-ju-gohte"
+      ],
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--turma-da-monica--turma-da-monica-lacos--2019",
+      "title": "Turma da Mônica: Laços",
+      "format": "film",
+      "release_year": 2019,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--turma-da-monica"
+      ],
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--turma-da-monica--turma-da-monica-licoes--2021",
+      "title": "Turma da Mônica: Lições",
+      "format": "film",
+      "release_year": 2021,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--turma-da-monica"
+      ],
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "series--turma-da-monica--turma-da-monica-a-serie--2022",
+      "title": "Turma da Mônica – A Série",
+      "format": "series",
+      "release_year": 2022,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--turma-da-monica"
+      ],
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "series--turma-da-monica--turma-da-monica-origens--2024",
+      "title": "Turma da Mônica: Origens",
+      "format": "series",
+      "release_year": 2024,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--turma-da-monica"
+      ],
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--turma-da-monica--turma-da-monica-jovem-reflexos-do-medo--2024",
+      "title": "Turma da Mônica Jovem: Reflexos do Medo",
+      "format": "film",
+      "release_year": 2024,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--turma-da-monica"
+      ],
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--jenifa--jenifa--2008",
+      "title": "Jenifa",
+      "format": "film",
+      "release_year": 2008,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--jenifa"
+      ],
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--jenifa--the-return-of-jenifa--undated",
+      "title": "The Return of Jenifa",
+      "format": "film",
+      "release_year": null,
+      "release_date": null,
+      "release_precision": null,
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--jenifa"
+      ],
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "series--jenifa--jenifa-s-diary--2015",
+      "title": "Jenifa's Diary",
+      "format": "series",
+      "release_year": 2015,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--jenifa"
+      ],
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--jenifa--everybody-loves-jenifa--2024",
+      "title": "Everybody Loves Jenifa",
+      "format": "film",
+      "release_year": 2024,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--jenifa"
+      ],
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--huevos--una-pelicula-de-huevos--2006",
+      "title": "Una película de huevos",
+      "format": "film",
+      "release_year": 2006,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--huevos"
+      ],
+      "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--huevos--otra-pelicula-de-huevos-y-un-pollo--2009",
+      "title": "Otra película de huevos y un pollo",
+      "format": "film",
+      "release_year": 2009,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--huevos"
+      ],
+      "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--huevos--un-gallo-con-muchos-huevos--2015",
+      "title": "Un gallo con muchos huevos",
+      "format": "film",
+      "release_year": 2015,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--huevos"
+      ],
+      "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--huevos--un-rescate-de-huevitos--2021",
+      "title": "Un rescate de huevitos",
+      "format": "film",
+      "release_year": 2021,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--huevos"
+      ],
+      "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--huevos--huevitos-congelados--2022",
+      "title": "Huevitos congelados",
+      "format": "film",
+      "release_year": 2022,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--huevos"
+      ],
+      "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "short--ciao-alberto--2021",
+      "title": "Ciao Alberto",
+      "format": "short_film",
+      "release_year": 2021,
+      "release_precision": "year",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--pixar-ciao-alberto"
+      ],
+      "animation_classification": "animation",
+      "synopsis": null
+    },
+    {
+      "id": "film--jurassic-park-3d--2013",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--jurassic-park-3d-universal"
+      ],
+      "format": "film",
+      "title": "Jurassic Park 3D",
+      "original_title": null,
+      "release_year": 2013,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "theatrical_eligibility": "claimed_theatrical_needs_review",
+      "animation_classification": null,
+      "external_ids": {},
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "setting": "earth",
+      "remaster_of": "film--jurassic-park--1993",
+      "remaster_kind": "3d"
+    },
+    {
+      "id": "film--rec--rec--2007",
+      "title": "[REC]",
+      "format": "film",
+      "release_year": 2007,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--rec"
+      ],
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--rec--rec-2--2009",
+      "title": "[REC] 2",
+      "format": "film",
+      "release_year": 2009,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--rec"
+      ],
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--rec--rec-3-genesis--2012",
+      "title": "[REC] 3: Génesis",
+      "format": "film",
+      "release_year": 2012,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--rec"
+      ],
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--rec--rec-4-apocalipsis--2014",
+      "title": "[REC] 4: Apocalipsis",
+      "format": "film",
+      "release_year": 2014,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--rec"
+      ],
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--padre-no-hay-mas-que-uno--padre-no-hay-mas-que-uno--2019",
+      "title": "Padre no hay más que uno",
+      "format": "film",
+      "release_year": 2019,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--padre-no-hay-mas-que-uno"
+      ],
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--padre-no-hay-mas-que-uno--padre-no-hay-mas-que-uno-2-la-llegada-de-la-suegra--2020",
+      "title": "Padre no hay más que uno 2: La llegada de la suegra",
+      "format": "film",
+      "release_year": 2020,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--padre-no-hay-mas-que-uno"
+      ],
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--padre-no-hay-mas-que-uno--padre-no-hay-mas-que-uno-3--2022",
+      "title": "Padre no hay más que uno 3",
+      "format": "film",
+      "release_year": 2022,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--padre-no-hay-mas-que-uno"
+      ],
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--padre-no-hay-mas-que-uno--padre-no-hay-mas-que-uno-4-campanas-de-boda--2024",
+      "title": "Padre no hay más que uno 4: Campanas de boda",
+      "format": "film",
+      "release_year": 2024,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--padre-no-hay-mas-que-uno"
+      ],
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--padre-no-hay-mas-que-uno--padre-no-hay-mas-que-uno-5-nido-repleto--2025",
+      "title": "Padre no hay más que uno 5: Nido repleto",
+      "format": "film",
+      "release_year": 2025,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--padre-no-hay-mas-que-uno"
+      ],
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "short--tadeo-jones--tadeo-jones--2004",
+      "title": "Tadeo Jones",
+      "format": "short_film",
+      "release_year": 2004,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--tadeo-jones"
+      ],
+      "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "short--tadeo-jones--tadeo-jones-y-el-sotano-maldito--undated",
+      "title": "Tadeo Jones y el sótano maldito",
+      "format": "short_film",
+      "release_year": null,
+      "release_date": null,
+      "release_precision": null,
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--tadeo-jones"
+      ],
+      "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--tadeo-jones--las-aventuras-de-tadeo-jones--2012",
+      "title": "Las aventuras de Tadeo Jones",
+      "format": "film",
+      "release_year": 2012,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--tadeo-jones"
+      ],
+      "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--tadeo-jones--tadeo-jones-2-el-secreto-del-rey-midas--2017",
+      "title": "Tadeo Jones 2: El secreto del rey Midas",
+      "format": "film",
+      "release_year": 2017,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--tadeo-jones"
+      ],
+      "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--tadeo-jones--tadeo-jones-3-la-tabla-esmeralda--2022",
+      "title": "Tadeo Jones 3: La tabla esmeralda",
+      "format": "film",
+      "release_year": 2022,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--tadeo-jones"
+      ],
+      "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--tadeo-jones--tadeo-jones-y-la-lampara-maravillosa--2026",
+      "title": "Tadeo Jones y la lámpara maravillosa",
+      "format": "film",
+      "release_year": 2026,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--tadeo-jones"
+      ],
+      "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--mortadelo-primer-festival--undated",
+      "title": "Festival de Mortadelo y Filemón",
+      "format": "film",
+      "release_year": null,
+      "release_date": null,
+      "release_precision": null,
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--mortadelo-festivals"
+      ],
+      "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--mortadelo-segundo-festival--1970",
+      "title": "Segundo festival de Mortadelo y Filemón",
+      "format": "film",
+      "release_year": 1970,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--mortadelo-festivals"
+      ],
+      "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--mortadelo-el-armario-del-tiempo--1971",
+      "title": "El armario del tiempo",
+      "format": "film",
+      "release_year": 1971,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--mortadelo-classics"
+      ],
+      "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
     }
   ],
   "memberships": [
@@ -46059,6 +47451,714 @@
       "continuity_id": "arrowverse--arrowverse",
       "membership_type": "included",
       "notes": "The CW series; not the DCEU film continuity."
+    },
+    {
+      "id": "wallace-and-gromit--short--wallace-gromit-a-grand-day-out--1989",
+      "work_id": "short--wallace-gromit-a-grand-day-out--1989",
+      "franchise_id": "wallace-and-gromit",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "wallace-and-gromit-official"
+      ]
+    },
+    {
+      "id": "wallace-and-gromit--short--wallace-gromit-the-wrong-trousers--1993",
+      "work_id": "short--wallace-gromit-the-wrong-trousers--1993",
+      "franchise_id": "wallace-and-gromit",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "wallace-and-gromit-official"
+      ]
+    },
+    {
+      "id": "wallace-and-gromit--short--wallace-gromit-a-close-shave--1995",
+      "work_id": "short--wallace-gromit-a-close-shave--1995",
+      "franchise_id": "wallace-and-gromit",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "wallace-and-gromit-official"
+      ]
+    },
+    {
+      "id": "wallace-and-gromit--film--wallace-gromit-the-curse-of-the-were-rabbit--2005",
+      "work_id": "film--wallace-gromit-the-curse-of-the-were-rabbit--2005",
+      "franchise_id": "wallace-and-gromit",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "wallace-and-gromit-official"
+      ]
+    },
+    {
+      "id": "wallace-and-gromit--short--wallace-gromit-a-matter-of-loaf-and-death--2008",
+      "work_id": "short--wallace-gromit-a-matter-of-loaf-and-death--2008",
+      "franchise_id": "wallace-and-gromit",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "wallace-and-gromit-official"
+      ]
+    },
+    {
+      "id": "wallace-and-gromit--film--wallace-gromit-vengeance-most-fowl--2024",
+      "work_id": "film--wallace-gromit-vengeance-most-fowl--2024",
+      "franchise_id": "wallace-and-gromit",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "wallace-and-gromit-official"
+      ]
+    },
+    {
+      "id": "torrente--film--torrente--torrente-el-brazo-tonto-de-la-ley--1998",
+      "work_id": "film--torrente--torrente-el-brazo-tonto-de-la-ley--1998",
+      "franchise_id": "torrente",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--torrente"
+      ]
+    },
+    {
+      "id": "torrente--film--torrente--torrente-2-mision-en-marbella--2001",
+      "work_id": "film--torrente--torrente-2-mision-en-marbella--2001",
+      "franchise_id": "torrente",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--torrente"
+      ]
+    },
+    {
+      "id": "torrente--film--torrente--torrente-3-el-protector--2005",
+      "work_id": "film--torrente--torrente-3-el-protector--2005",
+      "franchise_id": "torrente",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--torrente"
+      ]
+    },
+    {
+      "id": "torrente--film--torrente--torrente-4-lethal-crisis--2011",
+      "work_id": "film--torrente--torrente-4-lethal-crisis--2011",
+      "franchise_id": "torrente",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--torrente"
+      ]
+    },
+    {
+      "id": "torrente--film--torrente--torrente-5-operacion-eurovegas--2014",
+      "work_id": "film--torrente--torrente-5-operacion-eurovegas--2014",
+      "franchise_id": "torrente",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--torrente"
+      ]
+    },
+    {
+      "id": "torrente--film--torrente--torrente-presidente--2026",
+      "work_id": "film--torrente--torrente-presidente--2026",
+      "franchise_id": "torrente",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--torrente"
+      ]
+    },
+    {
+      "id": "ip-man-donnie-yen--film--ip-man-donnie-yen--ip-man--2008",
+      "work_id": "film--ip-man-donnie-yen--ip-man--2008",
+      "franchise_id": "ip-man-donnie-yen",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--ip-man-donnie-yen"
+      ]
+    },
+    {
+      "id": "ip-man-donnie-yen--film--ip-man-donnie-yen--ip-man-2--2010",
+      "work_id": "film--ip-man-donnie-yen--ip-man-2--2010",
+      "franchise_id": "ip-man-donnie-yen",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--ip-man-donnie-yen"
+      ]
+    },
+    {
+      "id": "ip-man-donnie-yen--film--ip-man-donnie-yen--ip-man-3--2015",
+      "work_id": "film--ip-man-donnie-yen--ip-man-3--2015",
+      "franchise_id": "ip-man-donnie-yen",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--ip-man-donnie-yen"
+      ]
+    },
+    {
+      "id": "ip-man-donnie-yen--film--ip-man-donnie-yen--master-z-ip-man-legacy--2018",
+      "work_id": "film--ip-man-donnie-yen--master-z-ip-man-legacy--2018",
+      "franchise_id": "ip-man-donnie-yen",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--ip-man-donnie-yen"
+      ]
+    },
+    {
+      "id": "ip-man-donnie-yen--film--ip-man-donnie-yen--ip-man-4-the-finale--2019",
+      "work_id": "film--ip-man-donnie-yen--ip-man-4-the-finale--2019",
+      "franchise_id": "ip-man-donnie-yen",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--ip-man-donnie-yen"
+      ]
+    },
+    {
+      "id": "golmaal--film--golmaal--golmaal-fun-unlimited--2006",
+      "work_id": "film--golmaal--golmaal-fun-unlimited--2006",
+      "franchise_id": "golmaal",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--golmaal"
+      ]
+    },
+    {
+      "id": "golmaal--film--golmaal--golmaal-returns--2008",
+      "work_id": "film--golmaal--golmaal-returns--2008",
+      "franchise_id": "golmaal",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--golmaal"
+      ]
+    },
+    {
+      "id": "golmaal--film--golmaal--golmaal-3--2010",
+      "work_id": "film--golmaal--golmaal-3--2010",
+      "franchise_id": "golmaal",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--golmaal"
+      ]
+    },
+    {
+      "id": "golmaal--film--golmaal--golmaal-again--2017",
+      "work_id": "film--golmaal--golmaal-again--2017",
+      "franchise_id": "golmaal",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--golmaal"
+      ]
+    },
+    {
+      "id": "fack-ju-gohte--film--fack-ju-gohte--fack-ju-gohte--2013",
+      "work_id": "film--fack-ju-gohte--fack-ju-gohte--2013",
+      "franchise_id": "fack-ju-gohte",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--fack-ju-gohte"
+      ]
+    },
+    {
+      "id": "fack-ju-gohte--film--fack-ju-gohte--fack-ju-gohte-2--2015",
+      "work_id": "film--fack-ju-gohte--fack-ju-gohte-2--2015",
+      "franchise_id": "fack-ju-gohte",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--fack-ju-gohte"
+      ]
+    },
+    {
+      "id": "fack-ju-gohte--film--fack-ju-gohte--fack-ju-gohte-3--2017",
+      "work_id": "film--fack-ju-gohte--fack-ju-gohte-3--2017",
+      "franchise_id": "fack-ju-gohte",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--fack-ju-gohte"
+      ]
+    },
+    {
+      "id": "fack-ju-gohte--film--fack-ju-gohte--chantal-im-marchenland--2024",
+      "work_id": "film--fack-ju-gohte--chantal-im-marchenland--2024",
+      "franchise_id": "fack-ju-gohte",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--fack-ju-gohte"
+      ]
+    },
+    {
+      "id": "turma-da-monica--film--turma-da-monica--turma-da-monica-lacos--2019",
+      "work_id": "film--turma-da-monica--turma-da-monica-lacos--2019",
+      "franchise_id": "turma-da-monica",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--turma-da-monica"
+      ]
+    },
+    {
+      "id": "turma-da-monica--film--turma-da-monica--turma-da-monica-licoes--2021",
+      "work_id": "film--turma-da-monica--turma-da-monica-licoes--2021",
+      "franchise_id": "turma-da-monica",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--turma-da-monica"
+      ]
+    },
+    {
+      "id": "turma-da-monica--series--turma-da-monica--turma-da-monica-a-serie--2022",
+      "work_id": "series--turma-da-monica--turma-da-monica-a-serie--2022",
+      "franchise_id": "turma-da-monica",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--turma-da-monica"
+      ]
+    },
+    {
+      "id": "turma-da-monica--series--turma-da-monica--turma-da-monica-origens--2024",
+      "work_id": "series--turma-da-monica--turma-da-monica-origens--2024",
+      "franchise_id": "turma-da-monica",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--turma-da-monica"
+      ]
+    },
+    {
+      "id": "turma-da-monica--film--turma-da-monica--turma-da-monica-jovem-reflexos-do-medo--2024",
+      "work_id": "film--turma-da-monica--turma-da-monica-jovem-reflexos-do-medo--2024",
+      "franchise_id": "turma-da-monica",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--turma-da-monica"
+      ]
+    },
+    {
+      "id": "jenifa--film--jenifa--jenifa--2008",
+      "work_id": "film--jenifa--jenifa--2008",
+      "franchise_id": "jenifa",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--jenifa"
+      ]
+    },
+    {
+      "id": "jenifa--film--jenifa--the-return-of-jenifa--undated",
+      "work_id": "film--jenifa--the-return-of-jenifa--undated",
+      "franchise_id": "jenifa",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--jenifa"
+      ]
+    },
+    {
+      "id": "jenifa--series--jenifa--jenifa-s-diary--2015",
+      "work_id": "series--jenifa--jenifa-s-diary--2015",
+      "franchise_id": "jenifa",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--jenifa"
+      ]
+    },
+    {
+      "id": "jenifa--film--jenifa--everybody-loves-jenifa--2024",
+      "work_id": "film--jenifa--everybody-loves-jenifa--2024",
+      "franchise_id": "jenifa",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--jenifa"
+      ]
+    },
+    {
+      "id": "huevos--film--huevos--una-pelicula-de-huevos--2006",
+      "work_id": "film--huevos--una-pelicula-de-huevos--2006",
+      "franchise_id": "huevos",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--huevos"
+      ]
+    },
+    {
+      "id": "huevos--film--huevos--otra-pelicula-de-huevos-y-un-pollo--2009",
+      "work_id": "film--huevos--otra-pelicula-de-huevos-y-un-pollo--2009",
+      "franchise_id": "huevos",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--huevos"
+      ]
+    },
+    {
+      "id": "huevos--film--huevos--un-gallo-con-muchos-huevos--2015",
+      "work_id": "film--huevos--un-gallo-con-muchos-huevos--2015",
+      "franchise_id": "huevos",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--huevos"
+      ]
+    },
+    {
+      "id": "huevos--film--huevos--un-rescate-de-huevitos--2021",
+      "work_id": "film--huevos--un-rescate-de-huevitos--2021",
+      "franchise_id": "huevos",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--huevos"
+      ]
+    },
+    {
+      "id": "huevos--film--huevos--huevitos-congelados--2022",
+      "work_id": "film--huevos--huevitos-congelados--2022",
+      "franchise_id": "huevos",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--huevos"
+      ]
+    },
+    {
+      "id": "pixar--short--ciao-alberto--2021",
+      "work_id": "short--ciao-alberto--2021",
+      "franchise_id": "pixar",
+      "continuity_id": null,
+      "membership_type": "included",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--pixar-ciao-alberto"
+      ],
+      "notes": "Set in the world of Luca; exact chronology not asserted."
+    },
+    {
+      "id": "jurassic--main-continuity--film--jurassic-park--1993--3d-2013",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--jurassic-park-3d-universal"
+      ],
+      "work_id": "film--jurassic-park-3d--2013",
+      "franchise_id": "jurassic",
+      "continuity_id": "jurassic--main-continuity",
+      "membership_type": "included",
+      "notes": "3D re-release; inherited franchise membership."
+    },
+    {
+      "id": "rec--film--rec--rec--2007",
+      "work_id": "film--rec--rec--2007",
+      "franchise_id": "rec",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--rec"
+      ]
+    },
+    {
+      "id": "rec--film--rec--rec-2--2009",
+      "work_id": "film--rec--rec-2--2009",
+      "franchise_id": "rec",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--rec"
+      ]
+    },
+    {
+      "id": "rec--film--rec--rec-3-genesis--2012",
+      "work_id": "film--rec--rec-3-genesis--2012",
+      "franchise_id": "rec",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--rec"
+      ]
+    },
+    {
+      "id": "rec--film--rec--rec-4-apocalipsis--2014",
+      "work_id": "film--rec--rec-4-apocalipsis--2014",
+      "franchise_id": "rec",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--rec"
+      ]
+    },
+    {
+      "id": "padre-no-hay-mas-que-uno--film--padre-no-hay-mas-que-uno--padre-no-hay-mas-que-uno--2019",
+      "work_id": "film--padre-no-hay-mas-que-uno--padre-no-hay-mas-que-uno--2019",
+      "franchise_id": "padre-no-hay-mas-que-uno",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--padre-no-hay-mas-que-uno"
+      ]
+    },
+    {
+      "id": "padre-no-hay-mas-que-uno--film--padre-no-hay-mas-que-uno--padre-no-hay-mas-que-uno-2-la-llegada-de-la-suegra--2020",
+      "work_id": "film--padre-no-hay-mas-que-uno--padre-no-hay-mas-que-uno-2-la-llegada-de-la-suegra--2020",
+      "franchise_id": "padre-no-hay-mas-que-uno",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--padre-no-hay-mas-que-uno"
+      ]
+    },
+    {
+      "id": "padre-no-hay-mas-que-uno--film--padre-no-hay-mas-que-uno--padre-no-hay-mas-que-uno-3--2022",
+      "work_id": "film--padre-no-hay-mas-que-uno--padre-no-hay-mas-que-uno-3--2022",
+      "franchise_id": "padre-no-hay-mas-que-uno",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--padre-no-hay-mas-que-uno"
+      ]
+    },
+    {
+      "id": "padre-no-hay-mas-que-uno--film--padre-no-hay-mas-que-uno--padre-no-hay-mas-que-uno-4-campanas-de-boda--2024",
+      "work_id": "film--padre-no-hay-mas-que-uno--padre-no-hay-mas-que-uno-4-campanas-de-boda--2024",
+      "franchise_id": "padre-no-hay-mas-que-uno",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--padre-no-hay-mas-que-uno"
+      ]
+    },
+    {
+      "id": "padre-no-hay-mas-que-uno--film--padre-no-hay-mas-que-uno--padre-no-hay-mas-que-uno-5-nido-repleto--2025",
+      "work_id": "film--padre-no-hay-mas-que-uno--padre-no-hay-mas-que-uno-5-nido-repleto--2025",
+      "franchise_id": "padre-no-hay-mas-que-uno",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--padre-no-hay-mas-que-uno"
+      ]
+    },
+    {
+      "id": "tadeo-jones--short--tadeo-jones--tadeo-jones--2004",
+      "work_id": "short--tadeo-jones--tadeo-jones--2004",
+      "franchise_id": "tadeo-jones",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--tadeo-jones"
+      ]
+    },
+    {
+      "id": "tadeo-jones--short--tadeo-jones--tadeo-jones-y-el-sotano-maldito--undated",
+      "work_id": "short--tadeo-jones--tadeo-jones-y-el-sotano-maldito--undated",
+      "franchise_id": "tadeo-jones",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--tadeo-jones"
+      ]
+    },
+    {
+      "id": "tadeo-jones--film--tadeo-jones--las-aventuras-de-tadeo-jones--2012",
+      "work_id": "film--tadeo-jones--las-aventuras-de-tadeo-jones--2012",
+      "franchise_id": "tadeo-jones",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--tadeo-jones"
+      ]
+    },
+    {
+      "id": "tadeo-jones--film--tadeo-jones--tadeo-jones-2-el-secreto-del-rey-midas--2017",
+      "work_id": "film--tadeo-jones--tadeo-jones-2-el-secreto-del-rey-midas--2017",
+      "franchise_id": "tadeo-jones",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--tadeo-jones"
+      ]
+    },
+    {
+      "id": "tadeo-jones--film--tadeo-jones--tadeo-jones-3-la-tabla-esmeralda--2022",
+      "work_id": "film--tadeo-jones--tadeo-jones-3-la-tabla-esmeralda--2022",
+      "franchise_id": "tadeo-jones",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--tadeo-jones"
+      ]
+    },
+    {
+      "id": "tadeo-jones--film--tadeo-jones--tadeo-jones-y-la-lampara-maravillosa--2026",
+      "work_id": "film--tadeo-jones--tadeo-jones-y-la-lampara-maravillosa--2026",
+      "franchise_id": "tadeo-jones",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--tadeo-jones"
+      ]
+    },
+    {
+      "id": "mortadelo-y-filemon--film--mortadelo-primer-festival--undated",
+      "work_id": "film--mortadelo-primer-festival--undated",
+      "franchise_id": "mortadelo-y-filemon",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Compilation of animated shorts; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--mortadelo-festivals"
+      ]
+    },
+    {
+      "id": "mortadelo-y-filemon--film--mortadelo-segundo-festival--1970",
+      "work_id": "film--mortadelo-segundo-festival--1970",
+      "franchise_id": "mortadelo-y-filemon",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Compilation of animated shorts; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--mortadelo-festivals"
+      ]
+    },
+    {
+      "id": "mortadelo-y-filemon--film--mortadelo-el-armario-del-tiempo--1971",
+      "work_id": "film--mortadelo-el-armario-del-tiempo--1971",
+      "franchise_id": "mortadelo-y-filemon",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Compilation of animated shorts; continuity not asserted.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--mortadelo-classics"
+      ]
     }
   ],
   "continuities": [
