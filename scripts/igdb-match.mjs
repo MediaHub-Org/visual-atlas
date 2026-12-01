@@ -4,6 +4,8 @@ export const normaliseGameTitle = value => String(value ?? '').normalize('NFKD')
 // IGDB spells these original releases with "Version". The year rules out
 // similarly named remakes and later regional records.
 const ALIASES = {
+  // Publisher identifies this as an expansion; do not match a base game.
+  'game--elden-ring--3': {title: 'Elden Ring: Shadow of the Erdtree', year: 2024, igdbId: 240009, allowedType: 'expansion'},
   'game--pokemon--1': {title: 'Pokémon Red Version', year: 1996},
   'game--pokemon--2': {title: 'Pokémon Blue Version', year: 1996},
   'game--pokemon--3': {title: 'Pokémon Gold Version', year: 1999},

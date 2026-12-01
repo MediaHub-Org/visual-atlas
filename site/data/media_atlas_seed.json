@@ -447,6 +447,14 @@
       "source_type": "website",
       "retrieved_at": null,
       "verification_status": "needs_review"
+    },
+    {
+      "id": "source--film--elden-ring-a24",
+      "title": "Elden Ring (Film)",
+      "url": "https://a24films.com/films/elden-ring",
+      "source_type": "website",
+      "retrieved_at": null,
+      "verification_status": "needs_review"
     }
   ],
   "companies": [
@@ -3223,6 +3231,13 @@
     {
       "id": "assassins-creed",
       "name": "Assassin's Creed",
+      "review_status": "needs_review",
+      "source_ids": [],
+      "description": null
+    },
+    {
+      "id": "elden-ring",
+      "name": "Elden Ring",
       "review_status": "needs_review",
       "source_ids": [],
       "description": null
@@ -34411,6 +34426,28 @@
       "artwork": null,
       "episode_count": null,
       "external_ids": {}
+    },
+    {
+      "id": "film--elden-ring-a24",
+      "title": "Elden Ring (Film)",
+      "format": "film",
+      "release_year": 2028,
+      "release_precision": "year",
+      "release_date": null,
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "release_status": "announced",
+      "source_ids": [
+        "source--film--elden-ring-a24"
+      ],
+      "source_url": "https://a24films.com/films/elden-ring",
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
     }
   ],
   "memberships": [
@@ -50001,6 +50038,18 @@
       "source_ids": [
         "source--film--assassins-creed--2016"
       ]
+    },
+    {
+      "id": "membership--film--elden-ring-a24",
+      "work_id": "film--elden-ring-a24",
+      "franchise_id": "elden-ring",
+      "continuity_id": "elden-ring--film",
+      "membership_type": "included",
+      "notes": "Franchise grouping; different adaptations retain separate or unspecified continuity.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--film--elden-ring-a24"
+      ]
     }
   ],
   "continuities": [
@@ -51981,6 +52030,16 @@
       "review_status": "needs_review",
       "source_ids": [
         "source--film--assassins-creed--2016"
+      ]
+    },
+    {
+      "id": "elden-ring--film",
+      "franchise_id": "elden-ring",
+      "name": "Film adaptation",
+      "description": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--film--elden-ring-a24"
       ]
     }
   ],

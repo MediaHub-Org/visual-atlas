@@ -13,12 +13,14 @@ seed.franchises = seed.franchises.filter(row => {
   if (row.name !== parent.name || Object.keys(row).some(key => !['id', 'name', 'review_status'].includes(key)) || (row.review_status && row.review_status !== 'needs_review')) throw new Error(`Cannot consolidate franchise ${row.id} without review`);
   return false;
 });
-if (!seed.franchises.some(row => row.id === 'elden-ring')) seed.franchises.push({id: 'elden-ring', name: 'Elden Ring'});
+if (!videoFranchises.has('elden-ring') && !seed.franchises.some(row => row.id === 'elden-ring')) seed.franchises.push({id: 'elden-ring', name: 'Elden Ring'});
 for (const [id, name] of [['god-of-war', 'God of War'], ['uncharted', 'Uncharted'], ['horizon', 'Horizon'], ['last-of-us', 'The Last of Us'], ['spider-man-insomniac', "Marvel's Spider-Man (Insomniac)"], ['gears-of-war', 'Gears of War'], ['assassins-creed', "Assassin's Creed"], ['resident-evil', 'Resident Evil'], ['dark-souls', 'Dark Souls'], ['devil-may-cry', 'Devil May Cry']]) {
   if (!videoFranchises.has(id) && !seed.franchises.some(row => row.id === id)) seed.franchises.push({id, name, review_status: 'needs_review'});
 }
 const entries = [
   ['text--elden-ring-road-to-erdtree', 'Elden Ring: The Road to the Erdtree', 'manga_series', 'elden-ring', 'https://yenpress.com/series/elden-ring-the-road-to-the-erdtree'],
+  ['text--elden-ring-become-lord', 'Elden Ring: Become Lord', 'manga_series', 'elden-ring', 'https://yenpress.com/series/elden-ring-become-lord'],
+  ['text--elden-ring-distant-tales', 'Elden Ring: Distant Tales Between', 'manga_series', 'elden-ring', 'https://yenpress.com/series/elden-ring-distant-tales-between'],
   ['text--super-mario-adventures', 'Super Mario Adventures', 'comic_series', 'super-mario', 'https://www.viz.com/manga-books/manga/super-mario-adventures/product/4959'],
   ['text--league-of-legends-lux', 'League of Legends: Lux', 'comic_series', 'league-of-legends', 'https://www.riotgames.com/en/news/first-lux-comic-available-now'],
   ['text--league-of-legends-ashe-warmother', 'League of Legends: Ashe - Warmother', 'comic_series', 'league-of-legends', 'https://merch.riotgames.com/en-us/product/league-of-legends-ashe-warmother/'],

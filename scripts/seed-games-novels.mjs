@@ -41,7 +41,7 @@ const games = [
   ['mass-effect', 'Mass Effect', ['Mass Effect', 'Mass Effect 2', 'Mass Effect 3', 'Mass Effect: Andromeda']],
   ['uncharted', 'Uncharted', ["Uncharted: Drake's Fortune", 'Uncharted 2: Among Thieves', "Uncharted 3: Drake's Deception", "Uncharted 4: A Thief's End", 'Uncharted: Golden Abyss', 'Uncharted: Fight for Fortune']],
   ['horizon', 'Horizon', ['Horizon Zero Dawn', 'Horizon Forbidden West', 'Horizon Call of the Mountain', 'LEGO Horizon Adventures']],
-  ['last-of-us', 'The Last of Us', ['The Last of Us', 'The Last of Us Part II']],
+  ['last-of-us', 'The Last of Us', ['The Last of Us', 'The Last of Us Part II', 'The Last of Us: Left Behind']],
   ['halo', 'Halo', ['Halo: Combat Evolved', 'Halo 2', 'Halo 3', 'Halo 4', 'Halo Infinite', 'Halo Wars', 'Halo 3: ODST', 'Halo: Reach', 'Halo: Spartan Assault', 'Halo: Spartan Strike', 'Halo 5: Guardians', 'Halo Wars 2']],
   ['gears-of-war', 'Gears of War', ['Gears of War', 'Gears of War 2', 'Gears of War 3', 'Gears of War: Judgment', 'Gears of War 4', 'Gears 5', 'Gears Tactics', 'Gears of War: E-Day']],
   ['fable', 'Fable', ['Fable (2004)', 'Fable II', 'Fable III', 'Fable: The Journey', 'Fable (2027)']],
@@ -61,7 +61,7 @@ const games = [
   ['warcraft', 'Warcraft', ['Warcraft: Orcs & Humans', 'Warcraft II: Tides of Darkness', 'Warcraft III: Reign of Chaos', 'World of Warcraft', 'Hearthstone', 'Warcraft Rumble']],
   ['civilization', 'Civilization', ["Sid Meier's Civilization", "Sid Meier's Civilization II", "Sid Meier's Civilization III", "Sid Meier's Civilization IV", "Sid Meier's Civilization V", "Sid Meier's Civilization VI", "Sid Meier's Civilization VII"]],
   ['fallout', 'Fallout', ['Fallout', 'Fallout 2', 'Fallout 3', 'Fallout: New Vegas', 'Fallout 4', 'Fallout 76', 'Fallout Shelter']],
-  ['elden-ring', 'Elden Ring', ['Elden Ring', 'Elden Ring Nightreign']],
+  ['elden-ring', 'Elden Ring', ['Elden Ring', 'Elden Ring Nightreign', 'Elden Ring: Shadow of the Erdtree']],
   ['monster-hunter', 'Monster Hunter', ['Monster Hunter', 'Monster Hunter Freedom', 'Monster Hunter Tri', 'Monster Hunter: World', 'Monster Hunter Rise', 'Monster Hunter Wilds']],
 ];
 const novels = [
@@ -174,13 +174,13 @@ const catalogueSources = {
   'god-of-war': title => title === 'God of War: Betrayal' ? undefined : 'https://www.playstation.com/en-us/god-of-war/',
   'uncharted': title => title === 'Uncharted: Fight for Fortune' || title === 'Uncharted: Golden Abyss' ? 'https://blog.playstation.com/archive/2012/11/19/introducing-uncharted-fight-for-fortune-for-ps-vita/' : undefined,
   'horizon': () => 'https://www.playstation.com/en-nz/horizon/',
-  'last-of-us': () => 'https://www.playstation.com/en-us/the-last-of-us/',
+  'last-of-us': title => title === 'The Last of Us: Left Behind' ? 'https://blog.playstation.com/archive/2015/05/12/the-last-of-us-left-behind-available-now-as-a-standalone-download' : 'https://www.playstation.com/en-us/the-last-of-us/',
   'assassins-creed': title => title === "Assassin's Creed Shadows" ? 'https://store.ubisoft.com/us/search?q=Assassin%27s+Creed' : 'https://news.ubisoft.com/en-au/article/6ceMaQ0MpYMPeN1mJxXlLF/how-to-play-the-assassins-creed-games-in-order',
   'grand-theft-auto': title => title === 'Grand Theft Auto VI' ? 'https://www.rockstargames.com/newswire/article/39akk424a9oo53/grand-theft-auto-vi-now-available' : undefined,
   'the-witcher': title => title === 'The Witcher IV' ? 'https://www.thewitcher.com/us/en/news/51115/the-witcher-iv-cinematic-reveal-trailer' : undefined,
   'gears-of-war': title => title === 'Gears of War: E-Day' ? 'https://www.gearsofwar.com/en-us/news/emergence-begins-tomorrow/' : undefined,
   'fable': title => title === 'Fable (2027)' ? 'https://www.xbox.com/en-US/games/fable' : undefined,
-  'elden-ring': title => title === 'Elden Ring Nightreign' ? 'https://en.bandainamcoent.eu/elden-ring/news/fromsoftware-and-bandai-namco-reveal-elden-ring-nightreign' : undefined,
+  'elden-ring': title => title === 'Elden Ring Nightreign' ? 'https://en.bandainamcoent.eu/elden-ring/news/fromsoftware-and-bandai-namco-reveal-elden-ring-nightreign' : title === 'Elden Ring: Shadow of the Erdtree' ? 'https://www.bandainamcoent.com/games/elden-ring/media/8621' : undefined,
 };
 const catalogueNotes = {
   'Counter-Strike: Global Offensive': {en: 'Counter-Strike 2 was distributed as an upgrade to CS:GO; these are catalogued as distinct releases.', es: 'Counter-Strike 2 se distribuyó como actualización de CS:GO; se catalogan como lanzamientos distintos.'},
@@ -190,6 +190,8 @@ const catalogueNotes = {
   'DmC: Devil May Cry': {en: 'A reboot, catalogued separately from the original games’ continuity.', es: 'Reinicio catalogado por separado de la continuidad de los juegos originales.'},
   'Fable (2027)': {en: 'Announced for 2027; its continuity with earlier games is not assumed.', es: 'Anunciado para 2027; no se presupone su continuidad con juegos anteriores.'},
   'Elden Ring Nightreign': {en: 'Set in a parallel universe to Elden Ring, according to the publisher.', es: 'Ambientado en un universo paralelo a Elden Ring, según la editorial.'},
+  'Elden Ring: Shadow of the Erdtree': {en: 'Expansion; requires the base game.', es: 'Expansión; requiere el juego base.'},
+  'The Last of Us: Left Behind': {en: 'Story expansion, also released as a standalone download.', es: 'Expansión narrativa, también publicada como descarga independiente.'},
 };
 const catalogueFacts = {
   'Grand Theft Auto VI': {release_year: 2026},
@@ -198,6 +200,8 @@ const catalogueFacts = {
   'God of War (2018)': {release_year: 2018},
   'Fable (2027)': {release_year: 2027, release_status: 'announced'},
   'The Witcher IV': {release_status: 'announced'},
+  'The Last of Us: Left Behind': {work_kind: 'expansion'},
+  'Elden Ring: Shadow of the Erdtree': {work_kind: 'expansion'},
 };
 // Only individually sourced facts; all other fields remain unknown pending review.
 const facts = {

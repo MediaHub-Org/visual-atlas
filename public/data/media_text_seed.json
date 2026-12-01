@@ -2681,6 +2681,24 @@
       "review_status": "needs_review",
       "source_ids": [],
       "source_url": "https://images.darkhorse.com/libraries/downloads/LIBCON25_ESSENTIALS.pdf"
+    },
+    {
+      "id": "text--elden-ring-become-lord",
+      "title": "Elden Ring: Become Lord",
+      "format": "manga_series",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://yenpress.com/series/elden-ring-become-lord"
+    },
+    {
+      "id": "text--elden-ring-distant-tales",
+      "title": "Elden Ring: Distant Tales Between",
+      "format": "manga_series",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://yenpress.com/series/elden-ring-distant-tales-between"
     }
   ],
   "franchises": [
@@ -3275,10 +3293,6 @@
     {
       "id": "the-arrival",
       "name": "The Arrival"
-    },
-    {
-      "id": "elden-ring",
-      "name": "Elden Ring"
     },
     {
       "id": "uzumaki",
@@ -4872,6 +4886,20 @@
       "id": "membership--text--last-of-us-american-dreams",
       "work_id": "text--last-of-us-american-dreams",
       "franchise_id": "last-of-us",
+      "continuity_id": null,
+      "source_ids": []
+    },
+    {
+      "id": "membership--text--elden-ring-become-lord",
+      "work_id": "text--elden-ring-become-lord",
+      "franchise_id": "elden-ring",
+      "continuity_id": null,
+      "source_ids": []
+    },
+    {
+      "id": "membership--text--elden-ring-distant-tales",
+      "work_id": "text--elden-ring-distant-tales",
+      "franchise_id": "elden-ring",
       "continuity_id": null,
       "source_ids": []
     }

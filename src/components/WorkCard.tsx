@@ -36,7 +36,7 @@ export function WorkCard({work, t, posters, onSelect}: {work: Work; t: TFn; post
   const franchise = work.memberships[0]?.franchise;
   const yearMark = (work.yearImported || work.yearFromDatabase) && <span className="imported-mark" title={t(yearHint(work))}>*</span>;
   const dates = <span className="card-dates">{t('card.release')}: {work.year ?? t('detail.yearUnknown')}{yearMark}{work.format !== 'Film' && work.format !== 'Short film' && work.format !== 'Motion comic' && work.format !== 'Graphic novel' && work.format !== 'Novel' && work.format !== 'Story collection' && work.format !== 'Video game' && <> · {t('card.finish')}: {work.finish?.year ?? (work.announced ? t('card.pending') : t('card.unknown'))}</>}</span>;
-  const format = <span className="card-format">{t(`format.${work.format}`)}{work.anime && ` · ${t('format.Anime')}`}{work.cartoon && ` · ${t('format.Cartoon')}`}{work.runtime && <span title={t('runtime.source')}> · {formatRuntime(work.runtime)}</span>}</span>;
+  const format = <span className="card-format">{t(`format.${work.format}`)}{work.gameKind && ` · ${t('game.expansion')}`}{work.anime && ` · ${t('format.Anime')}`}{work.cartoon && ` · ${t('format.Cartoon')}`}{work.runtime && <span title={t('runtime.source')}> · {formatRuntime(work.runtime)}</span>}</span>;
   if (cardStyle === 'text') {
     return <button className="card text-card" onClick={() => onSelect(work.id)}>
       <span className="card-title">{work.title} <Marks work={work} t={t}/></span>
@@ -81,7 +81,7 @@ export function MiniWork({work, t, posters, onSelect, id, focus = false, badge, 
     <span className="mini-text">
       {when && <span className="mini-when" title={t('mini.whenHint')}>◷ {when}</span>}
       <strong>{work.title}</strong>
-      <small>{note ?? `${work.year ?? t('detail.yearUnknown')} · ${t(`format.${work.format}`)}`}{(work.yearImported || work.yearFromDatabase) && (yearInNote || !note) && <span className="imported-mark" title={t(yearHint(work))}> *</span>}</small>
+      <small>{note ?? `${work.year ?? t('detail.yearUnknown')} · ${t(`format.${work.format}`)}${work.gameKind ? ` · ${t('game.expansion')}` : ''}`}{(work.yearImported || work.yearFromDatabase) && (yearInNote || !note) && <span className="imported-mark" title={t(yearHint(work))}> *</span>}</small>
       {(work.remasterKind || work.announced) && <small><Marks work={work} t={t}/></small>}
       {textOnly && <Facts work={work} t={t}/>}
     </span>

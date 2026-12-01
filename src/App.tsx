@@ -3,7 +3,8 @@ import {loadAtlas, type Dataset, type Work} from './data';
 import {useSettings} from './settings';
 import {qty} from './i18n';
 import {adaptationsFor, catalogueFranchises, clampFormat, facetLists, clampView, FORMATS_BY_MEDIUM, matchesFormat, matchesSetting, parseMedium, parseSetting, settingCounts, includeMedium, withoutRemasters, inCatalogue, type Catalogue, type SettingFilter} from './medium';
-import {Sidebar} from './components/Sidebar';
+import {MobileCatalogueNav, Sidebar} from './components/Sidebar';
+import {ResultsCount} from './components/ResultsCount';
 import {Welcome, type WelcomeTarget} from './components/Welcome';
 import {WorkCard, type PosterLookup} from './components/WorkCard';
 import {TimelineView} from './components/TimelineView';
@@ -341,8 +342,9 @@ export default function App() {
     const shown = new Set(dataset.works.filter(work => inCatalogue(work.medium, medium)).map(work => work.id));
     return dataset.roots.map(id => dataset.companies.get(id)!).filter(Boolean)
       .map(node => ({id: node.id, name: node.name, count: node.subtreeWorkIds.filter(id => shown.has(id)).length}))
-      .filter(entry => entry.count > 0).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name)).slice(0, 10);
+      .filter(entry => entry.count > 0).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
   }, [dataset, medium]);
+  const [allGroups, setAllGroups] = useState(false);
 
   const formatPills = useMemo(() => dataset ? facetLists(dataset.works, medium, format, franchise, family?.franchiseIds ?? null).formats : [], [dataset, medium, format, franchise, family]);
   const gameOptions = useMemo(() => gameFacetCounts(baseFiltered, {platform, developer, publisher: gamePublisher}), [baseFiltered, platform, developer, gamePublisher]);
@@ -451,10 +453,6 @@ export default function App() {
       onHome={goHome}
       franchise={franchise}
       onFranchise={pickFranchise}
-      developer={developer}
-      onDeveloper={name => { setDeveloper(current => current === name ? '' : name); setGamePublisher(''); setFranchise('All'); setUniverse(''); setCompany(''); setPlatform(''); setView('cards'); setSelected(''); }}
-      gamePublisher={gamePublisher}
-      onGamePublisher={name => { setGamePublisher(current => current === name ? '' : name); setDeveloper(''); setFranchise('All'); setUniverse(''); setCompany(''); setPlatform(''); setView('cards'); setSelected(''); }}
     />}
     <main>
       <header className="topbar">
@@ -481,6 +479,7 @@ export default function App() {
           <button className="icon-button settings-button" aria-label={t('nav.settings')} title={t('nav.settings')} onClick={() => setSettingsOpen(true)}>⚙</button>
         </div>
       </header>
+      {!welcome && <MobileCatalogueNav medium={medium} onMedium={enter} onHome={goHome} t={t}/>}
 
       <div className="content">
         {error
@@ -566,9 +565,10 @@ export default function App() {
 
                 {groupPills.length > 0 && <div className="pill-row narrow-only" role="group" aria-label={t('nav.groups')}>
                   <span className="pill-label">{t('nav.groups')}</span>
-                  {groupPills.map(entry => <button key={entry.id} className={`chip ${company === entry.id ? 'active' : ''}`} aria-pressed={company === entry.id} onClick={() => pickCompany(entry.id)}>
+                  {groupPills.filter((entry, index) => allGroups || index < 10 || entry.id === company).map(entry => <button key={entry.id} className={`chip ${company === entry.id ? 'active' : ''}`} aria-pressed={company === entry.id} onClick={() => pickCompany(entry.id)}>
                     {entry.name} <span>{entry.count}</span>
                   </button>)}
+                  {groupPills.length > 10 && <button className="chip" aria-expanded={allGroups} onClick={() => setAllGroups(value => !value)}>{allGroups ? t('pills.fewer') : t('pills.more', {n: groupPills.length - 10})}</button>}
                 </div>}
 
                 {tagOptions.length > 0 && <div className="pill-row" role="group" aria-label={t('nav.collections')}>
@@ -622,6 +622,7 @@ export default function App() {
                     </div>
                   </div>
                 </div>
+                {view !== 'hierarchy' && <ResultsCount shown={filtered.length} total={dataset.works.filter(work => inCatalogue(work.medium, medium)).length} t={t}/>}
 
                 {filtered.length === 0
                   ? <div className="empty">{t('common.empty')}</div>
@@ -635,15 +636,11 @@ export default function App() {
                         : <HierarchyView dataset={dataset} t={t} onFranchise={pickFranchise} focusCompany={company}/>}
               </section>}
 
-              {/* Two lines: whose project it is, then where the data comes from (TMDB asks for its notice). */}
               <footer className="site-footer">
-                <p className="footer-main">
-                  <span className="footer-brand">✳ FRAME</span>
-                  <span>{t('footer.pre')} <a className="footer-org" href="https://github.com/MediaHub-Org" target="_blank" rel="noreferrer">MediaHub Org</a> {t('footer.mid')} <a className="footer-org" href="https://github.com/David7ce" target="_blank" rel="noreferrer">David7ce</a></span>
-                  <a href="https://github.com/MediaHub-Org/visual-atlas" target="_blank" rel="noreferrer">{t('footer.source')}</a>
-                  <span className="footer-warning">{t('footer.warning')}</span>
-                </p>
-                <p className="footer-credits">
+                <div className="footer-compact"><a href="https://github.com/MediaHub-Org/visual-atlas" target="_blank" rel="noreferrer">FRAME · {t('footer.code')}</a><span>{t('footer.warning')}</span></div>
+                <details className="footer-details"><summary>{t('footer.credits')}</summary>
+                <div className="footer-credits">
+                  <p><a href="https://github.com/MediaHub-Org/visual-atlas" target="_blank" rel="noreferrer">{t('footer.source')}</a> · MediaHub Org / David7ce</p>
                   {/* Wikis grouped by licence: Memory Alpha is CC BY-NC, the others CC BY-SA. */}
                   {inCatalogue('video', medium) && dataset.chronologySources.length > 0 && <span>{t('inworld.footer')} {[...new Set(dataset.chronologySources.map(source => source.licence))].map((licence, group) => <span key={licence}>
                     {group > 0 && '; '}{dataset.chronologySources.filter(source => source.licence === licence).map((source, index) => <span key={source.name}>
@@ -654,7 +651,7 @@ export default function App() {
                   {inCatalogue('game', medium) && dataset.works.some(work => work.gameMetadataImported) && <span>{t('game.metadataAttribution')} <a href="https://www.igdb.com/" target="_blank" rel="noreferrer">IGDB</a>.</span>}
                   {inCatalogue('text', medium) && Object.values(posters.urls ?? {}).some(url => url.startsWith('https://covers.openlibrary.org/')) && <span>{t('reading.coverAttribution')} <a href="https://openlibrary.org/" target="_blank" rel="noreferrer">Open Library</a>.</span>}
                   <span className="footer-tmdb"><a href="https://www.themoviedb.org/" target="_blank" rel="noreferrer"><img src={`${BASE}tmdb-logo.svg`} alt="TMDB" width="44"/></a> {t('poster.attribution')}</span>
-                </p>
+                </div></details>
               </footer>
             </>}
       </div>

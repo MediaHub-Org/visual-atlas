@@ -4,6 +4,9 @@ import {readFile, writeFile} from 'node:fs/promises';
 const path = 'public/data/media_atlas_seed.json';
 const seed = JSON.parse(await readFile(path, 'utf8'));
 const groups = [
+  ['elden-ring', 'Elden Ring', [
+    ['film--elden-ring-a24', 'Elden Ring (Film)', 'film', 2028, null, 'https://a24films.com/films/elden-ring', 'film'],
+  ]],
   ['last-of-us', 'The Last of Us', [
     ['series--last-of-us-hbo', 'The Last of Us (TV Series)', 'series', 2023, null, 'https://press.wbd.com/us/media-release/hbo-0/last-us/hbo-original-drama-series-last-us-debuts-january-15', 'hbo'],
   ]],
@@ -41,7 +44,7 @@ for (const [franchise, name, works] of groups) {
     if (!seed.sources.some(row => row.id === source)) seed.sources.push({id: source, title, url, source_type: 'website', retrieved_at: null, verification_status: 'needs_review'});
     const continuity = branch ? `${franchise}--${branch}` : null;
     if (continuity && !seed.continuities.some(row => row.id === continuity)) seed.continuities.push({id: continuity, franchise_id: franchise, name: branch === 'silver' ? 'Silver Timeline' : branch === 'film' ? 'Film adaptation' : branch === 'hbo' ? 'HBO adaptation' : 'Netflix adaptation', description: null, review_status: 'needs_review', source_ids: [source]});
-    if (!seed.works.some(row => row.id === id)) seed.works.push({id, title, format, release_year: year, release_precision: year === null ? null : 'year', release_date: null, release_calendar: year === null ? null : 'gregory', release_territory: null, original_title: null, review_status: 'needs_review', source_ids: [source], source_url: url, animation_classification: animation, synopsis: null, artwork: null, episode_count: null, external_ids: {}});
+    if (!seed.works.some(row => row.id === id)) seed.works.push({id, title, format, release_year: year, release_precision: year === null ? null : 'year', release_date: null, release_calendar: year === null ? null : 'gregory', release_territory: null, original_title: null, review_status: 'needs_review', ...(id === 'film--elden-ring-a24' ? {release_status: 'announced'} : {}), source_ids: [source], source_url: url, animation_classification: animation, synopsis: null, artwork: null, episode_count: null, external_ids: {}});
     if (!seed.memberships.some(row => row.work_id === id && row.franchise_id === franchise)) seed.memberships.push({id: `membership--${id}`, work_id: id, franchise_id: franchise, continuity_id: continuity, membership_type: 'included', notes: 'Franchise grouping; different adaptations retain separate or unspecified continuity.', review_status: 'needs_review', source_ids: [source]});
   }
 }

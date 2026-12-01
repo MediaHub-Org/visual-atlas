@@ -125,6 +125,7 @@ export function TvCatalogue({t, language, onLanguage, onHome, posters, cardStyle
         <label>{t('tv.versionCountryFilter')} <select value={versionCountry} onChange={event => setVersionCountry(event.target.value)}><option value="">{t('filter.all')}</option>{countries.map(([value, es]) => <option key={value} value={value}>{language === 'es' ? es : value}</option>)}</select></label>
       </div>
       <div className="tv-display control-group" role="group" aria-label={t('control.display')}><span className="pill-label">{t('control.display')}</span><div className="segmented">{(['poster', 'text'] as const).map(style => <button key={style} className={cardStyle === style ? 'selected' : ''} aria-pressed={cardStyle === style} onClick={() => onCardStyle(style)}>{t(`card.${style}`)}</button>)}</div></div>
+      <p className="results-count" role="status">{t('results.tvCount', {shown: matches.reduce((sum, format) => sum + format.versions.length, 0), total: TV_FORMATS.reduce((sum, format) => sum + format.versions.length, 0)})}</p>
       {matches.length === 0 && <p className="empty">{t('common.empty')}</p>}
       {matches.map(format => <section className="tv-family" key={format.id}>
         <div className="tv-family-header"><div className="tv-family-heading"><Artwork id={`tv--${format.id}--logo`} kind={format.kind} posters={posters} className="tv-family-icon"/><div><h2>{language === 'es' ? format.titleEs ?? format.title : format.title}</h2><span className="muted">{t(`tv.${format.kind}`)} · {t('tv.versions', {n: format.versions.length})} · {t('tv.origin')}: {language === 'es' ? format.originEs : format.origin}</span>{format.originNote && <div className="muted">{format.originNote[language]}</div>}{(format.summary ?? TV_SUMMARIES[format.id]) && <p className="tv-summary">{(format.summary ?? TV_SUMMARIES[format.id])[language]}</p>}</div></div></div>
@@ -135,8 +136,7 @@ export function TvCatalogue({t, language, onLanguage, onHome, posters, cardStyle
         </button>; })}</div>
       </section>)}
       <p className="muted tv-footnote">{t('tv.note')}</p>
-      <p className="muted">{t('tv.countsSource')}</p>
-      <p className="muted footer-tmdb"><img src={`${BASE}tmdb-logo.svg`} alt="TMDB" width="44"/> {t('poster.attribution')}</p>
+      {!embedded && <p className="muted footer-tmdb"><img src={`${BASE}tmdb-logo.svg`} alt="TMDB" width="44"/> {t('poster.attribution')}</p>}
     </section>
     {selection && <TvDetailPanel format={selection.format} version={selection.version} counts={tvCounts(details[selectedId])} posters={posters} language={language} t={t} onClose={closeDetail} onSelect={openDetail}/>}
   </Root>;

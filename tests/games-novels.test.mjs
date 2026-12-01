@@ -36,7 +36,7 @@ test('games and novels join their existing franchises without inventing continui
       const actual = new Set(dataset.works.filter(work => work.memberships.some(m => m.franchiseId === franchise)).map(work => work.format));
       for (const format of formats) assert.ok(actual.has(format), `${franchise} missing ${format}`);
     }
-    assert.ok(!dataset.works.some(work => work.memberships.some(m => m.franchiseId === 'elden-ring')));
+    assert.ok(dataset.works.filter(work => work.memberships.some(m => m.franchiseId === 'elden-ring')).length >= 5);
   } finally { await server.close(); }
 });
 
@@ -119,7 +119,7 @@ test('game story view groups works without inventing their narrative order', asy
   } finally { await server.close(); }
 });
 
-test('Play sidebar exposes game franchises and known developers', async () => {
+test('Play sidebar shows one game franchise list without duplicating company filters', async () => {
   const server = await createServer({configFile: false, server: {middlewareMode: true}, appType: 'custom', logLevel: 'silent'});
   try {
     const [{Sidebar}, {buildDataset}, {translate}] = await Promise.all([
@@ -127,9 +127,8 @@ test('Play sidebar exposes game franchises and known developers', async () => {
     ]);
     const cache = {entries: {'game--halo--1': {year: 2001, developers: ['Bungie'], publishers: ['Microsoft'], expires: new Date(Date.now() + 86400000).toISOString()}}};
     const dataset = buildDataset(read('media_atlas_seed'), null, null, [], [], read('media_text_seed'), null, null, null, read('media_games_seed'), read('media_novels_seed'), cache);
-    const html = renderToStaticMarkup(React.createElement(Sidebar, {dataset, medium: 'game', t: (key, values) => translate('es', key, values), company: '', franchise: 'All', developer: '', gamePublisher: '', onMedium() {}, onCompany() {}, onHome() {}, onFranchise() {}, onDeveloper() {}, onGamePublisher() {}}));
+    const html = renderToStaticMarkup(React.createElement(Sidebar, {dataset, medium: 'game', t: (key, values) => translate('es', key, values), company: '', franchise: 'All', onMedium() {}, onCompany() {}, onHome() {}, onFranchise() {}}));
     assert.match(html, /Sagas de videojuegos/); assert.match(html, /Call of Duty/);
-    assert.match(html, /Desarrolladoras/); assert.match(html, /Bungie/);
-    assert.match(html, /Editoras de videojuegos/); assert.match(html, /Microsoft/);
+    assert.doesNotMatch(html, /Desarrolladoras|Editoras de videojuegos/);
   } finally { await server.close(); }
 });

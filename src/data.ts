@@ -66,6 +66,7 @@ export type Work = {
   platforms?: string[];
   gamePublishers?: string[];
   gameMetadataImported?: boolean;
+  gameKind?: 'expansion';
   editorialSource?: string;
   /** Where the story is set; 'unknown' until the owner classifies it. */
   setting: 'earth' | 'earth_fantasy' | 'fictional_world' | 'unknown';
@@ -150,6 +151,7 @@ type SeedWork = {
   /** Curated people of a comic or manga; they win over the imported ones. */
   creators?: unknown;
   developer?: string;
+  work_kind?: string;
   platforms?: unknown;
   source_url?: string;
   release_note?: {en?: unknown; es?: unknown};
@@ -424,6 +426,7 @@ export function buildDataset(videoSeed: Seed, metadata?: ImportedMetadata | null
       platforms: gamePlatforms.length ? gamePlatforms : strings(work.platforms),
       gamePublishers: gamePublishers.length ? gamePublishers : undefined,
       gameMetadataImported: gameFresh || undefined,
+      gameKind: work.format === 'video_game' && work.work_kind === 'expansion' ? 'expansion' : undefined,
       editorialSource: isHttps(work.source_url) ? work.source_url : undefined,
       setting: work.setting === 'earth' || work.setting === 'earth_fantasy' || work.setting === 'fictional_world' ? work.setting : 'unknown',
       announced: work.release_status === 'announced',

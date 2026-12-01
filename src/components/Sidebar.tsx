@@ -19,12 +19,20 @@ export function MediaSwitch({medium, onMedium, t}: {medium: Catalogue | null; on
   </div>;
 }
 
+/** A labelled mobile alternative to the desktop sidebar. */
+export function MobileCatalogueNav({medium, onMedium, onHome, t}: {medium: Catalogue; onMedium: (medium: Catalogue) => void; onHome: () => void; t: TFn}) {
+  return <nav className="mobile-catalogue" aria-label={t('media.label')}>
+    <button type="button" className="mobile-home" aria-label={t('nav.home')} onClick={onHome}>{t('nav.homeShort')}</button>
+    <MediaSwitch medium={medium} onMedium={onMedium} t={t}/>
+  </nav>;
+}
+
 /**
  * The sidebar is a short list: the catalogue switch and the media groups (Disney, Warner Bros., Sony,
  * Hitotsubashi...) that own the works on show, largest first. A group opens to its companies (studios and
  * publishers); universes are pills on the dashboard, not a sidebar list.
  */
-export function Sidebar({dataset, t, medium, onMedium, company, onCompany, onHome, franchise, onFranchise, developer, onDeveloper, gamePublisher, onGamePublisher}: {
+export function Sidebar({dataset, t, medium, onMedium, company, onCompany, onHome, franchise, onFranchise}: {
   dataset: Dataset;
   t: TFn;
   medium: Catalogue;
@@ -35,27 +43,17 @@ export function Sidebar({dataset, t, medium, onMedium, company, onCompany, onHom
   onHome: () => void;
   franchise: string;
   onFranchise: (name: string) => void;
-  developer: string;
-  onDeveloper: (name: string) => void;
-  gamePublisher: string;
-  onGamePublisher: (name: string) => void;
 }) {
   const [more, setMore] = useState(false);
   const [open, setOpen] = useState<string>('');
   const [moreGames, setMoreGames] = useState(false);
-  const [moreDevelopers, setMoreDevelopers] = useState(false);
-  const [morePublishers, setMorePublishers] = useState(false);
   const gameNavigation = useMemo(() => {
     const franchises = new Map<string, number>();
-    const developers = new Map<string, number>();
-    const publishers = new Map<string, number>();
     for (const work of dataset.works.filter(entry => entry.medium === 'game')) {
       for (const name of new Set(work.memberships.map(entry => entry.franchise))) franchises.set(name, (franchises.get(name) ?? 0) + 1);
-      for (const name of new Set(work.gameDevelopers ?? [])) developers.set(name, (developers.get(name) ?? 0) + 1);
-      for (const name of new Set(work.gamePublishers ?? [])) publishers.set(name, (publishers.get(name) ?? 0) + 1);
     }
     const ordered = (items: Map<string, number>) => [...items].map(([name, count]) => ({name, count})).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
-    return {franchises: ordered(franchises), developers: ordered(developers), publishers: ordered(publishers)};
+    return ordered(franchises);
   }, [dataset]);
   // Works of the open catalogue, to count each company's share.
   const shown = useMemo(() => new Set(dataset.works.filter(work => inCatalogue(work.medium, medium)).map(work => work.id)), [dataset, medium]);
@@ -114,23 +112,9 @@ export function Sidebar({dataset, t, medium, onMedium, company, onCompany, onHom
         {inCatalogue('game', medium) && <>
           <div className="side-section">{t('nav.gameFranchises')}</div>
           <div className="side-list">
-            {gameNavigation.franchises.filter((entry, index) => moreGames || index < SHORT_LIST || entry.name === franchise).map(entry => <button key={entry.name} className={`side-link side-child ${franchise === entry.name ? 'current' : ''}`} onClick={() => onFranchise(entry.name)}><span>{entry.name}</span><small className="side-count">{entry.count}</small></button>)}
-            {gameNavigation.franchises.length > SHORT_LIST && <button className="side-link side-more" aria-expanded={moreGames} onClick={() => setMoreGames(value => !value)}><span>{moreGames ? t('pills.fewer') : t('pills.more', {n: gameNavigation.franchises.length - SHORT_LIST})}</span></button>}
+            {gameNavigation.filter((entry, index) => moreGames || index < SHORT_LIST || entry.name === franchise).map(entry => <button key={entry.name} className={`side-link side-child ${franchise === entry.name ? 'current' : ''}`} onClick={() => onFranchise(entry.name)}><span>{entry.name}</span><small className="side-count">{entry.count}</small></button>)}
+            {gameNavigation.length > SHORT_LIST && <button className="side-link side-more" aria-expanded={moreGames} onClick={() => setMoreGames(value => !value)}><span>{moreGames ? t('pills.fewer') : t('pills.more', {n: gameNavigation.length - SHORT_LIST})}</span></button>}
           </div>
-          {gameNavigation.developers.length > 0 && <>
-            <div className="side-section" title={t('detail.gameMetadataSource')}>{t('nav.gameDevelopers')}</div>
-            <div className="side-list">
-              {gameNavigation.developers.filter((entry, index) => moreDevelopers || index < SHORT_LIST || entry.name === developer).map(entry => <button key={entry.name} className={`side-link side-child ${developer === entry.name ? 'current' : ''}`} onClick={() => onDeveloper(entry.name)}><span>{entry.name}</span><small className="side-count">{entry.count}</small></button>)}
-              {gameNavigation.developers.length > SHORT_LIST && <button className="side-link side-more" aria-expanded={moreDevelopers} onClick={() => setMoreDevelopers(value => !value)}><span>{moreDevelopers ? t('pills.fewer') : t('pills.more', {n: gameNavigation.developers.length - SHORT_LIST})}</span></button>}
-            </div>
-          </>}
-          {gameNavigation.publishers.length > 0 && <>
-            <div className="side-section" title={t('detail.gameMetadataSource')}>{t('nav.gamePublishers')}</div>
-            <div className="side-list">
-              {gameNavigation.publishers.filter((entry, index) => morePublishers || index < SHORT_LIST || entry.name === gamePublisher).map(entry => <button key={entry.name} className={`side-link side-child ${gamePublisher === entry.name ? 'current' : ''}`} onClick={() => onGamePublisher(entry.name)}><span>{entry.name}</span><small className="side-count">{entry.count}</small></button>)}
-              {gameNavigation.publishers.length > SHORT_LIST && <button className="side-link side-more" aria-expanded={morePublishers} onClick={() => setMorePublishers(value => !value)}><span>{morePublishers ? t('pills.fewer') : t('pills.more', {n: gameNavigation.publishers.length - SHORT_LIST})}</span></button>}
-            </div>
-          </>}
         </>}
         {groups.length > 0 && <div className="side-section">{t('nav.groups')}</div>}
         {/* The only part of the sidebar that scrolls. */}

@@ -16,4 +16,7 @@ test('IGDB matches exactly and uses a title year to distinguish releases', () =>
   const mario = {id: 1067, name: 'Super Mario Bros. 2', cover: {image_id: 'co123'}, first_release_date: Date.UTC(1988, 0, 1) / 1000, game_type: {type: 'Port'}};
   assert.equal(chooseIgdbGame({id: 'game--super-mario--2', title: 'Super Mario Bros. 2'}, [mario]), mario);
   assert.equal(chooseIgdbGame({id: 'game--super-mario--2', title: 'Super Mario Bros. 2'}, [{...mario, id: 163155}]), null);
+  const expansion = {id: 240009, name: 'Elden Ring: Shadow of the Erdtree', cover: {image_id: 'co7sly'}, first_release_date: Date.UTC(2024, 5, 21) / 1000, game_type: {type: 'Expansion'}};
+  assert.equal(chooseIgdbGame({id: 'game--elden-ring--3', title: expansion.name}, [expansion]), expansion);
+  assert.equal(chooseIgdbGame({id: 'game--elden-ring--3', title: expansion.name}, [{...expansion, id: 240010}]), null);
 });

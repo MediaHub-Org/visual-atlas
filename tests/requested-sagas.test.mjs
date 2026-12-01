@@ -23,8 +23,13 @@ test('requested game-world works keep their format, scoped membership and review
     const byFranchise = id => data.works.filter(work => work.memberships.some(m => m.franchiseId === id));
     for (const id of ['god-of-war', 'uncharted', 'horizon', 'halo', 'gears-of-war', 'fable', 'the-witcher', 'assassins-creed', 'grand-theft-auto', 'resident-evil', 'dark-souls', 'devil-may-cry', 'spider-man-insomniac']) assert.ok(byFranchise(id).length > 4, id);
     assert.equal(byFranchise('spider-man-insomniac').length, 7);
-    assert.equal(byFranchise('elden-ring').length, 0);
-    assert.ok(!data.works.some(work => /the last of us/i.test(work.title)));
+    assert.equal(byFranchise('elden-ring').length, 7);
+    assert.equal(byFranchise('last-of-us').length, 5);
+    assert.equal(data.works.find(work => work.title === 'The Last of Us: Left Behind')?.gameKind, 'expansion');
+    assert.equal(data.works.find(work => work.title === 'Elden Ring: Shadow of the Erdtree')?.gameKind, 'expansion');
+    assert.equal(data.works.find(work => work.id === 'film--elden-ring-a24')?.announced, true);
+    assert.equal(data.works.find(work => work.title === 'Elden Ring Nightreign')?.releaseNote?.es.includes('paralelo'), true);
+    assert.ok(!byFranchise('elden-ring').some(work => work.title.startsWith('Dark Souls')));
     assert.equal(data.works.find(work => work.title === 'The Last Wish')?.format, 'Story collection');
     assert.equal(data.works.find(work => work.title === 'Uncharted: Eye of Indra')?.format, 'Motion comic');
   } finally { await server.close(); }

@@ -2,6 +2,7 @@
 // rule narrows the search and, when the label names a specific edition, picks it
 // explicitly: the scripts still verify every field against TMDB.
 export const titleRules = {
+  'series--last-of-us-hbo': {query: 'The Last of Us', year: 2023},
   'series--halo--2022': {query: 'Halo', year: 2022},
   'series--devil-may-cry--2007': {query: 'Devil May Cry', year: 2007},
   'series--devil-may-cry--2025': {query: 'Devil May Cry', year: 2025},

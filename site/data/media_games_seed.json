@@ -2712,6 +2712,20 @@
       "source_url": "https://www.playstation.com/en-us/the-last-of-us/"
     },
     {
+      "id": "game--last-of-us--3",
+      "title": "The Last of Us: Left Behind",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://blog.playstation.com/archive/2015/05/12/the-last-of-us-left-behind-available-now-as-a-standalone-download",
+      "release_note": {
+        "en": "Story expansion, also released as a standalone download.",
+        "es": "Expansión narrativa, también publicada como descarga independiente."
+      },
+      "work_kind": "expansion"
+    },
+    {
       "id": "game--halo--1",
       "title": "Halo: Combat Evolved",
       "format": "video_game",
@@ -3605,6 +3619,20 @@
         "en": "Set in a parallel universe to Elden Ring, according to the publisher.",
         "es": "Ambientado en un universo paralelo a Elden Ring, según la editorial."
       }
+    },
+    {
+      "id": "game--elden-ring--3",
+      "title": "Elden Ring: Shadow of the Erdtree",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.bandainamcoent.com/games/elden-ring/media/8621",
+      "release_note": {
+        "en": "Expansion; requires the base game.",
+        "es": "Expansión; requiere el juego base."
+      },
+      "work_kind": "expansion"
     },
     {
       "id": "game--monster-hunter--1",
@@ -5904,6 +5932,14 @@
       "source_ids": []
     },
     {
+      "id": "membership--game--last-of-us--3",
+      "work_id": "game--last-of-us--3",
+      "franchise_id": "last-of-us",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
       "id": "membership--game--halo--1",
       "work_id": "game--halo--1",
       "franchise_id": "halo",
@@ -6746,6 +6782,14 @@
     {
       "id": "membership--game--elden-ring--2",
       "work_id": "game--elden-ring--2",
+      "franchise_id": "elden-ring",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--elden-ring--3",
+      "work_id": "game--elden-ring--3",
       "franchise_id": "elden-ring",
       "continuity_id": null,
       "review_status": "needs_review",

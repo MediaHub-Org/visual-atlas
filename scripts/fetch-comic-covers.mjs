@@ -14,6 +14,8 @@ const entries = [
   ['text--the-incal', 'The Incal', 'Alejandro Jodorowsky', '/works/OL19714308W'],
   ['text--kaiju-no-8', 'Kaiju No. 8', 'Naoya Matsumoto'],
   ['text--super-mario-adventures', 'Super Mario Adventures', 'Kentaro Takekuma'],
+  // Publisher ISBN 9781616552121 resolves to this collected edition's work.
+  ['text--last-of-us-american-dreams', 'The Last of Us', 'Faith Erin Hicks', '/works/OL20365508W'],
   ['text--god-of-war-comic-2010', 'God of War', 'Marv Wolfman'],
   ['text--god-of-war-fallen-god', 'God of War: Fallen God', 'Chris Roberson'],
   ['text--god-of-war-comic-2018', 'God of War', 'Chris Roberson'],

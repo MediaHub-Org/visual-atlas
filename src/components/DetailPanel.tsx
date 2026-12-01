@@ -83,7 +83,7 @@ export function DetailPanel({work, t, tags, onPerson, calendar, universe, franch
         {work.databaseOnly && <p className="muted">{t('detail.databaseOnly')}</p>}
         {work.sourceTitle && work.sourceTitle !== work.title && <p className="muted">{t('title.catalogue')}: {work.sourceTitle} · {t('title.imported')}</p>}
         <p className="detail-meta">
-          {work.year ?? t('detail.yearUnknown')} · {t(`format.${work.format}`)}{work.anime && ` · ${t('format.Anime')}`}{work.cartoon && ` · ${t('format.Cartoon')}`}
+          {work.year ?? t('detail.yearUnknown')} · {t(`format.${work.format}`)}{work.gameKind && ` · ${t('game.expansion')}`}{work.anime && ` · ${t('format.Anime')}`}{work.cartoon && ` · ${t('format.Cartoon')}`}
           {work.runtime && <> · {formatRuntime(work.runtime)}</>}
         </p>
         {work.runtime && <p className="muted">{t('runtime.source')}</p>}

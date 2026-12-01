@@ -76,9 +76,9 @@ have four distinct works including the animated series, so their existing seed
 data is retained but held out of the catalogue until the minimum is met. Other
 Valve games are not grouped merely because they share a developer.
 
-The requested *The Last of Us* and *Elden Ring* selections are also retained
-as provisional records but hidden while each has fewer than five distinct
-works. *Dark Souls* is counted separately from *Elden Ring*. Franchise
+*The Last of Us* and *Elden Ring* now include at least five distinct works
+across games, expansions and adaptations. Expansions and alternate adaptations
+are explicitly identified; *Dark Souls* is counted separately from *Elden Ring*. Franchise
 groupings do not imply that films, reboots and games share a continuity: the
 Halo television series, for example, has its own Silver Timeline. Books of
 short stories and motion comics retain their own formats. The publisher places
@@ -93,7 +93,10 @@ Each door opens that catalogue's dashboard (`?media=all`, `video` or `text`, alw
 older links still open one); the brand logo and "Atlas" in the breadcrumb return to the welcome page, and Back does
 too. The catalogue switch is **All | Watch | Read**, All first and the default: films, series, anime, comics and manga
 together, so a universe shows its manga and its anime (Dragon Ball) or its comics and its films (Marvel) side by side.
-It lives only on the welcome page and in the sidebar (icons only on the narrow rail).
+It lives on the welcome page and desktop sidebar; on narrow screens a labelled
+top navigation replaces the sidebar. The game sidebar shows one franchise list;
+developer and publisher filters remain available in the catalogue controls.
+The result count shows matching works out of the selected catalogue total.
 
 The sidebar is a short list: the switch and the **media groups** (the roots of the company tree: Skydance, Disney,
 Hitotsubashi Group...), the ten largest for the open catalogue and "+N more"; a group opens to its companies (skipping a chain of single
