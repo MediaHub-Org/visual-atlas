@@ -70,3 +70,17 @@ test('welcome counts only present universe groups across all media', async () =>
     assert.match(html, new RegExp(`${expected} universos y agrupaciones`));
   } finally { await server.close(); }
 });
+
+test('welcome can feature a games-only franchise', async () => {
+  const server = await createServer({configFile: false, server: {middlewareMode: true}, appType: 'custom', logLevel: 'silent'});
+  try {
+    const [{Welcome}, {buildDataset}, {translate}] = await Promise.all([
+      server.ssrLoadModule('/src/components/Welcome.tsx'), server.ssrLoadModule('/src/data.ts'), server.ssrLoadModule('/src/i18n.ts'),
+    ]);
+    const dataset = buildDataset(read('media_atlas_seed'), null, null, [], [], read('media_text_seed'), null, null, null, read('media_games_seed'), read('media_novels_seed'));
+    dataset.works = dataset.works.filter(work => work.memberships.some(m => m.franchiseId === 'halo') || work.id === 'film--super-mario-bros-movie--2023');
+    dataset.franchises = dataset.franchises.filter(franchise => ['halo', 'super-mario'].includes(franchise.id));
+    const html = renderToStaticMarkup(React.createElement(Welcome, {dataset, posters: {ids: new Set(), version: 0}, t: (key, values) => translate('es', key, values), onEnter() {}, onWork() {}, onTv() {}}));
+    assert.match(html, /<strong>Halo<\/strong>/);
+  } finally { await server.close(); }
+});

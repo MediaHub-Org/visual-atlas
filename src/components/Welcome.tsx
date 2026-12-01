@@ -38,6 +38,7 @@ export function Welcome({dataset, posters, t, onEnter, onWork, onTv}: {
     const video = dataset.works.filter(work => work.medium === 'video' && !work.remasterOf);
     const text = dataset.works.filter(work => work.medium === 'text');
     const game = dataset.works.filter(work => work.medium === 'game');
+    const worldWorks = dataset.works.filter(work => !work.remasterOf);
     const presentFranchises = new Set(dataset.works.flatMap(work => work.memberships.map(m => m.franchiseId)));
     const universeCount = buildBlocks(dataset.franchises.filter(franchise => presentFranchises.has(franchise.id)), dataset.families).length;
     // The hero collage: one cover per stretch of the catalogue, oldest to newest.
@@ -52,15 +53,16 @@ export function Welcome({dataset, posters, t, onEnter, onWork, onTv}: {
     const inFamily = new Set(dataset.families.flatMap(family => family.franchiseIds));
     const universes = [
       ...dataset.families.map(family => ({key: `family:${family.id}`, name: family.name, target: {medium: 'all' as const, universe: family.id},
-        works: video.filter(work => work.memberships.some(m => family.franchiseIds.includes(m.franchiseId)))})),
+        works: worldWorks.filter(work => work.memberships.some(m => family.franchiseIds.includes(m.franchiseId)))})),
       ...dataset.franchises.filter(franchise => !inFamily.has(franchise.id)).map(franchise => ({key: `franchise:${franchise.id}`, name: franchise.name, target: {medium: 'all' as const, franchise: franchise.name},
-        works: video.filter(work => work.memberships.some(m => m.franchiseId === franchise.id))})),
+        works: worldWorks.filter(work => work.memberships.some(m => m.franchiseId === franchise.id))})),
     ].filter(entry => entry.works.length > 0)
       .sort((a, b) => b.works.length - a.works.length || a.name.localeCompare(b.name))
       .slice(0, 8)
       .map(entry => {
-        const pool = entry.works.filter(released).sort(byYear);
-        const years = pool.map(work => work.year!);
+        const dated = entry.works.filter(released).sort(byYear);
+        const pool = dated.length >= 4 ? dated : [...dated, ...entry.works.filter(work => !released(work))];
+        const years = dated.map(work => work.year!);
         return {...entry, covers: spread(pool.filter(withCover).length >= 4 ? pool.filter(withCover) : pool, 4), from: years[0], to: years[years.length - 1]};
       });
     // Works per decade, both catalogues.

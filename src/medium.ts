@@ -19,6 +19,10 @@ export function toggleMedium(catalogue: Catalogue, medium: Medium): Catalogue {
   if (next.length === 3) return 'all';
   return all.filter(item => next.includes(item)).join(',') as Catalogue;
 }
+/** Include a linked work's medium without discarding the user's existing selection. */
+export function includeMedium(catalogue: Catalogue, medium: Medium): Catalogue {
+  return inCatalogue(medium, catalogue) ? catalogue : toggleMedium(catalogue, medium);
+}
 export type Adaptation = {
   id: string;
   sourceId: string;

@@ -175,9 +175,12 @@ existing seeds; the database importer also imports their draft rows.
 Their titles and memberships need independent review, and unknown dates,
 platforms, creators and rights are deliberately omitted. The games seed also
 contains three Avatar films so its games can be browsed with the films. Shared
-franchise membership does not assert shared continuity. Covers are not yet
-provided for these works; locally, the owner can upload a cover from each
-game or novel detail. `scripts/seed-games-novels.mjs` generates the pilot.
+franchise membership does not assert shared continuity. Game and novel covers
+can be cached locally or uploaded by the owner from each work's detail.
+`scripts/seed-games-novels.mjs` generates the pilot and preserves existing work
+IDs when entries are reordered; it refuses to remove or rename a work without
+an explicit identity review. Sourced platform lists are selections, not
+necessarily every supported platform.
 `node scripts/fetch-steam-game-covers.mjs` can also cache a small, explicitly
 identified set of Steam covers locally; it verifies each Steam title and does
 not replace an existing image. These files are not included in the static site.
@@ -193,25 +196,20 @@ use conservative Open Library title/author matching and retain source details
 in local sidecars. A cover represents one edition or volume and is not assumed
 to be the first; existing or suppressed images are never overwritten. These
 images stay local and are not included in the published site.
-It preserves existing work IDs when entries are reordered, and refuses to
-remove or rename a work without an explicit identity review. Sourced platform
-lists are selections, not necessarily every supported platform.
-
 The **Watch** and **Read** catalogues (`?media=video`, `?media=text`) narrow the whole
-catalogue (Watch: films, series and anime; Read: comics, manga and graphic novels). Read has the same filters as
+catalogue (Watch: films, series and anime; Read: novels, comics, manga and graphic novels). Read has the same filters as
 Watch: Location, Format, **Publishers** (each work's original publisher, `work_company_credits` with role
 `original_publisher`; Shueisha and DC reuse the video seed's company rows) and **Collections** (eleven editorial
-tags such as Shōnen Jump Classics, Silver Age Marvel or European Comics). Every Read work has a first-publication
-year (of the series its curated creators name) and a location, all `needs_review`. Its In-universe timeline shows one
+tags such as Shōnen Jump Classics, Silver Age Marvel or European Comics). Years, creators and locations
+are omitted where unknown; editorial data remains `needs_review`. Its In-universe timeline shows one
 **Publication order** line per universe (first year of each series), never a reading order. Text media is its own catalogue with its own franchises and is linked to
-video adaptations. The catalogue (96 titles in four batches: long-running
-manga and Marvel, DC, independent and European comics that have several sagas) lives in `public/data/media_text_seed.json`, same row shapes as the
-video seed, all `needs_review`; titles and years are facts, no synopsis is copied.
+video adaptations. The comics and manga catalogue lives in `public/data/media_text_seed.json`, using the same row shapes as the
+video seed; its editorial entries are provisional, and no synopsis is copied.
 
 - **Adaptations** (`adaptations` table, migration `005_text_media.sql`) link a source work
   to the work adapted from it, either direction. Seed links are certainty `unknown`
   (shown as "Editorial proposal · unverified"); the import refuses `confirmed`.
-- **Not in the pilot:** volumes, issues, arcs, reading order, publishers, regional
+- **Not in the pilot:** volumes, issues, arcs, reading order, regional
   editions, in-world chronology. Read's "In-universe timeline" only groups works by series (Marvel and DC
   as families), with no position; it never invents an order.
 - **Local enrichment:** `node --env-file-if-exists=.env scripts/fetch-text-metadata.mjs`
@@ -235,9 +233,9 @@ video seed, all `needs_review`; titles and years are facts, no synopsis is copie
 fan theory the studios do not confirm (badge "Fan theory"). A family only groups blocks; it
 never merges continuities.
 
-A Watch franchise needs a score of **5** (film 1, series 1, seasons never add, short 0.5), or **4**
-when very famous. Breaking Bad, Doctor Who and Game of Thrones are explicit inclusions of 2-3
-titles. `tests/franchise-size.test.mjs` enforces the rule and holds the list of famous franchises.
+A Watch franchise ordinarily needs **four distinct works**; films, series and shorts each count once,
+while seasons and re-releases do not. User-requested exceptions and franchises linked across media are
+listed in `tests/franchise-size.test.mjs`, which enforces the Watch rule.
 Many works were typed from knowledge and then compared with TMDB
 (`TMDB_API_KEY` in `.env`); all stay `needs_review`.
 

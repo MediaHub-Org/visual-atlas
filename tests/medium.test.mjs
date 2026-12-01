@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { adaptationsFor, catalogueFranchises, clampFormat, clampView, franchiseWorkIds, mediumOfFormat, mergeTextSeed, matchesFormat, parseMedium, facetLists, withoutRemasters, creatorsOf, matchesSetting, parseSetting, settingCounts, toggleMedium, inCatalogue } from '../src/medium.ts';
+import { adaptationsFor, catalogueFranchises, clampFormat, clampView, franchiseWorkIds, mediumOfFormat, mergeTextSeed, matchesFormat, parseMedium, facetLists, withoutRemasters, creatorsOf, matchesSetting, parseSetting, settingCounts, toggleMedium, includeMedium, inCatalogue } from '../src/medium.ts';
 
 it('supports independent and combined media without allowing an empty selection', () => {
   assert.equal(toggleMedium('all', 'game'), 'video,text');
@@ -13,6 +13,9 @@ it('supports independent and combined media without allowing an empty selection'
   assert.equal(inCatalogue('text', 'text,game'), true);
   assert.equal(clampFormat('Video game', 'video,game'), 'Video game');
   assert.equal(clampFormat('Novel', 'video,game'), 'All');
+  assert.equal(includeMedium('video,text', 'game'), 'all');
+  assert.equal(includeMedium('text,game', 'game'), 'text,game');
+  assert.equal(includeMedium('game', 'video'), 'video,game');
 });
 
 describe('mediumOfFormat', () => {

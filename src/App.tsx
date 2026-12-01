@@ -2,7 +2,7 @@ import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {loadAtlas, type Dataset, type Work} from './data';
 import {useSettings} from './settings';
 import {qty} from './i18n';
-import {adaptationsFor, catalogueFranchises, clampFormat, facetLists, clampView, FORMATS_BY_MEDIUM, matchesFormat, matchesSetting, parseMedium, parseSetting, settingCounts, withoutRemasters, inCatalogue, type Catalogue, type Medium, type SettingFilter} from './medium';
+import {adaptationsFor, catalogueFranchises, clampFormat, facetLists, clampView, FORMATS_BY_MEDIUM, matchesFormat, matchesSetting, parseMedium, parseSetting, settingCounts, includeMedium, withoutRemasters, inCatalogue, type Catalogue, type Medium, type SettingFilter} from './medium';
 import {Sidebar} from './components/Sidebar';
 import {Welcome, type WelcomeTarget} from './components/Welcome';
 import {WorkCard, type PosterLookup} from './components/WorkCard';
@@ -154,11 +154,12 @@ export default function App() {
       const target = event.target as HTMLElement;
       if (event.key !== '/' || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName) || target.isContentEditable) return;
       event.preventDefault();
-      searchRef.current?.focus();
+      if (showTv) document.querySelector<HTMLInputElement>('.tv-search input')?.focus();
+      else searchRef.current?.focus();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, []);
+  }, [showTv]);
   useEffect(() => {
     if (showTv) return;
     const params = new URLSearchParams();
@@ -206,7 +207,7 @@ export default function App() {
 
   /** Open one universe's in-world order at a work, clearing filters that would hide part of it. */
   function openOrder(sequenceId: string, workId: string) {
-    setWelcome(false); setMedium(current => current === 'text' ? 'all' : current); setSeq(sequenceId); setAt(workId); setAxis(false); setView('sequence'); setSelected('');
+    setWelcome(false); setMedium(current => includeMedium(current, 'video')); setSeq(sequenceId); setAt(workId); setAxis(false); setView('sequence'); setSelected('');
     setQuery(''); setFranchise('All'); setCompany(''); setUniverse(''); setSetting('All'); setCity(''); setTag(''); setPerson(''); setFormat('All');
   }
   // A link or reload can name a work or franchise of the other catalogue: follow the work's medium
@@ -214,7 +215,7 @@ export default function App() {
   useEffect(() => {
     if (!dataset) return;
     const work = selected ? dataset.worksById.get(selected) : undefined;
-    const next: Catalogue = work && !inCatalogue(work.medium, medium) ? work.medium : medium;
+    const next: Catalogue = work ? includeMedium(medium, work.medium) : medium;
     if (next !== medium) setMedium(next);
     if (franchise !== 'All' && !catalogueFranchises(dataset.franchises, dataset.works, next).some(entry => entry.name === franchise)) setFranchise('All');
     setView(current => clampView(current, next) as View);
@@ -271,7 +272,7 @@ export default function App() {
   function openAdaptation(id: string) {
     const target = dataset?.worksById.get(id);
     if (!target) return;
-    if (!inCatalogue(target.medium, medium)) switchMedium(target.medium);
+    if (!inCatalogue(target.medium, medium)) switchMedium(includeMedium(medium, target.medium));
     setWelcome(false);
     setSelected(id);
   }
