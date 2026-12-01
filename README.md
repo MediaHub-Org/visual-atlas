@@ -27,8 +27,10 @@ the central roadmap in `AgenticHub/workspace-panel/working/ROADMAP.md` for scope
 
 `npm run db:migrate` creates the local database and `npm run db:import` imports
 the seed as provisional data. In development the UI overlays reviewed titles
-and synopses from that database on the JSON catalogue; other fields and relations
-still come from JSON. The published static site does not read the database.
+and synopses from that database on the JSON catalogue, and adds standalone local
+works with stable keys and their non-rejected franchise memberships. Other
+fields and relations still come from JSON. The published static site does not
+read the database.
 The schema's invariants are tested against a real
 PostgreSQL engine with `npm run test:db` (no server needed). The development
 server is intended for local use only; do not expose it publicly.

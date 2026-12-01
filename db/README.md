@@ -5,9 +5,11 @@ subsequent migrations to the local PGlite database. Imported payloads are kept
 separate from curated relationships. In local development the UI loads the JSON
 demonstration dataset and overlays reviewed titles and synopses from an existing local
 database. Importing creates provisional rows, so it does not by itself replace
-those fields. Reload the page after reviewing a work. Relationships, dates,
-posters and new database-only works are not yet read from the database, and the
-static published site continues to use JSON.
+those fields. Reload the page after reviewing a work. Locally, standalone works
+with a stable `seed_key` that are absent from JSON are also shown, along with
+their non-rejected franchise and continuity memberships. Their details and links
+remain provisional, and no release date is inferred. Other relationships, dates
+and posters are not yet read from the database; the static site uses JSON.
 The local work details allow editing the title, synopsis and source URL. Save a
 draft or explicitly mark it reviewed (which requires an HTTPS source URL).
 Saving protects the edited title and synopsis from seed reimports, and revision checks
@@ -16,8 +18,8 @@ establish independent sourcing. Run `npm run db:migrate` after updating the app
 to apply the editor migration to an existing local database.
 The import is provisional and does not establish image rights.
 In local development, Settings contains a searchable, paginated queue of works
-still marked `needs_review`. Records not present in the JSON catalogue are
-listed but cannot yet be opened in the UI.
+still marked `needs_review`. Standalone database works with stable keys can be
+opened from the queue; unsupported formats are listed as unavailable.
 
 ## Testing it
 

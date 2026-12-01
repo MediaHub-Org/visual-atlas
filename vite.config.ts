@@ -4,7 +4,7 @@ import {createHash, randomUUID} from 'node:crypto';
 import {join} from 'node:path';
 import {tmdbExpiry} from './scripts/tmdb-cache.mjs';
 import {PGlite} from '@electric-sql/pglite';
-import {reviewedWorks, workReview, saveWorkReview, pendingWorks} from './db/atlas.mjs';
+import {reviewedWorks, workReview, saveWorkReview, pendingWorks, catalogueRecords} from './db/atlas.mjs';
 
 // PGlite holds an exclusive filesystem lock. Queue local requests and close
 // each connection before resolving, including when a query fails.
@@ -77,7 +77,7 @@ function localAtlas(): Plugin {
           const result = await withAtlas(path, async db => url.pathname === '/work'
             ? {work: await workReview(db, id), database: true}
             : url.pathname === '/pending' ? {...await pendingWorks(db, search, Number(offsetText)), database: true}
-            : {works: await reviewedWorks(db)});
+            : {works: await reviewedWorks(db), catalogue: await catalogueRecords(db)});
           res.end(JSON.stringify(result));
         } catch (error) {
           console.error('Unable to read the local atlas database:', error);

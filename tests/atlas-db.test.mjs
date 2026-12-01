@@ -4,7 +4,7 @@ import {test} from 'node:test';
 import {PGlite} from '@electric-sql/pglite';
 import {createServer} from 'vite';
 import {migrate} from '../db/migrate.mjs';
-import {reviewedWorks, workReview, saveWorkReview} from '../db/atlas.mjs';
+import {reviewedWorks, workReview, saveWorkReview, catalogueRecords} from '../db/atlas.mjs';
 import {importSeed} from '../db/import.mjs';
 
 test('reviewed database corrections reach the catalogue while drafts stay provisional', async () => {
@@ -28,6 +28,28 @@ test('reviewed database corrections reach the catalogue while drafts stay provis
     assert.equal(pending.review_status, 'needs_review');
     assert.equal(pending.title, 'Draft title');
     assert.equal(await workReview(db, "' OR true --"), null);
+  } finally { await server.close(); await db.close(); }
+});
+
+test('database-only works join the local catalogue without inventing dates or rejected links', async () => {
+  const db = new PGlite();
+  const server = await createServer({configFile: false, server: {middlewareMode: true}, appType: 'custom', logLevel: 'silent'});
+  try {
+    await migrate(db);
+    await db.query("insert into works (seed_key, title, format) values ('local-work', 'Local work', 'film'), ('rejected-work', 'Rejected', 'film')");
+    await db.query("update works set review_status = 'rejected' where seed_key = 'rejected-work'");
+    await db.query("insert into franchises (seed_key, name) values ('local-franchise', 'Local franchise'), ('rejected-franchise', 'Rejected franchise')");
+    await db.query("insert into franchise_memberships (work_id, franchise_id, review_status) select w.id, f.id, case when f.seed_key = 'rejected-franchise' then 'rejected' else 'needs_review' end from works w cross join franchises f where w.seed_key = 'local-work'");
+    const catalogue = await catalogueRecords(db);
+    const seed = JSON.parse(readFileSync(new URL('../public/data/media_atlas_seed.json', import.meta.url), 'utf8'));
+    const {buildDataset} = await server.ssrLoadModule('/src/data.ts');
+    const data = buildDataset(seed, null, null, [], [], null, null, null, null, null, null, null, null, [], catalogue);
+    const work = data.worksById.get('local-work');
+    assert.equal(work.databaseOnly, true);
+    assert.equal(work.year, null);
+    assert.equal(work.animated, false);
+    assert.deepEqual(work.memberships.map(item => item.franchiseId), ['local-franchise']);
+    assert.equal(data.worksById.has('rejected-work'), false);
   } finally { await server.close(); await db.close(); }
 });
 

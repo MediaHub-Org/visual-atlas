@@ -10,6 +10,30 @@ export async function reviewedWorks(db) {
   return rows;
 }
 
+/** Local standalone works and their provisional catalogue links. */
+export async function catalogueRecords(db) {
+  const works = (await db.query(`
+    select w.seed_key as id, w.title, w.synopsis, w.format, w.setting, w.release_status,
+           w.is_animation, w.is_anime, original.seed_key as remaster_of, w.remaster_kind
+      from works w left join works original on original.id = w.remaster_of
+     where w.seed_key is not null and w.review_status <> 'rejected'
+       and w.format in ('film','short_film','series','comic_series','manga_series','graphic_novel','novel','video_game')
+     order by w.seed_key
+  `)).rows;
+  const franchises = (await db.query("select seed_key as id, name from franchises where seed_key is not null and review_status <> 'rejected' order by seed_key")).rows;
+  const continuities = (await db.query("select seed_key as id, name from continuities where seed_key is not null and review_status <> 'rejected' order by seed_key")).rows;
+  const memberships = (await db.query(`
+    select w.seed_key as work_id, f.seed_key as franchise_id, c.seed_key as continuity_id
+      from franchise_memberships fm
+      join works w on w.id = fm.work_id and w.review_status <> 'rejected'
+      join franchises f on f.id = fm.franchise_id and f.review_status <> 'rejected'
+      left join continuity_memberships cm on cm.work_id = fm.work_id and cm.franchise_id = fm.franchise_id and cm.review_status <> 'rejected'
+      left join continuities c on c.id = cm.continuity_id and c.review_status <> 'rejected'
+     where fm.review_status <> 'rejected' and w.seed_key is not null and f.seed_key is not null
+  `)).rows;
+  return {works, franchises, continuities, memberships};
+}
+
 /** A bounded, searchable queue; status remains provisional until a person reviews it. */
 export async function pendingWorks(db, search = '', offset = 0) {
   const where = "review_status = 'needs_review' and seed_key is not null and position(lower($1) in lower(title)) > 0";

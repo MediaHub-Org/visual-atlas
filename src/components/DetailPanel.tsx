@@ -80,6 +80,7 @@ export function DetailPanel({work, t, tags, onPerson, calendar, universe, franch
       <div className="detail-body">
         <span className="eyebrow">{t('detail.collection')} / {t('detail.seed')}</span>
         <h2 id="detail-title">{work.title}</h2>
+        {work.databaseOnly && <p className="muted">{t('detail.databaseOnly')}</p>}
         {work.sourceTitle && work.sourceTitle !== work.title && <p className="muted">{t('title.catalogue')}: {work.sourceTitle} · {t('title.imported')}</p>}
         <p className="detail-meta">
           {work.year ?? t('detail.yearUnknown')} · {t(`format.${work.format}`)}{work.anime && ` · ${t('format.Anime')}`}{work.cartoon && ` · ${t('format.Cartoon')}`}
