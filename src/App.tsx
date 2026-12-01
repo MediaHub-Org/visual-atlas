@@ -145,7 +145,7 @@ export default function App() {
       .then(response => response.ok ? response.json() : null)
       .then(data => {
         if (!data) return;
-        setPosters({ids: new Set<string>(data.posters), types: data.types ?? {}, version: Date.now()});
+        setPosters({ids: new Set<string>(data.posters), types: data.types ?? {}, sources: data.sources ?? {}, version: Date.now()});
         setTmdbConfigured(data.configured);
       })
       .catch(() => {});

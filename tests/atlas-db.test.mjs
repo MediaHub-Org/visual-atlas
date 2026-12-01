@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {test} from 'node:test';
+import {PGlite} from '@electric-sql/pglite';
+import {createServer} from 'vite';
+import {migrate} from '../db/migrate.mjs';
+import {reviewedWorks} from '../db/atlas.mjs';
+
+test('reviewed database corrections reach the catalogue while drafts stay provisional', async () => {
+  const db = new PGlite();
+  const server = await createServer({configFile: false, server: {middlewareMode: true}, appType: 'custom', logLevel: 'silent'});
+  try {
+    await migrate(db);
+    const seed = JSON.parse(readFileSync(new URL('../public/data/media_atlas_seed.json', import.meta.url), 'utf8'));
+    const [reviewed, draft] = seed.works.filter(work => work.format === 'film');
+    await db.query("insert into works (seed_key, title, format, synopsis, review_status, reviewed_at) values ($1, 'Reviewed title', 'film', 'Reviewed synopsis', 'reviewed', current_date), ($2, 'Draft title', 'film', null, 'needs_review', null)", [reviewed.id, draft.id]);
+    const rows = await reviewedWorks(db);
+    assert.equal(rows.length, 1);
+    const {buildDataset} = await server.ssrLoadModule('/src/data.ts');
+    const data = buildDataset(seed, null, null, [], [], null, null, null, null, null, null, null, null, rows);
+    assert.equal(data.worksById.get(reviewed.id).title, 'Reviewed title');
+    assert.equal(data.worksById.get(reviewed.id).description, 'Reviewed synopsis');
+    assert.equal(data.worksById.get(draft.id).title, draft.title);
+  } finally { await server.close(); await db.close(); }
+});
+
+test('image provenance follows the cover actually displayed for a re-release', async () => {
+  const server = await createServer({configFile: false, server: {middlewareMode: true}, appType: 'custom', logLevel: 'silent'});
+  try {
+    const {posterSource} = await server.ssrLoadModule('/src/poster.ts');
+    const posters = {ids: new Set(['original', 'remaster']), version: 1, sources: {original: {name: 'Open Library', url: 'https://openlibrary.org/works/example'}, remaster: {name: 'Other'}}};
+    assert.deepEqual(posterSource({id: 'remaster', remasterOf: 'original'}, posters), posters.sources.original);
+    assert.deepEqual(posterSource({id: 'original'}, {ids: new Set(['original']), version: 1, urls: {original: 'https://image.tmdb.org/t/p/w342/a.jpg'}}), {name: 'TMDB'});
+    assert.equal(posterSource({id: 'missing'}, posters), null);
+  } finally { await server.close(); }
+});

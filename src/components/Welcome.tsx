@@ -21,7 +21,8 @@ const byYear = (a: Work, b: Work) => (a.year ?? 0) - (b.year ?? 0) || a.title.lo
 function Cover({work, posters, className = ''}: {work: Work; posters: PosterLookup; className?: string}) {
   const src = posterUrl(work, posters);
   return <span className={`w-cover ${className}`} style={{'--poster': work.color} as React.CSSProperties} title={`${work.title}${work.year ? ` (${work.year})` : ''}`}>
-    {src ? <img src={src} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={event => { event.currentTarget.style.display = 'none'; }}/> : <span>{work.title.slice(0, 2)}</span>}
+    <span>{work.title.slice(0, 2)}</span>
+    {src && <img key={src} src={src} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={event => { event.currentTarget.hidden = true; }}/>}
   </span>;
 }
 

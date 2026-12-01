@@ -272,7 +272,7 @@ async function keepPayload(query, array, raw, externalId = raw.id, workId = null
     `insert into imported_metadata (provider, external_id, payload, work_id)
      values ('seed', $1, $2::jsonb, $3)
      on conflict (provider, external_id) do update
-       set payload = excluded.payload, imported_at = now()`,
+       set payload = excluded.payload, work_id = excluded.work_id, imported_at = now()`,
     [`${array}:${externalId}`, JSON.stringify(raw), workId]
   );
 }

@@ -174,6 +174,16 @@ type ImportedMetadata = {
 type ImportedRuntimes = {entries?: Record<string, RuntimeEntry>};
 type ImportedTitles = {entries?: Record<string, LocalizedTitleEntry>};
 type ImportedGameMetadata = {entries?: Record<string, {year?: number | null; platforms?: unknown; developers?: unknown; publishers?: unknown; expires?: string}>};
+export type ReviewedWork = {id: string; title: string; synopsis: string | null; format: string; setting: string; release_status: string; is_animation: boolean; is_anime: boolean};
+
+async function loadReviewedWorks(): Promise<ReviewedWork[]> {
+  if (!DEV) return [];
+  const response = await fetch(`${BASE}api/atlas/reviewed-works`);
+  if (!response.ok) throw new Error('Unable to load reviewed local database records.');
+  const result = await response.json() as {works?: ReviewedWork[]};
+  if (!Array.isArray(result.works)) throw new Error('Invalid local database response.');
+  return result.works;
+}
 
 /**
  * The local TMDB years cache, or null. It is optional (ignored by Git, stripped
@@ -229,9 +239,9 @@ function validPeriod(raw: unknown): Period | null {
 }
 
 export async function loadAtlas(url = `${BASE}data/media_atlas_seed.json`): Promise<Dataset> {
-  const [seedResponse, metadata, credits, chronology, familiesFile, textSeed, textCache, runtimes, titles, gamesSeed, novelsSeed, gameMetadata, gameSequences] = await Promise.all([fetch(url), loadImportedMetadata(), loadImportedCredits(), loadChronology(), loadLocalJson<unknown>(`${BASE}data/universe_families.json`), loadLocalJson<unknown>(`${BASE}data/media_text_seed.json`), (DEV ? loadLocalJson<unknown>(`${BASE}data/text_metadata.json`) : Promise.resolve(null)), (DEV ? loadLocalJson<ImportedRuntimes>(`${BASE}data/tmdb_runtimes.json`) : Promise.resolve(null)), (DEV ? loadLocalJson<ImportedTitles>(`${BASE}data/tmdb_titles.json`) : Promise.resolve(null)), loadLocalJson<unknown>(`${BASE}data/media_games_seed.json`), loadLocalJson<unknown>(`${BASE}data/media_novels_seed.json`), loadLocalJson<ImportedGameMetadata>(`${BASE}data/${DEV ? 'igdb_game_metadata.json' : 'game_metadata_public.json'}`), loadLocalJson<unknown>(`${BASE}data/game_sequences.json`)]);
+  const [seedResponse, metadata, credits, chronology, familiesFile, textSeed, textCache, runtimes, titles, gamesSeed, novelsSeed, gameMetadata, gameSequences, reviewed] = await Promise.all([fetch(url), loadImportedMetadata(), loadImportedCredits(), loadChronology(), loadLocalJson<unknown>(`${BASE}data/universe_families.json`), loadLocalJson<unknown>(`${BASE}data/media_text_seed.json`), (DEV ? loadLocalJson<unknown>(`${BASE}data/text_metadata.json`) : Promise.resolve(null)), (DEV ? loadLocalJson<ImportedRuntimes>(`${BASE}data/tmdb_runtimes.json`) : Promise.resolve(null)), (DEV ? loadLocalJson<ImportedTitles>(`${BASE}data/tmdb_titles.json`) : Promise.resolve(null)), loadLocalJson<unknown>(`${BASE}data/media_games_seed.json`), loadLocalJson<unknown>(`${BASE}data/media_novels_seed.json`), loadLocalJson<ImportedGameMetadata>(`${BASE}data/${DEV ? 'igdb_game_metadata.json' : 'game_metadata_public.json'}`), loadLocalJson<unknown>(`${BASE}data/game_sequences.json`), loadReviewedWorks()]);
   if (!seedResponse.ok) throw new Error(`Unable to load the atlas dataset (${seedResponse.status}).`);
-  return buildDataset(await seedResponse.json() as Seed, metadata, credits, chronology, parseFamilies(familiesFile), textSeed, textCache, runtimes, titles, gamesSeed, novelsSeed, gameMetadata, gameSequences);
+  return buildDataset(await seedResponse.json() as Seed, metadata, credits, chronology, parseFamilies(familiesFile), textSeed, textCache, runtimes, titles, gamesSeed, novelsSeed, gameMetadata, gameSequences, reviewed);
 }
 
 /** Credits past their cache limit are not shown; fetch-credits.mjs re-fetches them. */
@@ -249,13 +259,18 @@ function freshCredits(entry?: ImportedCreditsEntry): Credits | undefined {
 
 const FORMATS: Record<string, Work['format']> = { film: 'Film', short_film: 'Short film', comic_series: 'Comic', manga_series: 'Manga', graphic_novel: 'Graphic novel', novel: 'Novel', video_game: 'Video game' };
 
-export function buildDataset(videoSeed: Seed, metadata?: ImportedMetadata | null, credits?: ImportedCredits | null, chronology: ChronologyFile[] = [], families: Family[] = [], textSeed?: unknown, textCache?: unknown, runtimes?: ImportedRuntimes | null, titles?: ImportedTitles | null, gamesSeed?: unknown, novelsSeed?: unknown, gameMetadata?: ImportedGameMetadata | null, gameSequences?: unknown): Dataset {
+export function buildDataset(videoSeed: Seed, metadata?: ImportedMetadata | null, credits?: ImportedCredits | null, chronology: ChronologyFile[] = [], families: Family[] = [], textSeed?: unknown, textCache?: unknown, runtimes?: ImportedRuntimes | null, titles?: ImportedTitles | null, gamesSeed?: unknown, novelsSeed?: unknown, gameMetadata?: ImportedGameMetadata | null, gameSequences?: unknown, reviewed: ReviewedWork[] = []): Dataset {
   // Comics and manga ride in the same arrays; with no (or a malformed) text seed this is the video seed itself.
   const text = mergeTextSeed(videoSeed, textSeed);
   const novels = mergeTextSeed(text.seed, novelsSeed);
   const supplementalVideo = mergeTextSeed(novels.seed, gamesSeed, 'video');
   const games = mergeTextSeed(supplementalVideo.seed, gamesSeed, 'game');
-  const seed = games.seed;
+  const corrections = new Map(reviewed.map(work => [work.id, work]));
+  const seed = {...games.seed, works: games.seed.works.map(work => {
+    const row = corrections.get(work.id);
+    return row ? {...work, title: row.title, synopsis: row.synopsis, format: row.format, setting: row.setting, release_status: row.release_status,
+      animation_classification: row.is_anime ? 'anime' : row.is_animation ? 'animation' : 'live_action'} : work;
+  })};
   const adaptations = [...text.adaptations, ...novels.adaptations, ...games.adaptations];
   const franchiseNames = new Map(seed.franchises.map(f => [f.id, f.name]));
 
@@ -338,7 +353,7 @@ export function buildDataset(videoSeed: Seed, metadata?: ImportedMetadata | null
     return {
       id: work.id,
       title: work.title,
-      localizedTitle: !work.remaster_of ? titles?.entries?.[work.id] : undefined,
+      localizedTitle: !work.remaster_of && !corrections.has(work.id) ? titles?.entries?.[work.id] : undefined,
       year: gameYear ?? (useImported ? importedYear! : (textYear ?? seedYear)),
       yearImported: useImported || textYear !== null || gameYear !== null || undefined,
       yearImportedGame: gameYear !== null || undefined,

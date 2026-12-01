@@ -46,7 +46,7 @@ export function WorkCard({work, t, posters, onSelect}: {work: Work; t: TFn; post
   }
   return <button className="card" onClick={() => onSelect(work.id)}>
     <span className="poster" style={{'--poster': work.color} as React.CSSProperties}>
-      {poster && <img className="local-poster" src={poster} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={event => { event.currentTarget.hidden = true; }}/>}
+      {poster && <img key={poster} className="local-poster" src={poster} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={event => { event.currentTarget.hidden = true; }}/>}
       <span className="poster-top">FRAME / {work.format.toUpperCase()}</span>
       <span className="poster-title">{work.title}</span>
       <span className="poster-bottom">{work.year ?? '—'} <span>✳</span></span>
@@ -74,7 +74,7 @@ export function MiniWork({work, t, posters, onSelect, id, focus = false, badge, 
     {badge !== undefined && <span className="mini-badge">{badge}</span>}
     {!textOnly && <span className="mini-poster" style={{'--poster': work.color} as React.CSSProperties}>
       <span>{work.title.slice(0, 2)}</span>
-      {poster && <img src={poster} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={event => { event.currentTarget.hidden = true; }}/>}
+      {poster && <img key={poster} src={poster} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={event => { event.currentTarget.hidden = true; }}/>}
     </span>}
     <span className="mini-text">
       {when && <span className="mini-when" title={t('mini.whenHint')}>◷ {when}</span>}

@@ -1,8 +1,14 @@
 # Database design
 
-`schema.sql` is a proposed PostgreSQL model, not a running database or a
-migration. It separates imported payloads from curated relationships. The UI
-still reads a separate local demonstration dataset, not this schema.
+`schema.sql` is the base PostgreSQL model; `db/migrate.mjs` applies it and the
+subsequent migrations to the local PGlite database. Imported payloads are kept
+separate from curated relationships. In local development the UI loads the JSON
+demonstration dataset and overlays reviewed work fields from an existing local
+database. Importing creates provisional rows, so it does not by itself replace
+those fields. Reload the page after reviewing a work. Relationships, dates,
+posters and new database-only works are not yet read from the database, and the
+static published site continues to use JSON.
+The import is provisional and does not establish image rights.
 
 ## Testing it
 
@@ -62,14 +68,13 @@ whether `episode_count` matches the episodes actually recorded. The
 `claims_without_source` view surfaces the first of these — every curated claim
 that carries no source — without pretending to enforce it.
 
-Still missing on purpose or pending: users, roles and row-level security; any
-reconciliation between `episode_count` and the episodes actually recorded; the
-relations and claims of the seed (memberships, company claims, chronology). The
+Still missing on purpose or pending: users, roles and row-level security; and any
+reconciliation between `episode_count` and the episodes actually recorded. The
 poster expiry rule records when a provider cache must be discarded but cannot
 delete the file. Nothing here has been applied to a deployed database, and no
 data in this repository is publishable.
 
-The import pipeline exists for the five entities with no claim semantics:
+The import pipeline covers entities, relationships, sequences and chronology:
 [`IMPORT.md`](IMPORT.md) records what is imported, what is deliberately not, and
 the rules the importer follows (one transaction, upsert by `seed_key`, reviewed
 rows frozen, verbatim payloads in `imported_metadata`). Migrations live in

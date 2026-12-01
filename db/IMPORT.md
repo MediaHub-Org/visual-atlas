@@ -29,9 +29,9 @@ company claims, 92 work/tag links and 2,413 verbatim payloads; every row is
    migration adds that column (plus `reviewed_at`/`reviewed_by`) to the five
    entities and to the four claim join tables, and a check refuses `reviewed`
    without a date. The import never writes it.
-3. **Claims are not relationships.** `company_relationship_claims` and the other
-   claim arrays are still **not imported**. The tests assert that
-   `company_relationships`, `franchise_companies` and `work_companies` stay empty.
+3. **Claims are provisional.** Company and franchise associations are imported
+   as reviewable claims, not proof of ownership. Work-company credits remain
+   outside the current import.
 
 ## What the first pass imports
 
@@ -73,6 +73,8 @@ Natural keys make the joins idempotent: `(work_id, franchise_id)`,
 - Upsert by `seed_key`; a row still in `needs_review` is refreshed, a `reviewed`
   row is frozen (tested).
 - `--dry-run` runs the real statements and rolls back (tested).
+- Re-import refreshes each payload's work link as well as its contents, so the
+  audit trail remains attached to the work identified by the seed.
 
 ## Third pass: sequences (owner's rule, 2026-11-24)
 

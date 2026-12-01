@@ -7,6 +7,7 @@ import {DEV} from '../base';
 import {placesOf} from '../locations';
 import {useSettings} from '../settings';
 import {formatRuntime} from '../runtime';
+import {posterSource} from '../poster';
 
 export type AdaptationLink = {workId: string; title: string; year: number | null; kind: string; certainty: 'unknown' | 'estimated' | 'confirmed'};
 
@@ -54,7 +55,10 @@ export function DetailPanel({work, t, tags, onPerson, calendar, universe, franch
     };
   }, [onClose]);
 
-  const poster = posterUrl(work, posters);
+  const posterUrlValue = posterUrl(work, posters);
+  const [failedPoster, setFailedPoster] = useState<string | null>(null);
+  const poster = posterUrlValue === failedPoster ? null : posterUrlValue;
+  const source = poster && posterSource(work, posters);
   const {language} = useSettings();
   const places = placesOf(work.id);
   return <div className="overlay" onClick={onClose}>
@@ -63,7 +67,7 @@ export function DetailPanel({work, t, tags, onPerson, calendar, universe, franch
       <div className={`detail-art ${poster ? 'has-poster' : ''}`} style={{'--poster': work.color} as React.CSSProperties}>
         {/* The poster twice: blurred as the backdrop, and whole (portrait, uncropped) beside the title. */}
         {poster && <img className="detail-poster" src={poster} alt="" decoding="async" referrerPolicy="no-referrer"/>}
-        {poster && <img className="detail-portrait" src={poster} alt={work.title} decoding="async" referrerPolicy="no-referrer"/>}
+        {poster && <img className="detail-portrait" src={poster} alt={work.title} decoding="async" referrerPolicy="no-referrer" onError={() => setFailedPoster(poster)}/>}
         <div className="detail-art-text">
           <span>FRAME / {work.format.toUpperCase()}</span>
           <strong>{work.title}</strong>
@@ -81,6 +85,7 @@ export function DetailPanel({work, t, tags, onPerson, calendar, universe, franch
         {work.runtime && <p className="muted">{t('runtime.source')}</p>}
         {work.releaseNote?.[language] && <p className="muted">{work.releaseNote[language]}</p>}
         {poster && work.medium === 'text' && <p className="muted">{t('cover.editionNote')}</p>}
+        {source && <p className="muted">{t('cover.source')}: {source.url ? <a href={source.url} target="_blank" rel="noreferrer">{source.name}</a> : source.name}. {t('cover.rightsUnknown')}</p>}
         {work.format !== 'Film' && work.format !== 'Short film' && work.format !== 'Graphic novel' && work.format !== 'Novel' && work.format !== 'Video game' && <p className="muted">{t('card.finish')}: {work.finish ? <><a href={work.finish.source} target="_blank" rel="noreferrer">{work.finish.year}</a> ({t('card.finishSource')})</> : work.announced ? t('card.pending') : t('card.unknown')}</p>}
         {places.length > 0 && <p className="muted">{t('filter.city')}: {places.map((place, index) => <span key={place.id}>{index > 0 && ', '}<a href={place.url} target="_blank" rel="noreferrer">{language === 'es' ? place.nameEs : place.name}</a>{place.fictional && ` (${t('city.fictional')})`}</span>)}</p>}
         {work.remasterKind && <p className="muted">{t(`remaster.${work.remasterKind}`)}{remasterOriginal && <> · {t('remaster.of')} <button className="linklike" onClick={() => onWork(remasterOriginal.id)}>{remasterOriginal.title}</button></>}. {t('remaster.hint')}</p>}

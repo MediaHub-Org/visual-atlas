@@ -10,9 +10,9 @@ import type {CardStyle} from '../settings';
 
 function Artwork({id, kind, posters, className}: {id: string; kind: TvFormat['kind']; posters: PosterLookup; className: string}) {
   const url = posterUrl({id}, posters);
-  const [failed, setFailed] = useState(false);
+  const [failedUrl, setFailedUrl] = useState<string | null>(null);
   return <span className={className}>
-    {url && !failed ? <img src={url} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailed(true)}/> : <TvIcon kind={kind}/>}
+    {url && url !== failedUrl ? <img src={url} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailedUrl(url)}/> : <TvIcon kind={kind}/>}
   </span>;
 }
 

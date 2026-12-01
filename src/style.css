@@ -518,6 +518,7 @@ a.brand { display: block; color: inherit; text-decoration: none; }
   box-shadow: 0 8px 24px #0006;
 }
 .w-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.w-cover img[hidden] { display: none; }
 .w-cover > span { position: absolute; inset: auto 8px 8px; font-family: 'Playfair Display', Georgia, serif; font-size: 18px; color: #fff9; }
 
 /* Hero collage: four tilted columns, offset like a contact sheet */

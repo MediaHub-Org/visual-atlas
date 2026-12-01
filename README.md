@@ -7,7 +7,7 @@ Run `npm install`, then `npm run dev`. `npm run build` checks types and builds;
 `public/data/media_atlas_seed.json` is **unverified demonstration data**, not a
 publishable catalogue. Posters and imported years come from a local TMDB cache
 (see below); without it the cards fall back to generated artwork. This prototype
-has no backend, database, admin authentication or editing. See
+has a local-only database adapter, but no production backend, admin authentication or editing. See
 the central roadmap in `AgenticHub/workspace-panel/working/ROADMAP.md` for scope and next steps.
 
 ## TMDB terms (what this repo does about them)
@@ -25,8 +25,11 @@ the central roadmap in `AgenticHub/workspace-panel/working/ROADMAP.md` for scope
   it from `dist/`, so neither the repo nor a build ever contains TMDB images or cached metadata. The published
   site only links to posters on TMDB's image CDN (see *Published site*).
 
-`db/schema.sql` contains a proposed data model, not an applied migration. The
-frontend does not yet use a database. Its invariants are tested against a real
+`npm run db:migrate` creates the local database and `npm run db:import` imports
+the seed as provisional data. In development the UI overlays reviewed work
+fields from that database on the JSON catalogue; other fields and relations
+still come from JSON. The published static site does not read the database.
+The schema's invariants are tested against a real
 PostgreSQL engine with `npm run test:db` (no server needed). The development
 server is intended for local use only; do not expose it publicly.
 

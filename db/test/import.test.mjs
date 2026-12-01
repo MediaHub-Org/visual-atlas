@@ -154,7 +154,11 @@ describe('seed import', () => {
   it('updates the entities and relations on the second import without duplicating', async () => {
     await withDb(async (db) => {
       await importSeed(db, seed);
+      const payloadKey = `works:${seed.works[0].id}`;
+      await db.query('update imported_metadata set work_id = null where provider = $1 and external_id = $2', ['seed', payloadKey]);
       const second = await importSeed(db, seed);
+      const restored = await db.query('select w.seed_key from imported_metadata m join works w on w.id = m.work_id where m.provider = $1 and m.external_id = $2', ['seed', payloadKey]);
+      assert.equal(restored.rows[0]?.seed_key, seed.works[0].id);
       for (const table of [...Object.keys(TOTALS), 'continuities', 'company_relationships']) {
         assert.equal(second[table].inserted, 0, `${table} re-inserted`);
         assert.equal(second[table].updated, ALL_TOTALS[table], `${table} re-updated`);

@@ -1,12 +1,44 @@
 import {defineConfig, type Plugin} from 'vite';
-import {mkdir, readdir, readFile, rename, rm, unlink, writeFile} from 'node:fs/promises';
+import {access, mkdir, readdir, readFile, rename, rm, unlink, writeFile} from 'node:fs/promises';
 import {createHash, randomUUID} from 'node:crypto';
 import {join} from 'node:path';
 import {tmdbExpiry} from './scripts/tmdb-cache.mjs';
+import {PGlite} from '@electric-sql/pglite';
+import {reviewedWorks} from './db/atlas.mjs';
+
+// Development only: use a pre-existing, migrated database; never create or
+// modify it as a side effect of opening the application.
+function localAtlas(): Plugin {
+  return {
+    name: 'local-atlas',
+    configureServer(server) {
+      server.middlewares.use('/api/atlas/reviewed-works', async (req, res) => {
+        const host = req.headers.host;
+        const origin = req.headers.origin;
+        if (req.method !== 'GET' || !host || !/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host) || (origin && origin !== `http://${host}`)) {
+          res.statusCode = 403; res.end(); return;
+        }
+        res.setHeader('Content-Type', 'application/json');
+        res.setHeader('Cache-Control', 'no-store');
+        const path = join(process.cwd(), 'db', '.data');
+        try { await access(path); } catch { res.end(JSON.stringify({works: []})); return; }
+        let db: PGlite | undefined;
+        try {
+          db = new PGlite(path);
+          res.end(JSON.stringify({works: await reviewedWorks(db)}));
+        } catch (error) {
+          console.error('Unable to read the local atlas database:', error);
+          res.statusCode = 500;
+          res.end(JSON.stringify({error: 'Unable to read the local atlas database'}));
+        } finally { await db?.close(); }
+      });
+    },
+  };
+}
 
 // Reading 800+ sidecars on every load is slow; the status scan is cached briefly
 // and invalidated whenever a poster is saved.
-let statusCache: {at: number; body: {configured: boolean; posters: string[]; types: Record<string, string>}} | null = null;
+let statusCache: {at: number; body: {configured: boolean; posters: string[]; types: Record<string, string>; sources: Record<string, {name: string; url?: string}>}} | null = null;
 const COVER_TYPES = {'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp'} as Record<string, string>;
 
 // Local-only development adapter, not an authenticated production API.
@@ -36,6 +68,7 @@ function localPosters(): Plugin {
             const files = await readdir(dir).catch(() => [] as string[]);
             const posters: string[] = [];
             const types: Record<string, string> = {};
+            const sources: Record<string, {name: string; url?: string}> = {};
             const images = files.filter(f => /^(film|series|short|text|tv|game|novel)--[a-z0-9-]+\.(jpg|png|webp)$/.test(f));
             // Metadata reads are independent. Sequential reads can keep every poster
             // invisible for minutes on Windows/cloud-backed folders.
@@ -43,13 +76,22 @@ function localPosters(): Plugin {
               await Promise.all(images.slice(offset, offset + 64).map(async file => {
               const path = join(dir, file);
               try {
-                const meta = JSON.parse(await readFile(`${path}.json`, 'utf8')) as {expires: string; sha256: string; suppressed?: boolean};
+                const meta = JSON.parse(await readFile(`${path}.json`, 'utf8')) as {expires: string; sha256: string; suppressed?: boolean; source?: unknown; sourceUrl?: unknown; pageUrl?: unknown};
                 if (meta.suppressed) return;
                 if (Date.now() >= Date.parse(meta.expires)) {
                   const digest = createHash('sha256').update(await readFile(path)).digest('hex');
                   // Never remove an image changed independently since our download.
                   if (digest === meta.sha256) {await unlink(path); await unlink(`${path}.json`);}
                   return;
+                }
+                const id = file.slice(0, file.lastIndexOf('.'));
+                if (typeof meta.source === 'string' && meta.source.trim() && meta.source.length <= 100) {
+                  const rawUrl = meta.sourceUrl ?? meta.pageUrl;
+                  let url: string | undefined;
+                  if (typeof rawUrl === 'string') {
+                    try { const parsed = new URL(rawUrl); if (parsed.protocol === 'https:') url = parsed.href; } catch { /* no valid source URL */ }
+                  }
+                  sources[id] = {name: meta.source, ...(url ? {url} : {})};
                 }
               } catch (error) {
                 if ((error as NodeJS.ErrnoException).code !== 'ENOENT') return;
@@ -60,7 +102,7 @@ function localPosters(): Plugin {
               if (ext !== 'jpg') types[id] = ext;
               }));
             }
-            statusCache = {at: Date.now(), body: {configured: !!process.env.TMDB_API_KEY, posters, types}};
+            statusCache = {at: Date.now(), body: {configured: !!process.env.TMDB_API_KEY, posters, types, sources}};
             return send(200, statusCache.body);
           }
           // A cover the owner supplies for a comic or manga: raw image bytes, validated by magic number.
@@ -117,4 +159,4 @@ function stripTmdbCache(): Plugin {
 }
 
 // Relative base: the build works at a site root and under a project path (GitHub Pages).
-export default defineConfig({base: './', plugins: [localPosters(), stripTmdbCache()], server: {host: '127.0.0.1'}});
+export default defineConfig({base: './', plugins: [localAtlas(), localPosters(), stripTmdbCache()], server: {host: '127.0.0.1'}});
