@@ -174,7 +174,7 @@ type ImportedMetadata = {
 type ImportedRuntimes = {entries?: Record<string, RuntimeEntry>};
 type ImportedTitles = {entries?: Record<string, LocalizedTitleEntry>};
 type ImportedGameMetadata = {entries?: Record<string, {year?: number | null; platforms?: unknown; developers?: unknown; publishers?: unknown; expires?: string}>};
-export type ReviewedWork = {id: string; title: string; synopsis: string | null; format: string; setting: string; release_status: string; is_animation: boolean; is_anime: boolean};
+export type ReviewedWork = {id: string; title: string; synopsis: string | null};
 
 async function loadReviewedWorks(): Promise<ReviewedWork[]> {
   if (!DEV) return [];
@@ -268,8 +268,7 @@ export function buildDataset(videoSeed: Seed, metadata?: ImportedMetadata | null
   const corrections = new Map(reviewed.map(work => [work.id, work]));
   const seed = {...games.seed, works: games.seed.works.map(work => {
     const row = corrections.get(work.id);
-    return row ? {...work, title: row.title, synopsis: row.synopsis, format: row.format, setting: row.setting, release_status: row.release_status,
-      animation_classification: row.is_anime ? 'anime' : row.is_animation ? 'animation' : 'live_action'} : work;
+    return row ? {...work, title: row.title, synopsis: row.synopsis} : work;
   })};
   const adaptations = [...text.adaptations, ...novels.adaptations, ...games.adaptations];
   const franchiseNames = new Map(seed.franchises.map(f => [f.id, f.name]));

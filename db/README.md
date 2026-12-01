@@ -3,14 +3,14 @@
 `schema.sql` is the base PostgreSQL model; `db/migrate.mjs` applies it and the
 subsequent migrations to the local PGlite database. Imported payloads are kept
 separate from curated relationships. In local development the UI loads the JSON
-demonstration dataset and overlays reviewed work fields from an existing local
+demonstration dataset and overlays reviewed titles and synopses from an existing local
 database. Importing creates provisional rows, so it does not by itself replace
 those fields. Reload the page after reviewing a work. Relationships, dates,
 posters and new database-only works are not yet read from the database, and the
 static published site continues to use JSON.
 The local work details allow editing the title, synopsis and source URL. Save a
 draft or explicitly mark it reviewed (which requires an HTTPS source URL).
-Saving protects the edited record from seed reimports, and revision checks
+Saving protects the edited title and synopsis from seed reimports, and revision checks
 reject stale edits. A source URL records an editorial reference; it does not
 establish independent sourcing. Run `npm run db:migrate` after updating the app
 to apply the editor migration to an existing local database.

@@ -177,6 +177,10 @@ function LocalReview({workId, t, onSaved}: {workId: string; t: TFn; onSaved?: ()
     } catch { setMessage(t('review.saveError')); }
     finally { setSaving(false); }
   }
+  let savedSource: string | null = null;
+  if (result && result !== 'error' && result.work?.editorial_source_url) {
+    try { const url = new URL(result.work.editorial_source_url); if (url.protocol === 'https:') savedSource = url.href; } catch { /* Invalid legacy reference. */ }
+  }
   return <section className="local-review" aria-live="polite">
     <h3>{t('review.title')}</h3>
     {result === null ? <p className="muted">{t('review.loading')}</p>
@@ -190,6 +194,7 @@ function LocalReview({workId, t, onSaved}: {workId: string; t: TFn; onSaved?: ()
           <label>{t('review.databaseTitle')}<input value={title} maxLength={500} onChange={event => setTitle(event.target.value)}/></label>
           <label>{t('review.databaseSynopsis')}<textarea value={synopsis} maxLength={10000} rows={4} onChange={event => setSynopsis(event.target.value)}/></label>
           <label>{t('review.source')}<input type="url" value={source} maxLength={2000} placeholder="https://" onChange={event => setSource(event.target.value)}/></label>
+          {savedSource && <a href={savedSource} target="_blank" rel="noreferrer">{t('review.openSource')}</a>}
           <p className="muted">{t('review.sourceNote')}</p>
           <div className="review-actions">
             <button type="button" className="chip" disabled={saving} onClick={() => void save('needs_review')}>{t('review.saveDraft')}</button>

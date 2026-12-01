@@ -235,12 +235,15 @@ function checkSections(seed) {
 
 function upsertSql(table, columns) {
   const placeholders = columns.map((_, index) => `$${index + 2}`).join(', ');
-  // Reviewed rows and works edited locally are frozen; other drafts refresh.
-  const mayRefresh = table === 'works' ? "works.review_status = 'needs_review' AND NOT works.editorial_override" : `${table}.review_status = 'needs_review'`;
+  // A local draft protects its edited fields; unrelated draft fields may still
+  // follow the seed. A reviewed row remains frozen in full.
   const updates = columns
     .map(
-      (column) =>
-        `${column} = CASE WHEN ${mayRefresh} THEN excluded.${column} ELSE ${table}.${column} END`
+      (column) => {
+        const protectedField = table === 'works' && (column === 'title' || column === 'synopsis');
+        const condition = `${table}.review_status = 'needs_review'${protectedField ? ' AND NOT works.editorial_override' : ''}`;
+        return `${column} = CASE WHEN ${condition} THEN excluded.${column} ELSE ${table}.${column} END`;
+      }
     )
     .join(', ') + (table === 'works' ? ', editorial_revision = works.editorial_revision + 1' : '');
   return `insert into ${table} (seed_key, ${columns.join(', ')}) values ($1, ${placeholders})
