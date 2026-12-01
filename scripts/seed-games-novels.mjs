@@ -84,6 +84,15 @@ const facts = {
   'novel--wizarding-world--4': {release_year: 2000, source_url: 'https://www.harrypotter.com/features/back-to-hogwarts-gift-guide-2025'},
   'novel--wizarding-world--7': {release_year: 2007, source_url: 'https://www.bloomsbury.com/uk/author/jk-rowling/'},
   'novel--hunger-games--5': {release_year: 2025, source_url: 'https://www.suzannecollinsbooks.com/works.htm'},
+  'novel--middle-earth--1': {release_year: 1937, source_url: 'https://www.tolkienestate.com/writing/john-d-rateliff-the-hobbit/'},
+  'novel--middle-earth--2': {release_year: 1954, source_url: 'https://www.tolkienestate.com/life/timeline-1950-2018/'},
+  'novel--middle-earth--3': {release_year: 1954, source_url: 'https://www.tolkienestate.com/life/timeline-1950-2018/'},
+  'novel--middle-earth--4': {release_year: 1955, source_url: 'https://www.tolkienestate.com/life/timeline-1950-2018/'},
+  'novel--warcraft--1': {creators: [{name: 'Christie Golden', role: 'Author'}], source_url: 'https://worldofwarcraft.blizzard.com/en-gb/media/book/arthas-rise-of-the-lich-king'},
+  'novel--warcraft--2': {creators: [{name: 'Christie Golden', role: 'Author'}], source_url: 'https://worldofwarcraft.blizzard.com/en-us/media/book/the-shattering'},
+  'novel--warcraft--3': {creators: [{name: 'Richard A. Knaak', role: 'Author'}], source_url: 'https://worldofwarcraft.blizzard.com/en-gb/media/book/wolfheart'},
+  'novel--warcraft--4': {release_year: 2014, creators: [{name: 'Christie Golden', role: 'Author'}], source_url: 'https://worldofwarcraft.blizzard.com/en-us/news/14014200/le-nouveau-roman-de-christie-golden-crimes-de-guerre'},
+  'novel--warcraft--5': {creators: [{name: 'Christie Golden', role: 'Author'}], source_url: 'https://worldofwarcraft.blizzard.com/en-gb/media/book/before-the-storm'},
 };
 for (const [filename, format, groups] of [['games', 'video_game', games], ['novels', 'novel', novels]]) {
   // IDs are already used by deep links, uploads and database imports. Preserve
@@ -111,7 +120,7 @@ for (const [filename, format, groups] of [['games', 'video_game', games], ['nove
       }
       if (retained.has(id)) throw new Error(`Duplicate work: ${title} in ${franchise}`);
       retained.add(id);
-      const author = filename === 'novels' && franchise === 'wizarding-world' ? {name: 'J.K. Rowling', source: 'https://www.bloomsbury.com/uk/author/jk-rowling/'} : filename === 'novels' && franchise === 'percy-jackson' ? {name: 'Rick Riordan', source: 'https://rickriordan.com/series/percy-jackson-and-the-olympians/'} : filename === 'novels' && franchise === 'hunger-games' ? {name: 'Suzanne Collins', source: 'https://www.suzannecollinsbooks.com/works.htm'} : filename === 'novels' && franchise === 'game-of-thrones' ? {name: 'George R. R. Martin', source: 'https://georgerrmartin.com/bibliography/'} : filename === 'novels' && franchise === 'dune' ? {name: 'Frank Herbert', source: 'https://www.penguinrandomhouse.com/authors/12693/frank-herbert/'} : null;
+      const author = filename === 'novels' && franchise === 'wizarding-world' ? {name: 'J.K. Rowling', source: 'https://www.bloomsbury.com/uk/author/jk-rowling/'} : filename === 'novels' && franchise === 'percy-jackson' ? {name: 'Rick Riordan', source: 'https://rickriordan.com/series/percy-jackson-and-the-olympians/'} : filename === 'novels' && franchise === 'hunger-games' ? {name: 'Suzanne Collins', source: 'https://www.suzannecollinsbooks.com/works.htm'} : filename === 'novels' && franchise === 'game-of-thrones' ? {name: 'George R. R. Martin', source: 'https://georgerrmartin.com/bibliography/'} : filename === 'novels' && franchise === 'dune' ? {name: 'Frank Herbert', source: 'https://www.penguinrandomhouse.com/authors/12693/frank-herbert/'} : filename === 'novels' && franchise === 'middle-earth' ? {name: 'J.R.R. Tolkien', source: 'https://www.tolkienestate.com/writing/the-lord-of-the-rings/'} : filename === 'novels' && franchise === 'the-witcher' ? {name: 'Andrzej Sapkowski', source: 'https://www.hachettebookgroup.com/series-list/andrzej-sapkowskis-witcher-series/'} : null;
       seed.works.push({id, title, format, release_year: null, review_status: 'needs_review', source_ids: [], ...(author ? {creators: [{name: author.name, role: 'Author'}], source_url: author.source} : {}), ...facts[id]});
       seed.memberships.push({id: `membership--${id}`, work_id: id, franchise_id: franchise, continuity_id: null, review_status: 'needs_review', source_ids: []});
     });

@@ -59,7 +59,14 @@
       "format": "novel",
       "release_year": null,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Andrzej Sapkowski",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.hachettebookgroup.com/series-list/andrzej-sapkowskis-witcher-series/"
     },
     {
       "id": "novel--the-witcher--2",
@@ -67,7 +74,14 @@
       "format": "novel",
       "release_year": null,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Andrzej Sapkowski",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.hachettebookgroup.com/series-list/andrzej-sapkowskis-witcher-series/"
     },
     {
       "id": "novel--the-witcher--3",
@@ -75,7 +89,14 @@
       "format": "novel",
       "release_year": null,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Andrzej Sapkowski",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.hachettebookgroup.com/series-list/andrzej-sapkowskis-witcher-series/"
     },
     {
       "id": "novel--the-witcher--4",
@@ -83,7 +104,14 @@
       "format": "novel",
       "release_year": null,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Andrzej Sapkowski",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.hachettebookgroup.com/series-list/andrzej-sapkowskis-witcher-series/"
     },
     {
       "id": "novel--the-witcher--5",
@@ -91,39 +119,74 @@
       "format": "novel",
       "release_year": null,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Andrzej Sapkowski",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.hachettebookgroup.com/series-list/andrzej-sapkowskis-witcher-series/"
     },
     {
       "id": "novel--middle-earth--1",
       "title": "The Hobbit",
       "format": "novel",
-      "release_year": null,
+      "release_year": 1937,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "J.R.R. Tolkien",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.tolkienestate.com/writing/john-d-rateliff-the-hobbit/"
     },
     {
       "id": "novel--middle-earth--2",
       "title": "The Fellowship of the Ring",
       "format": "novel",
-      "release_year": null,
+      "release_year": 1954,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "J.R.R. Tolkien",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.tolkienestate.com/life/timeline-1950-2018/"
     },
     {
       "id": "novel--middle-earth--3",
       "title": "The Two Towers",
       "format": "novel",
-      "release_year": null,
+      "release_year": 1954,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "J.R.R. Tolkien",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.tolkienestate.com/life/timeline-1950-2018/"
     },
     {
       "id": "novel--middle-earth--4",
       "title": "The Return of the King",
       "format": "novel",
-      "release_year": null,
+      "release_year": 1955,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "J.R.R. Tolkien",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.tolkienestate.com/life/timeline-1950-2018/"
     },
     {
       "id": "novel--wizarding-world--1",
@@ -551,7 +614,14 @@
       "format": "novel",
       "release_year": null,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Christie Golden",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://worldofwarcraft.blizzard.com/en-gb/media/book/arthas-rise-of-the-lich-king"
     },
     {
       "id": "novel--warcraft--2",
@@ -559,7 +629,14 @@
       "format": "novel",
       "release_year": null,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Christie Golden",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://worldofwarcraft.blizzard.com/en-us/media/book/the-shattering"
     },
     {
       "id": "novel--warcraft--3",
@@ -567,15 +644,29 @@
       "format": "novel",
       "release_year": null,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Richard A. Knaak",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://worldofwarcraft.blizzard.com/en-gb/media/book/wolfheart"
     },
     {
       "id": "novel--warcraft--4",
       "title": "World of Warcraft: War Crimes",
       "format": "novel",
-      "release_year": null,
+      "release_year": 2014,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Christie Golden",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://worldofwarcraft.blizzard.com/en-us/news/14014200/le-nouveau-roman-de-christie-golden-crimes-de-guerre"
     },
     {
       "id": "novel--warcraft--5",
@@ -583,7 +674,14 @@
       "format": "novel",
       "release_year": null,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Christie Golden",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://worldofwarcraft.blizzard.com/en-gb/media/book/before-the-storm"
     }
   ],
   "memberships": [

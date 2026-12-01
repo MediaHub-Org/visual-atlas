@@ -49,7 +49,7 @@ for (const work of works) {
     // Exclusive create protects a cover saved while the request was in flight.
     await writeFile(file, bytes, {flag: 'wx'});
     const now = new Date();
-    await writeFile(`${file}.json`, JSON.stringify({source: 'IGDB', sourceUrl: 'https://www.igdb.com/', imageUrl, igdbId: match.id, matchedTitle: match.name, match: 'exact_unique_provisional', review_status: 'needs_review', cachedAt: now.toISOString(), expires: tmdbExpiry(now), sha256: createHash('sha256').update(bytes).digest('hex')}, null, 2));
+    await writeFile(`${file}.json`, JSON.stringify({source: 'IGDB', sourceUrl: 'https://www.igdb.com/', imageUrl, igdbId: match.id, matchedTitle: match.name, matchedYear: Number.isFinite(match.first_release_date) ? new Date(match.first_release_date * 1000).getUTCFullYear() : null, match: 'exact_unique_provisional', review_status: 'needs_review', cachedAt: now.toISOString(), expires: tmdbExpiry(now), sha256: createHash('sha256').update(bytes).digest('hex')}, null, 2));
     console.log(`${work.title}: saved`); saved++;
   } catch (error) { console.error(`${work.title}: ${error.message}`); skipped++; }
   finally { await new Promise(resolve => setTimeout(resolve, 350)); }

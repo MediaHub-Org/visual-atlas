@@ -20,6 +20,24 @@ const ALIASES = {
   'game--tomb-raider--3': {title: 'Tomb Raider III: Adventures of Lara Croft', year: 1998, igdbId: 1157},
   'game--monster-hunter--2': {title: 'Monster Hunter Freedom', year: 2005, igdbId: 2269, allowedType: 'expanded game'},
   'game--castlevania--3': {title: "Castlevania III: Dracula's Curse", year: 1990, igdbId: 1119, allowedType: 'port'},
+  // IDs distinguish the intended console game from homonymous portable games,
+  // unlicensed ports, remakes or later games with the same title.
+  'game--call-of-duty--5': {title: 'Call of Duty: Warzone', year: 2020, igdbId: 131800},
+  'game--middle-earth--2': {title: 'The Lord of the Rings: The Return of the King', year: 2003, igdbId: 2973},
+  'game--sonic--1': {title: 'Sonic the Hedgehog', year: 1991, igdbId: 3192},
+  'game--sonic--2': {title: 'Sonic the Hedgehog 2', year: 1992, igdbId: 4438},
+  'game--final-fantasy--5': {title: 'Final Fantasy VII', year: 1997, igdbId: 393025},
+  'game--tekken--2': {title: 'Tekken 2', year: 1995, igdbId: 1243},
+  'game--toy-story--3': {title: 'Toy Story 3', year: 2010, igdbId: 287629},
+  'game--toy-story--4': {title: 'Toy Story Mania!', year: 2009, igdbId: 5241},
+  // IGDB dates this entry 1994 although the arcade game first appeared in 1993.
+  'game--mortal-kombat--2': {title: 'Mortal Kombat II', year: 1994, igdbId: 1619},
+  // Tetris has no commercial box for its original computer release; IGDB uses
+  // a title-screen image and dates this particular record 1985.
+  'game--tetris--1': {title: 'Tetris', year: 1985, igdbId: 130749},
+  'game--toy-story--1': {title: "Disney's Toy Story", year: 1995, igdbId: 289027},
+  // The US title of the PlayStation adaptation of Philosopher's Stone.
+  'game--wizarding-world--1': {title: "Harry Potter and the Sorcerer's Stone", year: 2001, igdbId: 341},
 };
 export function queryOf(work) {
   if (work?.id && ALIASES[work.id]) return ALIASES[work.id];

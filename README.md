@@ -179,6 +179,11 @@ Then run `node --env-file-if-exists=.env scripts/fetch-igdb-covers.mjs` (optiona
 checks a release year when supplied, and records the IGDB ID and provisional
 matching evidence in local sidecars. It does not publish the downloaded images.
 Never put credentials in the client or commit them.
+`node scripts/fetch-novel-covers.mjs` and `node scripts/fetch-comic-covers.mjs`
+use conservative Open Library title/author matching and retain source details
+in local sidecars. A cover represents one edition or volume and is not assumed
+to be the first; existing or suppressed images are never overwritten. These
+images stay local and are not included in the published site.
 It preserves existing work IDs when entries are reordered, and refuses to
 remove or rename a work without an explicit identity review. Sourced platform
 lists are selections, not necessarily every supported platform.
