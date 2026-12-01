@@ -172,6 +172,13 @@ game or novel detail. `scripts/seed-games-novels.mjs` generates the pilot.
 `node scripts/fetch-steam-game-covers.mjs` can also cache a small, explicitly
 identified set of Steam covers locally; it verifies each Steam title and does
 not replace an existing image. These files are not included in the static site.
+For IGDB, register a confidential app in the Twitch Developer Console and add
+`IGDB_CLIENT_ID` and `IGDB_CLIENT_SECRET` to the ignored local `.env` file.
+Then run `node --env-file-if-exists=.env scripts/fetch-igdb-covers.mjs` (optional
+`--limit N` or `--only game--…`). It skips existing images and ambiguous titles,
+checks a release year when supplied, and records the IGDB ID and provisional
+matching evidence in local sidecars. It does not publish the downloaded images.
+Never put credentials in the client or commit them.
 It preserves existing work IDs when entries are reordered, and refuses to
 remove or rename a work without an explicit identity review. Sourced platform
 lists are selections, not necessarily every supported platform.

@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {chooseIgdbGame, queryOf} from '../scripts/igdb-match.mjs';
+
+const row = {id: 1, name: 'Modern Warfare', cover: {image_id: 'co123'}, first_release_date: Date.UTC(2019, 0, 1) / 1000, game_type: {type: 'Main Game'}};
+test('IGDB matches exactly and uses a title year to distinguish releases', () => {
+  assert.deepEqual(queryOf({title: 'Modern Warfare (2019)'}), {title: 'Modern Warfare', year: 2019});
+  assert.equal(chooseIgdbGame({title: 'Modern Warfare (2019)'}, [row]), row);
+  assert.equal(chooseIgdbGame({title: 'Modern Warfare (2009)'}, [row]), null);
+  assert.equal(chooseIgdbGame({title: 'Modern Warfare'}, [row, {...row, id: 2}]), null);
+  assert.equal(chooseIgdbGame({title: 'Modern Warfare'}, [{...row, game_type: {type: 'Remake'}}]), null);
+  assert.equal(chooseIgdbGame({title: 'Modern Warfare'}, [{...row, cover: {image_id: '../bad'}}]), null);
+  assert.equal(chooseIgdbGame({title: 'Modern Warfare'}, [{...row, name: 'Modern Warfare Remastered'}]), null);
+  assert.equal(chooseIgdbGame({title: 'Modern Warfare'}, [row, ...Array.from({length: 49}, (_, index) => ({...row, id: index + 10, name: `Other ${index}`}))]), null);
+});
