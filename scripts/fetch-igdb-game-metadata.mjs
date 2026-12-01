@@ -41,7 +41,9 @@ if (steamWorks.size) {
   const external = await externalResponse.json();
   if (!Array.isArray(external) || external.length >= 100) throw new Error('Ambiguous Steam mappings; existing cache left untouched');
   for (const [uid, work] of steamWorks) {
-    const candidates = external.filter(row => row.uid === uid && row.external_game_source?.name === 'Steam' && Number.isInteger(row.game?.id) && normaliseGameTitle(row.game.name) === normaliseGameTitle(work.title) && ['main game', 'standalone expansion'].includes(normaliseGameTitle(row.game.game_type?.type)));
+    // A Steam-ID match can also identify an explicitly named remake, such as
+    // Counter-Strike: Source. Its release year is still not inferred below.
+    const candidates = external.filter(row => row.uid === uid && row.external_game_source?.name === 'Steam' && Number.isInteger(row.game?.id) && normaliseGameTitle(row.game.name) === normaliseGameTitle(work.title) && ['main game', 'standalone expansion', 'remake'].includes(normaliseGameTitle(row.game.game_type?.type)));
     const games = [...new Set(candidates.map(row => row.game.id))];
     if (games.length === 1) { const list = byId.get(games[0]) ?? []; list.push(work); byId.set(games[0], list); }
   }
@@ -53,7 +55,7 @@ const entries = {};
 const noYear = new Set(['game--minecraft--1', 'game--tetris--1', 'game--castlevania--3', 'game--monster-hunter--2']);
 for (let offset = 0; offset < ids.length; offset += 50) {
   const chunk = ids.slice(offset, offset + 50);
-  const query = `fields name,first_release_date,game_type.type,platforms.name,involved_companies.company.name,involved_companies.developer,involved_companies.publisher; where id = (${chunk.join(',')}); limit 50;`;
+  const query = `fields name,cover.image_id,first_release_date,game_type.type,platforms.name,involved_companies.company.name,involved_companies.developer,involved_companies.publisher; where id = (${chunk.join(',')}); limit 50;`;
   const response = await fetch('https://api.igdb.com/v4/games', {method: 'POST', headers: {'Client-ID': clientId, Authorization: `Bearer ${auth.access_token}`, Accept: 'application/json'}, body: query, signal: AbortSignal.timeout(20000)});
   if (!response.ok) throw new Error(`IGDB HTTP ${response.status}; existing cache left untouched`);
   const rows = await response.json();
@@ -70,7 +72,7 @@ for (let offset = 0; offset < ids.length; offset += 50) {
     const publishers = unique(companies.filter(value => value?.publisher === true).map(value => value.company?.name));
     for (const work of byId.get(row.id)) {
       const validYear = !noYear.has(work.id) && ['main game', 'standalone expansion'].includes(type) && Number.isInteger(year) && year >= 1950 && year <= new Date().getUTCFullYear();
-      entries[work.id] = {igdbId: row.id, year: validYear ? year : null, platforms, developers, publishers, review_status: 'needs_review', expires: tmdbExpiry()};
+      entries[work.id] = {igdbId: row.id, coverImageId: typeof row.cover?.image_id === 'string' && /^[a-zA-Z0-9_-]+$/.test(row.cover.image_id) ? row.cover.image_id : null, year: validYear ? year : null, platforms, developers, publishers, review_status: 'needs_review', expires: tmdbExpiry()};
     }
   }
   await new Promise(resolve => setTimeout(resolve, 350));

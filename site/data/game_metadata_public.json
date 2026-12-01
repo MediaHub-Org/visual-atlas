@@ -1,0 +1,4378 @@
+{
+  "source": "IGDB",
+  "entries": {
+    "game--the-witcher--1": {
+      "igdbId": 80,
+      "coverImageId": "co1xrx",
+      "year": 2007,
+      "platforms": [
+        "PC (Microsoft Windows)",
+        "Mac"
+      ],
+      "developers": [
+        "CD Projekt RED"
+      ],
+      "publishers": [
+        "CD Projekt RED",
+        "Atari, Inc."
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.743Z"
+    },
+    "game--minecraft--1": {
+      "igdbId": 121,
+      "coverImageId": "coa77e",
+      "year": null,
+      "platforms": [
+        "Linux",
+        "PC (Microsoft Windows)",
+        "Mac"
+      ],
+      "developers": [
+        "Mojang Studios"
+      ],
+      "publishers": [
+        "Mojang Studios"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--the-witcher--2": {
+      "igdbId": 478,
+      "coverImageId": "co1wy4",
+      "year": 2011,
+      "platforms": [
+        "Linux",
+        "PC (Microsoft Windows)",
+        "Mac",
+        "Xbox 360"
+      ],
+      "developers": [
+        "CD Projekt RED"
+      ],
+      "publishers": [
+        "CD Projekt RED",
+        "cdp.pl",
+        "CyberFront",
+        "Bandai Namco Entertainment",
+        "Spike Chunsoft",
+        "Atari, Inc."
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--call-of-duty--4": {
+      "igdbId": 545,
+      "coverImageId": "co1wkl",
+      "year": 2010,
+      "platforms": [
+        "PlayStation 3",
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "PlayStation 5",
+        "Mac",
+        "Xbox 360"
+      ],
+      "developers": [
+        "Treyarch"
+      ],
+      "publishers": [
+        "Activision",
+        "Square Enix",
+        "Aspyr Media"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--call-of-duty--6": {
+      "igdbId": 559,
+      "coverImageId": "co3cwt",
+      "year": 2009,
+      "platforms": [
+        "PlayStation 3",
+        "PC (Microsoft Windows)",
+        "Mac",
+        "Xbox 360"
+      ],
+      "developers": [
+        "Infinity Ward"
+      ],
+      "publishers": [
+        "Activision"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--call-of-duty--1": {
+      "igdbId": 621,
+      "coverImageId": "co2n19",
+      "year": 2003,
+      "platforms": [
+        "PC (Microsoft Windows)",
+        "Mac"
+      ],
+      "developers": [
+        "Infinity Ward"
+      ],
+      "publishers": [
+        "Aspyr Media",
+        "Activision"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--call-of-duty--2": {
+      "igdbId": 622,
+      "coverImageId": "co3acf",
+      "year": 2005,
+      "platforms": [
+        "PC (Microsoft Windows)",
+        "Mac",
+        "Xbox 360"
+      ],
+      "developers": [
+        "Infinity Ward"
+      ],
+      "publishers": [
+        "Activision"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--call-of-duty--3": {
+      "igdbId": 623,
+      "coverImageId": "co1wko",
+      "year": 2007,
+      "platforms": [
+        "PlayStation 3",
+        "PC (Microsoft Windows)",
+        "Mac",
+        "Xbox 360"
+      ],
+      "developers": [
+        "Infinity Ward"
+      ],
+      "publishers": [
+        "Activision"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--grand-theft-auto--3": {
+      "igdbId": 730,
+      "coverImageId": "co2lb8",
+      "year": 2001,
+      "platforms": [
+        "Xbox",
+        "PlayStation 4",
+        "Android",
+        "PC (Microsoft Windows)",
+        "iOS",
+        "Mac",
+        "PlayStation 2"
+      ],
+      "developers": [
+        "DMA Design",
+        "TransGaming Inc."
+      ],
+      "publishers": [
+        "Take-Two Interactive",
+        "Rockstar Games",
+        "Capcom",
+        "ak tronic",
+        "1C-SoftClub"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--grand-theft-auto--6": {
+      "igdbId": 731,
+      "coverImageId": "co2lbv",
+      "year": 2008,
+      "platforms": [
+        "PlayStation 3",
+        "PC (Microsoft Windows)",
+        "Xbox 360"
+      ],
+      "developers": [
+        "Rockstar North"
+      ],
+      "publishers": [
+        "Take-Two Interactive",
+        "Rockstar Games"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--grand-theft-auto--5": {
+      "igdbId": 732,
+      "coverImageId": "co2lb9",
+      "year": 2004,
+      "platforms": [
+        "Xbox",
+        "PlayStation 3",
+        "PlayStation 4",
+        "Windows Phone",
+        "Android",
+        "PC (Microsoft Windows)",
+        "iOS",
+        "Mac",
+        "Xbox 360",
+        "PlayStation 2"
+      ],
+      "developers": [
+        "Rockstar North"
+      ],
+      "publishers": [
+        "Take-Two Interactive",
+        "Rockstar Games"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--grand-theft-auto--4": {
+      "igdbId": 733,
+      "coverImageId": "co2lbb",
+      "year": 2002,
+      "platforms": [
+        "Xbox",
+        "PlayStation 3",
+        "PC (Microsoft Windows)",
+        "Mac",
+        "PlayStation 2"
+      ],
+      "developers": [
+        "Rockstar North"
+      ],
+      "publishers": [
+        "Rockstar Games",
+        "Take-Two Interactive"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--grand-theft-auto--2": {
+      "igdbId": 819,
+      "coverImageId": "co2lb2",
+      "year": 1999,
+      "platforms": [
+        "PC (Microsoft Windows)",
+        "Dreamcast"
+      ],
+      "developers": [
+        "DMA Design"
+      ],
+      "publishers": [
+        "Take-Two Interactive",
+        "Rockstar Games"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--call-of-duty--7": {
+      "igdbId": 979,
+      "coverImageId": "co1wkn",
+      "year": 2011,
+      "platforms": [
+        "PlayStation 3",
+        "PC (Microsoft Windows)",
+        "Mac",
+        "Xbox 360"
+      ],
+      "developers": [
+        "Sledgehammer Games",
+        "Infinity Ward"
+      ],
+      "publishers": [
+        "Activision"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--grand-theft-auto--1": {
+      "igdbId": 980,
+      "coverImageId": "co2lb0",
+      "year": 1997,
+      "platforms": [
+        "PlayStation 3",
+        "Nintendo 64",
+        "PC (Microsoft Windows)",
+        "DOS",
+        "PlayStation",
+        "PlayStation Portable"
+      ],
+      "developers": [
+        "DMA Design"
+      ],
+      "publishers": [
+        "BMG Interactive",
+        "Take-Two Interactive",
+        "ASC Games",
+        "Syscom Entertainment",
+        "Rockstar Games"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--grand-theft-auto--7": {
+      "igdbId": 1020,
+      "coverImageId": "co2lbd",
+      "year": 2013,
+      "platforms": [
+        "Xbox Series X|S",
+        "PlayStation 3",
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "PlayStation 5",
+        "Xbox 360",
+        "Xbox One"
+      ],
+      "developers": [
+        "Rockstar North"
+      ],
+      "publishers": [
+        "Take-Two Interactive",
+        "Rockstar Games"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--call-of-duty--11": {
+      "igdbId": 1122,
+      "coverImageId": "co1wkv",
+      "year": 2012,
+      "platforms": [
+        "PlayStation 3",
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "PlayStation 5",
+        "Xbox 360"
+      ],
+      "developers": [
+        "Treyarch"
+      ],
+      "publishers": [
+        "Activision",
+        "Square Enix"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--the-witcher--3": {
+      "igdbId": 1942,
+      "coverImageId": "coaarl",
+      "year": 2015,
+      "platforms": [
+        "Xbox Series X|S",
+        "PlayStation 4",
+        "Nintendo Switch 2",
+        "PC (Microsoft Windows)",
+        "PlayStation 5",
+        "Xbox One",
+        "Nintendo Switch"
+      ],
+      "developers": [
+        "CD Projekt RED"
+      ],
+      "publishers": [
+        "WB Games",
+        "cdp.pl",
+        "Spike Chunsoft",
+        "Bandai Namco Entertainment"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--forza-horizon--1": {
+      "igdbId": 3047,
+      "coverImageId": "co228y",
+      "year": 2012,
+      "platforms": [
+        "Xbox 360"
+      ],
+      "developers": [
+        "Playground Games"
+      ],
+      "publishers": [
+        "Microsoft Studios"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--tetris--4": {
+      "igdbId": 4200,
+      "coverImageId": "co3a75",
+      "year": 2001,
+      "platforms": [
+        "Xbox",
+        "Nintendo GameCube",
+        "PC (Microsoft Windows)",
+        "PlayStation 2"
+      ],
+      "developers": [
+        "Radical Entertainment",
+        "Blue Planet Software",
+        "3d6 Games"
+      ],
+      "publishers": [
+        "THQ"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--forza-horizon--2": {
+      "igdbId": 7326,
+      "coverImageId": "co2f5s",
+      "year": 2014,
+      "platforms": [
+        "Xbox 360",
+        "Xbox One"
+      ],
+      "developers": [
+        "Sumo Digital",
+        "Playground Games"
+      ],
+      "publishers": [
+        "Microsoft Studios"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--minecraft--2": {
+      "igdbId": 8339,
+      "coverImageId": "co1vi7",
+      "year": 2015,
+      "platforms": [
+        "Web browser",
+        "PlayStation 3",
+        "PlayStation 4",
+        "Android",
+        "PC (Microsoft Windows)",
+        "iOS",
+        "Mac",
+        "Wii U",
+        "Xbox 360",
+        "Xbox One",
+        "Nintendo Switch"
+      ],
+      "developers": [
+        "Mojang Studios",
+        "Telltale Games"
+      ],
+      "publishers": [
+        "Mojang Studios",
+        "Telltale Games"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--call-of-duty--12": {
+      "igdbId": 9509,
+      "coverImageId": "co20yw",
+      "year": 2015,
+      "platforms": [
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "Mac",
+        "Xbox One"
+      ],
+      "developers": [
+        "Treyarch"
+      ],
+      "publishers": [
+        "Activision"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--forza-horizon--3": {
+      "igdbId": 19539,
+      "coverImageId": "co2e25",
+      "year": 2016,
+      "platforms": [
+        "PC (Microsoft Windows)",
+        "Xbox One"
+      ],
+      "developers": [
+        "Playground Games"
+      ],
+      "publishers": [
+        "Microsoft Studios"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--pes-efootball--1": {
+      "igdbId": 22753,
+      "coverImageId": "co1mxt",
+      "year": 2016,
+      "platforms": [
+        "PlayStation 3",
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "Xbox 360",
+        "Xbox One"
+      ],
+      "developers": [
+        "Konami Digital Entertainment"
+      ],
+      "publishers": [
+        "Konami"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--pes-efootball--2": {
+      "igdbId": 28862,
+      "coverImageId": "co1ug5",
+      "year": 2017,
+      "platforms": [
+        "PlayStation 3",
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "Xbox 360",
+        "Xbox One"
+      ],
+      "developers": [
+        "Konami",
+        "Konami Digital Entertainment"
+      ],
+      "publishers": [
+        "Konami",
+        "Konami Digital Entertainment"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--forza-horizon--4": {
+      "igdbId": 82090,
+      "coverImageId": "co2e1a",
+      "year": 2018,
+      "platforms": [
+        "Xbox Series X|S",
+        "PC (Microsoft Windows)",
+        "Xbox One"
+      ],
+      "developers": [
+        "Playground Games"
+      ],
+      "publishers": [
+        "Xbox Game Studios"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--call-of-duty--13": {
+      "igdbId": 83727,
+      "coverImageId": "co1wkf",
+      "year": 2018,
+      "platforms": [
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "Xbox One"
+      ],
+      "developers": [
+        "Treyarch"
+      ],
+      "publishers": [
+        "Activision"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--pes-efootball--3": {
+      "igdbId": 100359,
+      "coverImageId": "co1ug4",
+      "year": 2018,
+      "platforms": [
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "Xbox One"
+      ],
+      "developers": [
+        "Konami"
+      ],
+      "publishers": [
+        "Konami"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--tetris--2": {
+      "igdbId": 103221,
+      "coverImageId": "co2kfy",
+      "year": 2018,
+      "platforms": [
+        "PlayStation 4",
+        "PlayStation VR",
+        "PC (Microsoft Windows)",
+        "SteamVR",
+        "Oculus Rift",
+        "Oculus Quest"
+      ],
+      "developers": [
+        "Resonair",
+        "Monstars Inc."
+      ],
+      "publishers": [
+        "Enhance"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--the-witcher--4": {
+      "igdbId": 107300,
+      "coverImageId": "co1qsk",
+      "year": 2018,
+      "platforms": [
+        "PlayStation 4",
+        "Android",
+        "PC (Microsoft Windows)",
+        "iOS",
+        "Xbox One",
+        "Nintendo Switch"
+      ],
+      "developers": [
+        "CD Projekt RED"
+      ],
+      "publishers": [
+        "CD Projekt RED"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--minecraft--3": {
+      "igdbId": 110474,
+      "coverImageId": "co233r",
+      "year": 2020,
+      "platforms": [
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "Xbox One",
+        "Nintendo Switch"
+      ],
+      "developers": [
+        "Mojang Studios"
+      ],
+      "publishers": [
+        "Xbox Game Studios",
+        "Mojang Studios"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--tetris--3": {
+      "igdbId": 115282,
+      "coverImageId": "cock8f",
+      "year": 2019,
+      "platforms": [
+        "Nintendo Switch"
+      ],
+      "developers": [
+        "Arika"
+      ],
+      "publishers": [
+        "Nintendo",
+        "Nintendo of America",
+        "Nintendo of Europe"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--call-of-duty--8": {
+      "igdbId": 119177,
+      "coverImageId": "co1rsg",
+      "year": 2019,
+      "platforms": [
+        "Xbox Series X|S",
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "PlayStation 5",
+        "Xbox One"
+      ],
+      "developers": [
+        "Infinity Ward"
+      ],
+      "publishers": [
+        "Activision"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--pes-efootball--4": {
+      "igdbId": 119422,
+      "coverImageId": "co1m14",
+      "year": 2019,
+      "platforms": [
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "Xbox One"
+      ],
+      "developers": [
+        "Konami Digital Entertainment"
+      ],
+      "publishers": [
+        "Konami Digital Entertainment"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--tetris--1": {
+      "igdbId": 130749,
+      "coverImageId": "co6n9j",
+      "year": null,
+      "platforms": [
+        "Legacy Computer"
+      ],
+      "developers": [
+        "Alexey Pajitnov"
+      ],
+      "publishers": [
+        "ELORG"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--call-of-duty--5": {
+      "igdbId": 131800,
+      "coverImageId": "co20o8",
+      "year": 2020,
+      "platforms": [
+        "Xbox Series X|S",
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "PlayStation 5",
+        "Xbox One"
+      ],
+      "developers": [
+        "Infinity Ward"
+      ],
+      "publishers": [
+        "Activision"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--fifa-ea-sports-fc--1": {
+      "igdbId": 134101,
+      "coverImageId": "co3wm2",
+      "year": 2020,
+      "platforms": [
+        "Google Stadia",
+        "Xbox Series X|S",
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "PlayStation 5",
+        "Xbox One"
+      ],
+      "developers": [
+        "EA Vancouver"
+      ],
+      "publishers": [
+        "EA Sports"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--call-of-duty--14": {
+      "igdbId": 137001,
+      "coverImageId": "co2n6j",
+      "year": 2020,
+      "platforms": [
+        "Xbox Series X|S",
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "PlayStation 5",
+        "Xbox One"
+      ],
+      "developers": [
+        "Treyarch"
+      ],
+      "publishers": [
+        "Activision"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--forza-horizon--5": {
+      "igdbId": 141503,
+      "coverImageId": "co3ofx",
+      "year": 2021,
+      "platforms": [
+        "Xbox Series X|S",
+        "PC (Microsoft Windows)",
+        "PlayStation 5",
+        "Xbox One"
+      ],
+      "developers": [
+        "Playground Games"
+      ],
+      "publishers": [
+        "Xbox Game Studios",
+        "Microsoft Corporation"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--fifa-ea-sports-fc--2": {
+      "igdbId": 154986,
+      "coverImageId": "co3dsm",
+      "year": 2021,
+      "platforms": [
+        "Google Stadia",
+        "Xbox Series X|S",
+        "PC (Microsoft Windows)",
+        "PlayStation 5"
+      ],
+      "developers": [
+        "EA Vancouver"
+      ],
+      "publishers": [
+        "EA Sports"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--pes-efootball--5": {
+      "igdbId": 159096,
+      "coverImageId": "co3h8g",
+      "year": 2021,
+      "platforms": [
+        "Xbox Series X|S",
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "PlayStation 5",
+        "Xbox One"
+      ],
+      "developers": [
+        "Konami"
+      ],
+      "publishers": [
+        "Konami"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--call-of-duty--9": {
+      "igdbId": 200165,
+      "coverImageId": "co4sbw",
+      "year": 2022,
+      "platforms": [
+        "Xbox Series X|S",
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "PlayStation 5",
+        "Xbox One"
+      ],
+      "developers": [
+        "Infinity Ward"
+      ],
+      "publishers": [
+        "Activision"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--fifa-ea-sports-fc--3": {
+      "igdbId": 205780,
+      "coverImageId": "co4zw5",
+      "year": 2022,
+      "platforms": [
+        "Google Stadia",
+        "Xbox Series X|S",
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "PlayStation 5",
+        "Xbox One"
+      ],
+      "developers": [
+        "EA Vancouver"
+      ],
+      "publishers": [
+        "EA Sports"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--fifa-ea-sports-fc--4": {
+      "igdbId": 256092,
+      "coverImageId": "co6qqa",
+      "year": 2023,
+      "platforms": [
+        "Xbox Series X|S",
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "PlayStation 5",
+        "Xbox One",
+        "Nintendo Switch"
+      ],
+      "developers": [
+        "EA Romania",
+        "EA Vancouver"
+      ],
+      "publishers": [
+        "EA Sports"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--call-of-duty--10": {
+      "igdbId": 260780,
+      "coverImageId": "co7ctx",
+      "year": 2023,
+      "platforms": [
+        "Xbox Series X|S",
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "PlayStation 5",
+        "Xbox One"
+      ],
+      "developers": [
+        "Sledgehammer Games"
+      ],
+      "publishers": [
+        "Activision"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--call-of-duty--15": {
+      "igdbId": 302156,
+      "coverImageId": "co8zis",
+      "year": 2024,
+      "platforms": [
+        "Xbox Series X|S",
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "PlayStation 5",
+        "Xbox One"
+      ],
+      "developers": [
+        "Treyarch",
+        "Raven Software"
+      ],
+      "publishers": [
+        "Activision"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--fifa-ea-sports-fc--5": {
+      "igdbId": 308698,
+      "coverImageId": "coa755",
+      "year": 2024,
+      "platforms": [
+        "Xbox Series X|S",
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "PlayStation 5",
+        "Xbox One",
+        "Nintendo Switch"
+      ],
+      "developers": [
+        "EA Vancouver"
+      ],
+      "publishers": [
+        "EA Sports"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--call-of-duty--16": {
+      "igdbId": 348220,
+      "coverImageId": "co9xwv",
+      "year": 2025,
+      "platforms": [
+        "Xbox Series X|S",
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "PlayStation 5",
+        "Xbox One"
+      ],
+      "developers": [
+        "Treyarch",
+        "Raven Software"
+      ],
+      "publishers": [
+        "Activision"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--call-of-duty--17": {
+      "igdbId": 403310,
+      "coverImageId": "coc4mu",
+      "year": 2026,
+      "platforms": [
+        "Xbox Series X|S",
+        "Nintendo Switch 2",
+        "PC (Microsoft Windows)",
+        "PlayStation 5"
+      ],
+      "developers": [
+        "Infinity Ward"
+      ],
+      "publishers": [
+        "Activision"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:30.744Z"
+    },
+    "game--star-wars--1": {
+      "igdbId": 116,
+      "coverImageId": "co1tmz",
+      "year": 2003,
+      "platforms": [
+        "Xbox",
+        "Android",
+        "PC (Microsoft Windows)",
+        "iOS",
+        "Mac",
+        "Nintendo Switch"
+      ],
+      "developers": [
+        "BioWare"
+      ],
+      "publishers": [
+        "LucasArts",
+        "Activision",
+        "Aspyr Media"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.659Z"
+    },
+    "game--star-wars--2": {
+      "igdbId": 118,
+      "coverImageId": "co1qrj",
+      "year": 2004,
+      "platforms": [
+        "Xbox",
+        "Linux",
+        "Android",
+        "PC (Microsoft Windows)",
+        "iOS",
+        "Mac",
+        "Nintendo Switch"
+      ],
+      "developers": [
+        "Obsidian Entertainment"
+      ],
+      "publishers": [
+        "LucasArts",
+        "Activision",
+        "Aspyr Media"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.659Z"
+    },
+    "game--wizarding-world--1": {
+      "igdbId": 341,
+      "coverImageId": "co3jh0",
+      "year": 2001,
+      "platforms": [
+        "PlayStation"
+      ],
+      "developers": [
+        "Argonaut Games"
+      ],
+      "publishers": [
+        "Electronic Arts"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.659Z"
+    },
+    "game--super-mario--1": {
+      "igdbId": 358,
+      "coverImageId": "co6pib",
+      "year": 1985,
+      "platforms": [
+        "Family Computer Disk System",
+        "Arcade",
+        "Nintendo 3DS",
+        "Wii",
+        "Family Computer",
+        "Wii U",
+        "Nintendo Entertainment System"
+      ],
+      "developers": [
+        "Nintendo R&D4"
+      ],
+      "publishers": [
+        "Playtronic",
+        "Nintendo"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.659Z"
+    },
+    "game--resident-evil--1": {
+      "igdbId": 424,
+      "coverImageId": "co20bp",
+      "year": 1996,
+      "platforms": [
+        "PlayStation"
+      ],
+      "developers": [
+        "Capcom Planning Room 2"
+      ],
+      "publishers": [
+        "Virgin Interactive Entertainment",
+        "Capcom"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.659Z"
+    },
+    "game--spider-man--4": {
+      "igdbId": 553,
+      "coverImageId": "co2xiv",
+      "year": 2010,
+      "platforms": [
+        "PlayStation 3",
+        "PC (Microsoft Windows)",
+        "Xbox 360"
+      ],
+      "developers": [
+        "Beenox"
+      ],
+      "publishers": [
+        "Activision"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.659Z"
+    },
+    "game--resident-evil--2": {
+      "igdbId": 880,
+      "coverImageId": "co2vz0",
+      "year": 1998,
+      "platforms": [
+        "PlayStation 3",
+        "Nintendo GameCube",
+        "PC (Microsoft Windows)",
+        "PlayStation",
+        "PlayStation Portable",
+        "Dreamcast"
+      ],
+      "developers": [
+        "Capcom Planning Room 2"
+      ],
+      "publishers": [
+        "Nintendo",
+        "Virgin Interactive Entertainment",
+        "Capcom"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.659Z"
+    },
+    "game--resident-evil--3": {
+      "igdbId": 966,
+      "coverImageId": "co2vvb",
+      "year": 1999,
+      "platforms": [
+        "PlayStation 3",
+        "Nintendo GameCube",
+        "PC (Microsoft Windows)",
+        "PlayStation",
+        "PlayStation Portable",
+        "Dreamcast"
+      ],
+      "developers": [
+        "Capcom Planning Room 2"
+      ],
+      "publishers": [
+        "Eidos Interactive",
+        "Virgin Interactive Entertainment",
+        "Capcom",
+        "Acer TWP",
+        "Akella"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.659Z"
+    },
+    "game--resident-evil--4": {
+      "igdbId": 974,
+      "coverImageId": "co2wk8",
+      "year": 2005,
+      "platforms": [
+        "Nintendo GameCube"
+      ],
+      "developers": [
+        "Capcom Production Studio 4"
+      ],
+      "publishers": [
+        "Capcom"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.659Z"
+    },
+    "game--super-mario--2": {
+      "igdbId": 1067,
+      "coverImageId": "co7yq7",
+      "year": null,
+      "platforms": [
+        "Arcade",
+        "Nintendo 3DS",
+        "Wii",
+        "Family Computer",
+        "Wii U",
+        "Nintendo Entertainment System"
+      ],
+      "developers": [
+        "Nintendo R&D4"
+      ],
+      "publishers": [
+        "Nintendo",
+        "Playtronic"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.659Z"
+    },
+    "game--super-mario--3": {
+      "igdbId": 1068,
+      "coverImageId": "co7ozx",
+      "year": 1988,
+      "platforms": [
+        "Arcade",
+        "Nintendo 3DS",
+        "Wii",
+        "Family Computer",
+        "Wii U",
+        "Nintendo Entertainment System"
+      ],
+      "developers": [
+        "Nintendo R&D4"
+      ],
+      "publishers": [
+        "Nintendo",
+        "Playtronic"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.659Z"
+    },
+    "game--super-mario--7": {
+      "igdbId": 1069,
+      "coverImageId": "co7o14",
+      "year": 1989,
+      "platforms": [
+        "Nintendo 3DS",
+        "Game Boy"
+      ],
+      "developers": [
+        "Nintendo R&D1"
+      ],
+      "publishers": [
+        "Nintendo",
+        "Playtronic",
+        "Mani"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.659Z"
+    },
+    "game--super-mario--4": {
+      "igdbId": 1070,
+      "coverImageId": "co8lo8",
+      "year": 1990,
+      "platforms": [
+        "Arcade",
+        "Super Nintendo Entertainment System",
+        "Wii",
+        "Wii U",
+        "New Nintendo 3DS",
+        "Super Famicom"
+      ],
+      "developers": [
+        "Nintendo Entertainment Analysis & Development"
+      ],
+      "publishers": [
+        "Nintendo",
+        "Playtronic",
+        "Gradiente",
+        "Hyundai"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.659Z"
+    },
+    "game--super-mario--8": {
+      "igdbId": 1071,
+      "coverImageId": "co7gxg",
+      "year": 1992,
+      "platforms": [
+        "Nintendo 3DS",
+        "Game Boy"
+      ],
+      "developers": [
+        "Nintendo R&D1"
+      ],
+      "publishers": [
+        "Nintendo",
+        "Playtronic"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.659Z"
+    },
+    "game--super-mario--5": {
+      "igdbId": 1074,
+      "coverImageId": "co721v",
+      "year": 1996,
+      "platforms": [
+        "Wii",
+        "Nintendo 64",
+        "Wii U"
+      ],
+      "developers": [
+        "Nintendo Entertainment Analysis & Development"
+      ],
+      "publishers": [
+        "Nintendo",
+        "Playtronic",
+        "Gradiente"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.659Z"
+    },
+    "game--pokemon--2": {
+      "igdbId": 1511,
+      "coverImageId": "co5pi7",
+      "year": 1996,
+      "platforms": [
+        "Nintendo 3DS",
+        "Game Boy"
+      ],
+      "developers": [
+        "Game Freak"
+      ],
+      "publishers": [
+        "Nintendo",
+        "Gradiente"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.659Z"
+    },
+    "game--pokemon--4": {
+      "igdbId": 1513,
+      "coverImageId": "co5pid",
+      "year": 1999,
+      "platforms": [
+        "Game Boy Color",
+        "Nintendo 3DS"
+      ],
+      "developers": [
+        "Game Freak"
+      ],
+      "publishers": [
+        "Nintendo",
+        "Gradiente"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.659Z"
+    },
+    "game--pokemon--6": {
+      "igdbId": 1515,
+      "coverImageId": "co1zhp",
+      "year": 2002,
+      "platforms": [
+        "Game Boy Advance"
+      ],
+      "developers": [
+        "Game Freak"
+      ],
+      "publishers": [
+        "Nintendo"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.659Z"
+    },
+    "game--pokemon--5": {
+      "igdbId": 1557,
+      "coverImageId": "co1zhq",
+      "year": 2002,
+      "platforms": [
+        "Game Boy Advance"
+      ],
+      "developers": [
+        "Game Freak"
+      ],
+      "publishers": [
+        "Nintendo"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.659Z"
+    },
+    "game--pokemon--3": {
+      "igdbId": 1558,
+      "coverImageId": "co5pia",
+      "year": 1999,
+      "platforms": [
+        "Game Boy Color",
+        "Nintendo 3DS"
+      ],
+      "developers": [
+        "Game Freak"
+      ],
+      "publishers": [
+        "Gradiente",
+        "Nintendo"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.659Z"
+    },
+    "game--pokemon--1": {
+      "igdbId": 1561,
+      "coverImageId": "co5pi4",
+      "year": 1996,
+      "platforms": [
+        "Nintendo 3DS",
+        "Game Boy"
+      ],
+      "developers": [
+        "Game Freak"
+      ],
+      "publishers": [
+        "Gradiente",
+        "Nintendo"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.659Z"
+    },
+    "game--spongebob--1": {
+      "igdbId": 2765,
+      "coverImageId": "co3iyp",
+      "year": 2003,
+      "platforms": [
+        "Xbox",
+        "Nintendo GameCube",
+        "PlayStation 2"
+      ],
+      "developers": [
+        "Heavy Iron Studios"
+      ],
+      "publishers": [
+        "THQ"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.659Z"
+    },
+    "game--spongebob--2": {
+      "igdbId": 2767,
+      "coverImageId": "co6sqk",
+      "year": 2004,
+      "platforms": [
+        "Xbox",
+        "Nintendo GameCube",
+        "PlayStation 2"
+      ],
+      "developers": [
+        "Heavy Iron Studios"
+      ],
+      "publishers": [
+        "THQ"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.659Z"
+    },
+    "game--spongebob--4": {
+      "igdbId": 2770,
+      "coverImageId": "co2nz8",
+      "year": 2005,
+      "platforms": [
+        "Nintendo DS"
+      ],
+      "developers": [
+        "Tantalus Media"
+      ],
+      "publishers": [
+        "THQ"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.659Z"
+    },
+    "game--middle-earth--1": {
+      "igdbId": 2965,
+      "coverImageId": "cod74h",
+      "year": 2002,
+      "platforms": [
+        "Xbox",
+        "Nintendo GameCube",
+        "PlayStation 2"
+      ],
+      "developers": [
+        "Hypnos Entertainment",
+        "Stormfront Studios"
+      ],
+      "publishers": [
+        "Electronic Arts"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.659Z"
+    },
+    "game--middle-earth--2": {
+      "igdbId": 2973,
+      "coverImageId": "co20of",
+      "year": 2003,
+      "platforms": [
+        "Xbox",
+        "Nintendo GameCube",
+        "PC (Microsoft Windows)",
+        "Mac",
+        "Legacy Mobile Device",
+        "PlayStation 2"
+      ],
+      "developers": [
+        "EA Redwood Shores"
+      ],
+      "publishers": [
+        "Aspyr Media",
+        "Electronic Arts"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.659Z"
+    },
+    "game--middle-earth--3": {
+      "igdbId": 3025,
+      "coverImageId": "co20pd",
+      "year": 2014,
+      "platforms": [
+        "PlayStation 3",
+        "PlayStation 4",
+        "Linux",
+        "PC (Microsoft Windows)",
+        "Mac",
+        "Xbox 360",
+        "Xbox One"
+      ],
+      "developers": [
+        "Monolith Productions"
+      ],
+      "publishers": [
+        "WB Games"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.659Z"
+    },
+    "game--toy-story--2": {
+      "igdbId": 3619,
+      "coverImageId": "co3wv5",
+      "year": 1999,
+      "platforms": [
+        "Nintendo 64",
+        "PC (Microsoft Windows)",
+        "PlayStation",
+        "Dreamcast"
+      ],
+      "developers": [
+        "Traveller's Tales"
+      ],
+      "publishers": [
+        "Activision",
+        "Gradiente"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.659Z"
+    },
+    "game--wizarding-world--2": {
+      "igdbId": 3941,
+      "coverImageId": "co20dl",
+      "year": 2002,
+      "platforms": [
+        "PC (Microsoft Windows)",
+        "Mac"
+      ],
+      "developers": [
+        "KnowWonder",
+        "Westlake Interactive"
+      ],
+      "publishers": [
+        "Aspyr Media",
+        "Electronic Arts"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.659Z"
+    },
+    "game--wizarding-world--3": {
+      "igdbId": 3943,
+      "coverImageId": "co20dp",
+      "year": 2004,
+      "platforms": [
+        "PC (Microsoft Windows)"
+      ],
+      "developers": [
+        "KnowWonder"
+      ],
+      "publishers": [
+        "Electronic Arts"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.659Z"
+    },
+    "game--avatar-cameron--1": {
+      "igdbId": 4211,
+      "coverImageId": "co2e6l",
+      "year": 2009,
+      "platforms": [
+        "PlayStation 3",
+        "Wii",
+        "Android",
+        "PC (Microsoft Windows)",
+        "iOS",
+        "PlayStation Portable",
+        "Xbox 360"
+      ],
+      "developers": [
+        "Ubisoft Montreal"
+      ],
+      "publishers": [
+        "Gameloft",
+        "Lightstorm Entertainment",
+        "20th Century Fox Games"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.659Z"
+    },
+    "game--toy-story--4": {
+      "igdbId": 5241,
+      "coverImageId": "co22tz",
+      "year": 2009,
+      "platforms": [
+        "PlayStation 3",
+        "Wii",
+        "PC (Microsoft Windows)",
+        "Xbox 360"
+      ],
+      "developers": [
+        "High Voltage Software",
+        "Papaya Studio"
+      ],
+      "publishers": [
+        "Disney Interactive Studios"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.659Z"
+    },
+    "game--jurassic--1": {
+      "igdbId": 5871,
+      "coverImageId": "co30ji",
+      "year": 2003,
+      "platforms": [
+        "Xbox",
+        "PC (Microsoft Windows)",
+        "PlayStation 2"
+      ],
+      "developers": [
+        "Blue Tongue Entertainment"
+      ],
+      "publishers": [
+        "Konami",
+        "Universal Interactive Studios"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.659Z"
+    },
+    "game--jurassic--4": {
+      "igdbId": 7025,
+      "coverImageId": "co24pl",
+      "year": 2011,
+      "platforms": [
+        "PlayStation 3",
+        "PC (Microsoft Windows)",
+        "iOS",
+        "Mac",
+        "Xbox 360"
+      ],
+      "developers": [
+        "Telltale Games"
+      ],
+      "publishers": [
+        "Telltale Games"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.659Z"
+    },
+    "game--resident-evil--5": {
+      "igdbId": 19562,
+      "coverImageId": "cobtwh",
+      "year": 2017,
+      "platforms": [
+        "Google Stadia",
+        "Xbox Series X|S",
+        "PlayStation 4",
+        "Nintendo Switch 2",
+        "PlayStation VR",
+        "PC (Microsoft Windows)",
+        "iOS",
+        "PlayStation 5",
+        "Mac",
+        "Xbox One"
+      ],
+      "developers": [
+        "Capcom Development Division 1"
+      ],
+      "publishers": [
+        "Capcom"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.659Z"
+    },
+    "game--spider-man--1": {
+      "igdbId": 19565,
+      "coverImageId": "co1r77",
+      "year": 2018,
+      "platforms": [
+        "PlayStation 4"
+      ],
+      "developers": [
+        "Insomniac Games"
+      ],
+      "publishers": [
+        "Sony Interactive Entertainment"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.659Z"
+    },
+    "game--super-mario--6": {
+      "igdbId": 26758,
+      "coverImageId": "co1mxf",
+      "year": 2017,
+      "platforms": [
+        "Nintendo Switch 2",
+        "Nintendo Switch"
+      ],
+      "developers": [
+        "Nintendo EPD Production Group No. 8"
+      ],
+      "publishers": [
+        "Nintendo"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.659Z"
+    },
+    "game--middle-earth--4": {
+      "igdbId": 27421,
+      "coverImageId": "co20pq",
+      "year": 2017,
+      "platforms": [
+        "PlayStation 4",
+        "Nintendo Switch 2",
+        "PC (Microsoft Windows)",
+        "Xbox One"
+      ],
+      "developers": [
+        "Monolith Productions"
+      ],
+      "publishers": [
+        "WB Games"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.659Z"
+    },
+    "game--jurassic--2": {
+      "igdbId": 54996,
+      "coverImageId": "co1uzy",
+      "year": 2018,
+      "platforms": [
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "Xbox One"
+      ],
+      "developers": [
+        "Frontier Developments"
+      ],
+      "publishers": [
+        "Universal Pictures",
+        "Frontier Developments"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.659Z"
+    },
+    "game--star-wars--3": {
+      "igdbId": 74701,
+      "coverImageId": "co1rbi",
+      "year": 2019,
+      "platforms": [
+        "Google Stadia",
+        "Xbox Series X|S",
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "PlayStation 5",
+        "Xbox One"
+      ],
+      "developers": [
+        "Respawn Entertainment"
+      ],
+      "publishers": [
+        "Electronic Arts"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.659Z"
+    },
+    "game--middle-earth--5": {
+      "igdbId": 116584,
+      "coverImageId": "co4sdl",
+      "year": 2023,
+      "platforms": [
+        "Xbox Series X|S",
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "PlayStation 5",
+        "Xbox One",
+        "Nintendo Switch"
+      ],
+      "developers": [
+        "Daedalic Entertainment"
+      ],
+      "publishers": [
+        "Nacon",
+        "Daedalic Entertainment"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.659Z"
+    },
+    "game--spider-man--3": {
+      "igdbId": 127044,
+      "coverImageId": "cobg1k",
+      "year": 2023,
+      "platforms": [
+        "PC (Microsoft Windows)",
+        "PlayStation 5"
+      ],
+      "developers": [
+        "Insomniac Games"
+      ],
+      "publishers": [
+        "Sony Interactive Entertainment"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.660Z"
+    },
+    "game--spider-man--2": {
+      "igdbId": 134581,
+      "coverImageId": "cobg1j",
+      "year": 2020,
+      "platforms": [
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "PlayStation 5"
+      ],
+      "developers": [
+        "Insomniac Games"
+      ],
+      "publishers": [
+        "Sony Interactive Entertainment"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.660Z"
+    },
+    "game--wizarding-world--4": {
+      "igdbId": 136625,
+      "coverImageId": "coaav6",
+      "year": 2023,
+      "platforms": [
+        "Xbox Series X|S",
+        "PlayStation 4",
+        "Nintendo Switch 2",
+        "PC (Microsoft Windows)",
+        "PlayStation 5",
+        "Xbox One",
+        "Nintendo Switch"
+      ],
+      "developers": [
+        "Avalanche Software"
+      ],
+      "publishers": [
+        "Warner Bros. Games"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.660Z"
+    },
+    "game--jurassic--3": {
+      "igdbId": 152064,
+      "coverImageId": "coabod",
+      "year": 2021,
+      "platforms": [
+        "Xbox Series X|S",
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "PlayStation 5",
+        "Xbox One"
+      ],
+      "developers": [
+        "Frontier Developments"
+      ],
+      "publishers": [
+        "Frontier Developments"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.660Z"
+    },
+    "game--avatar-cameron--2": {
+      "igdbId": 152202,
+      "coverImageId": "co9oe3",
+      "year": 2023,
+      "platforms": [
+        "Xbox Series X|S",
+        "PC (Microsoft Windows)",
+        "PlayStation 5"
+      ],
+      "developers": [
+        "Massive Entertainment"
+      ],
+      "publishers": [
+        "Ubisoft Entertainment"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.660Z"
+    },
+    "game--spongebob--3": {
+      "igdbId": 171219,
+      "coverImageId": "co3ub9",
+      "year": 2023,
+      "platforms": [
+        "Xbox Series X|S",
+        "PlayStation 4",
+        "Android",
+        "PC (Microsoft Windows)",
+        "iOS",
+        "PlayStation 5",
+        "Xbox One",
+        "Nintendo Switch"
+      ],
+      "developers": [
+        "Purple Lamp Studios"
+      ],
+      "publishers": [
+        "THQ Nordic"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.660Z"
+    },
+    "game--star-wars--4": {
+      "igdbId": 201156,
+      "coverImageId": "co5uzk",
+      "year": 2023,
+      "platforms": [
+        "Xbox Series X|S",
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "PlayStation 5",
+        "Xbox One"
+      ],
+      "developers": [
+        "Respawn Entertainment"
+      ],
+      "publishers": [
+        "Electronic Arts"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.660Z"
+    },
+    "game--toy-story--3": {
+      "igdbId": 287629,
+      "coverImageId": "co7sax",
+      "year": 2010,
+      "platforms": [
+        "PlayStation Portable",
+        "PlayStation 2"
+      ],
+      "developers": [
+        "Asobo Studio"
+      ],
+      "publishers": [
+        "Disney Interactive Studios"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.660Z"
+    },
+    "game--toy-story--1": {
+      "igdbId": 289027,
+      "coverImageId": "co99lb",
+      "year": 1995,
+      "platforms": [
+        "Sega Mega Drive/Genesis"
+      ],
+      "developers": [
+        "Traveller's Tales"
+      ],
+      "publishers": [
+        "Tec Toy",
+        "Sega",
+        "Disney Interactive Studios"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:31.660Z"
+    },
+    "game--mass-effect--1": {
+      "igdbId": 73,
+      "coverImageId": "co1x7o",
+      "year": 2007,
+      "platforms": [
+        "PlayStation 3",
+        "PC (Microsoft Windows)",
+        "Xbox 360"
+      ],
+      "developers": [
+        "BioWare",
+        "BioWare Edmonton"
+      ],
+      "publishers": [
+        "Microsoft Game Studios",
+        "Electronic Arts"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--mass-effect--2": {
+      "igdbId": 74,
+      "coverImageId": "co20ac",
+      "year": 2010,
+      "platforms": [
+        "PlayStation 3",
+        "PC (Microsoft Windows)",
+        "Xbox 360"
+      ],
+      "developers": [
+        "BioWare",
+        "BioWare Edmonton"
+      ],
+      "publishers": [
+        "Electronic Arts"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--mass-effect--3": {
+      "igdbId": 75,
+      "coverImageId": "co1x7q",
+      "year": 2012,
+      "platforms": [
+        "PlayStation 3",
+        "PC (Microsoft Windows)",
+        "Xbox 360"
+      ],
+      "developers": [
+        "BioWare",
+        "BioWare Edmonton"
+      ],
+      "publishers": [
+        "Electronic Arts"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--assassins-creed--3": {
+      "igdbId": 113,
+      "coverImageId": "cocdky",
+      "year": 2010,
+      "platforms": [
+        "PlayStation 3",
+        "PC (Microsoft Windows)",
+        "Mac",
+        "Xbox 360"
+      ],
+      "developers": [
+        "Ubisoft Montreal"
+      ],
+      "publishers": [
+        "Ubisoft Entertainment"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--assassins-creed--2": {
+      "igdbId": 127,
+      "coverImageId": "co1rcf",
+      "year": 2009,
+      "platforms": [
+        "PlayStation 3",
+        "PC (Microsoft Windows)",
+        "Mac",
+        "Xbox 360"
+      ],
+      "developers": [
+        "Ubisoft Montreal"
+      ],
+      "publishers": [
+        "Ubisoft Entertainment"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--assassins-creed--1": {
+      "igdbId": 128,
+      "coverImageId": "co1rrw",
+      "year": 2007,
+      "platforms": [
+        "PlayStation 3",
+        "PC (Microsoft Windows)",
+        "Xbox 360"
+      ],
+      "developers": [
+        "Ubisoft Montreal"
+      ],
+      "publishers": [
+        "Ubisoft Entertainment"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--final-fantasy--1": {
+      "igdbId": 385,
+      "coverImageId": "co2xv8",
+      "year": 1987,
+      "platforms": [
+        "Nintendo 3DS",
+        "Wii",
+        "Family Computer",
+        "Wii U",
+        "Nintendo Entertainment System"
+      ],
+      "developers": [
+        "Square"
+      ],
+      "publishers": [
+        "Nintendo",
+        "Square",
+        "Square Enix",
+        "Playtronic"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--uncharted--1": {
+      "igdbId": 431,
+      "coverImageId": "co1tp7",
+      "year": 2007,
+      "platforms": [
+        "PlayStation 3"
+      ],
+      "developers": [
+        "Naughty Dog"
+      ],
+      "publishers": [
+        "Sony Computer Entertainment"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--god-of-war--3": {
+      "igdbId": 499,
+      "coverImageId": "co3koi",
+      "year": 2010,
+      "platforms": [
+        "PlayStation 3"
+      ],
+      "developers": [
+        "SCE Santa Monica Studio"
+      ],
+      "publishers": [
+        "Sony Computer Entertainment"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--uncharted--3": {
+      "igdbId": 512,
+      "coverImageId": "co1tp8",
+      "year": 2011,
+      "platforms": [
+        "PlayStation 3"
+      ],
+      "developers": [
+        "Naughty Dog"
+      ],
+      "publishers": [
+        "Sony Computer Entertainment"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--god-of-war--1": {
+      "igdbId": 549,
+      "coverImageId": "co3ddc",
+      "year": 2005,
+      "platforms": [
+        "PlayStation 2"
+      ],
+      "developers": [
+        "SCE Santa Monica Studio"
+      ],
+      "publishers": [
+        "Capcom",
+        "Sony Computer Entertainment"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--god-of-war--2": {
+      "igdbId": 551,
+      "coverImageId": "co3dik",
+      "year": 2007,
+      "platforms": [
+        "PlayStation 2"
+      ],
+      "developers": [
+        "SCE Santa Monica Studio"
+      ],
+      "publishers": [
+        "Capcom",
+        "Sony Computer Entertainment"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--uncharted--2": {
+      "igdbId": 565,
+      "coverImageId": "co1tnb",
+      "year": 2009,
+      "platforms": [
+        "PlayStation 3"
+      ],
+      "developers": [
+        "Naughty Dog"
+      ],
+      "publishers": [
+        "Sony Computer Entertainment"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--tomb-raider--1": {
+      "igdbId": 912,
+      "coverImageId": "co3hfx",
+      "year": 1996,
+      "platforms": [
+        "Windows Mobile",
+        "PlayStation 3",
+        "Nintendo 64",
+        "PC (Microsoft Windows)",
+        "DOS",
+        "Sega Saturn",
+        "PlayStation",
+        "PlayStation Portable"
+      ],
+      "developers": [
+        "Core Design"
+      ],
+      "publishers": [
+        "Square Enix",
+        "Eidos Interactive",
+        "Sony Computer Entertainment"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--the-legend-of-zelda--1": {
+      "igdbId": 1022,
+      "coverImageId": "co1uii",
+      "year": 1986,
+      "platforms": [
+        "Family Computer Disk System",
+        "Nintendo 3DS",
+        "Wii",
+        "Family Computer",
+        "Wii U",
+        "Nintendo Entertainment System"
+      ],
+      "developers": [
+        "Nintendo R&D4"
+      ],
+      "publishers": [
+        "Nintendo",
+        "Playtronic"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--the-legend-of-zelda--2": {
+      "igdbId": 1025,
+      "coverImageId": "co1uje",
+      "year": 1987,
+      "platforms": [
+        "Family Computer Disk System",
+        "Nintendo 3DS",
+        "Wii",
+        "Wii U",
+        "Nintendo Entertainment System"
+      ],
+      "developers": [
+        "Nintendo R&D4"
+      ],
+      "publishers": [
+        "Nintendo",
+        "Playtronic"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--the-legend-of-zelda--3": {
+      "igdbId": 1026,
+      "coverImageId": "co3vzn",
+      "year": 1991,
+      "platforms": [
+        "Satellaview",
+        "Super Nintendo Entertainment System",
+        "Wii",
+        "Wii U",
+        "New Nintendo 3DS",
+        "Super Famicom"
+      ],
+      "developers": [
+        "Nintendo Entertainment Analysis & Development"
+      ],
+      "publishers": [
+        "St. GIGA",
+        "Nintendo",
+        "Playtronic",
+        "Gradiente",
+        "Hyundai"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--the-legend-of-zelda--4": {
+      "igdbId": 1029,
+      "coverImageId": "co3nnx",
+      "year": 1998,
+      "platforms": [
+        "Wii",
+        "Nintendo 64",
+        "64DD",
+        "Wii U"
+      ],
+      "developers": [
+        "Nintendo Entertainment Analysis & Development"
+      ],
+      "publishers": [
+        "Nintendo",
+        "Gradiente",
+        "iQue"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--super-mario--9": {
+      "igdbId": 1075,
+      "coverImageId": "cob8q1",
+      "year": 2002,
+      "platforms": [
+        "Nintendo GameCube"
+      ],
+      "developers": [
+        "Nintendo Entertainment Analysis & Development"
+      ],
+      "publishers": [
+        "Nintendo",
+        "Gradiente"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--super-mario--10": {
+      "igdbId": 1076,
+      "coverImageId": "co21rm",
+      "year": 2006,
+      "platforms": [
+        "Wii U",
+        "Nintendo DS"
+      ],
+      "developers": [
+        "Nintendo Entertainment Analysis & Development",
+        "Nintendo"
+      ],
+      "publishers": [
+        "Nintendo",
+        "iQue"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--super-mario--11": {
+      "igdbId": 1077,
+      "coverImageId": "co21ro",
+      "year": 2007,
+      "platforms": [
+        "Wii",
+        "Wii U"
+      ],
+      "developers": [
+        "Nintendo Entertainment Analysis & Development"
+      ],
+      "publishers": [
+        "Nintendo"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--super-mario--13": {
+      "igdbId": 1078,
+      "coverImageId": "co21tl",
+      "year": 2010,
+      "platforms": [
+        "Wii",
+        "Wii U"
+      ],
+      "developers": [
+        "Nintendo Entertainment Analysis & Development",
+        "Nintendo"
+      ],
+      "publishers": [
+        "Nintendo"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--super-mario--14": {
+      "igdbId": 1079,
+      "coverImageId": "cobab1",
+      "year": 2011,
+      "platforms": [
+        "Nintendo 3DS"
+      ],
+      "developers": [
+        "Nintendo Entertainment Analysis & Development",
+        "Brownie Brown",
+        "Nintendo"
+      ],
+      "publishers": [
+        "Nintendo",
+        "iQue"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--super-mario--15": {
+      "igdbId": 1080,
+      "coverImageId": "cobaah",
+      "year": 2012,
+      "platforms": [
+        "Nintendo 3DS"
+      ],
+      "developers": [
+        "Nintendo Entertainment Analysis & Development"
+      ],
+      "publishers": [
+        "Nintendo"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--tomb-raider--2": {
+      "igdbId": 1156,
+      "coverImageId": "co3whn",
+      "year": 1997,
+      "platforms": [
+        "PlayStation 3",
+        "PC (Microsoft Windows)",
+        "Mac",
+        "PlayStation",
+        "PlayStation Portable"
+      ],
+      "developers": [
+        "Core Design"
+      ],
+      "publishers": [
+        "Eidos Interactive"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--tomb-raider--3": {
+      "igdbId": 1157,
+      "coverImageId": "co3h9u",
+      "year": 1998,
+      "platforms": [
+        "PlayStation 3",
+        "PC (Microsoft Windows)",
+        "Mac",
+        "PlayStation",
+        "PlayStation Portable"
+      ],
+      "developers": [
+        "Core Design"
+      ],
+      "publishers": [
+        "Eidos Interactive",
+        "Aspyr Media"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--tomb-raider--4": {
+      "igdbId": 1161,
+      "coverImageId": "co1nnv",
+      "year": 2006,
+      "platforms": [
+        "OnLive Game System",
+        "PlayStation 3",
+        "PC (Microsoft Windows)",
+        "Xbox 360"
+      ],
+      "developers": [
+        "Crystal Dynamics"
+      ],
+      "publishers": [
+        "Crystal Dynamics",
+        "Eidos Interactive",
+        "Square Enix"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--super-mario--16": {
+      "igdbId": 2171,
+      "coverImageId": "co21ts",
+      "year": 2012,
+      "platforms": [
+        "Wii U"
+      ],
+      "developers": [
+        "Nintendo Entertainment Analysis & Development",
+        "Nintendo"
+      ],
+      "publishers": [
+        "Nintendo"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--super-mario--12": {
+      "igdbId": 2178,
+      "coverImageId": "co21tj",
+      "year": 2009,
+      "platforms": [
+        "Wii",
+        "Wii U"
+      ],
+      "developers": [
+        "Nintendo Entertainment Analysis & Development"
+      ],
+      "publishers": [
+        "Nintendo"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--super-mario--17": {
+      "igdbId": 2180,
+      "coverImageId": "cob8wi",
+      "year": 2013,
+      "platforms": [
+        "Wii U"
+      ],
+      "developers": [
+        "Nintendo Entertainment Analysis & Development",
+        "Nintendo"
+      ],
+      "publishers": [
+        "Nintendo"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--sonic--1": {
+      "igdbId": 3192,
+      "coverImageId": "coanlj",
+      "year": 1991,
+      "platforms": [
+        "Arcade",
+        "PlayStation 3",
+        "Wii",
+        "Sega Mega Drive/Genesis",
+        "PC (Microsoft Windows)",
+        "iOS",
+        "Xbox 360"
+      ],
+      "developers": [
+        "Sonic Team"
+      ],
+      "publishers": [
+        "Tec Toy",
+        "Sega"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--sonic--2": {
+      "igdbId": 4438,
+      "coverImageId": "co5kkj",
+      "year": 1992,
+      "platforms": [
+        "PlayStation 3",
+        "Nintendo 3DS",
+        "Wii",
+        "Sega Mega Drive/Genesis",
+        "PC (Microsoft Windows)",
+        "Wii U",
+        "Xbox 360"
+      ],
+      "developers": [
+        "Sega Technical Institute",
+        "Sonic Team"
+      ],
+      "publishers": [
+        "Sega",
+        "Tec Toy"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--sonic--3": {
+      "igdbId": 6797,
+      "coverImageId": "co1zut",
+      "year": 1994,
+      "platforms": [
+        "Wii",
+        "Sega Mega Drive/Genesis",
+        "Xbox 360"
+      ],
+      "developers": [
+        "Sonic Team",
+        "Sega Technical Institute"
+      ],
+      "publishers": [
+        "Tec Toy",
+        "Sega"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--tomb-raider--5": {
+      "igdbId": 7323,
+      "coverImageId": "co1rqa",
+      "year": 2015,
+      "platforms": [
+        "Google Stadia",
+        "PlayStation 4",
+        "Linux",
+        "PlayStation VR",
+        "PC (Microsoft Windows)",
+        "Mac",
+        "Xbox 360",
+        "Xbox One"
+      ],
+      "developers": [
+        "Crystal Dynamics"
+      ],
+      "publishers": [
+        "Microsoft Studios",
+        "Square Enix Europe"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--uncharted--4": {
+      "igdbId": 7331,
+      "coverImageId": "co1r7h",
+      "year": 2016,
+      "platforms": [
+        "PlayStation 4"
+      ],
+      "developers": [
+        "Naughty Dog"
+      ],
+      "publishers": [
+        "Sony Interactive Entertainment"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--super-mario--18": {
+      "igdbId": 7339,
+      "coverImageId": "co21vl",
+      "year": 2015,
+      "platforms": [
+        "Wii U"
+      ],
+      "developers": [
+        "Nintendo EAD Software Development Group No.4",
+        "Nintendo"
+      ],
+      "publishers": [
+        "Nintendo"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--the-legend-of-zelda--5": {
+      "igdbId": 7346,
+      "coverImageId": "co3p2d",
+      "year": 2017,
+      "platforms": [
+        "Wii U",
+        "Nintendo Switch"
+      ],
+      "developers": [
+        "Nintendo EPD Production Group No. 3"
+      ],
+      "publishers": [
+        "Nintendo"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--mass-effect--4": {
+      "igdbId": 7349,
+      "coverImageId": "co39vk",
+      "year": 2017,
+      "platforms": [
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "Xbox One"
+      ],
+      "developers": [
+        "BioWare Montréal"
+      ],
+      "publishers": [
+        "Electronic Arts"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--sonic--4": {
+      "igdbId": 7860,
+      "coverImageId": "co5jac",
+      "year": 1998,
+      "platforms": [
+        "Dreamcast"
+      ],
+      "developers": [
+        "Sonic Team"
+      ],
+      "publishers": [
+        "Sega"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--final-fantasy--2": {
+      "igdbId": 16474,
+      "coverImageId": "co2xx4",
+      "year": 1988,
+      "platforms": [
+        "Nintendo 3DS",
+        "Wii",
+        "Family Computer",
+        "Wii U"
+      ],
+      "developers": [
+        "Square"
+      ],
+      "publishers": [
+        "Square Enix",
+        "Square"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--final-fantasy--4": {
+      "igdbId": 16587,
+      "coverImageId": "co31c0",
+      "year": 1991,
+      "platforms": [
+        "Wii",
+        "Wii U",
+        "New Nintendo 3DS",
+        "Super Famicom"
+      ],
+      "developers": [
+        "Square"
+      ],
+      "publishers": [
+        "Square",
+        "Square Enix"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--sonic--5": {
+      "igdbId": 21062,
+      "coverImageId": "cob1t0",
+      "year": 2017,
+      "platforms": [
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "Xbox One",
+        "Nintendo Switch"
+      ],
+      "developers": [
+        "Headcannon",
+        "PagodaWest Games",
+        "Christian Whitehead"
+      ],
+      "publishers": [
+        "Sega",
+        "Sega Games"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--super-mario--19": {
+      "igdbId": 23796,
+      "coverImageId": "co1te0",
+      "year": 2016,
+      "platforms": [
+        "Android",
+        "iOS"
+      ],
+      "developers": [
+        "Nintendo Entertainment Planning & Development"
+      ],
+      "publishers": [
+        "Nintendo"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--assassins-creed--4": {
+      "igdbId": 28540,
+      "coverImageId": "co1rbe",
+      "year": 2017,
+      "platforms": [
+        "Google Stadia",
+        "Xbox Series X|S",
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "PlayStation 5",
+        "Xbox One"
+      ],
+      "developers": [
+        "Ubisoft Montreal"
+      ],
+      "publishers": [
+        "Ubisoft Entertainment"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--final-fantasy--3": {
+      "igdbId": 77234,
+      "coverImageId": "co2127",
+      "year": 1990,
+      "platforms": [
+        "Nintendo 3DS",
+        "Wii",
+        "Family Computer",
+        "Wii U"
+      ],
+      "developers": [
+        "Square"
+      ],
+      "publishers": [
+        "Square",
+        "Square Enix"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--assassins-creed--5": {
+      "igdbId": 103054,
+      "coverImageId": "co2nul",
+      "year": 2018,
+      "platforms": [
+        "Google Stadia",
+        "Xbox Series X|S",
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "PlayStation 5",
+        "Xbox One"
+      ],
+      "developers": [
+        "Ubisoft Québec"
+      ],
+      "publishers": [
+        "Ubisoft Entertainment"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--god-of-war--4": {
+      "igdbId": 112875,
+      "coverImageId": "coba3d",
+      "year": 2022,
+      "platforms": [
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "PlayStation 5"
+      ],
+      "developers": [
+        "Santa Monica Studio"
+      ],
+      "publishers": [
+        "Sony Interactive Entertainment"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--super-mario--20": {
+      "igdbId": 115276,
+      "coverImageId": "co21vy",
+      "year": 2019,
+      "platforms": [
+        "Nintendo Switch"
+      ],
+      "developers": [
+        "Nintendo EPD Production Group No. 10"
+      ],
+      "publishers": [
+        "Nintendo"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--super-mario--21": {
+      "igdbId": 254339,
+      "coverImageId": "co6nnl",
+      "year": 2023,
+      "platforms": [
+        "Nintendo Switch"
+      ],
+      "developers": [
+        "Nintendo EPD Production Group No. 10"
+      ],
+      "publishers": [
+        "Nintendo"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--final-fantasy--5": {
+      "igdbId": 393025,
+      "coverImageId": "cobny6",
+      "year": 1997,
+      "platforms": [
+        "PlayStation"
+      ],
+      "developers": [
+        "Square Product Development Division 1"
+      ],
+      "publishers": [
+        "Square"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:32.535Z"
+    },
+    "game--league-of-legends--1": {
+      "igdbId": 115,
+      "coverImageId": "coc99o",
+      "year": 2009,
+      "platforms": [
+        "PC (Microsoft Windows)",
+        "Mac"
+      ],
+      "developers": [
+        "Riot Games"
+      ],
+      "publishers": [
+        "Riot Games",
+        "Tencent Holdings",
+        "GOA Games Services Ltd."
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.425Z"
+    },
+    "game--warcraft--4": {
+      "igdbId": 123,
+      "coverImageId": "co2l7z",
+      "year": 2004,
+      "platforms": [
+        "PC (Microsoft Windows)",
+        "Mac"
+      ],
+      "developers": [
+        "Blizzard Entertainment"
+      ],
+      "publishers": [
+        "Blizzard Entertainment"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.425Z"
+    },
+    "game--warcraft--1": {
+      "igdbId": 129,
+      "coverImageId": "co1xup",
+      "year": 1994,
+      "platforms": [
+        "PC-9800 Series",
+        "PC (Microsoft Windows)",
+        "Mac",
+        "DOS"
+      ],
+      "developers": [
+        "Blizzard Entertainment"
+      ],
+      "publishers": [
+        "Interplay Entertainment",
+        "Electronic Arts Victor",
+        "Sold Out Sales & Marketing",
+        "Blizzard Entertainment"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.425Z"
+    },
+    "game--warcraft--2": {
+      "igdbId": 130,
+      "coverImageId": "co3wix",
+      "year": 1995,
+      "platforms": [
+        "Mac",
+        "DOS"
+      ],
+      "developers": [
+        "Blizzard Entertainment"
+      ],
+      "publishers": [
+        "Blizzard Entertainment"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.425Z"
+    },
+    "game--warcraft--3": {
+      "igdbId": 132,
+      "coverImageId": "co1xuq",
+      "year": 2002,
+      "platforms": [
+        "PC (Microsoft Windows)",
+        "Mac"
+      ],
+      "developers": [
+        "Blizzard Entertainment"
+      ],
+      "publishers": [
+        "Sierra Entertainment",
+        "Capcom",
+        "Blizzard Entertainment"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.425Z"
+    },
+    "game--civilization--4": {
+      "igdbId": 293,
+      "coverImageId": "co1rjp",
+      "year": 2005,
+      "platforms": [
+        "PC (Microsoft Windows)",
+        "Mac"
+      ],
+      "developers": [
+        "Firaxis Games"
+      ],
+      "publishers": [
+        "2K Games",
+        "Aspyr Media",
+        "Take-Two Interactive"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.425Z"
+    },
+    "game--civilization--3": {
+      "igdbId": 310,
+      "coverImageId": "co2jvj",
+      "year": 2001,
+      "platforms": [
+        "PC (Microsoft Windows)",
+        "Mac"
+      ],
+      "developers": [
+        "Westlake Interactive",
+        "Firaxis Games"
+      ],
+      "publishers": [
+        "MacSoft Games",
+        "Infogrames"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.425Z"
+    },
+    "game--metal-gear--1": {
+      "igdbId": 374,
+      "coverImageId": "co3ogc",
+      "year": 1987,
+      "platforms": [
+        "Wii",
+        "MSX2"
+      ],
+      "developers": [
+        "Konami"
+      ],
+      "publishers": [
+        "Konami"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.425Z"
+    },
+    "game--metal-gear--3": {
+      "igdbId": 375,
+      "coverImageId": "cobpak",
+      "year": 1998,
+      "platforms": [
+        "PlayStation 3",
+        "PlayStation",
+        "PlayStation Portable"
+      ],
+      "developers": [
+        "Konami Computer Entertainment Japan"
+      ],
+      "publishers": [
+        "Konami"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.425Z"
+    },
+    "game--metal-gear--4": {
+      "igdbId": 376,
+      "coverImageId": "co5e1c",
+      "year": 2001,
+      "platforms": [
+        "PlayStation 2"
+      ],
+      "developers": [
+        "Konami Computer Entertainment Japan"
+      ],
+      "publishers": [
+        "Konami"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.425Z"
+    },
+    "game--metal-gear--2": {
+      "igdbId": 377,
+      "coverImageId": "co3whu",
+      "year": 1990,
+      "platforms": [
+        "Wii",
+        "MSX2"
+      ],
+      "developers": [
+        "Konami"
+      ],
+      "publishers": [
+        "Konami"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.425Z"
+    },
+    "game--metal-gear--5": {
+      "igdbId": 379,
+      "coverImageId": "co5ei5",
+      "year": 2004,
+      "platforms": [
+        "PlayStation 2"
+      ],
+      "developers": [
+        "Konami Computer Entertainment Japan"
+      ],
+      "publishers": [
+        "Konami"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.425Z"
+    },
+    "game--silent-hill--1": {
+      "igdbId": 480,
+      "coverImageId": "co2vye",
+      "year": 1999,
+      "platforms": [
+        "PlayStation 3",
+        "PlayStation",
+        "PlayStation Portable"
+      ],
+      "developers": [
+        "Team Silent"
+      ],
+      "publishers": [
+        "Konami"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.425Z"
+    },
+    "game--silent-hill--2": {
+      "igdbId": 481,
+      "coverImageId": "co2vyg",
+      "year": 2001,
+      "platforms": [
+        "PlayStation 2"
+      ],
+      "developers": [
+        "Team Silent"
+      ],
+      "publishers": [
+        "Konami"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.425Z"
+    },
+    "game--silent-hill--3": {
+      "igdbId": 482,
+      "coverImageId": "co3kol",
+      "year": 2003,
+      "platforms": [
+        "PC (Microsoft Windows)",
+        "PlayStation 2"
+      ],
+      "developers": [
+        "Team Silent",
+        "Konami Computer Entertainment Tokyo"
+      ],
+      "publishers": [
+        "Konami"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.425Z"
+    },
+    "game--silent-hill--4": {
+      "igdbId": 483,
+      "coverImageId": "co2vyk",
+      "year": 2004,
+      "platforms": [
+        "Xbox",
+        "PlayStation 3",
+        "PC (Microsoft Windows)",
+        "PlayStation 2"
+      ],
+      "developers": [
+        "Team Silent"
+      ],
+      "publishers": [
+        "Konami"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.425Z"
+    },
+    "game--civilization--2": {
+      "igdbId": 634,
+      "coverImageId": "co6yhe",
+      "year": 1996,
+      "platforms": [
+        "PC (Microsoft Windows)",
+        "Mac",
+        "PlayStation"
+      ],
+      "developers": [
+        "MicroProse Software, Inc."
+      ],
+      "publishers": [
+        "MicroProse Software, Inc.",
+        "MacPlay",
+        "Activision"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.425Z"
+    },
+    "game--halo--1": {
+      "igdbId": 740,
+      "coverImageId": "co2r2r",
+      "year": 2001,
+      "platforms": [
+        "Xbox",
+        "PC (Microsoft Windows)",
+        "Mac",
+        "Xbox 360"
+      ],
+      "developers": [
+        "Bungie"
+      ],
+      "publishers": [
+        "Microsoft Game Studios",
+        "MacSoft Games"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.425Z"
+    },
+    "game--street-fighter--4": {
+      "igdbId": 884,
+      "coverImageId": "co1w4t",
+      "year": 2008,
+      "platforms": [
+        "Arcade",
+        "PlayStation 3",
+        "Android",
+        "PC (Microsoft Windows)",
+        "iOS",
+        "Xbox 360"
+      ],
+      "developers": [
+        "Dimps"
+      ],
+      "publishers": [
+        "Capcom"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.425Z"
+    },
+    "game--civilization--1": {
+      "igdbId": 902,
+      "coverImageId": "co1y9x",
+      "year": 1991,
+      "platforms": [
+        "PC-9800 Series",
+        "Atari ST/STE",
+        "PC (Microsoft Windows)",
+        "Mac",
+        "DOS",
+        "Amiga"
+      ],
+      "developers": [
+        "MPS Labs"
+      ],
+      "publishers": [
+        "MicroProse Software, Inc."
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.425Z"
+    },
+    "game--halo--2": {
+      "igdbId": 986,
+      "coverImageId": "co1x77",
+      "year": 2004,
+      "platforms": [
+        "Xbox",
+        "PC (Microsoft Windows)",
+        "Xbox One"
+      ],
+      "developers": [
+        "Bungie"
+      ],
+      "publishers": [
+        "Microsoft Game Studios"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.425Z"
+    },
+    "game--halo--3": {
+      "igdbId": 987,
+      "coverImageId": "co1xhc",
+      "year": 2007,
+      "platforms": [
+        "PC (Microsoft Windows)",
+        "Xbox 360",
+        "Xbox One"
+      ],
+      "developers": [
+        "Bungie"
+      ],
+      "publishers": [
+        "Microsoft Game Studios"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.426Z"
+    },
+    "game--halo--4": {
+      "igdbId": 991,
+      "coverImageId": "co1xhf",
+      "year": 2012,
+      "platforms": [
+        "PC (Microsoft Windows)",
+        "Xbox 360",
+        "Xbox One"
+      ],
+      "developers": [
+        "343 Industries"
+      ],
+      "publishers": [
+        "Microsoft Studios"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.426Z"
+    },
+    "game--castlevania--1": {
+      "igdbId": 1114,
+      "coverImageId": "coba2o",
+      "year": 1986,
+      "platforms": [
+        "Family Computer Disk System",
+        "Arcade",
+        "Nintendo 3DS",
+        "Wii",
+        "Android",
+        "PC (Microsoft Windows)",
+        "iOS",
+        "Wii U",
+        "Nintendo Entertainment System"
+      ],
+      "developers": [
+        "Konami"
+      ],
+      "publishers": [
+        "Nintendo",
+        "Konami"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.426Z"
+    },
+    "game--castlevania--2": {
+      "igdbId": 1116,
+      "coverImageId": "co9sn4",
+      "year": 1987,
+      "platforms": [
+        "Family Computer Disk System",
+        "Nintendo 3DS",
+        "Wii",
+        "Wii U",
+        "Nintendo Entertainment System"
+      ],
+      "developers": [
+        "Konami"
+      ],
+      "publishers": [
+        "Konami"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.426Z"
+    },
+    "game--castlevania--3": {
+      "igdbId": 1119,
+      "coverImageId": "coba2s",
+      "year": null,
+      "platforms": [
+        "Nintendo 3DS",
+        "Wii",
+        "Wii U",
+        "Nintendo Entertainment System"
+      ],
+      "developers": [
+        "Konami"
+      ],
+      "publishers": [
+        "Konami",
+        "Playtronic",
+        "Palcom"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.426Z"
+    },
+    "game--castlevania--4": {
+      "igdbId": 1128,
+      "coverImageId": "co53m8",
+      "year": 1997,
+      "platforms": [
+        "PlayStation 3",
+        "Sega Saturn",
+        "PlayStation",
+        "PlayStation Portable",
+        "Xbox 360"
+      ],
+      "developers": [
+        "Konami Computer Entertainment Tokyo"
+      ],
+      "publishers": [
+        "Konami"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.426Z"
+    },
+    "game--tekken--1": {
+      "igdbId": 1242,
+      "coverImageId": "co8ax1",
+      "year": 1994,
+      "platforms": [
+        "Arcade"
+      ],
+      "developers": [
+        "Namco"
+      ],
+      "publishers": [
+        "Namco"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.426Z"
+    },
+    "game--tekken--2": {
+      "igdbId": 1243,
+      "coverImageId": "co8cks",
+      "year": 1995,
+      "platforms": [
+        "Arcade"
+      ],
+      "developers": [
+        "Namco"
+      ],
+      "publishers": [
+        "Namco"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.426Z"
+    },
+    "game--tekken--3": {
+      "igdbId": 1244,
+      "coverImageId": "co8d7q",
+      "year": 1997,
+      "platforms": [
+        "Arcade"
+      ],
+      "developers": [
+        "Namco"
+      ],
+      "publishers": [
+        "Namco"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.426Z"
+    },
+    "game--warcraft--5": {
+      "igdbId": 1279,
+      "coverImageId": "co1sh2",
+      "year": 2014,
+      "platforms": [
+        "Android",
+        "PC (Microsoft Windows)",
+        "iOS",
+        "Mac"
+      ],
+      "developers": [
+        "Blizzard Entertainment"
+      ],
+      "publishers": [
+        "Blizzard Entertainment"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.426Z"
+    },
+    "game--mortal-kombat--1": {
+      "igdbId": 1618,
+      "coverImageId": "co6c1k",
+      "year": 1992,
+      "platforms": [
+        "Arcade",
+        "DOS",
+        "Amiga"
+      ],
+      "developers": [
+        "Midway Games",
+        "Midway"
+      ],
+      "publishers": [
+        "Midway Games",
+        "Midway",
+        "Acclaim Entertainment",
+        "Virgin Interactive Entertainment"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.426Z"
+    },
+    "game--mortal-kombat--2": {
+      "igdbId": 1619,
+      "coverImageId": "co6bxu",
+      "year": 1994,
+      "platforms": [
+        "Arcade",
+        "PlayStation 3",
+        "Super Nintendo Entertainment System",
+        "Sega 32X",
+        "Sega Mega Drive/Genesis",
+        "DOS",
+        "Amiga",
+        "Sega Saturn",
+        "PlayStation"
+      ],
+      "developers": [
+        "Midway"
+      ],
+      "publishers": [
+        "Midway",
+        "Tec Toy",
+        "Acclaim Entertainment",
+        "Playtronic"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.426Z"
+    },
+    "game--mortal-kombat--3": {
+      "igdbId": 1620,
+      "coverImageId": "cock0w",
+      "year": 1995,
+      "platforms": [
+        "Arcade",
+        "Super Nintendo Entertainment System",
+        "Sega Mega Drive/Genesis",
+        "PC (Microsoft Windows)",
+        "DOS",
+        "PlayStation"
+      ],
+      "developers": [
+        "Midway Manufacturing"
+      ],
+      "publishers": [
+        "Playtronic",
+        "Midway Manufacturing",
+        "Williams Entertainment",
+        "Sony Computer Entertainment of America",
+        "Tec Toy"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.426Z"
+    },
+    "game--street-fighter--2": {
+      "igdbId": 3186,
+      "coverImageId": "co55et",
+      "year": 1991,
+      "platforms": [
+        "Arcade"
+      ],
+      "developers": [
+        "Capcom"
+      ],
+      "publishers": [
+        "Capcom"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.426Z"
+    },
+    "game--street-fighter--1": {
+      "igdbId": 6930,
+      "coverImageId": "co1w1w",
+      "year": 1987,
+      "platforms": [
+        "Arcade",
+        "PC (Microsoft Windows)"
+      ],
+      "developers": [
+        "Capcom"
+      ],
+      "publishers": [
+        "Capcom"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.426Z"
+    },
+    "game--dota--3": {
+      "igdbId": 54572,
+      "coverImageId": "co6b13",
+      "year": 2018,
+      "platforms": [
+        "Linux",
+        "PC (Microsoft Windows)",
+        "Mac"
+      ],
+      "developers": [
+        "Valve"
+      ],
+      "publishers": [
+        "Valve"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.426Z"
+    },
+    "game--halo--5": {
+      "igdbId": 103281,
+      "coverImageId": "co2dto",
+      "year": 2021,
+      "platforms": [
+        "Xbox Series X|S",
+        "PC (Microsoft Windows)",
+        "Xbox One"
+      ],
+      "developers": [
+        "343 Industries"
+      ],
+      "publishers": [
+        "Xbox Game Studios"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.426Z"
+    },
+    "game--mortal-kombat--4": {
+      "igdbId": 112916,
+      "coverImageId": "co20mh",
+      "year": 2019,
+      "platforms": [
+        "Google Stadia",
+        "Xbox Series X|S",
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "PlayStation 5",
+        "Xbox One",
+        "Nintendo Switch"
+      ],
+      "developers": [
+        "NetherRealm Studios"
+      ],
+      "publishers": [
+        "WB Games"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.426Z"
+    },
+    "game--dota--2": {
+      "igdbId": 119416,
+      "coverImageId": "co2ffj",
+      "year": 2019,
+      "platforms": [
+        "Linux",
+        "Android",
+        "PC (Microsoft Windows)",
+        "iOS",
+        "Mac"
+      ],
+      "developers": [
+        "Valve"
+      ],
+      "publishers": [
+        "Valve"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.426Z"
+    },
+    "game--league-of-legends--2": {
+      "igdbId": 124701,
+      "coverImageId": "cocsma",
+      "year": 2020,
+      "platforms": [
+        "Android",
+        "PC (Microsoft Windows)",
+        "iOS"
+      ],
+      "developers": [
+        "Riot Games"
+      ],
+      "publishers": [
+        "Riot Games"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.426Z"
+    },
+    "game--league-of-legends--3": {
+      "igdbId": 127358,
+      "coverImageId": "co2jtl",
+      "year": 2021,
+      "platforms": [
+        "Xbox Series X|S",
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "PlayStation 5",
+        "Xbox One",
+        "Nintendo Switch"
+      ],
+      "developers": [
+        "Airship Syndicate"
+      ],
+      "publishers": [
+        "Riot Forge"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.426Z"
+    },
+    "game--league-of-legends--5": {
+      "igdbId": 182190,
+      "coverImageId": "co48wp",
+      "year": 2023,
+      "platforms": [
+        "Xbox Series X|S",
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "PlayStation 5",
+        "Xbox One",
+        "Nintendo Switch"
+      ],
+      "developers": [
+        "Tequila Works"
+      ],
+      "publishers": [
+        "Riot Forge"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.426Z"
+    },
+    "game--street-fighter--5": {
+      "igdbId": 191692,
+      "coverImageId": "co9wxo",
+      "year": 2023,
+      "platforms": [
+        "Xbox Series X|S",
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "PlayStation 5"
+      ],
+      "developers": [
+        "Capcom Development Division 2"
+      ],
+      "publishers": [
+        "Capcom"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.426Z"
+    },
+    "game--warcraft--6": {
+      "igdbId": 199925,
+      "coverImageId": "co6wup",
+      "year": 2023,
+      "platforms": [
+        "Android",
+        "PC (Microsoft Windows)",
+        "iOS"
+      ],
+      "developers": [
+        "Blizzard Entertainment"
+      ],
+      "publishers": [
+        "Blizzard Entertainment"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.426Z"
+    },
+    "game--tekken--5": {
+      "igdbId": 217590,
+      "coverImageId": "co7lbb",
+      "year": 2024,
+      "platforms": [
+        "Xbox Series X|S",
+        "PC (Microsoft Windows)",
+        "PlayStation 5"
+      ],
+      "developers": [
+        "Bandai Namco Studios"
+      ],
+      "publishers": [
+        "Bandai Namco Entertainment"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.426Z"
+    },
+    "game--league-of-legends--4": {
+      "igdbId": 239302,
+      "coverImageId": "co670x",
+      "year": 2023,
+      "platforms": [
+        "Xbox Series X|S",
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "PlayStation 5",
+        "Xbox One",
+        "Nintendo Switch"
+      ],
+      "developers": [
+        "Digital Sun Games"
+      ],
+      "publishers": [
+        "Riot Forge"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.426Z"
+    },
+    "game--street-fighter--3": {
+      "igdbId": 267546,
+      "coverImageId": "co7t3g",
+      "year": null,
+      "platforms": [
+        "Family Computer"
+      ],
+      "developers": [
+        "J.Y. Company"
+      ],
+      "publishers": [
+        "J.Y. Company"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.426Z"
+    },
+    "game--civilization--7": {
+      "igdbId": 305006,
+      "coverImageId": "co8po2",
+      "year": 2025,
+      "platforms": [
+        "Xbox Series X|S",
+        "PlayStation 4",
+        "Linux",
+        "Nintendo Switch 2",
+        "PC (Microsoft Windows)",
+        "PlayStation 5",
+        "Mac",
+        "Xbox One",
+        "Nintendo Switch"
+      ],
+      "developers": [
+        "Firaxis Games"
+      ],
+      "publishers": [
+        "2K"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.426Z"
+    },
+    "game--tekken--4": {
+      "igdbId": 394038,
+      "coverImageId": "cobq31",
+      "year": 2015,
+      "platforms": [
+        "Arcade"
+      ],
+      "developers": [
+        "Bandai Namco Studios"
+      ],
+      "publishers": [
+        "Bandai Namco Entertainment"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:33.426Z"
+    },
+    "game--fallout--1": {
+      "igdbId": 13,
+      "coverImageId": "co1ybn",
+      "year": 1997,
+      "platforms": [
+        "OnLive Game System",
+        "Linux",
+        "PC (Microsoft Windows)",
+        "Mac",
+        "DOS"
+      ],
+      "developers": [
+        "Interplay Entertainment",
+        "Black Isle Studios"
+      ],
+      "publishers": [
+        "Edusoft",
+        "MacPlay",
+        "Interplay Entertainment",
+        "Bethesda Softworks"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:34.018Z"
+    },
+    "game--fallout--2": {
+      "igdbId": 14,
+      "coverImageId": "co8ado",
+      "year": 1998,
+      "platforms": [
+        "PC (Microsoft Windows)",
+        "Mac"
+      ],
+      "developers": [
+        "Black Isle Studios"
+      ],
+      "publishers": [
+        "Interplay Entertainment",
+        "MacPlay",
+        "Bethesda Softworks"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:34.018Z"
+    },
+    "game--fallout--3": {
+      "igdbId": 15,
+      "coverImageId": "co1ycw",
+      "year": 2008,
+      "platforms": [
+        "PlayStation 3",
+        "PC (Microsoft Windows)",
+        "Xbox 360"
+      ],
+      "developers": [
+        "Bethesda Game Studios"
+      ],
+      "publishers": [
+        "Bethesda Softworks"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:34.018Z"
+    },
+    "game--fallout--4": {
+      "igdbId": 16,
+      "coverImageId": "co1u60",
+      "year": 2010,
+      "platforms": [
+        "PlayStation 3",
+        "PC (Microsoft Windows)",
+        "Xbox 360"
+      ],
+      "developers": [
+        "Obsidian Entertainment"
+      ],
+      "publishers": [
+        "Bandai Namco Entertainment",
+        "1C/Cenega",
+        "Bethesda Softworks"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:34.018Z"
+    },
+    "game--counter-strike--1": {
+      "igdbId": 241,
+      "coverImageId": "coc32b",
+      "year": 2000,
+      "platforms": [
+        "Linux",
+        "PC (Microsoft Windows)",
+        "Mac"
+      ],
+      "developers": [
+        "Valve"
+      ],
+      "publishers": [
+        "Valve",
+        "Sierra Entertainment"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:34.018Z"
+    },
+    "game--counter-strike--2": {
+      "igdbId": 297,
+      "coverImageId": "co1tx3",
+      "year": 2004,
+      "platforms": [
+        "Xbox",
+        "Linux",
+        "PC (Microsoft Windows)",
+        "Mac"
+      ],
+      "developers": [
+        "Ritual Entertainment",
+        "Turtle Rock Studios",
+        "Gearbox Software",
+        "Valve"
+      ],
+      "publishers": [
+        "Sierra Entertainment",
+        "Valve"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:34.018Z"
+    },
+    "game--counter-strike--3": {
+      "igdbId": 307,
+      "coverImageId": "co1txv",
+      "year": null,
+      "platforms": [
+        "Linux",
+        "PC (Microsoft Windows)",
+        "Mac"
+      ],
+      "developers": [
+        "Valve",
+        "Hidden Path Entertainment",
+        "Turtle Rock Studios"
+      ],
+      "publishers": [
+        "Valve"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:34.018Z"
+    },
+    "game--civilization--5": {
+      "igdbId": 866,
+      "coverImageId": "co20up",
+      "year": 2010,
+      "platforms": [
+        "Linux",
+        "PC (Microsoft Windows)",
+        "Mac"
+      ],
+      "developers": [
+        "Firaxis Games"
+      ],
+      "publishers": [
+        "Aspyr Media",
+        "Mastertronic",
+        "2K Games"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:34.018Z"
+    },
+    "game--monster-hunter--3": {
+      "igdbId": 2268,
+      "coverImageId": "co2ssf",
+      "year": 2009,
+      "platforms": [
+        "Wii"
+      ],
+      "developers": [
+        "Capcom Production Studio 1"
+      ],
+      "publishers": [
+        "Capcom"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:34.018Z"
+    },
+    "game--monster-hunter--2": {
+      "igdbId": 2269,
+      "coverImageId": "co1po0",
+      "year": null,
+      "platforms": [
+        "PlayStation Portable"
+      ],
+      "developers": [
+        "Capcom Production Studio 1"
+      ],
+      "publishers": [
+        "Capcom"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:34.018Z"
+    },
+    "game--dota--1": {
+      "igdbId": 2963,
+      "coverImageId": "cod313",
+      "year": 2013,
+      "platforms": [
+        "Linux",
+        "PC (Microsoft Windows)",
+        "Mac"
+      ],
+      "developers": [
+        "Valve"
+      ],
+      "publishers": [
+        "Valve"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:34.018Z"
+    },
+    "game--fallout--5": {
+      "igdbId": 9630,
+      "coverImageId": "co1yc6",
+      "year": 2015,
+      "platforms": [
+        "Xbox Series X|S",
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "PlayStation 5",
+        "Xbox One"
+      ],
+      "developers": [
+        "Bethesda Game Studios"
+      ],
+      "publishers": [
+        "Bethesda Softworks"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:34.018Z"
+    },
+    "game--fallout--7": {
+      "igdbId": 11119,
+      "coverImageId": "co6p4w",
+      "year": 2015,
+      "platforms": [
+        "PlayStation 4",
+        "Android",
+        "PC (Microsoft Windows)",
+        "iOS",
+        "Xbox One",
+        "Nintendo Switch"
+      ],
+      "developers": [
+        "Bethesda Game Studios"
+      ],
+      "publishers": [
+        "Bethesda Softworks"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:34.018Z"
+    },
+    "game--civilization--6": {
+      "igdbId": 19130,
+      "coverImageId": "coaaqr",
+      "year": 2016,
+      "platforms": [
+        "PlayStation 4",
+        "Linux",
+        "Android",
+        "PC (Microsoft Windows)",
+        "iOS",
+        "Mac",
+        "Xbox One",
+        "Nintendo Switch"
+      ],
+      "developers": [
+        "Firaxis Games"
+      ],
+      "publishers": [
+        "Aspyr Media",
+        "2K Games"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:34.018Z"
+    },
+    "game--monster-hunter--4": {
+      "igdbId": 36926,
+      "coverImageId": "co1rst",
+      "year": 2018,
+      "platforms": [
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "Xbox One"
+      ],
+      "developers": [
+        "Capcom"
+      ],
+      "publishers": [
+        "Capcom"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:34.018Z"
+    },
+    "game--monster-hunter--1": {
+      "igdbId": 69721,
+      "coverImageId": "co2w44",
+      "year": 2004,
+      "platforms": [
+        "PlayStation 2"
+      ],
+      "developers": [
+        "Capcom"
+      ],
+      "publishers": [
+        "Capcom"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:34.018Z"
+    },
+    "game--fallout--6": {
+      "igdbId": 103020,
+      "coverImageId": "co1yc4",
+      "year": 2018,
+      "platforms": [
+        "Xbox Series X|S",
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "PlayStation 5",
+        "Xbox One"
+      ],
+      "developers": [
+        "Bethesda Game Studios"
+      ],
+      "publishers": [
+        "Bethesda Softworks"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:34.018Z"
+    },
+    "game--elden-ring--1": {
+      "igdbId": 119133,
+      "coverImageId": "co4jni",
+      "year": 2022,
+      "platforms": [
+        "Xbox Series X|S",
+        "PlayStation 4",
+        "Nintendo Switch 2",
+        "PC (Microsoft Windows)",
+        "PlayStation 5",
+        "Xbox One"
+      ],
+      "developers": [
+        "FromSoftware"
+      ],
+      "publishers": [
+        "Bandai Namco Entertainment",
+        "FromSoftware"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:34.018Z"
+    },
+    "game--league-of-legends--6": {
+      "igdbId": 127354,
+      "coverImageId": "co56x9",
+      "year": 2023,
+      "platforms": [
+        "Xbox Series X|S",
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "PlayStation 5",
+        "Xbox One",
+        "Nintendo Switch"
+      ],
+      "developers": [
+        "Double Stallion Games"
+      ],
+      "publishers": [
+        "Riot Forge"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:34.018Z"
+    },
+    "game--monster-hunter--5": {
+      "igdbId": 138950,
+      "coverImageId": "co3uzk",
+      "year": 2021,
+      "platforms": [
+        "Xbox Series X|S",
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "PlayStation 5",
+        "Xbox One",
+        "Nintendo Switch"
+      ],
+      "developers": [
+        "Capcom Development Division 2"
+      ],
+      "publishers": [
+        "Capcom"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:34.018Z"
+    },
+    "game--minecraft--4": {
+      "igdbId": 204621,
+      "coverImageId": "co4v2s",
+      "year": 2023,
+      "platforms": [
+        "Xbox Series X|S",
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "PlayStation 5",
+        "Xbox One",
+        "Nintendo Switch"
+      ],
+      "developers": [
+        "Blackbird Interactive",
+        "Mojang Studios"
+      ],
+      "publishers": [
+        "Xbox Game Studios"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:34.018Z"
+    },
+    "game--counter-strike--4": {
+      "igdbId": 242408,
+      "coverImageId": "coaczd",
+      "year": 2023,
+      "platforms": [
+        "Linux",
+        "PC (Microsoft Windows)"
+      ],
+      "developers": [
+        "Valve"
+      ],
+      "publishers": [
+        "Valve"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:34.018Z"
+    },
+    "game--monster-hunter--6": {
+      "igdbId": 279661,
+      "coverImageId": "co904o",
+      "year": 2025,
+      "platforms": [
+        "Xbox Series X|S",
+        "Nintendo Switch 2",
+        "PC (Microsoft Windows)",
+        "PlayStation 5"
+      ],
+      "developers": [
+        "Capcom"
+      ],
+      "publishers": [
+        "Capcom"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:34.018Z"
+    },
+    "game--elden-ring--2": {
+      "igdbId": 325591,
+      "coverImageId": "co95gk",
+      "year": 2025,
+      "platforms": [
+        "Xbox Series X|S",
+        "PlayStation 4",
+        "PC (Microsoft Windows)",
+        "PlayStation 5",
+        "Xbox One"
+      ],
+      "developers": [
+        "FromSoftware"
+      ],
+      "publishers": [
+        "Bandai Namco Entertainment"
+      ],
+      "review_status": "needs_review",
+      "expires": "2027-04-30T04:30:34.018Z"
+    }
+  }
+}

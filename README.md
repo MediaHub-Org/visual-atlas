@@ -49,11 +49,14 @@ The site is **static and prebuilt**: `npm run site:build` builds the app with re
 AniList and Comic Vine caches, `.env`; the rules are in `scripts/publish-guard.mjs` and tested). The workflow
 `.github/workflows/pages.yml` only uploads `site/`: it installs nothing and builds nothing, so no npm runs on
 GitHub and what is published is exactly what was built and checked here. `npm run site:check` re-checks the
-committed `site/`. The published site hosts no poster or cover files and no credits (their terms forbid
-redistribution). Instead `site:build` writes `site/data/poster_links.json`, a map from work id to the cover's URL on
-its source's own CDN (`image.tmdb.org`, Wikimedia, AniList, Comic Vine; `scripts/poster-links.mjs`, tested). The page
+committed `site/`. The published site hosts no poster or cover image files or raw provider caches.
+Instead `site:build` writes `site/data/poster_links.json`, a map from work id to the cover's URL on
+its source's own CDN (`image.tmdb.org`, Wikimedia, AniList, Comic Vine, IGDB or Open Library; `scripts/poster-links.mjs`, tested). The page
 loads each cover from there. Expired cache entries and owner-supplied covers are left out, and the check refuses any
-link to another host. Run `npm run dev` to see credits and owner-supplied covers.
+link to another host. Run `npm run dev` to see local-only credits and owner-supplied covers.
+Rebuilding derives the links and public IGDB metadata from the local caches: a checkout without
+those caches will produce fewer links and no IGDB metadata. Refresh the caches before rebuilding;
+the committed `site/` itself can be served without credentials.
 
 To publish a change: `npm run test`, `npm run site:build`, commit `site/` with the change, push to `main`.
 
@@ -183,28 +186,34 @@ an explicit identity review. Sourced platform lists are selections, not
 necessarily every supported platform.
 `node scripts/fetch-steam-game-covers.mjs` can also cache a small, explicitly
 identified set of Steam covers locally; it verifies each Steam title and does
-not replace an existing image. These files are not included in the static site.
+not replace an existing image. Steam files are not included in the static site.
 For IGDB, register a confidential app in the Twitch Developer Console and add
 `IGDB_CLIENT_ID` and `IGDB_CLIENT_SECRET` to the ignored local `.env` file.
 Then run `node --env-file-if-exists=.env scripts/fetch-igdb-covers.mjs` (optional
 `--limit N` or `--only game--…`). It skips existing images and ambiguous titles,
 checks a release year when supplied, and records the IGDB ID and provisional
-matching evidence in local sidecars. It does not publish the downloaded images.
+matching evidence in local sidecars. The static site links to valid IGDB CDN
+images without copying the downloaded image files.
 Never put credentials in the client or commit them.
 `node --env-file-if-exists=.env scripts/fetch-igdb-game-metadata.mjs` retrieves
 provisional release years, platforms, developers and publishers for games whose
 IGDB cover IDs have already been matched. It caches the results locally in
 `public/data/igdb_game_metadata.json`; the release timeline and game filters use
-fresh local entries, with curated years taking priority. The cache is ignored by
-Git and excluded from static builds. A platform or credit can refer to a later
+fresh local entries, with curated years taking priority. The raw cache is ignored by
+Git and excluded from static builds; `site:build` exports a validated, attributed
+subset for known games, keeping expiry and provisional status. A platform or credit can refer to a later
 port or another region; it is not an ownership claim. Games without a sourced
 in-universe position are grouped separately and ordered by release only, never
-presented as a story chronology.
+presented as a story chronology. `public/data/game_sequences.json` contains
+small, source-linked editorial proposals for Halo, The Witcher and Mass Effect;
+they do not place other works or establish a common continuity with adaptations.
+These frontend groupings are not imported as reviewed database claims.
 `node scripts/fetch-novel-covers.mjs` and `node scripts/fetch-comic-covers.mjs`
 use conservative Open Library title/author matching and retain source details
 in local sidecars. A cover represents one edition or volume and is not assumed
 to be the first; existing or suppressed images are never overwritten. These
-images stay local and are not included in the published site.
+image files stay local; valid Open Library covers are linked directly from its CDN
+in the published site, with attribution.
 The **Watch** and **Read** catalogues (`?media=video`, `?media=text`) narrow the whole
 catalogue (Watch: films, series and anime; Read: novels, comics, manga and graphic novels). Read has the same filters as
 Watch: Location, Format, **Publishers** (each work's original publisher, `work_company_credits` with role

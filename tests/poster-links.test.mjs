@@ -43,3 +43,14 @@ test('cleanUrl refuses non-https URLs', () => {
   assert.equal(cleanUrl('http://image.tmdb.org/t/p/w342/a.jpg'), null);
   assert.equal(cleanUrl('not a url'), null);
 });
+
+test('links validated IGDB and Open Library covers without exposing arbitrary hosts', () => {
+  const links = posterLinks([
+    {id: 'game--a', meta: {source: 'IGDB', imageUrl: 'https://images.igdb.com/igdb/image/upload/t_cover_big/co123.jpg', expires: future}},
+    {id: 'novel--b', meta: {source: 'Open Library', imageUrl: 'https://covers.openlibrary.org/b/id/123-L.jpg?default=false', expires: future}},
+    {id: 'game--bad', meta: {source: 'IGDB', imageUrl: 'https://images.igdb.com/other.jpg', expires: future}},
+    {id: 'game--suppressed', meta: {source: 'IGDB', suppressed: true, expires: future}},
+    {id: 'game--owner', meta: {source: 'uploaded by the owner'}},
+  ], {}, now, {'game--suppressed': {coverImageId: 'co2', expires: future}, 'game--owner': {coverImageId: 'co3', expires: future}, 'game--steam': {coverImageId: 'co4', expires: future}});
+  assert.deepEqual(links, {'game--a': 'https://images.igdb.com/igdb/image/upload/t_cover_big/co123.jpg', 'game--steam': 'https://images.igdb.com/igdb/image/upload/t_cover_big/co4.jpg', 'novel--b': 'https://covers.openlibrary.org/b/id/123-L.jpg?default=false'});
+});

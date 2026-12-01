@@ -4,6 +4,7 @@ import { BASE, DEV } from './base';
 import { catalogueFranchises, creatorsOf, franchiseWorkIds, mediumOfFormat, mergeTextSeed, textMetadataFor, type Adaptation, type Medium } from './medium';
 import {runtimeMinutes, type RuntimeEntry} from './runtime';
 import type {LocalizedTitleEntry} from './localized-title';
+import {parseGameSequences} from './game-sequences';
 
 export type Person = { id: number; name: string };
 export type Credits = {
@@ -112,8 +113,10 @@ export type Dataset = {
     franchise: string;
     continuityId: string;
     continuity: string;
+    continuityEs?: string;
     name: string;
     basis: string;
+    sourceUrl?: string;
     items: { workId: string; position: number }[];
   }[];
   tags: EditorialTag[];
@@ -226,9 +229,9 @@ function validPeriod(raw: unknown): Period | null {
 }
 
 export async function loadAtlas(url = `${BASE}data/media_atlas_seed.json`): Promise<Dataset> {
-  const [seedResponse, metadata, credits, chronology, familiesFile, textSeed, textCache, runtimes, titles, gamesSeed, novelsSeed, gameMetadata] = await Promise.all([fetch(url), loadImportedMetadata(), loadImportedCredits(), loadChronology(), loadLocalJson<unknown>(`${BASE}data/universe_families.json`), loadLocalJson<unknown>(`${BASE}data/media_text_seed.json`), (DEV ? loadLocalJson<unknown>(`${BASE}data/text_metadata.json`) : Promise.resolve(null)), (DEV ? loadLocalJson<ImportedRuntimes>(`${BASE}data/tmdb_runtimes.json`) : Promise.resolve(null)), (DEV ? loadLocalJson<ImportedTitles>(`${BASE}data/tmdb_titles.json`) : Promise.resolve(null)), loadLocalJson<unknown>(`${BASE}data/media_games_seed.json`), loadLocalJson<unknown>(`${BASE}data/media_novels_seed.json`), (DEV ? loadLocalJson<ImportedGameMetadata>(`${BASE}data/igdb_game_metadata.json`) : Promise.resolve(null))]);
+  const [seedResponse, metadata, credits, chronology, familiesFile, textSeed, textCache, runtimes, titles, gamesSeed, novelsSeed, gameMetadata, gameSequences] = await Promise.all([fetch(url), loadImportedMetadata(), loadImportedCredits(), loadChronology(), loadLocalJson<unknown>(`${BASE}data/universe_families.json`), loadLocalJson<unknown>(`${BASE}data/media_text_seed.json`), (DEV ? loadLocalJson<unknown>(`${BASE}data/text_metadata.json`) : Promise.resolve(null)), (DEV ? loadLocalJson<ImportedRuntimes>(`${BASE}data/tmdb_runtimes.json`) : Promise.resolve(null)), (DEV ? loadLocalJson<ImportedTitles>(`${BASE}data/tmdb_titles.json`) : Promise.resolve(null)), loadLocalJson<unknown>(`${BASE}data/media_games_seed.json`), loadLocalJson<unknown>(`${BASE}data/media_novels_seed.json`), loadLocalJson<ImportedGameMetadata>(`${BASE}data/${DEV ? 'igdb_game_metadata.json' : 'game_metadata_public.json'}`), loadLocalJson<unknown>(`${BASE}data/game_sequences.json`)]);
   if (!seedResponse.ok) throw new Error(`Unable to load the atlas dataset (${seedResponse.status}).`);
-  return buildDataset(await seedResponse.json() as Seed, metadata, credits, chronology, parseFamilies(familiesFile), textSeed, textCache, runtimes, titles, gamesSeed, novelsSeed, gameMetadata);
+  return buildDataset(await seedResponse.json() as Seed, metadata, credits, chronology, parseFamilies(familiesFile), textSeed, textCache, runtimes, titles, gamesSeed, novelsSeed, gameMetadata, gameSequences);
 }
 
 /** Credits past their cache limit are not shown; fetch-credits.mjs re-fetches them. */
@@ -246,7 +249,7 @@ function freshCredits(entry?: ImportedCreditsEntry): Credits | undefined {
 
 const FORMATS: Record<string, Work['format']> = { film: 'Film', short_film: 'Short film', comic_series: 'Comic', manga_series: 'Manga', graphic_novel: 'Graphic novel', novel: 'Novel', video_game: 'Video game' };
 
-export function buildDataset(videoSeed: Seed, metadata?: ImportedMetadata | null, credits?: ImportedCredits | null, chronology: ChronologyFile[] = [], families: Family[] = [], textSeed?: unknown, textCache?: unknown, runtimes?: ImportedRuntimes | null, titles?: ImportedTitles | null, gamesSeed?: unknown, novelsSeed?: unknown, gameMetadata?: ImportedGameMetadata | null): Dataset {
+export function buildDataset(videoSeed: Seed, metadata?: ImportedMetadata | null, credits?: ImportedCredits | null, chronology: ChronologyFile[] = [], families: Family[] = [], textSeed?: unknown, textCache?: unknown, runtimes?: ImportedRuntimes | null, titles?: ImportedTitles | null, gamesSeed?: unknown, novelsSeed?: unknown, gameMetadata?: ImportedGameMetadata | null, gameSequences?: unknown): Dataset {
   // Comics and manga ride in the same arrays; with no (or a malformed) text seed this is the video seed itself.
   const text = mergeTextSeed(videoSeed, textSeed);
   const novels = mergeTextSeed(text.seed, novelsSeed);
@@ -472,7 +475,7 @@ export function buildDataset(videoSeed: Seed, metadata?: ImportedMetadata | null
   for (const root of roots) setDepth(root, 0);
   roots.sort((a, b) => (companies.get(b)?.subtreeFranchiseIds.length ?? 0) - (companies.get(a)?.subtreeFranchiseIds.length ?? 0) || companies.get(a)!.name.localeCompare(companies.get(b)!.name));
 
-  const sequences = seed.sequences
+  const sequences: Dataset['sequences'] = seed.sequences
     .filter(sequence => sequence.sequence_type === 'narrative')
     .map(sequence => ({
       id: sequence.id,
@@ -487,6 +490,8 @@ export function buildDataset(videoSeed: Seed, metadata?: ImportedMetadata | null
         .sort((a, b) => a.position - b.position)
         .map(item => ({ workId: item.work_id, position: item.position })),
     }));
+  const existingSequenceIds = new Set(sequences.map(sequence => sequence.id));
+  sequences.push(...parseGameSequences(gameSequences, works).filter(sequence => !existingSequenceIds.has(sequence.id)));
 
   const tags: EditorialTag[] = seed.tags.map(tag => ({
     id: tag.id,

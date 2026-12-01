@@ -1,0 +1,9 @@
+{
+  "status": "needs_review",
+  "note": "Sourced editorial story groupings. Omissions do not assert continuity or chronology.",
+  "sequences": [
+    {"id":"game-sequence--halo-main","franchiseId":"halo","name":"Master Chief games","nameEs":"Juegos del Jefe Maestro","sourceUrl":"https://news.xbox.com/en-us/2019/03/12/halo-mcc-coming-to-pc/","works":["game--halo--1","game--halo--2","game--halo--3","game--halo--4"]},
+    {"id":"game-sequence--witcher-trilogy","franchiseId":"the-witcher","name":"Geralt game trilogy","nameEs":"Trilogía de Geralt","sourceUrl":"https://www.thewitcher.com/us/en/classics","works":["game--the-witcher--1","game--the-witcher--2","game--the-witcher--3"]},
+    {"id":"game-sequence--mass-effect-trilogy","franchiseId":"mass-effect","name":"Shepard trilogy","nameEs":"Trilogía de Shepard","sourceUrl":"https://www.ea.com/games/mass-effect/mass-effect-legendary-edition","works":["game--mass-effect--1","game--mass-effect--2","game--mass-effect--3"]}
+  ]
+}

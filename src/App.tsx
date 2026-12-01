@@ -397,14 +397,14 @@ export default function App() {
       };
       return [{
         id: sequence.id,
-        label: `${sequence.franchise} / ${sequence.continuity}`,
+        label: `${sequence.franchise} / ${settings.language === 'es' ? sequence.continuityEs ?? sequence.continuity : sequence.continuity}`,
         position: index + 1,
         total: sequence.items.length,
         prev: near(-1),
         next: near(1),
       }];
     });
-  }, [selectedWork, dataset]);
+  }, [selectedWork, dataset, settings.language]);
   const selectedTags = selectedWork && dataset
     ? dataset.tags.filter(entry => dataset.workTags.get(selectedWork.id)?.includes(entry.id))
     : [];
@@ -659,6 +659,7 @@ export default function App() {
                   </span>)}</span>}
                   {inCatalogue('text', medium) && dataset.textSources.map(source => <span key={source}><a href={source === 'anilist' ? 'https://anilist.co/' : 'https://comicvine.gamespot.com/'} target="_blank" rel="noreferrer">{t(`textSource.${source}`)}</a></span>)}
                   {inCatalogue('game', medium) && dataset.works.some(work => work.gameMetadataImported) && <span>{t('game.metadataAttribution')} <a href="https://www.igdb.com/" target="_blank" rel="noreferrer">IGDB</a>.</span>}
+                  {inCatalogue('text', medium) && Object.values(posters.urls ?? {}).some(url => url.startsWith('https://covers.openlibrary.org/')) && <span>{t('reading.coverAttribution')} <a href="https://openlibrary.org/" target="_blank" rel="noreferrer">Open Library</a>.</span>}
                   <span className="footer-tmdb"><a href="https://www.themoviedb.org/" target="_blank" rel="noreferrer"><img src={`${BASE}tmdb-logo.svg`} alt="TMDB" width="44"/></a> {t('poster.attribution')}</span>
                 </p>
               </footer>

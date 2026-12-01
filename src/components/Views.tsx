@@ -7,6 +7,7 @@ import {publicationOrder, type Catalogue} from '../medium';
 import {buildBlocks} from '../families';
 import {formatSpan, primaryOf} from '../chronology';
 import {MiniWork, type PosterLookup} from './WorkCard';
+import {useSettings} from '../settings';
 
 export function SequenceView({dataset, works, t, posters, medium = 'video', onSelect, openId = '', focusWork = '', axis = false, onAxis}: {
   dataset: Dataset;
@@ -23,6 +24,7 @@ export function SequenceView({dataset, works, t, posters, medium = 'video', onSe
   openId?: string;
   focusWork?: string;
 }) {
+  const {language} = useSettings();
   useEffect(() => {
     if (!openId) return;
     document.getElementById(`seq-${openId}`)?.scrollIntoView({block: 'start'});
@@ -44,11 +46,12 @@ export function SequenceView({dataset, works, t, posters, medium = 'video', onSe
   const blocks = buildBlocks(dataset.franchises, dataset.families).map(block => {
     const ids = new Set(block.franchiseIds);
     const lanes = block.franchiseIds.flatMap(id => sequences.filter(sequence => sequence.franchiseId === id));
+    const blockPlaced = new Set(lanes.flatMap(sequence => sequence.items.map(item => item.workId)));
     const members = works.filter(work => work.memberships.some(m => ids.has(m.franchiseId)));
     // Comics and manga have no story order: they get a publication-order line, in Read and in All alike.
     const printed = members.filter(work => work.medium === 'text');
-    const games = members.filter(work => !placed.has(work.id) && work.medium === 'game');
-    const unplaced = members.filter(work => !placed.has(work.id) && work.medium !== 'text' && work.medium !== 'game');
+    const games = members.filter(work => !blockPlaced.has(work.id) && work.medium === 'game');
+    const unplaced = members.filter(work => !blockPlaced.has(work.id) && work.medium !== 'text' && work.medium !== 'game');
     const calendar = calendars.find(entry => block.franchiseIds.some(id => franchiseOf.get(id)?.name === entry.franchise));
     const notes = new Map((dataset.families.find(family => family.id === block.id)?.sameWorld ?? []).map(note => [note.continuityId, note.asContinuityId]));
     return {...block, lanes, members, unplaced, printed, games, calendar, notes};
@@ -104,9 +107,10 @@ export function SequenceView({dataset, works, t, posters, medium = 'video', onSe
             {block.lanes.map(lane => {
               const same = block.notes.get(lane.continuityId);
               return <section key={lane.id} id={`seq-${lane.id}`} className={`lane ${lane.id === openId ? 'open' : ''}`}>
-                <h4>{block.franchiseIds.length > 1 && <small>{lane.franchise}</small>}{lane.continuity}
-                  <small className="basis">{lane.basis.replace(/_/g, ' ')} · {lane.items.length}</small></h4>
+                <h4>{block.franchiseIds.length > 1 && <small>{lane.franchise}</small>}{language === 'es' ? lane.continuityEs ?? lane.continuity : lane.continuity}
+                  <small className="basis">{lane.sourceUrl ? t('sequence.badge') : lane.basis.replace(/_/g, ' ')} · {lane.items.length}</small></h4>
                 {same && <p className="lane-note">{t('universe.sameWorld')} {continuityLabel.get(same) ?? same}</p>}
+                {lane.sourceUrl && <p className="lane-note"><a href={lane.sourceUrl} target="_blank" rel="noreferrer">{t('sequence.source')}</a></p>}
                 <div className="lane-works">{lane.items.map(item => card(dataset.worksById.get(item.workId), item.workId, lane.id, item.position))}</div>
               </section>;
             })}
