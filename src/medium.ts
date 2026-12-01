@@ -31,7 +31,7 @@ export type Adaptation = {
   certainty: 'unknown' | 'estimated' | 'confirmed';
 };
 
-const TEXT_FORMATS = new Set(['comic_series', 'manga_series', 'graphic_novel', 'novel']);
+const TEXT_FORMATS = new Set(['comic_series', 'manga_series', 'graphic_novel', 'novel', 'story_collection']);
 
 /** Seed/database format -> medium; an unknown format is video, never text. */
 export function mediumOfFormat(format: string): Medium {
@@ -218,13 +218,13 @@ const VIEWS_BY_MEDIUM: Record<Catalogue, string[]> = {
 };
 /** Format filter values of each catalogue. */
 export const FORMATS_BY_MEDIUM: Record<Catalogue, string[]> = {
-  all: ['Film', 'Series', 'Short film', 'Anime', 'Cartoon', 'Manga', 'Comic', 'Graphic novel', 'Novel', 'Video game'],
-  video: ['Film', 'Series', 'Short film', 'Anime', 'Cartoon'],
-  text: ['Manga', 'Comic', 'Graphic novel', 'Novel'],
+  all: ['Film', 'Series', 'Short film', 'Motion comic', 'Anime', 'Cartoon', 'Manga', 'Comic', 'Graphic novel', 'Novel', 'Story collection', 'Video game'],
+  video: ['Film', 'Series', 'Short film', 'Motion comic', 'Anime', 'Cartoon'],
+  text: ['Manga', 'Comic', 'Graphic novel', 'Novel', 'Story collection'],
   game: ['Video game'],
-  'video,text': ['Film', 'Series', 'Short film', 'Anime', 'Cartoon', 'Manga', 'Comic', 'Graphic novel', 'Novel'],
-  'video,game': ['Film', 'Series', 'Short film', 'Anime', 'Cartoon', 'Video game'],
-  'text,game': ['Manga', 'Comic', 'Graphic novel', 'Novel', 'Video game'],
+  'video,text': ['Film', 'Series', 'Short film', 'Motion comic', 'Anime', 'Cartoon', 'Manga', 'Comic', 'Graphic novel', 'Novel', 'Story collection'],
+  'video,game': ['Film', 'Series', 'Short film', 'Motion comic', 'Anime', 'Cartoon', 'Video game'],
+  'text,game': ['Manga', 'Comic', 'Graphic novel', 'Novel', 'Story collection', 'Video game'],
 };
 
 /** A view the medium does not offer (or an unknown one) becomes 'cards'. */

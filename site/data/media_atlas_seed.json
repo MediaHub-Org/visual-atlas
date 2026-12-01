@@ -327,6 +327,126 @@
       "source_type": "website",
       "retrieved_at": null,
       "verification_status": "needs_review"
+    },
+    {
+      "id": "source--series--uncharted-eye-indra",
+      "title": "Uncharted: Eye of Indra",
+      "url": "https://blog.playstation.com/?p=18184",
+      "source_type": "website",
+      "retrieved_at": null,
+      "verification_status": "needs_review"
+    },
+    {
+      "id": "source--film--uncharted--2022",
+      "title": "Uncharted",
+      "url": "https://www.sonypictures.com/movies/uncharted",
+      "source_type": "website",
+      "retrieved_at": null,
+      "verification_status": "needs_review"
+    },
+    {
+      "id": "source--series--halo-legends",
+      "title": "Halo Legends",
+      "url": "https://news.xbox.com/en-us/2022/05/31/get-your-halo-post-show-fix-with-a-universe-of-games-books-and-more/amp/",
+      "source_type": "website",
+      "retrieved_at": null,
+      "verification_status": "needs_review"
+    },
+    {
+      "id": "source--series--halo-forward-unto-dawn",
+      "title": "Halo 4: Forward Unto Dawn",
+      "url": "https://news.xbox.com/en-us/2012/11/02/watch-all-five-parts-of-the-halo-4-forward-unto-dawn-live-action-halo-series/",
+      "source_type": "website",
+      "retrieved_at": null,
+      "verification_status": "needs_review"
+    },
+    {
+      "id": "source--series--halo-nightfall",
+      "title": "Halo: Nightfall",
+      "url": "https://news.xbox.com/en-us/2014/11/10/get-first-look-halo-5-guardians-halofest-tonight/",
+      "source_type": "website",
+      "retrieved_at": null,
+      "verification_status": "needs_review"
+    },
+    {
+      "id": "source--series--halo--2022",
+      "title": "Halo (TV Series)",
+      "url": "https://www.halowaypoint.com/news/silver-debrief-a-new-beginning",
+      "source_type": "website",
+      "retrieved_at": null,
+      "verification_status": "needs_review"
+    },
+    {
+      "id": "source--series--witcher-netflix",
+      "title": "The Witcher",
+      "url": "https://www.netflix.com/tudum/the-witcher",
+      "source_type": "website",
+      "retrieved_at": null,
+      "verification_status": "needs_review"
+    },
+    {
+      "id": "source--film--witcher-nightmare-wolf",
+      "title": "The Witcher: Nightmare of the Wolf",
+      "url": "https://www.netflix.com/title/81037868",
+      "source_type": "website",
+      "retrieved_at": null,
+      "verification_status": "needs_review"
+    },
+    {
+      "id": "source--film--witcher-sirens-deep",
+      "title": "The Witcher: Sirens of the Deep",
+      "url": "https://www.netflix.com/tudum/articles/witcher-sirens-of-the-deep-release-date-photos",
+      "source_type": "website",
+      "retrieved_at": null,
+      "verification_status": "needs_review"
+    },
+    {
+      "id": "source--series--witcher-blood-origin",
+      "title": "The Witcher: Blood Origin",
+      "url": "https://www.netflix.com/title/81279312",
+      "source_type": "website",
+      "retrieved_at": null,
+      "verification_status": "needs_review"
+    },
+    {
+      "id": "source--series--resident-evil-infinite-darkness",
+      "title": "Resident Evil: Infinite Darkness",
+      "url": "https://media.netflix.com/en/only-on-netflix/80987064",
+      "source_type": "website",
+      "retrieved_at": null,
+      "verification_status": "needs_review"
+    },
+    {
+      "id": "source--series--devil-may-cry--2007",
+      "title": "Devil May Cry (2007 Anime)",
+      "url": "https://www.capcom.co.jp/ir/english/data/pdf/annual/2012/annual_2012_01.pdf",
+      "source_type": "website",
+      "retrieved_at": null,
+      "verification_status": "needs_review"
+    },
+    {
+      "id": "source--series--devil-may-cry--2025",
+      "title": "Devil May Cry (Netflix)",
+      "url": "https://media.netflix.com/en/only-on-netflix/81506915",
+      "source_type": "website",
+      "retrieved_at": null,
+      "verification_status": "needs_review"
+    },
+    {
+      "id": "source--series--last-of-us-hbo",
+      "title": "The Last of Us (TV Series)",
+      "url": "https://press.wbd.com/us/media-release/hbo-0/last-us/hbo-original-drama-series-last-us-debuts-january-15",
+      "source_type": "website",
+      "retrieved_at": null,
+      "verification_status": "needs_review"
+    },
+    {
+      "id": "source--film--assassins-creed--2016",
+      "title": "Assassin's Creed",
+      "url": "https://www.20thcenturystudios.com/movies/assassins-creed",
+      "source_type": "website",
+      "retrieved_at": null,
+      "verification_status": "needs_review"
     }
   ],
   "companies": [
@@ -3061,6 +3181,48 @@
     {
       "id": "monster-hunter",
       "name": "Monster Hunter",
+      "review_status": "needs_review",
+      "source_ids": [],
+      "description": null
+    },
+    {
+      "id": "uncharted",
+      "name": "Uncharted",
+      "review_status": "needs_review",
+      "source_ids": [],
+      "description": null
+    },
+    {
+      "id": "halo",
+      "name": "Halo",
+      "review_status": "needs_review",
+      "source_ids": [],
+      "description": null
+    },
+    {
+      "id": "the-witcher",
+      "name": "The Witcher",
+      "review_status": "needs_review",
+      "source_ids": [],
+      "description": null
+    },
+    {
+      "id": "devil-may-cry",
+      "name": "Devil May Cry",
+      "review_status": "needs_review",
+      "source_ids": [],
+      "description": null
+    },
+    {
+      "id": "last-of-us",
+      "name": "The Last of Us",
+      "review_status": "needs_review",
+      "source_ids": [],
+      "description": null
+    },
+    {
+      "id": "assassins-creed",
+      "name": "Assassin's Creed",
       "review_status": "needs_review",
       "source_ids": [],
       "description": null
@@ -33934,6 +34096,321 @@
       "artwork": null,
       "episode_count": null,
       "external_ids": {}
+    },
+    {
+      "id": "series--uncharted-eye-indra",
+      "title": "Uncharted: Eye of Indra",
+      "format": "motion_comic",
+      "release_year": 2009,
+      "release_precision": "year",
+      "release_date": null,
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--series--uncharted-eye-indra"
+      ],
+      "source_url": "https://blog.playstation.com/?p=18184",
+      "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--uncharted--2022",
+      "title": "Uncharted",
+      "format": "film",
+      "release_year": 2022,
+      "release_precision": "year",
+      "release_date": null,
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--film--uncharted--2022"
+      ],
+      "source_url": "https://www.sonypictures.com/movies/uncharted",
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "series--halo-legends",
+      "title": "Halo Legends",
+      "format": "series",
+      "release_year": null,
+      "release_precision": null,
+      "release_date": null,
+      "release_calendar": null,
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--series--halo-legends"
+      ],
+      "source_url": "https://news.xbox.com/en-us/2022/05/31/get-your-halo-post-show-fix-with-a-universe-of-games-books-and-more/amp/",
+      "animation_classification": "anime",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "series--halo-forward-unto-dawn",
+      "title": "Halo 4: Forward Unto Dawn",
+      "format": "series",
+      "release_year": 2012,
+      "release_precision": "year",
+      "release_date": null,
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--series--halo-forward-unto-dawn"
+      ],
+      "source_url": "https://news.xbox.com/en-us/2012/11/02/watch-all-five-parts-of-the-halo-4-forward-unto-dawn-live-action-halo-series/",
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "series--halo-nightfall",
+      "title": "Halo: Nightfall",
+      "format": "series",
+      "release_year": 2014,
+      "release_precision": "year",
+      "release_date": null,
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--series--halo-nightfall"
+      ],
+      "source_url": "https://news.xbox.com/en-us/2014/11/10/get-first-look-halo-5-guardians-halofest-tonight/",
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "series--halo--2022",
+      "title": "Halo (TV Series)",
+      "format": "series",
+      "release_year": 2022,
+      "release_precision": "year",
+      "release_date": null,
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--series--halo--2022"
+      ],
+      "source_url": "https://www.halowaypoint.com/news/silver-debrief-a-new-beginning",
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "series--witcher-netflix",
+      "title": "The Witcher",
+      "format": "series",
+      "release_year": 2019,
+      "release_precision": "year",
+      "release_date": null,
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--series--witcher-netflix"
+      ],
+      "source_url": "https://www.netflix.com/tudum/the-witcher",
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--witcher-nightmare-wolf",
+      "title": "The Witcher: Nightmare of the Wolf",
+      "format": "film",
+      "release_year": 2021,
+      "release_precision": "year",
+      "release_date": null,
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--film--witcher-nightmare-wolf"
+      ],
+      "source_url": "https://www.netflix.com/title/81037868",
+      "animation_classification": "anime",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--witcher-sirens-deep",
+      "title": "The Witcher: Sirens of the Deep",
+      "format": "film",
+      "release_year": 2025,
+      "release_precision": "year",
+      "release_date": null,
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--film--witcher-sirens-deep"
+      ],
+      "source_url": "https://www.netflix.com/tudum/articles/witcher-sirens-of-the-deep-release-date-photos",
+      "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "series--witcher-blood-origin",
+      "title": "The Witcher: Blood Origin",
+      "format": "series",
+      "release_year": 2022,
+      "release_precision": "year",
+      "release_date": null,
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--series--witcher-blood-origin"
+      ],
+      "source_url": "https://www.netflix.com/title/81279312",
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "series--resident-evil-infinite-darkness",
+      "title": "Resident Evil: Infinite Darkness",
+      "format": "series",
+      "release_year": 2021,
+      "release_precision": "year",
+      "release_date": null,
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--series--resident-evil-infinite-darkness"
+      ],
+      "source_url": "https://media.netflix.com/en/only-on-netflix/80987064",
+      "animation_classification": "anime",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "series--devil-may-cry--2007",
+      "title": "Devil May Cry (2007 Anime)",
+      "format": "series",
+      "release_year": 2007,
+      "release_precision": "year",
+      "release_date": null,
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--series--devil-may-cry--2007"
+      ],
+      "source_url": "https://www.capcom.co.jp/ir/english/data/pdf/annual/2012/annual_2012_01.pdf",
+      "animation_classification": "anime",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "series--devil-may-cry--2025",
+      "title": "Devil May Cry (Netflix)",
+      "format": "series",
+      "release_year": 2025,
+      "release_precision": "year",
+      "release_date": null,
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--series--devil-may-cry--2025"
+      ],
+      "source_url": "https://media.netflix.com/en/only-on-netflix/81506915",
+      "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "series--last-of-us-hbo",
+      "title": "The Last of Us (TV Series)",
+      "format": "series",
+      "release_year": 2023,
+      "release_precision": "year",
+      "release_date": null,
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--series--last-of-us-hbo"
+      ],
+      "source_url": "https://press.wbd.com/us/media-release/hbo-0/last-us/hbo-original-drama-series-last-us-debuts-january-15",
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--assassins-creed--2016",
+      "title": "Assassin's Creed",
+      "format": "film",
+      "release_year": 2016,
+      "release_precision": "year",
+      "release_date": null,
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--film--assassins-creed--2016"
+      ],
+      "source_url": "https://www.20thcenturystudios.com/movies/assassins-creed",
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
     }
   ],
   "memberships": [
@@ -49344,6 +49821,186 @@
       "source_ids": [
         "source--film--super-mario-great-mission--1986"
       ]
+    },
+    {
+      "id": "membership--series--uncharted-eye-indra",
+      "work_id": "series--uncharted-eye-indra",
+      "franchise_id": "uncharted",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise grouping; different adaptations retain separate or unspecified continuity.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--series--uncharted-eye-indra"
+      ]
+    },
+    {
+      "id": "membership--film--uncharted--2022",
+      "work_id": "film--uncharted--2022",
+      "franchise_id": "uncharted",
+      "continuity_id": "uncharted--film",
+      "membership_type": "included",
+      "notes": "Franchise grouping; different adaptations retain separate or unspecified continuity.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--film--uncharted--2022"
+      ]
+    },
+    {
+      "id": "membership--series--halo-legends",
+      "work_id": "series--halo-legends",
+      "franchise_id": "halo",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise grouping; different adaptations retain separate or unspecified continuity.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--series--halo-legends"
+      ]
+    },
+    {
+      "id": "membership--series--halo-forward-unto-dawn",
+      "work_id": "series--halo-forward-unto-dawn",
+      "franchise_id": "halo",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise grouping; different adaptations retain separate or unspecified continuity.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--series--halo-forward-unto-dawn"
+      ]
+    },
+    {
+      "id": "membership--series--halo-nightfall",
+      "work_id": "series--halo-nightfall",
+      "franchise_id": "halo",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise grouping; different adaptations retain separate or unspecified continuity.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--series--halo-nightfall"
+      ]
+    },
+    {
+      "id": "membership--series--halo--2022",
+      "work_id": "series--halo--2022",
+      "franchise_id": "halo",
+      "continuity_id": "halo--silver",
+      "membership_type": "included",
+      "notes": "Franchise grouping; different adaptations retain separate or unspecified continuity.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--series--halo--2022"
+      ]
+    },
+    {
+      "id": "membership--series--witcher-netflix",
+      "work_id": "series--witcher-netflix",
+      "franchise_id": "the-witcher",
+      "continuity_id": "the-witcher--netflix",
+      "membership_type": "included",
+      "notes": "Franchise grouping; different adaptations retain separate or unspecified continuity.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--series--witcher-netflix"
+      ]
+    },
+    {
+      "id": "membership--film--witcher-nightmare-wolf",
+      "work_id": "film--witcher-nightmare-wolf",
+      "franchise_id": "the-witcher",
+      "continuity_id": "the-witcher--netflix",
+      "membership_type": "included",
+      "notes": "Franchise grouping; different adaptations retain separate or unspecified continuity.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--film--witcher-nightmare-wolf"
+      ]
+    },
+    {
+      "id": "membership--film--witcher-sirens-deep",
+      "work_id": "film--witcher-sirens-deep",
+      "franchise_id": "the-witcher",
+      "continuity_id": "the-witcher--netflix",
+      "membership_type": "included",
+      "notes": "Franchise grouping; different adaptations retain separate or unspecified continuity.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--film--witcher-sirens-deep"
+      ]
+    },
+    {
+      "id": "membership--series--witcher-blood-origin",
+      "work_id": "series--witcher-blood-origin",
+      "franchise_id": "the-witcher",
+      "continuity_id": "the-witcher--netflix",
+      "membership_type": "included",
+      "notes": "Franchise grouping; different adaptations retain separate or unspecified continuity.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--series--witcher-blood-origin"
+      ]
+    },
+    {
+      "id": "membership--series--resident-evil-infinite-darkness",
+      "work_id": "series--resident-evil-infinite-darkness",
+      "franchise_id": "resident-evil",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise grouping; different adaptations retain separate or unspecified continuity.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--series--resident-evil-infinite-darkness"
+      ]
+    },
+    {
+      "id": "membership--series--devil-may-cry--2007",
+      "work_id": "series--devil-may-cry--2007",
+      "franchise_id": "devil-may-cry",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise grouping; different adaptations retain separate or unspecified continuity.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--series--devil-may-cry--2007"
+      ]
+    },
+    {
+      "id": "membership--series--devil-may-cry--2025",
+      "work_id": "series--devil-may-cry--2025",
+      "franchise_id": "devil-may-cry",
+      "continuity_id": "devil-may-cry--netflix",
+      "membership_type": "included",
+      "notes": "Franchise grouping; different adaptations retain separate or unspecified continuity.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--series--devil-may-cry--2025"
+      ]
+    },
+    {
+      "id": "membership--series--last-of-us-hbo",
+      "work_id": "series--last-of-us-hbo",
+      "franchise_id": "last-of-us",
+      "continuity_id": "last-of-us--hbo",
+      "membership_type": "included",
+      "notes": "Franchise grouping; different adaptations retain separate or unspecified continuity.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--series--last-of-us-hbo"
+      ]
+    },
+    {
+      "id": "membership--film--assassins-creed--2016",
+      "work_id": "film--assassins-creed--2016",
+      "franchise_id": "assassins-creed",
+      "continuity_id": "assassins-creed--film",
+      "membership_type": "included",
+      "notes": "Franchise grouping; different adaptations retain separate or unspecified continuity.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--film--assassins-creed--2016"
+      ]
     }
   ],
   "continuities": [
@@ -51265,6 +51922,66 @@
       "name": "Arrowverse",
       "canonical_status": "unreviewed",
       "notes": null
+    },
+    {
+      "id": "uncharted--film",
+      "franchise_id": "uncharted",
+      "name": "Film adaptation",
+      "description": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--film--uncharted--2022"
+      ]
+    },
+    {
+      "id": "halo--silver",
+      "franchise_id": "halo",
+      "name": "Silver Timeline",
+      "description": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--series--halo--2022"
+      ]
+    },
+    {
+      "id": "the-witcher--netflix",
+      "franchise_id": "the-witcher",
+      "name": "Netflix adaptation",
+      "description": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--series--witcher-netflix"
+      ]
+    },
+    {
+      "id": "devil-may-cry--netflix",
+      "franchise_id": "devil-may-cry",
+      "name": "Netflix adaptation",
+      "description": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--series--devil-may-cry--2025"
+      ]
+    },
+    {
+      "id": "last-of-us--hbo",
+      "franchise_id": "last-of-us",
+      "name": "HBO adaptation",
+      "description": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--series--last-of-us-hbo"
+      ]
+    },
+    {
+      "id": "assassins-creed--film",
+      "franchise_id": "assassins-creed",
+      "name": "Film adaptation",
+      "description": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--film--assassins-creed--2016"
+      ]
     }
   ],
   "sequences": [

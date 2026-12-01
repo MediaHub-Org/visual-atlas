@@ -17,7 +17,7 @@ export async function catalogueRecords(db) {
            w.is_animation, w.is_anime, original.seed_key as remaster_of, w.remaster_kind
       from works w left join works original on original.id = w.remaster_of
      where w.seed_key is not null and w.review_status <> 'rejected'
-       and w.format in ('film','short_film','series','comic_series','manga_series','graphic_novel','novel','video_game')
+       and w.format in ('film','short_film','motion_comic','series','comic_series','manga_series','graphic_novel','novel','story_collection','video_game')
      order by w.seed_key
   `)).rows;
   const franchises = (await db.query("select seed_key as id, name from franchises where seed_key is not null and review_status <> 'rejected' order by seed_key")).rows;

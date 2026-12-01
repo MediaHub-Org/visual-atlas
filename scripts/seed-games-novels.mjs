@@ -16,16 +16,16 @@ const games = [
   ['topspin', 'TopSpin', ['TopSpin 2K25']],
   ['f1-games', 'F1', ['F1 2019', 'F1 2020', 'F1 25']],
   ['call-of-duty', 'Call of Duty', ['Call of Duty', 'Call of Duty 2', 'Call of Duty 4: Modern Warfare', 'Call of Duty: Black Ops', 'Call of Duty: Warzone', 'Call of Duty: Modern Warfare 2 (2009)', 'Call of Duty: Modern Warfare 3 (2011)', 'Call of Duty: Modern Warfare (2019)', 'Call of Duty: Modern Warfare II (2022)', 'Call of Duty: Modern Warfare III (2023)', 'Call of Duty: Black Ops II', 'Call of Duty: Black Ops III', 'Call of Duty: Black Ops 4', 'Call of Duty: Black Ops Cold War', 'Call of Duty: Black Ops 6', 'Call of Duty: Black Ops 7', 'Call of Duty: Modern Warfare 4']],
-  ['grand-theft-auto', 'Grand Theft Auto', ['Grand Theft Auto', 'Grand Theft Auto 2', 'Grand Theft Auto III', 'Grand Theft Auto: Vice City', 'Grand Theft Auto: San Andreas', 'Grand Theft Auto IV', 'Grand Theft Auto V']],
+  ['grand-theft-auto', 'Grand Theft Auto', ['Grand Theft Auto', 'Grand Theft Auto 2', 'Grand Theft Auto III', 'Grand Theft Auto: Vice City', 'Grand Theft Auto: San Andreas', 'Grand Theft Auto IV', 'Grand Theft Auto V', 'Grand Theft Auto: Liberty City Stories', 'Grand Theft Auto: Vice City Stories', 'Grand Theft Auto: Chinatown Wars', 'Grand Theft Auto VI']],
   ['minecraft', 'Minecraft', ['Minecraft', 'Minecraft: Story Mode', 'Minecraft Dungeons', 'Minecraft Legends']],
   ['tetris', 'Tetris', ['Tetris', 'Tetris Effect', 'Tetris 99', 'Tetris Worlds']],
   ['forza-horizon', 'Forza Horizon', ['Forza Horizon', 'Forza Horizon 2', 'Forza Horizon 3', 'Forza Horizon 4', 'Forza Horizon 5']],
-  ['the-witcher', 'The Witcher', ['The Witcher', 'The Witcher 2: Assassins of Kings', 'The Witcher 3: Wild Hunt', 'Thronebreaker: The Witcher Tales']],
+  ['the-witcher', 'The Witcher', ['The Witcher', 'The Witcher 2: Assassins of Kings', 'The Witcher 3: Wild Hunt', 'Thronebreaker: The Witcher Tales', 'The Witcher IV']],
   ['avatar-cameron', 'Avatar (James Cameron)', ["James Cameron's Avatar: The Game", 'Avatar: Frontiers of Pandora']],
   ['middle-earth', 'Middle-earth', ['The Lord of the Rings: The Two Towers', 'The Lord of the Rings: The Return of the King', 'Middle-earth: Shadow of Mordor', 'Middle-earth: Shadow of War', 'The Lord of the Rings: Gollum']],
   ['star-wars', 'Star Wars', ['Star Wars: Knights of the Old Republic', 'Star Wars: Knights of the Old Republic II: The Sith Lords', 'Star Wars Jedi: Fallen Order', 'Star Wars Jedi: Survivor']],
   ['pokemon', 'Pokemon', ['Pokémon Red', 'Pokémon Blue', 'Pokémon Gold', 'Pokémon Silver', 'Pokémon Ruby', 'Pokémon Sapphire']],
-  ['resident-evil', 'Resident Evil', ['Resident Evil', 'Resident Evil 2', 'Resident Evil 3: Nemesis', 'Resident Evil 4', 'Resident Evil 7: Biohazard']],
+  ['resident-evil', 'Resident Evil', ['Resident Evil', 'Resident Evil 2', 'Resident Evil 3: Nemesis', 'Resident Evil 4', 'Resident Evil 7: Biohazard', 'Resident Evil Code: Veronica', 'Resident Evil Zero', 'Resident Evil 5', 'Resident Evil: Revelations', 'Resident Evil 6', 'Resident Evil: Revelations 2', 'Resident Evil Village']],
   ['spider-man', 'Spider-Man', ["Marvel's Spider-Man", "Marvel's Spider-Man: Miles Morales", "Marvel's Spider-Man 2", 'Spider-Man: Shattered Dimensions']],
   ['toy-story', 'Toy Story / Lightyear', ['Toy Story', 'Toy Story 2: Buzz Lightyear to the Rescue', 'Toy Story 3', 'Toy Story Mania!']],
   ['jurassic', 'Jurassic Park / Jurassic World', ['Jurassic Park: Operation Genesis', 'Jurassic World Evolution', 'Jurassic World Evolution 2', 'Jurassic Park: The Game']],
@@ -35,12 +35,18 @@ const games = [
   ['the-legend-of-zelda', 'The Legend of Zelda', ['The Legend of Zelda', 'Zelda II: The Adventure of Link', 'The Legend of Zelda: A Link to the Past', 'The Legend of Zelda: Ocarina of Time', 'The Legend of Zelda: Breath of the Wild', "The Legend of Zelda: Link's Awakening", "The Legend of Zelda: Majora's Mask", 'The Legend of Zelda: Oracle of Seasons', 'The Legend of Zelda: Oracle of Ages', 'The Legend of Zelda: Four Swords', 'The Legend of Zelda: The Wind Waker', 'The Legend of Zelda: Four Swords Adventures', 'The Legend of Zelda: The Minish Cap', 'The Legend of Zelda: Twilight Princess', 'The Legend of Zelda: Phantom Hourglass', 'The Legend of Zelda: Spirit Tracks', 'The Legend of Zelda: Skyward Sword', 'The Legend of Zelda: A Link Between Worlds', 'The Legend of Zelda: Tri Force Heroes', 'The Legend of Zelda: Tears of the Kingdom', 'The Legend of Zelda: Echoes of Wisdom']],
   ['sonic', 'Sonic the Hedgehog', ['Sonic the Hedgehog', 'Sonic the Hedgehog 2', 'Sonic the Hedgehog 3', 'Sonic Adventure', 'Sonic Mania']],
   ['tomb-raider', 'Tomb Raider', ['Tomb Raider', 'Tomb Raider II', 'Tomb Raider III', 'Tomb Raider: Legend', 'Rise of the Tomb Raider']],
-  ['assassins-creed', "Assassin's Creed", ["Assassin's Creed", "Assassin's Creed II", "Assassin's Creed Brotherhood", "Assassin's Creed Origins", "Assassin's Creed Odyssey"]],
+  ['assassins-creed', "Assassin's Creed", ["Assassin's Creed", "Assassin's Creed II", "Assassin's Creed Brotherhood", "Assassin's Creed Origins", "Assassin's Creed Odyssey", "Assassin's Creed Revelations", "Assassin's Creed III", "Assassin's Creed IV: Black Flag", "Assassin's Creed Rogue", "Assassin's Creed Unity", "Assassin's Creed Syndicate", "Assassin's Creed Valhalla", "Assassin's Creed Mirage", "Assassin's Creed Shadows", "Assassin's Creed Chronicles: China", "Assassin's Creed Chronicles: India", "Assassin's Creed Chronicles: Russia"]],
   ['final-fantasy', 'Final Fantasy', ['Final Fantasy', 'Final Fantasy II', 'Final Fantasy III', 'Final Fantasy IV', 'Final Fantasy VII']],
-  ['god-of-war', 'God of War', ['God of War', 'God of War II', 'God of War III', 'God of War Ragnarök']],
+  ['god-of-war', 'God of War', ['God of War', 'God of War II', 'God of War III', 'God of War Ragnarök', 'God of War: Betrayal', 'God of War: Chains of Olympus', 'God of War: Ghost of Sparta', 'God of War: Ascension', 'God of War (2018)', 'God of War Sons of Sparta']],
   ['mass-effect', 'Mass Effect', ['Mass Effect', 'Mass Effect 2', 'Mass Effect 3', 'Mass Effect: Andromeda']],
-  ['uncharted', 'Uncharted', ["Uncharted: Drake's Fortune", 'Uncharted 2: Among Thieves', "Uncharted 3: Drake's Deception", "Uncharted 4: A Thief's End"]],
-  ['halo', 'Halo', ['Halo: Combat Evolved', 'Halo 2', 'Halo 3', 'Halo 4', 'Halo Infinite']],
+  ['uncharted', 'Uncharted', ["Uncharted: Drake's Fortune", 'Uncharted 2: Among Thieves', "Uncharted 3: Drake's Deception", "Uncharted 4: A Thief's End", 'Uncharted: Golden Abyss', 'Uncharted: Fight for Fortune']],
+  ['horizon', 'Horizon', ['Horizon Zero Dawn', 'Horizon Forbidden West', 'Horizon Call of the Mountain', 'LEGO Horizon Adventures']],
+  ['last-of-us', 'The Last of Us', ['The Last of Us', 'The Last of Us Part II']],
+  ['halo', 'Halo', ['Halo: Combat Evolved', 'Halo 2', 'Halo 3', 'Halo 4', 'Halo Infinite', 'Halo Wars', 'Halo 3: ODST', 'Halo: Reach', 'Halo: Spartan Assault', 'Halo: Spartan Strike', 'Halo 5: Guardians', 'Halo Wars 2']],
+  ['gears-of-war', 'Gears of War', ['Gears of War', 'Gears of War 2', 'Gears of War 3', 'Gears of War: Judgment', 'Gears of War 4', 'Gears 5', 'Gears Tactics', 'Gears of War: E-Day']],
+  ['fable', 'Fable', ['Fable (2004)', 'Fable II', 'Fable III', 'Fable: The Journey', 'Fable (2027)']],
+  ['dark-souls', 'Dark Souls', ['Dark Souls', 'Dark Souls II', 'Dark Souls III']],
+  ['devil-may-cry', 'Devil May Cry', ['Devil May Cry', 'Devil May Cry 2', "Devil May Cry 3: Dante's Awakening", 'Devil May Cry 4', 'DmC: Devil May Cry', 'Devil May Cry 5']],
   ['metal-gear', 'Metal Gear', ['Metal Gear', 'Metal Gear 2: Solid Snake', 'Metal Gear Solid', 'Metal Gear Solid 2: Sons of Liberty', 'Metal Gear Solid 3: Snake Eater']],
   ['street-fighter', 'Street Fighter', ['Street Fighter', 'Street Fighter II', 'Street Fighter III', 'Street Fighter IV', 'Street Fighter 6']],
   ['mortal-kombat', 'Mortal Kombat', ['Mortal Kombat', 'Mortal Kombat II', 'Mortal Kombat 3', 'Mortal Kombat 11']],
@@ -59,7 +65,7 @@ const games = [
   ['monster-hunter', 'Monster Hunter', ['Monster Hunter', 'Monster Hunter Freedom', 'Monster Hunter Tri', 'Monster Hunter: World', 'Monster Hunter Rise', 'Monster Hunter Wilds']],
 ];
 const novels = [
-  ['the-witcher', 'The Witcher', ['Blood of Elves', 'Time of Contempt', 'Baptism of Fire', 'The Tower of the Swallow', 'The Lady of the Lake', 'Season of Storms', 'Crossroads of Ravens']],
+  ['the-witcher', 'The Witcher', ['Blood of Elves', 'Time of Contempt', 'Baptism of Fire', 'The Tower of the Swallow', 'The Lady of the Lake', 'Season of Storms', 'Crossroads of Ravens', 'The Last Wish', 'Sword of Destiny']],
   ['middle-earth', 'Middle-earth', ['The Hobbit', 'The Fellowship of the Ring', 'The Two Towers', 'The Return of the King']],
   ['wizarding-world', 'Wizarding World', ["Harry Potter and the Philosopher's Stone", 'Harry Potter and the Chamber of Secrets', 'Harry Potter and the Prisoner of Azkaban', 'Harry Potter and the Goblet of Fire', 'Harry Potter and the Order of the Phoenix', 'Harry Potter and the Half-Blood Prince', 'Harry Potter and the Deathly Hallows']],
   ['dune', 'Dune', ['Dune', 'Dune Messiah', 'Children of Dune', 'God Emperor of Dune', 'Heretics of Dune', 'Chapterhouse: Dune']],
@@ -73,6 +79,15 @@ const novels = [
   ['stormlight-archive', 'The Stormlight Archive', ['The Way of Kings', 'Words of Radiance', 'Oathbringer', 'Rhythm of War', 'Wind and Truth']],
   ['red-rising', 'Red Rising', ['Red Rising', 'Golden Son', 'Morning Star', 'Iron Gold', 'Dark Age', 'Light Bringer']],
   ['hercule-poirot', 'Hercule Poirot', ['The Mysterious Affair at Styles', 'Murder on the Orient Express', 'The ABC Murders', 'Death on the Nile', 'Five Little Pigs', 'Curtain']],
+  ['god-of-war', 'God of War', ['God of War (2010 Novel)', 'God of War II (Novel)', 'God of War (2018 Novel)']],
+  ['uncharted', 'Uncharted', ['Uncharted: The Fourth Labyrinth']],
+  ['halo', 'Halo', ['Halo: The Fall of Reach', 'Halo: The Flood', 'Halo: First Strike', 'Halo: Ghosts of Onyx', 'Halo: Contact Harvest', 'Halo: The Cole Protocol']],
+  ['gears-of-war', 'Gears of War', ['Gears of War: Aspho Fields', "Gears of War: Jacinto's Remnant", 'Gears of War: Anvil Gate', "Gears of War: Coalition's End", 'Gears of War: The Slab', 'Gears of War: Ascendance', 'Gears of War: Bloodlines', 'Gears of War: Ephyra Rising']],
+  ['fable', 'Fable', ['Fable: The Balverine Order', 'Fable: Blood Ties', 'Fable: Edge of the World']],
+  ['spider-man-insomniac', "Marvel's Spider-Man (Insomniac)", ["Marvel's Spider-Man: Hostile Takeover", "Marvel's Spider-Man: Miles Morales - Wings of Fury"]],
+  ['assassins-creed', "Assassin's Creed", ["Assassin's Creed: Renaissance", "Assassin's Creed: Brotherhood", "Assassin's Creed: The Secret Crusade", "Assassin's Creed: Revelations", "Assassin's Creed: Forsaken", "Assassin's Creed: Black Flag"]],
+  ['resident-evil', 'Resident Evil', ['Resident Evil: The Umbrella Conspiracy', 'Resident Evil: Caliban Cove', 'Resident Evil: City of the Dead']],
+  ['devil-may-cry', 'Devil May Cry', ['Devil May Cry Volume 1', 'Devil May Cry Volume 2', 'Devil May Cry 4: Deadly Fortune', 'Devil May Cry 5: Before the Nightmare']],
 ];
 const extraNovelSources = {
   'narnia': {name: 'C. S. Lewis', source: 'https://www.cslewis.com/the-narnian-order-of-things/'},
@@ -93,7 +108,38 @@ const extraNovelTitleSources = {
   'The House of Hades': 'https://rickriordan.com/series/the-heroes-of-olympus/',
   'The Blood of Olympus': 'https://rickriordan.com/series/the-heroes-of-olympus/',
   'Murder on the Orient Express': 'https://www.agathachristie.com/stories/murder-on-the-orient-express',
+  'The Last Wish': 'https://www.hachettebookgroup.com/series/the-witcher/',
+  'Sword of Destiny': 'https://prod-grasset-dev.hachettebookgroup.com/series/andrzej-sapkowski/the-witcher/',
 };
+const proposedBookSources = {
+  'halo': () => 'https://www.halowaypoint.com/news/official-halo-book-guide',
+  'uncharted': () => 'https://www.penguinrandomhouse.biz/libraries/pdfs/RandomRevFall11.pdf',
+  'assassins-creed': () => 'https://www.penguin.co.uk/series/ASSCRE/assassins-creed',
+  'gears-of-war': title => ['Gears of War: Aspho Fields', "Gears of War: Jacinto's Remnant", 'Gears of War: Anvil Gate', 'Gears of War: Bloodlines', 'Gears of War: Ephyra Rising'].includes(title) ? 'https://www.penguinrandomhouse.com/series/ZGW/gears-of-war/' : undefined,
+  'devil-may-cry': title => title === 'Devil May Cry 5: Before the Nightmare' ? 'https://www.kadokawa.co.jp/product/321812000519/' : undefined,
+  'god-of-war': title => title === 'God of War (2018 Novel)' ? 'https://titanbooks.com/9741-god-of-war-the-official-novelization/' : 'https://www.penguinrandomhouse.com/series/A5E/god-of-war/',
+  'spider-man-insomniac': title => title === "Marvel's Spider-Man: Hostile Takeover" ? 'https://titanbooks.com/catalog/fiction/gaming/?page=7' : undefined,
+};
+const bookDetails = {
+  'God of War (2010 Novel)': {source_url: 'https://www.penguinrandomhouse.com/books/174353/god-of-war-by-matthew-stover-and-robert-e-vardeman/', creators: [{name: 'Matthew Stover', role: 'Author'}, {name: 'Robert E. Vardeman', role: 'Author'}]},
+  'God of War II (Novel)': {source_url: 'https://www.penguinrandomhouse.com/books/7889/god-of-war-ii-by-robert-e-vardeman/', creators: [{name: 'Robert E. Vardeman', role: 'Author'}]},
+  'God of War (2018 Novel)': {source_url: 'https://titanbooks.com/9741-god-of-war-the-official-novelization/', creators: [{name: 'J. M. Barlog', role: 'Author'}]},
+  'Uncharted: The Fourth Labyrinth': {source_url: 'https://www.penguinrandomhouse.biz/libraries/pdfs/RandomRevFall11.pdf', creators: [{name: 'Christopher Golden', role: 'Author'}]},
+  "Gears of War: Coalition's End": {source_url: 'https://www.karentraviss.com/books_and_stuff/game_based_books/index.html', creators: [{name: 'Karen Traviss', role: 'Author'}]},
+  'Gears of War: Aspho Fields': {source_url: 'https://www.karentraviss.com/books_and_stuff/game_based_books/index.html', creators: [{name: 'Karen Traviss', role: 'Author'}]},
+  "Gears of War: Jacinto's Remnant": {source_url: 'https://www.karentraviss.com/books_and_stuff/game_based_books/index.html', creators: [{name: 'Karen Traviss', role: 'Author'}]},
+  'Gears of War: Anvil Gate': {source_url: 'https://www.karentraviss.com/books_and_stuff/game_based_books/index.html', creators: [{name: 'Karen Traviss', role: 'Author'}]},
+  'Gears of War: The Slab': {source_url: 'https://www.karentraviss.com/books_and_stuff/game_based_books/index.html', creators: [{name: 'Karen Traviss', role: 'Author'}]},
+  'Gears of War: Ascendance': {source_url: 'https://titanbooks.com/blog/titan-books-announce-new-gears-of-war-companion-titles/', creators: [{name: 'Jason M. Hough', role: 'Author'}]},
+  'Gears of War: Bloodlines': {source_url: 'https://titanbooks.com/70327-gears-of-war-bloodlines/', creators: [{name: 'Jason M. Hough', role: 'Author'}]},
+  'Gears of War: Ephyra Rising': {source_url: 'https://titanbooks.com/70446-gears-of-war-ephyra-rising/', creators: [{name: 'Michael A. Stackpole', role: 'Author'}]},
+  'Fable: The Balverine Order': {source_url: 'https://peterdavid.net/bibliography/', creators: [{name: 'Peter David', role: 'Author'}]},
+  'Fable: Blood Ties': {source_url: 'https://www.penguinrandomhouse.com/books/308299/fable-blood-ties-by-peter-david/', creators: [{name: 'Peter David', role: 'Author'}]},
+  'Fable: Edge of the World': {source_url: 'https://titanbooks.com/6831-fable-edge-of-the-world/', creators: [{name: 'Christie Golden', role: 'Author'}]},
+  "Marvel's Spider-Man: Hostile Takeover": {source_url: 'https://titanbooks.com/catalog/fiction/gaming/?page=7', creators: [{name: 'David Liss', role: 'Author'}]},
+  "Marvel's Spider-Man: Miles Morales - Wings of Fury": {source_url: 'https://titanbooks.com/70338-marvels-spider-man-miles-morales-wings-of-fury/', creators: [{name: 'Brittney Morris', role: 'Author'}]},
+};
+const haloAuthors = {'Halo: The Fall of Reach': 'Eric Nylund', 'Halo: The Flood': 'William C. Dietz', 'Halo: First Strike': 'Eric Nylund', 'Halo: Ghosts of Onyx': 'Eric Nylund', 'Halo: Contact Harvest': 'Joseph Staten', 'Halo: The Cole Protocol': 'Tobias Buckell'};
 // Years are included only when the cited author page explicitly states them.
 const extraNovelYears = {'Mistborn: The Final Empire': 2006, 'The Well of Ascension': 2007, 'The Hero of Ages': 2008};
 // These URLs support the existence/names of the listed games, not a release
@@ -125,11 +171,33 @@ const catalogueSources = {
   'half-life': title => ({'Half-Life': 'https://store.steampowered.com/app/70/HalfLife/', 'Half-Life: Opposing Force': 'https://store.steampowered.com/app/50/HalfLife_Opposing_Force/', 'Half-Life: Blue Shift': 'https://store.steampowered.com/app/130/HalfLife_Blue_Shift/', 'Half-Life 2': 'https://store.steampowered.com/app/220/HalfLife_2/', 'Half-Life 2: Episode One': 'https://store.steampowered.com/oldnews/?appids=70%2C220%2C380%2C420&feed=steam_announce', 'Half-Life 2: Episode Two': 'https://store.steampowered.com/oldnews/?appids=70%2C220%2C380%2C420&feed=steam_announce', 'Half-Life: Alyx': 'https://store.steampowered.com/app/546560/HalfLife_Alyx/'})[title],
   'portal': title => title === 'Portal' ? 'https://store.steampowered.com/app/400/Portal/' : 'https://store.steampowered.com/app/620/Portal_2/',
   'counter-strike': title => title === 'Counter-Strike: Global Offensive' ? 'https://store.steampowered.com/app/730/' : undefined,
+  'god-of-war': title => title === 'God of War: Betrayal' ? undefined : 'https://www.playstation.com/en-us/god-of-war/',
+  'uncharted': title => title === 'Uncharted: Fight for Fortune' || title === 'Uncharted: Golden Abyss' ? 'https://blog.playstation.com/archive/2012/11/19/introducing-uncharted-fight-for-fortune-for-ps-vita/' : undefined,
+  'horizon': () => 'https://www.playstation.com/en-nz/horizon/',
+  'last-of-us': () => 'https://www.playstation.com/en-us/the-last-of-us/',
+  'assassins-creed': title => title === "Assassin's Creed Shadows" ? 'https://store.ubisoft.com/us/search?q=Assassin%27s+Creed' : 'https://news.ubisoft.com/en-au/article/6ceMaQ0MpYMPeN1mJxXlLF/how-to-play-the-assassins-creed-games-in-order',
+  'grand-theft-auto': title => title === 'Grand Theft Auto VI' ? 'https://www.rockstargames.com/newswire/article/39akk424a9oo53/grand-theft-auto-vi-now-available' : undefined,
+  'the-witcher': title => title === 'The Witcher IV' ? 'https://www.thewitcher.com/us/en/news/51115/the-witcher-iv-cinematic-reveal-trailer' : undefined,
+  'gears-of-war': title => title === 'Gears of War: E-Day' ? 'https://www.gearsofwar.com/en-us/news/emergence-begins-tomorrow/' : undefined,
+  'fable': title => title === 'Fable (2027)' ? 'https://www.xbox.com/en-US/games/fable' : undefined,
+  'elden-ring': title => title === 'Elden Ring Nightreign' ? 'https://en.bandainamcoent.eu/elden-ring/news/fromsoftware-and-bandai-namco-reveal-elden-ring-nightreign' : undefined,
 };
 const catalogueNotes = {
   'Counter-Strike: Global Offensive': {en: 'Counter-Strike 2 was distributed as an upgrade to CS:GO; these are catalogued as distinct releases.', es: 'Counter-Strike 2 se distribuyó como actualización de CS:GO; se catalogan como lanzamientos distintos.'},
   'Half-Life 2: Episode One': {en: 'Originally released separately; now included with Half-Life 2 on Steam.', es: 'Publicado originalmente por separado; ahora incluido con Half-Life 2 en Steam.'},
   'Half-Life 2: Episode Two': {en: 'Originally released separately; now included with Half-Life 2 on Steam.', es: 'Publicado originalmente por separado; ahora incluido con Half-Life 2 en Steam.'},
+  'LEGO Horizon Adventures': {en: 'A LEGO reimagining; its continuity is not assumed to be the same as the main games.', es: 'Reinterpretación de LEGO; no se presupone que comparta continuidad con los juegos principales.'},
+  'DmC: Devil May Cry': {en: 'A reboot, catalogued separately from the original games’ continuity.', es: 'Reinicio catalogado por separado de la continuidad de los juegos originales.'},
+  'Fable (2027)': {en: 'Announced for 2027; its continuity with earlier games is not assumed.', es: 'Anunciado para 2027; no se presupone su continuidad con juegos anteriores.'},
+  'Elden Ring Nightreign': {en: 'Set in a parallel universe to Elden Ring, according to the publisher.', es: 'Ambientado en un universo paralelo a Elden Ring, según la editorial.'},
+};
+const catalogueFacts = {
+  'Grand Theft Auto VI': {release_year: 2026},
+  'Gears of War: E-Day': {release_year: 2026},
+  'God of War Sons of Sparta': {release_year: 2026},
+  'God of War (2018)': {release_year: 2018},
+  'Fable (2027)': {release_year: 2027, release_status: 'announced'},
+  'The Witcher IV': {release_status: 'announced'},
 };
 // Only individually sourced facts; all other fields remain unknown pending review.
 const facts = {
@@ -179,8 +247,9 @@ for (const [filename, format, groups] of [['games', 'video_game', games], ['nove
     if (error.code === 'ENOENT') return null;
     throw error;
   });
-  const oldMemberships = new Map((previous?.memberships ?? []).map(row => [row.work_id, row.franchise_id]));
-  const existing = new Map((previous?.works ?? []).filter(row => row.format === format).map(row => [`${oldMemberships.get(row.id)}\0${row.title}`, row.id]));
+  const oldMemberships = new Map();
+  for (const row of previous?.memberships ?? []) if (!oldMemberships.has(row.work_id)) oldMemberships.set(row.work_id, row.franchise_id);
+  const existing = new Map((previous?.works ?? []).filter(row => row.format === format || (filename === 'novels' && row.format === 'story_collection')).map(row => [`${oldMemberships.get(row.id)}\0${row.title}`, row.id]));
   const used = new Set((previous?.works ?? []).map(row => row.id));
   const retained = new Set();
   const seed = {schema_version: 1, metadata: {status: 'needs_review', coverage: 'Initial provisional selection; not comprehensive', sources: ['https://www.callofduty.com/en/store/games', 'https://www.avatar.com/games/', 'https://www.thewitcher.com/us/en/classics', 'https://www.ea.com/news/ea-sports-fc']}, franchises: [], works: [], memberships: []};
@@ -198,14 +267,23 @@ for (const [filename, format, groups] of [['games', 'video_game', games], ['nove
       }
       if (retained.has(id)) throw new Error(`Duplicate work: ${title} in ${franchise}`);
       retained.add(id);
-      const author = filename === 'novels' && franchise === 'wizarding-world' ? {name: 'J.K. Rowling', source: 'https://www.bloomsbury.com/uk/author/jk-rowling/'} : filename === 'novels' && franchise === 'percy-jackson' ? {name: 'Rick Riordan', source: 'https://rickriordan.com/series/percy-jackson-and-the-olympians/'} : filename === 'novels' && franchise === 'hunger-games' ? {name: 'Suzanne Collins', source: 'https://www.suzannecollinsbooks.com/works.htm'} : filename === 'novels' && franchise === 'game-of-thrones' ? {name: 'George R. R. Martin', source: 'https://georgerrmartin.com/bibliography/'} : filename === 'novels' && franchise === 'dune' ? {name: 'Frank Herbert', source: 'https://www.penguinrandomhouse.com/authors/12693/frank-herbert/'} : filename === 'novels' && franchise === 'middle-earth' ? {name: 'J.R.R. Tolkien', source: 'https://www.tolkienestate.com/writing/the-lord-of-the-rings/'} : filename === 'novels' && franchise === 'the-witcher' ? {name: 'Andrzej Sapkowski', source: 'https://www.hachettebookgroup.com/series-list/andrzej-sapkowskis-witcher-series/'} : filename === 'novels' ? extraNovelSources[franchise] : null;
+      const author = filename === 'novels' && franchise === 'wizarding-world' ? {name: 'J.K. Rowling', source: 'https://www.bloomsbury.com/uk/author/jk-rowling/'} : filename === 'novels' && franchise === 'percy-jackson' ? {name: 'Rick Riordan', source: 'https://rickriordan.com/series/percy-jackson-and-the-olympians/'} : filename === 'novels' && franchise === 'hunger-games' ? {name: 'Suzanne Collins', source: 'https://www.suzannecollinsbooks.com/works.htm'} : filename === 'novels' && franchise === 'game-of-thrones' ? {name: 'George R. R. Martin', source: 'https://georgerrmartin.com/bibliography/'} : filename === 'novels' && franchise === 'dune' ? {name: 'Frank Herbert', source: 'https://www.penguinrandomhouse.com/authors/12693/frank-herbert/'} : filename === 'novels' && franchise === 'middle-earth' ? {name: 'J.R.R. Tolkien', source: 'https://www.tolkienestate.com/writing/the-lord-of-the-rings/'} : filename === 'novels' && franchise === 'the-witcher' ? {name: 'Andrzej Sapkowski', source: 'https://www.hachettebookgroup.com/series-list/andrzej-sapkowskis-witcher-series/'} : filename === 'novels' && franchise === 'halo' ? {name: haloAuthors[title], source: 'https://www.halowaypoint.com/news/official-halo-book-guide'} : filename === 'novels' && franchise === 'assassins-creed' ? {name: 'Oliver Bowden', source: 'https://www.penguin.co.uk/series/ASSCRE/assassins-creed'} : filename === 'novels' ? extraNovelSources[franchise] : null;
       const sportsSource = filename === 'games' ? sportsSources[franchise]?.(title) ?? catalogueSources[franchise]?.(title) : undefined;
-      seed.works.push({id, title, format, release_year: filename === 'games' ? sportsYears[title] ?? null : extraNovelYears[title] ?? null, review_status: 'needs_review', source_ids: [], ...(sportsSource ? {source_url: sportsSource} : {}), ...(filename === 'games' && catalogueNotes[title] ? {release_note: catalogueNotes[title]} : {}), ...(author ? {creators: [{name: author.name, role: 'Author'}], source_url: extraNovelTitleSources[title] ?? author.source} : {}), ...facts[id]});
+      const proposedSource = filename === 'novels' ? proposedBookSources[franchise]?.(title) : undefined;
+      const workFormat = filename === 'novels' && franchise === 'the-witcher' && ['The Last Wish', 'Sword of Destiny'].includes(title) ? 'story_collection' : format;
+      seed.works.push({id, title, format: workFormat, release_year: filename === 'games' ? sportsYears[title] ?? null : extraNovelYears[title] ?? null, review_status: 'needs_review', source_ids: [], ...(sportsSource || proposedSource ? {source_url: sportsSource ?? proposedSource} : {}), ...(filename === 'games' && catalogueNotes[title] ? {release_note: catalogueNotes[title]} : {}), ...(filename === 'games' ? catalogueFacts[title] ?? {} : {}), ...(author ? {creators: [{name: author.name, role: 'Author'}], source_url: extraNovelTitleSources[title] ?? author.source} : {}), ...(filename === 'novels' ? bookDetails[title] ?? {} : {}), ...facts[id]});
       seed.memberships.push({id: `membership--${id}`, work_id: id, franchise_id: franchise, continuity_id: null, review_status: 'needs_review', source_ids: []});
     });
   }
   for (const id of existing.values()) if (!retained.has(id)) throw new Error(`Refusing to remove or rename ${id}; review links and data before changing its identity`);
   if (filename === 'games') {
+    // Keep the historical Spider-Man IDs while exposing Insomniac's distinct
+    // game universe as an additional, explicitly scoped franchise.
+    seed.franchises.push({id: 'spider-man-insomniac', name: "Marvel's Spider-Man (Insomniac)", review_status: 'needs_review'});
+    for (const id of ['game--spider-man--1', 'game--spider-man--2', 'game--spider-man--3']) {
+      if (!seed.works.some(row => row.id === id)) throw new Error(`Missing Insomniac game ${id}`);
+      seed.memberships.push({id: `membership--insomniac--${id}`, work_id: id, franchise_id: 'spider-man-insomniac', continuity_id: null, review_status: 'needs_review', source_ids: []});
+    }
     for (const [id, title, year] of [['film--avatar-cameron--2009', 'Avatar', 2009], ['film--avatar-the-way-of-water--2022', 'Avatar: The Way of Water', 2022], ['film--avatar-fire-and-ash--2025', 'Avatar: Fire and Ash', 2025]]) {
       seed.works.push({id, title, format: 'film', release_year: year, review_status: 'needs_review', source_ids: ['https://www.avatar.com/movies/']});
       seed.memberships.push({id: `membership--${id}`, work_id: id, franchise_id: 'avatar-cameron', continuity_id: null, review_status: 'needs_review', source_ids: []});

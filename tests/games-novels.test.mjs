@@ -29,13 +29,14 @@ test('games and novels join their existing franchises without inventing continui
     assert.ok(avatar.platforms.includes('PlayStation 5'));
     assert.equal(avatar.developer, 'Massive Entertainment');
     assert.equal(dataset.works.find(work => work.id === 'novel--wizarding-world--1').creators, 'J.K. Rowling (Author)');
-    assert.equal(dataset.works.filter(work => work.medium === 'game' && work.memberships.some(m => m.franchiseId === 'halo')).length, 5);
+    assert.equal(dataset.works.filter(work => work.medium === 'game' && work.memberships.some(m => m.franchiseId === 'halo')).length, 12);
     assert.equal(dataset.works.filter(work => work.format === 'Novel' && work.memberships.some(m => m.franchiseId === 'game-of-thrones')).length, 5);
     assert.equal(dataset.works.find(work => work.id === 'novel--percy-jackson--1').creators, 'Rick Riordan (Author)');
-    for (const [franchise, formats] of [['super-mario', ['Film', 'Video game', 'Comic']], ['league-of-legends', ['Series', 'Video game', 'Comic']], ['warcraft', ['Film', 'Video game', 'Novel', 'Comic']], ['elden-ring', ['Video game', 'Manga']]]) {
+    for (const [franchise, formats] of [['super-mario', ['Film', 'Video game', 'Comic']], ['league-of-legends', ['Series', 'Video game', 'Comic']], ['warcraft', ['Film', 'Video game', 'Novel', 'Comic']]]) {
       const actual = new Set(dataset.works.filter(work => work.memberships.some(m => m.franchiseId === franchise)).map(work => work.format));
       for (const format of formats) assert.ok(actual.has(format), `${franchise} missing ${format}`);
     }
+    assert.ok(!dataset.works.some(work => work.memberships.some(m => m.franchiseId === 'elden-ring')));
   } finally { await server.close(); }
 });
 

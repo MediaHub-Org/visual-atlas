@@ -8,7 +8,8 @@ import {tmdbExpiry} from './tmdb-cache.mjs';
 const seed = JSON.parse(await readFile('public/data/media_novels_seed.json', 'utf8'));
 const onlyAt = process.argv.indexOf('--only');
 const only = onlyAt < 0 ? null : process.argv[onlyAt + 1];
-if (onlyAt >= 0 && !seed.works.some(row => row.format === 'novel' && row.id === only)) throw new Error('Unknown novel id');
+const isBook = row => row.format === 'novel' || row.format === 'story_collection';
+if (onlyAt >= 0 && !seed.works.some(row => isBook(row) && row.id === only)) throw new Error('Unknown book id');
 const franchisesAt = process.argv.indexOf('--franchises');
 const franchises = franchisesAt < 0 ? null : (process.argv[franchisesAt + 1] ?? '').split(',').filter(Boolean);
 if (franchises && (!franchises.length || franchises.some(id => !seed.franchises.some(row => row.id === id)))) throw new Error('Unknown franchise id');
@@ -24,6 +25,8 @@ const reviewedWorks = {
   'novel--the-witcher--3': {key: '/works/OL2577480W', title: 'Chrzest ognia'},
   'novel--the-witcher--4': {key: '/works/OL2577478W', title: 'Wieża jaskółki'},
   'novel--the-witcher--5': {key: '/works/OL18132161W', title: 'Pani Jeziora'},
+  'novel--the-witcher--8': {key: '/works/OL2577482W', title: 'Ostatnie życzenie'},
+  'novel--the-witcher--9': {key: '/works/OL2577472W', title: 'Miecz przeznaczenia'},
   'novel--wizarding-world--1': {key: '/works/OL82563W', title: "Harry Potter and the Philosopher's Stone"},
   'novel--wizarding-world--3': {key: '/works/OL82536W', title: 'Harry Potter and the Prisoner of Azkaban'},
   'novel--wizarding-world--6': {key: '/works/OL82565W', title: 'Harry Potter and the Half-Blood Prince'},
@@ -31,6 +34,8 @@ const reviewedWorks = {
   // Open Library's work title is "The Final Empire"; the subtitle identifies
   // the Mistborn novel rather than a different work with a similar title.
   'novel--mistborn--1': {key: '/works/OL5738148W', title: 'The Final Empire'},
+  // The work-level Open Library title omits the franchise and character.
+  'novel--spider-man-insomniac--2': {key: '/works/OL24557900W', title: 'Wings of Fury'},
   'novel--game-of-thrones--1': {key: '/works/OL257943W', title: 'A Game of Thrones'},
   'novel--game-of-thrones--2': {key: '/works/OL257939W', title: 'A Clash of Kings'},
   'novel--percy-jackson--1': {key: '/works/OL492658W', title: 'The Lightning Thief'},
@@ -47,7 +52,7 @@ const searchTitles = {
   'novel--warcraft--4': 'War Crimes',
   'novel--warcraft--5': 'Before the Storm',
 };
-for (const work of seed.works.filter(row => row.format === 'novel' && (!only || row.id === only) && (!allowedWorks || allowedWorks.has(row.id)))) {
+for (const work of seed.works.filter(row => isBook(row) && (!only || row.id === only) && (!allowedWorks || allowedWorks.has(row.id)))) {
   if ((await Promise.all(['jpg', 'png', 'webp'].map(ext => readFile(join(dir, `${work.id}.${ext}`)).then(() => true).catch(() => false)))).some(Boolean)) continue;
   const author = work.creators?.find(person => person.role === 'Author')?.name;
   if (!author) { skipped++; continue; }

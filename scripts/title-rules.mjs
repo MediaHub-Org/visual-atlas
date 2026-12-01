@@ -2,6 +2,9 @@
 // rule narrows the search and, when the label names a specific edition, picks it
 // explicitly: the scripts still verify every field against TMDB.
 export const titleRules = {
+  'series--halo--2022': {query: 'Halo', year: 2022},
+  'series--devil-may-cry--2007': {query: 'Devil May Cry', year: 2007},
+  'series--devil-may-cry--2025': {query: 'Devil May Cry', year: 2025},
   'series--doctor-who-original-series': {query: 'Doctor Who', prefer: 'earliest'},
   'series--doctor-who-revived-series': {query: 'Doctor Who', year: 2005},
   'series--battlestar-galactica-reimagined-series': {query: 'Battlestar Galactica', prefer: 'latest'},

@@ -80,6 +80,51 @@
       "id": "hercule-poirot",
       "name": "Hercule Poirot",
       "review_status": "needs_review"
+    },
+    {
+      "id": "god-of-war",
+      "name": "God of War",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "uncharted",
+      "name": "Uncharted",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "halo",
+      "name": "Halo",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "gears-of-war",
+      "name": "Gears of War",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "fable",
+      "name": "Fable",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "spider-man-insomniac",
+      "name": "Marvel's Spider-Man (Insomniac)",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "assassins-creed",
+      "name": "Assassin's Creed",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "resident-evil",
+      "name": "Resident Evil",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "devil-may-cry",
+      "name": "Devil May Cry",
+      "review_status": "needs_review"
     }
   ],
   "works": [
@@ -177,6 +222,36 @@
       "id": "novel--the-witcher--7",
       "title": "Crossroads of Ravens",
       "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Andrzej Sapkowski",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://prod-grasset-dev.hachettebookgroup.com/series/andrzej-sapkowski/the-witcher/"
+    },
+    {
+      "id": "novel--the-witcher--8",
+      "title": "The Last Wish",
+      "format": "story_collection",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Andrzej Sapkowski",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.hachettebookgroup.com/series/the-witcher/"
+    },
+    {
+      "id": "novel--the-witcher--9",
+      "title": "Sword of Destiny",
+      "format": "story_collection",
       "release_year": null,
       "review_status": "needs_review",
       "source_ids": [],
@@ -1357,6 +1432,502 @@
         }
       ],
       "source_url": "https://www.agathachristie.com/en/news/2021/read-christie-2021"
+    },
+    {
+      "id": "novel--god-of-war--1",
+      "title": "God of War (2010 Novel)",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.penguinrandomhouse.com/books/174353/god-of-war-by-matthew-stover-and-robert-e-vardeman/",
+      "creators": [
+        {
+          "name": "Matthew Stover",
+          "role": "Author"
+        },
+        {
+          "name": "Robert E. Vardeman",
+          "role": "Author"
+        }
+      ]
+    },
+    {
+      "id": "novel--god-of-war--2",
+      "title": "God of War II (Novel)",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.penguinrandomhouse.com/books/7889/god-of-war-ii-by-robert-e-vardeman/",
+      "creators": [
+        {
+          "name": "Robert E. Vardeman",
+          "role": "Author"
+        }
+      ]
+    },
+    {
+      "id": "novel--god-of-war--3",
+      "title": "God of War (2018 Novel)",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://titanbooks.com/9741-god-of-war-the-official-novelization/",
+      "creators": [
+        {
+          "name": "J. M. Barlog",
+          "role": "Author"
+        }
+      ]
+    },
+    {
+      "id": "novel--uncharted--1",
+      "title": "Uncharted: The Fourth Labyrinth",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.penguinrandomhouse.biz/libraries/pdfs/RandomRevFall11.pdf",
+      "creators": [
+        {
+          "name": "Christopher Golden",
+          "role": "Author"
+        }
+      ]
+    },
+    {
+      "id": "novel--halo--1",
+      "title": "Halo: The Fall of Reach",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.halowaypoint.com/news/official-halo-book-guide",
+      "creators": [
+        {
+          "name": "Eric Nylund",
+          "role": "Author"
+        }
+      ]
+    },
+    {
+      "id": "novel--halo--2",
+      "title": "Halo: The Flood",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.halowaypoint.com/news/official-halo-book-guide",
+      "creators": [
+        {
+          "name": "William C. Dietz",
+          "role": "Author"
+        }
+      ]
+    },
+    {
+      "id": "novel--halo--3",
+      "title": "Halo: First Strike",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.halowaypoint.com/news/official-halo-book-guide",
+      "creators": [
+        {
+          "name": "Eric Nylund",
+          "role": "Author"
+        }
+      ]
+    },
+    {
+      "id": "novel--halo--4",
+      "title": "Halo: Ghosts of Onyx",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.halowaypoint.com/news/official-halo-book-guide",
+      "creators": [
+        {
+          "name": "Eric Nylund",
+          "role": "Author"
+        }
+      ]
+    },
+    {
+      "id": "novel--halo--5",
+      "title": "Halo: Contact Harvest",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.halowaypoint.com/news/official-halo-book-guide",
+      "creators": [
+        {
+          "name": "Joseph Staten",
+          "role": "Author"
+        }
+      ]
+    },
+    {
+      "id": "novel--halo--6",
+      "title": "Halo: The Cole Protocol",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.halowaypoint.com/news/official-halo-book-guide",
+      "creators": [
+        {
+          "name": "Tobias Buckell",
+          "role": "Author"
+        }
+      ]
+    },
+    {
+      "id": "novel--gears-of-war--1",
+      "title": "Gears of War: Aspho Fields",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.karentraviss.com/books_and_stuff/game_based_books/index.html",
+      "creators": [
+        {
+          "name": "Karen Traviss",
+          "role": "Author"
+        }
+      ]
+    },
+    {
+      "id": "novel--gears-of-war--2",
+      "title": "Gears of War: Jacinto's Remnant",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.karentraviss.com/books_and_stuff/game_based_books/index.html",
+      "creators": [
+        {
+          "name": "Karen Traviss",
+          "role": "Author"
+        }
+      ]
+    },
+    {
+      "id": "novel--gears-of-war--3",
+      "title": "Gears of War: Anvil Gate",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.karentraviss.com/books_and_stuff/game_based_books/index.html",
+      "creators": [
+        {
+          "name": "Karen Traviss",
+          "role": "Author"
+        }
+      ]
+    },
+    {
+      "id": "novel--gears-of-war--4",
+      "title": "Gears of War: Coalition's End",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.karentraviss.com/books_and_stuff/game_based_books/index.html",
+      "creators": [
+        {
+          "name": "Karen Traviss",
+          "role": "Author"
+        }
+      ]
+    },
+    {
+      "id": "novel--gears-of-war--5",
+      "title": "Gears of War: The Slab",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.karentraviss.com/books_and_stuff/game_based_books/index.html",
+      "creators": [
+        {
+          "name": "Karen Traviss",
+          "role": "Author"
+        }
+      ]
+    },
+    {
+      "id": "novel--gears-of-war--6",
+      "title": "Gears of War: Ascendance",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://titanbooks.com/blog/titan-books-announce-new-gears-of-war-companion-titles/",
+      "creators": [
+        {
+          "name": "Jason M. Hough",
+          "role": "Author"
+        }
+      ]
+    },
+    {
+      "id": "novel--gears-of-war--7",
+      "title": "Gears of War: Bloodlines",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://titanbooks.com/70327-gears-of-war-bloodlines/",
+      "creators": [
+        {
+          "name": "Jason M. Hough",
+          "role": "Author"
+        }
+      ]
+    },
+    {
+      "id": "novel--gears-of-war--8",
+      "title": "Gears of War: Ephyra Rising",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://titanbooks.com/70446-gears-of-war-ephyra-rising/",
+      "creators": [
+        {
+          "name": "Michael A. Stackpole",
+          "role": "Author"
+        }
+      ]
+    },
+    {
+      "id": "novel--fable--1",
+      "title": "Fable: The Balverine Order",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://peterdavid.net/bibliography/",
+      "creators": [
+        {
+          "name": "Peter David",
+          "role": "Author"
+        }
+      ]
+    },
+    {
+      "id": "novel--fable--2",
+      "title": "Fable: Blood Ties",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.penguinrandomhouse.com/books/308299/fable-blood-ties-by-peter-david/",
+      "creators": [
+        {
+          "name": "Peter David",
+          "role": "Author"
+        }
+      ]
+    },
+    {
+      "id": "novel--fable--3",
+      "title": "Fable: Edge of the World",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://titanbooks.com/6831-fable-edge-of-the-world/",
+      "creators": [
+        {
+          "name": "Christie Golden",
+          "role": "Author"
+        }
+      ]
+    },
+    {
+      "id": "novel--spider-man-insomniac--1",
+      "title": "Marvel's Spider-Man: Hostile Takeover",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://titanbooks.com/catalog/fiction/gaming/?page=7",
+      "creators": [
+        {
+          "name": "David Liss",
+          "role": "Author"
+        }
+      ]
+    },
+    {
+      "id": "novel--spider-man-insomniac--2",
+      "title": "Marvel's Spider-Man: Miles Morales - Wings of Fury",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://titanbooks.com/70338-marvels-spider-man-miles-morales-wings-of-fury/",
+      "creators": [
+        {
+          "name": "Brittney Morris",
+          "role": "Author"
+        }
+      ]
+    },
+    {
+      "id": "novel--assassins-creed--1",
+      "title": "Assassin's Creed: Renaissance",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.penguin.co.uk/series/ASSCRE/assassins-creed",
+      "creators": [
+        {
+          "name": "Oliver Bowden",
+          "role": "Author"
+        }
+      ]
+    },
+    {
+      "id": "novel--assassins-creed--2",
+      "title": "Assassin's Creed: Brotherhood",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.penguin.co.uk/series/ASSCRE/assassins-creed",
+      "creators": [
+        {
+          "name": "Oliver Bowden",
+          "role": "Author"
+        }
+      ]
+    },
+    {
+      "id": "novel--assassins-creed--3",
+      "title": "Assassin's Creed: The Secret Crusade",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.penguin.co.uk/series/ASSCRE/assassins-creed",
+      "creators": [
+        {
+          "name": "Oliver Bowden",
+          "role": "Author"
+        }
+      ]
+    },
+    {
+      "id": "novel--assassins-creed--4",
+      "title": "Assassin's Creed: Revelations",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.penguin.co.uk/series/ASSCRE/assassins-creed",
+      "creators": [
+        {
+          "name": "Oliver Bowden",
+          "role": "Author"
+        }
+      ]
+    },
+    {
+      "id": "novel--assassins-creed--5",
+      "title": "Assassin's Creed: Forsaken",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.penguin.co.uk/series/ASSCRE/assassins-creed",
+      "creators": [
+        {
+          "name": "Oliver Bowden",
+          "role": "Author"
+        }
+      ]
+    },
+    {
+      "id": "novel--assassins-creed--6",
+      "title": "Assassin's Creed: Black Flag",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.penguin.co.uk/series/ASSCRE/assassins-creed",
+      "creators": [
+        {
+          "name": "Oliver Bowden",
+          "role": "Author"
+        }
+      ]
+    },
+    {
+      "id": "novel--resident-evil--1",
+      "title": "Resident Evil: The Umbrella Conspiracy",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "novel--resident-evil--2",
+      "title": "Resident Evil: Caliban Cove",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "novel--resident-evil--3",
+      "title": "Resident Evil: City of the Dead",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "novel--devil-may-cry--1",
+      "title": "Devil May Cry Volume 1",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "novel--devil-may-cry--2",
+      "title": "Devil May Cry Volume 2",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "novel--devil-may-cry--3",
+      "title": "Devil May Cry 4: Deadly Fortune",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "novel--devil-may-cry--4",
+      "title": "Devil May Cry 5: Before the Nightmare",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.kadokawa.co.jp/product/321812000519/"
     }
   ],
   "memberships": [
@@ -1411,6 +1982,22 @@
     {
       "id": "membership--novel--the-witcher--7",
       "work_id": "novel--the-witcher--7",
+      "franchise_id": "the-witcher",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--the-witcher--8",
+      "work_id": "novel--the-witcher--8",
+      "franchise_id": "the-witcher",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--the-witcher--9",
+      "work_id": "novel--the-witcher--9",
       "franchise_id": "the-witcher",
       "continuity_id": null,
       "review_status": "needs_review",
@@ -2036,6 +2623,294 @@
       "id": "membership--novel--hercule-poirot--6",
       "work_id": "novel--hercule-poirot--6",
       "franchise_id": "hercule-poirot",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--god-of-war--1",
+      "work_id": "novel--god-of-war--1",
+      "franchise_id": "god-of-war",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--god-of-war--2",
+      "work_id": "novel--god-of-war--2",
+      "franchise_id": "god-of-war",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--god-of-war--3",
+      "work_id": "novel--god-of-war--3",
+      "franchise_id": "god-of-war",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--uncharted--1",
+      "work_id": "novel--uncharted--1",
+      "franchise_id": "uncharted",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--halo--1",
+      "work_id": "novel--halo--1",
+      "franchise_id": "halo",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--halo--2",
+      "work_id": "novel--halo--2",
+      "franchise_id": "halo",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--halo--3",
+      "work_id": "novel--halo--3",
+      "franchise_id": "halo",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--halo--4",
+      "work_id": "novel--halo--4",
+      "franchise_id": "halo",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--halo--5",
+      "work_id": "novel--halo--5",
+      "franchise_id": "halo",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--halo--6",
+      "work_id": "novel--halo--6",
+      "franchise_id": "halo",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--gears-of-war--1",
+      "work_id": "novel--gears-of-war--1",
+      "franchise_id": "gears-of-war",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--gears-of-war--2",
+      "work_id": "novel--gears-of-war--2",
+      "franchise_id": "gears-of-war",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--gears-of-war--3",
+      "work_id": "novel--gears-of-war--3",
+      "franchise_id": "gears-of-war",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--gears-of-war--4",
+      "work_id": "novel--gears-of-war--4",
+      "franchise_id": "gears-of-war",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--gears-of-war--5",
+      "work_id": "novel--gears-of-war--5",
+      "franchise_id": "gears-of-war",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--gears-of-war--6",
+      "work_id": "novel--gears-of-war--6",
+      "franchise_id": "gears-of-war",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--gears-of-war--7",
+      "work_id": "novel--gears-of-war--7",
+      "franchise_id": "gears-of-war",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--gears-of-war--8",
+      "work_id": "novel--gears-of-war--8",
+      "franchise_id": "gears-of-war",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--fable--1",
+      "work_id": "novel--fable--1",
+      "franchise_id": "fable",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--fable--2",
+      "work_id": "novel--fable--2",
+      "franchise_id": "fable",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--fable--3",
+      "work_id": "novel--fable--3",
+      "franchise_id": "fable",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--spider-man-insomniac--1",
+      "work_id": "novel--spider-man-insomniac--1",
+      "franchise_id": "spider-man-insomniac",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--spider-man-insomniac--2",
+      "work_id": "novel--spider-man-insomniac--2",
+      "franchise_id": "spider-man-insomniac",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--assassins-creed--1",
+      "work_id": "novel--assassins-creed--1",
+      "franchise_id": "assassins-creed",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--assassins-creed--2",
+      "work_id": "novel--assassins-creed--2",
+      "franchise_id": "assassins-creed",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--assassins-creed--3",
+      "work_id": "novel--assassins-creed--3",
+      "franchise_id": "assassins-creed",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--assassins-creed--4",
+      "work_id": "novel--assassins-creed--4",
+      "franchise_id": "assassins-creed",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--assassins-creed--5",
+      "work_id": "novel--assassins-creed--5",
+      "franchise_id": "assassins-creed",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--assassins-creed--6",
+      "work_id": "novel--assassins-creed--6",
+      "franchise_id": "assassins-creed",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--resident-evil--1",
+      "work_id": "novel--resident-evil--1",
+      "franchise_id": "resident-evil",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--resident-evil--2",
+      "work_id": "novel--resident-evil--2",
+      "franchise_id": "resident-evil",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--resident-evil--3",
+      "work_id": "novel--resident-evil--3",
+      "franchise_id": "resident-evil",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--devil-may-cry--1",
+      "work_id": "novel--devil-may-cry--1",
+      "franchise_id": "devil-may-cry",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--devil-may-cry--2",
+      "work_id": "novel--devil-may-cry--2",
+      "franchise_id": "devil-may-cry",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--devil-may-cry--3",
+      "work_id": "novel--devil-may-cry--3",
+      "franchise_id": "devil-may-cry",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--devil-may-cry--4",
+      "work_id": "novel--devil-may-cry--4",
+      "franchise_id": "devil-may-cry",
       "continuity_id": null,
       "review_status": "needs_review",
       "source_ids": []

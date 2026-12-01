@@ -14,13 +14,28 @@ const entries = [
   ['text--the-incal', 'The Incal', 'Alejandro Jodorowsky', '/works/OL19714308W'],
   ['text--kaiju-no-8', 'Kaiju No. 8', 'Naoya Matsumoto'],
   ['text--super-mario-adventures', 'Super Mario Adventures', 'Kentaro Takekuma'],
+  ['text--god-of-war-comic-2010', 'God of War', 'Marv Wolfman'],
+  ['text--god-of-war-fallen-god', 'God of War: Fallen God', 'Chris Roberson'],
+  ['text--god-of-war-comic-2018', 'God of War', 'Chris Roberson'],
+  ['text--uncharted-comic', 'Uncharted', 'Joshua Williamson'],
+  ['text--horizon-sunhawk', 'Horizon Zero Dawn: The Sunhawk', 'Anne Toole'],
+  ['text--horizon-liberation', 'Horizon Zero Dawn: Liberation', 'Anne Toole'],
+  ['text--gears-of-war-comic', 'Gears of War', 'Joshua Ortega'],
+  ['text--dark-souls-breath-andolus', 'Dark Souls: The Breath of Andolus', 'George Mann'],
+  ['text--dark-souls-winters-spite', "Dark Souls: Winter's Spite", 'George Mann'],
+  ['text--dark-souls-legends-flame', 'Dark Souls: Legends of the Flame', 'George Mann'],
+  ['text--dark-souls-age-fire', 'Dark Souls: The Age of Fire', "Ryan O'Sullivan"],
 ];
 const seed = JSON.parse(await readFile('public/data/media_text_seed.json', 'utf8'));
 const ids = new Set(seed.works.map(work => work.id));
 const dir = join(process.cwd(), 'public', 'posters');
 await mkdir(dir, {recursive: true});
 let saved = 0, skipped = 0;
+const onlyAt = process.argv.indexOf('--only');
+const only = onlyAt < 0 ? null : (process.argv[onlyAt + 1] ?? '').split(',').filter(Boolean);
+if (only && (!only.length || only.some(id => !entries.some(([entryId]) => id === entryId)))) throw new Error('Unknown comic id');
 for (const [id, title, author, reviewedWork] of entries) {
+  if (only && !only.includes(id)) continue;
   if (!ids.has(id)) throw new Error(`Unknown work ${id}`);
   if ((await Promise.all(['jpg', 'png', 'webp'].map(ext => readFile(join(dir, `${id}.${ext}`)).then(() => true).catch(() => false)))).some(Boolean)) continue;
   try {

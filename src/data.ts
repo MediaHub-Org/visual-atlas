@@ -48,7 +48,7 @@ export type Work = {
   runtime?: number;
   /** A sourced end year for this particular run, where available. */
   finish?: {year: number; source: string};
-  format: 'Film' | 'Series' | 'Short film' | 'Comic' | 'Manga' | 'Graphic novel' | 'Novel' | 'Video game';
+  format: 'Film' | 'Series' | 'Short film' | 'Motion comic' | 'Comic' | 'Manga' | 'Graphic novel' | 'Novel' | 'Story collection' | 'Video game';
   /** Derived from the format: video (films, series) or text (comics, manga). */
   medium: Medium;
   /** Adaptation links to or from this work (both directions). */
@@ -270,7 +270,7 @@ function freshCredits(entry?: ImportedCreditsEntry): Credits | undefined {
   };
 }
 
-const FORMATS: Record<string, Work['format']> = { film: 'Film', short_film: 'Short film', comic_series: 'Comic', manga_series: 'Manga', graphic_novel: 'Graphic novel', novel: 'Novel', video_game: 'Video game' };
+const FORMATS: Record<string, Work['format']> = { film: 'Film', short_film: 'Short film', motion_comic: 'Motion comic', comic_series: 'Comic', manga_series: 'Manga', graphic_novel: 'Graphic novel', novel: 'Novel', story_collection: 'Story collection', video_game: 'Video game' };
 
 export function buildDataset(videoSeed: Seed, metadata?: ImportedMetadata | null, credits?: ImportedCredits | null, chronology: ChronologyFile[] = [], families: Family[] = [], textSeed?: unknown, textCache?: unknown, runtimes?: ImportedRuntimes | null, titles?: ImportedTitles | null, gamesSeed?: unknown, novelsSeed?: unknown, gameMetadata?: ImportedGameMetadata | null, gameSequences?: unknown, reviewed: ReviewedWork[] = [], database?: DatabaseCatalogue): Dataset {
   // Comics and manga ride in the same arrays; with no (or a malformed) text seed this is the video seed itself.
@@ -300,9 +300,9 @@ export function buildDataset(videoSeed: Seed, metadata?: ImportedMetadata | null
     return [...existingRows, ...additions.filter(row => !ids.has(row.id))];
   };
   const combinedMemberships = [...games.seed.memberships, ...(database?.memberships ?? []).filter(row => extraIds.has(row.work_id))];
-  // The user's minimum applies to the candidates under review, not unrelated
-  // existing franchises. Dota has four distinct works across media today.
-  const eligible = holdSmallUniverses([...games.seed.works, ...extraWorks], combinedMemberships, ['dota']);
+  // Apply the minimum to the specific candidates reviewed with the owner;
+  // common creators do not merge Dark Souls with Elden Ring.
+  const eligible = holdSmallUniverses([...games.seed.works, ...extraWorks], combinedMemberships, ['dota', 'elden-ring', 'last-of-us']);
   const seed = {...games.seed, franchises: unique(games.seed.franchises, database?.franchises ?? []),
     continuities: unique(games.seed.continuities, database?.continuities ?? []),
     memberships: eligible.memberships,

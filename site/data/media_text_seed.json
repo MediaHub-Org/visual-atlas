@@ -2497,6 +2497,190 @@
       "review_status": "needs_review",
       "source_ids": [],
       "source_url": "https://www.viz.com/blog/posts/mangaka-musings-12-22-2024"
+    },
+    {
+      "id": "text--god-of-war-comic-2010",
+      "title": "God of War (2010 Comic Series)",
+      "format": "comic_series",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.dc.com/graphic-novels/god-of-war-2010/god-of-war"
+    },
+    {
+      "id": "text--god-of-war-fallen-god",
+      "title": "God of War: Fallen God",
+      "format": "comic_series",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://digital.darkhorse.com/books/e6572bd34536420aaf73bb453f8fabf1/god-of-war-fallen-god-1"
+    },
+    {
+      "id": "text--god-of-war-comic-2018",
+      "title": "God of War (2018 Comic Series)",
+      "format": "comic_series",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://digital.darkhorse.com/books/21b45ef763dd4aad975b246e2be1d344/god-of-war-1"
+    },
+    {
+      "id": "text--uncharted-comic",
+      "title": "Uncharted (DC Comic)",
+      "format": "comic_series",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.dc.com/graphic-novels/uncharted-2011/uncharted"
+    },
+    {
+      "id": "text--horizon-sunhawk",
+      "title": "Horizon Zero Dawn: The Sunhawk",
+      "format": "comic_series",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://titan-comics.com/comics/series/394-horizon-zero-dawn/"
+    },
+    {
+      "id": "text--horizon-liberation",
+      "title": "Horizon Zero Dawn: Liberation",
+      "format": "comic_series",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://titan-comics.com/comics/series/394-horizon-zero-dawn/"
+    },
+    {
+      "id": "text--spider-man-velocity",
+      "title": "Marvel's Spider-Man: Velocity",
+      "format": "comic_series",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.marvel.com/comics/series"
+    },
+    {
+      "id": "text--spider-man-black-cat-strikes",
+      "title": "Marvel's Spider-Man: The Black Cat Strikes",
+      "format": "comic_series",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.marvel.com/comics/series"
+    },
+    {
+      "id": "text--gears-of-war-comic",
+      "title": "Gears of War (Comic Series)",
+      "format": "comic_series",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.dc.com/comics/gears-of-war-2008/gears-of-war-1"
+    },
+    {
+      "id": "text--assassins-creed-shao-jun",
+      "title": "Assassin's Creed: Blade of Shao Jun",
+      "format": "manga_series",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.ubisoft.com/en-us/game/assassins-creed/news/2uqjOoBLqxYgpkVqeHwfYU/assassins-creed-blade-of-shao-jun"
+    },
+    {
+      "id": "text--assassins-creed-dynasty",
+      "title": "Assassin's Creed: Dynasty",
+      "format": "comic_series",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://news.ubisoft.com/en-ca/article/46Wf8mArRMOeTH3OwzIlih/assassins-creed-universe-expands-with-new-novels-graphic-novels-and-more",
+      "release_note": {
+        "en": "Chinese manhua.",
+        "es": "Manhua chino."
+      }
+    },
+    {
+      "id": "text--resident-evil-marhawa",
+      "title": "Resident Evil: The Marhawa Desire",
+      "format": "manga_series",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://proapi.planetadelibros.com/descargas/sala-prensa-libro/sinopsis-y-biografia/241963/resident-evil-heavenly-island-n-0305.pdf"
+    },
+    {
+      "id": "text--resident-evil-heavenly-island",
+      "title": "Resident Evil: Heavenly Island",
+      "format": "manga_series",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://proapi.planetadelibros.com/descargas/sala-prensa-libro/sinopsis-y-biografia/241963/resident-evil-heavenly-island-n-0305.pdf"
+    },
+    {
+      "id": "text--dark-souls-breath-andolus",
+      "title": "Dark Souls: The Breath of Andolus",
+      "format": "graphic_novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://titan-comics.com/comics/series/208-dark-souls/"
+    },
+    {
+      "id": "text--dark-souls-winters-spite",
+      "title": "Dark Souls: Winter's Spite",
+      "format": "graphic_novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://titan-comics.com/comics/891-dark-souls-vol-2-winters-spite/"
+    },
+    {
+      "id": "text--dark-souls-legends-flame",
+      "title": "Dark Souls: Legends of the Flame",
+      "format": "graphic_novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://media.titan-comics.com/comics/rights/guides/files/Comics_LBF25_lowres.pdf"
+    },
+    {
+      "id": "text--dark-souls-age-fire",
+      "title": "Dark Souls: The Age of Fire",
+      "format": "graphic_novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://media.titan-comics.com/comics/rights/guides/files/Comics_LBF25_lowres.pdf"
+    },
+    {
+      "id": "text--devil-may-cry-3",
+      "title": "Devil May Cry 3 (Manga)",
+      "format": "manga_series",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.capcom.co.jp/ir/english/news/pdf/e090318.pdf"
+    },
+    {
+      "id": "text--devil-may-cry-visions-v",
+      "title": "Devil May Cry 5: Visions of V",
+      "format": "manga_series",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://prtimes.jp/main/html/rd/p/000001158.000013450.html"
+    },
+    {
+      "id": "text--last-of-us-american-dreams",
+      "title": "The Last of Us: American Dreams",
+      "format": "comic_series",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://images.darkhorse.com/libraries/downloads/LIBCON25_ESSENTIALS.pdf"
     }
   ],
   "franchises": [
@@ -3029,10 +3213,6 @@
       "name": "Luke Cage"
     },
     {
-      "id": "the-witcher",
-      "name": "The Witcher"
-    },
-    {
       "id": "mafalda",
       "name": "Mafalda"
     },
@@ -3127,6 +3307,31 @@
     {
       "id": "undead-unluck",
       "name": "Undead Unluck"
+    },
+    {
+      "id": "god-of-war",
+      "name": "God of War",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "horizon",
+      "name": "Horizon",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "spider-man-insomniac",
+      "name": "Marvel's Spider-Man (Insomniac)",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "gears-of-war",
+      "name": "Gears of War",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "dark-souls",
+      "name": "Dark Souls",
+      "review_status": "needs_review"
     }
   ],
   "continuities": [],
@@ -4529,6 +4734,146 @@
       "review_status": "needs_review",
       "source_ids": [],
       "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "membership--text--god-of-war-comic-2010",
+      "work_id": "text--god-of-war-comic-2010",
+      "franchise_id": "god-of-war",
+      "continuity_id": null,
+      "source_ids": []
+    },
+    {
+      "id": "membership--text--god-of-war-fallen-god",
+      "work_id": "text--god-of-war-fallen-god",
+      "franchise_id": "god-of-war",
+      "continuity_id": null,
+      "source_ids": []
+    },
+    {
+      "id": "membership--text--god-of-war-comic-2018",
+      "work_id": "text--god-of-war-comic-2018",
+      "franchise_id": "god-of-war",
+      "continuity_id": null,
+      "source_ids": []
+    },
+    {
+      "id": "membership--text--uncharted-comic",
+      "work_id": "text--uncharted-comic",
+      "franchise_id": "uncharted",
+      "continuity_id": null,
+      "source_ids": []
+    },
+    {
+      "id": "membership--text--horizon-sunhawk",
+      "work_id": "text--horizon-sunhawk",
+      "franchise_id": "horizon",
+      "continuity_id": null,
+      "source_ids": []
+    },
+    {
+      "id": "membership--text--horizon-liberation",
+      "work_id": "text--horizon-liberation",
+      "franchise_id": "horizon",
+      "continuity_id": null,
+      "source_ids": []
+    },
+    {
+      "id": "membership--text--spider-man-velocity",
+      "work_id": "text--spider-man-velocity",
+      "franchise_id": "spider-man-insomniac",
+      "continuity_id": null,
+      "source_ids": []
+    },
+    {
+      "id": "membership--text--spider-man-black-cat-strikes",
+      "work_id": "text--spider-man-black-cat-strikes",
+      "franchise_id": "spider-man-insomniac",
+      "continuity_id": null,
+      "source_ids": []
+    },
+    {
+      "id": "membership--text--gears-of-war-comic",
+      "work_id": "text--gears-of-war-comic",
+      "franchise_id": "gears-of-war",
+      "continuity_id": null,
+      "source_ids": []
+    },
+    {
+      "id": "membership--text--assassins-creed-shao-jun",
+      "work_id": "text--assassins-creed-shao-jun",
+      "franchise_id": "assassins-creed",
+      "continuity_id": null,
+      "source_ids": []
+    },
+    {
+      "id": "membership--text--assassins-creed-dynasty",
+      "work_id": "text--assassins-creed-dynasty",
+      "franchise_id": "assassins-creed",
+      "continuity_id": null,
+      "source_ids": []
+    },
+    {
+      "id": "membership--text--resident-evil-marhawa",
+      "work_id": "text--resident-evil-marhawa",
+      "franchise_id": "resident-evil",
+      "continuity_id": null,
+      "source_ids": []
+    },
+    {
+      "id": "membership--text--resident-evil-heavenly-island",
+      "work_id": "text--resident-evil-heavenly-island",
+      "franchise_id": "resident-evil",
+      "continuity_id": null,
+      "source_ids": []
+    },
+    {
+      "id": "membership--text--dark-souls-breath-andolus",
+      "work_id": "text--dark-souls-breath-andolus",
+      "franchise_id": "dark-souls",
+      "continuity_id": null,
+      "source_ids": []
+    },
+    {
+      "id": "membership--text--dark-souls-winters-spite",
+      "work_id": "text--dark-souls-winters-spite",
+      "franchise_id": "dark-souls",
+      "continuity_id": null,
+      "source_ids": []
+    },
+    {
+      "id": "membership--text--dark-souls-legends-flame",
+      "work_id": "text--dark-souls-legends-flame",
+      "franchise_id": "dark-souls",
+      "continuity_id": null,
+      "source_ids": []
+    },
+    {
+      "id": "membership--text--dark-souls-age-fire",
+      "work_id": "text--dark-souls-age-fire",
+      "franchise_id": "dark-souls",
+      "continuity_id": null,
+      "source_ids": []
+    },
+    {
+      "id": "membership--text--devil-may-cry-3",
+      "work_id": "text--devil-may-cry-3",
+      "franchise_id": "devil-may-cry",
+      "continuity_id": null,
+      "source_ids": []
+    },
+    {
+      "id": "membership--text--devil-may-cry-visions-v",
+      "work_id": "text--devil-may-cry-visions-v",
+      "franchise_id": "devil-may-cry",
+      "continuity_id": null,
+      "source_ids": []
+    },
+    {
+      "id": "membership--text--last-of-us-american-dreams",
+      "work_id": "text--last-of-us-american-dreams",
+      "franchise_id": "last-of-us",
+      "continuity_id": null,
+      "source_ids": []
     }
   ],
   "adaptations": [

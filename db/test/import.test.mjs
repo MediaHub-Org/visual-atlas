@@ -79,7 +79,7 @@ describe('migrations', () => {
       const applied = await db.query('select name from schema_migrations order by name');
       assert.deepEqual(
         applied.rows.map((row) => row.name),
-        ['001_review_and_seed_key.sql', '002_relations_and_claims.sql', '003_sequences.sql', '004_inworld_chronology.sql', '005_text_media.sql', '006_setting.sql', '007_remasters_and_announced.sql', '008_setting_earth_fantasy.sql', '009_short_films.sql', '010_games_and_novels.sql', '011_calendar_without_anchor.sql', '012_work_editorial.sql', 'base:schema.sql']
+        ['001_review_and_seed_key.sql', '002_relations_and_claims.sql', '003_sequences.sql', '004_inworld_chronology.sql', '005_text_media.sql', '006_setting.sql', '007_remasters_and_announced.sql', '008_setting_earth_fantasy.sql', '009_short_films.sql', '010_games_and_novels.sql', '011_calendar_without_anchor.sql', '012_work_editorial.sql', '013_story_collections.sql', 'base:schema.sql']
       );
     });
   });

@@ -20,6 +20,7 @@ const entries = [
   ['game--minecraft--4', 1928870, 'Minecraft Legends'],
   ['game--league-of-legends--6', 1276800, 'CONVERGENCE: A League of Legends Story'],
   ['game--portal--1', 400, 'Portal'],
+  ['game--assassins-creed--8', 242050, "Assassin's Creed IV Black Flag"],
 ];
 const seed = JSON.parse(await readFile('public/data/media_games_seed.json', 'utf8'));
 const ids = new Set(seed.works.filter(work => work.format === 'video_game').map(work => work.id));

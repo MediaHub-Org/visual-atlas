@@ -197,8 +197,38 @@
       "review_status": "needs_review"
     },
     {
+      "id": "horizon",
+      "name": "Horizon",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "last-of-us",
+      "name": "The Last of Us",
+      "review_status": "needs_review"
+    },
+    {
       "id": "halo",
       "name": "Halo",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "gears-of-war",
+      "name": "Gears of War",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "fable",
+      "name": "Fable",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "dark-souls",
+      "name": "Dark Souls",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "devil-may-cry",
+      "name": "Devil May Cry",
       "review_status": "needs_review"
     },
     {
@@ -279,6 +309,11 @@
     {
       "id": "monster-hunter",
       "name": "Monster Hunter",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "spider-man-insomniac",
+      "name": "Marvel's Spider-Man (Insomniac)",
       "review_status": "needs_review"
     }
   ],
@@ -1211,6 +1246,39 @@
       "source_url": "https://www.rockstargames.com/newswire/article/o349k552518949/grand-theft-auto-v-now-available.html"
     },
     {
+      "id": "game--grand-theft-auto--8",
+      "title": "Grand Theft Auto: Liberty City Stories",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--grand-theft-auto--9",
+      "title": "Grand Theft Auto: Vice City Stories",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--grand-theft-auto--10",
+      "title": "Grand Theft Auto: Chinatown Wars",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--grand-theft-auto--11",
+      "title": "Grand Theft Auto VI",
+      "format": "video_game",
+      "release_year": 2026,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.rockstargames.com/newswire/article/39akk424a9oo53/grand-theft-auto-vi-now-available"
+    },
+    {
       "id": "game--minecraft--1",
       "title": "Minecraft",
       "format": "video_game",
@@ -1365,6 +1433,16 @@
       "release_year": null,
       "review_status": "needs_review",
       "source_ids": []
+    },
+    {
+      "id": "game--the-witcher--5",
+      "title": "The Witcher IV",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.thewitcher.com/us/en/news/51115/the-witcher-iv-cinematic-reveal-trailer",
+      "release_status": "announced"
     },
     {
       "id": "game--avatar-cameron--1",
@@ -1545,6 +1623,62 @@
     {
       "id": "game--resident-evil--5",
       "title": "Resident Evil 7: Biohazard",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--resident-evil--6",
+      "title": "Resident Evil Code: Veronica",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--resident-evil--7",
+      "title": "Resident Evil Zero",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--resident-evil--8",
+      "title": "Resident Evil 5",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--resident-evil--9",
+      "title": "Resident Evil: Revelations",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--resident-evil--10",
+      "title": "Resident Evil 6",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--resident-evil--11",
+      "title": "Resident Evil: Revelations 2",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--resident-evil--12",
+      "title": "Resident Evil Village",
       "format": "video_game",
       "release_year": null,
       "review_status": "needs_review",
@@ -2160,7 +2294,8 @@
       "format": "video_game",
       "release_year": null,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "source_url": "https://news.ubisoft.com/en-au/article/6ceMaQ0MpYMPeN1mJxXlLF/how-to-play-the-assassins-creed-games-in-order"
     },
     {
       "id": "game--assassins-creed--2",
@@ -2168,7 +2303,8 @@
       "format": "video_game",
       "release_year": null,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "source_url": "https://news.ubisoft.com/en-au/article/6ceMaQ0MpYMPeN1mJxXlLF/how-to-play-the-assassins-creed-games-in-order"
     },
     {
       "id": "game--assassins-creed--3",
@@ -2176,7 +2312,8 @@
       "format": "video_game",
       "release_year": null,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "source_url": "https://news.ubisoft.com/en-au/article/6ceMaQ0MpYMPeN1mJxXlLF/how-to-play-the-assassins-creed-games-in-order"
     },
     {
       "id": "game--assassins-creed--4",
@@ -2184,7 +2321,8 @@
       "format": "video_game",
       "release_year": null,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "source_url": "https://news.ubisoft.com/en-au/article/6ceMaQ0MpYMPeN1mJxXlLF/how-to-play-the-assassins-creed-games-in-order"
     },
     {
       "id": "game--assassins-creed--5",
@@ -2192,7 +2330,116 @@
       "format": "video_game",
       "release_year": null,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "source_url": "https://news.ubisoft.com/en-au/article/6ceMaQ0MpYMPeN1mJxXlLF/how-to-play-the-assassins-creed-games-in-order"
+    },
+    {
+      "id": "game--assassins-creed--6",
+      "title": "Assassin's Creed Revelations",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://news.ubisoft.com/en-au/article/6ceMaQ0MpYMPeN1mJxXlLF/how-to-play-the-assassins-creed-games-in-order"
+    },
+    {
+      "id": "game--assassins-creed--7",
+      "title": "Assassin's Creed III",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://news.ubisoft.com/en-au/article/6ceMaQ0MpYMPeN1mJxXlLF/how-to-play-the-assassins-creed-games-in-order"
+    },
+    {
+      "id": "game--assassins-creed--8",
+      "title": "Assassin's Creed IV: Black Flag",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://news.ubisoft.com/en-au/article/6ceMaQ0MpYMPeN1mJxXlLF/how-to-play-the-assassins-creed-games-in-order"
+    },
+    {
+      "id": "game--assassins-creed--9",
+      "title": "Assassin's Creed Rogue",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://news.ubisoft.com/en-au/article/6ceMaQ0MpYMPeN1mJxXlLF/how-to-play-the-assassins-creed-games-in-order"
+    },
+    {
+      "id": "game--assassins-creed--10",
+      "title": "Assassin's Creed Unity",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://news.ubisoft.com/en-au/article/6ceMaQ0MpYMPeN1mJxXlLF/how-to-play-the-assassins-creed-games-in-order"
+    },
+    {
+      "id": "game--assassins-creed--11",
+      "title": "Assassin's Creed Syndicate",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://news.ubisoft.com/en-au/article/6ceMaQ0MpYMPeN1mJxXlLF/how-to-play-the-assassins-creed-games-in-order"
+    },
+    {
+      "id": "game--assassins-creed--12",
+      "title": "Assassin's Creed Valhalla",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://news.ubisoft.com/en-au/article/6ceMaQ0MpYMPeN1mJxXlLF/how-to-play-the-assassins-creed-games-in-order"
+    },
+    {
+      "id": "game--assassins-creed--13",
+      "title": "Assassin's Creed Mirage",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://news.ubisoft.com/en-au/article/6ceMaQ0MpYMPeN1mJxXlLF/how-to-play-the-assassins-creed-games-in-order"
+    },
+    {
+      "id": "game--assassins-creed--14",
+      "title": "Assassin's Creed Shadows",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://store.ubisoft.com/us/search?q=Assassin%27s+Creed"
+    },
+    {
+      "id": "game--assassins-creed--15",
+      "title": "Assassin's Creed Chronicles: China",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://news.ubisoft.com/en-au/article/6ceMaQ0MpYMPeN1mJxXlLF/how-to-play-the-assassins-creed-games-in-order"
+    },
+    {
+      "id": "game--assassins-creed--16",
+      "title": "Assassin's Creed Chronicles: India",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://news.ubisoft.com/en-au/article/6ceMaQ0MpYMPeN1mJxXlLF/how-to-play-the-assassins-creed-games-in-order"
+    },
+    {
+      "id": "game--assassins-creed--17",
+      "title": "Assassin's Creed Chronicles: Russia",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://news.ubisoft.com/en-au/article/6ceMaQ0MpYMPeN1mJxXlLF/how-to-play-the-assassins-creed-games-in-order"
     },
     {
       "id": "game--final-fantasy--1",
@@ -2250,7 +2497,8 @@
       "format": "video_game",
       "release_year": null,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "source_url": "https://www.playstation.com/en-us/god-of-war/"
     },
     {
       "id": "game--god-of-war--3",
@@ -2258,7 +2506,8 @@
       "format": "video_game",
       "release_year": null,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "source_url": "https://www.playstation.com/en-us/god-of-war/"
     },
     {
       "id": "game--god-of-war--4",
@@ -2266,7 +2515,61 @@
       "format": "video_game",
       "release_year": null,
       "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.playstation.com/en-us/god-of-war/"
+    },
+    {
+      "id": "game--god-of-war--5",
+      "title": "God of War: Betrayal",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
       "source_ids": []
+    },
+    {
+      "id": "game--god-of-war--6",
+      "title": "God of War: Chains of Olympus",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.playstation.com/en-us/god-of-war/"
+    },
+    {
+      "id": "game--god-of-war--7",
+      "title": "God of War: Ghost of Sparta",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.playstation.com/en-us/god-of-war/"
+    },
+    {
+      "id": "game--god-of-war--8",
+      "title": "God of War: Ascension",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.playstation.com/en-us/god-of-war/"
+    },
+    {
+      "id": "game--god-of-war--9",
+      "title": "God of War (2018)",
+      "format": "video_game",
+      "release_year": 2018,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.playstation.com/en-us/god-of-war/"
+    },
+    {
+      "id": "game--god-of-war--10",
+      "title": "God of War Sons of Sparta",
+      "format": "video_game",
+      "release_year": 2026,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.playstation.com/en-us/god-of-war/"
     },
     {
       "id": "game--mass-effect--1",
@@ -2333,6 +2636,82 @@
       "source_ids": []
     },
     {
+      "id": "game--uncharted--5",
+      "title": "Uncharted: Golden Abyss",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://blog.playstation.com/archive/2012/11/19/introducing-uncharted-fight-for-fortune-for-ps-vita/"
+    },
+    {
+      "id": "game--uncharted--6",
+      "title": "Uncharted: Fight for Fortune",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://blog.playstation.com/archive/2012/11/19/introducing-uncharted-fight-for-fortune-for-ps-vita/"
+    },
+    {
+      "id": "game--horizon--1",
+      "title": "Horizon Zero Dawn",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.playstation.com/en-nz/horizon/"
+    },
+    {
+      "id": "game--horizon--2",
+      "title": "Horizon Forbidden West",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.playstation.com/en-nz/horizon/"
+    },
+    {
+      "id": "game--horizon--3",
+      "title": "Horizon Call of the Mountain",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.playstation.com/en-nz/horizon/"
+    },
+    {
+      "id": "game--horizon--4",
+      "title": "LEGO Horizon Adventures",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.playstation.com/en-nz/horizon/",
+      "release_note": {
+        "en": "A LEGO reimagining; its continuity is not assumed to be the same as the main games.",
+        "es": "Reinterpretación de LEGO; no se presupone que comparta continuidad con los juegos principales."
+      }
+    },
+    {
+      "id": "game--last-of-us--1",
+      "title": "The Last of Us",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.playstation.com/en-us/the-last-of-us/"
+    },
+    {
+      "id": "game--last-of-us--2",
+      "title": "The Last of Us Part II",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.playstation.com/en-us/the-last-of-us/"
+    },
+    {
       "id": "game--halo--1",
       "title": "Halo: Combat Evolved",
       "format": "video_game",
@@ -2367,6 +2746,249 @@
     {
       "id": "game--halo--5",
       "title": "Halo Infinite",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--halo--6",
+      "title": "Halo Wars",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--halo--7",
+      "title": "Halo 3: ODST",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--halo--8",
+      "title": "Halo: Reach",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--halo--9",
+      "title": "Halo: Spartan Assault",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--halo--10",
+      "title": "Halo: Spartan Strike",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--halo--11",
+      "title": "Halo 5: Guardians",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--halo--12",
+      "title": "Halo Wars 2",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--gears-of-war--1",
+      "title": "Gears of War",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--gears-of-war--2",
+      "title": "Gears of War 2",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--gears-of-war--3",
+      "title": "Gears of War 3",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--gears-of-war--4",
+      "title": "Gears of War: Judgment",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--gears-of-war--5",
+      "title": "Gears of War 4",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--gears-of-war--6",
+      "title": "Gears 5",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--gears-of-war--7",
+      "title": "Gears Tactics",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--gears-of-war--8",
+      "title": "Gears of War: E-Day",
+      "format": "video_game",
+      "release_year": 2026,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.gearsofwar.com/en-us/news/emergence-begins-tomorrow/"
+    },
+    {
+      "id": "game--fable--1",
+      "title": "Fable (2004)",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--fable--2",
+      "title": "Fable II",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--fable--3",
+      "title": "Fable III",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--fable--4",
+      "title": "Fable: The Journey",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--fable--5",
+      "title": "Fable (2027)",
+      "format": "video_game",
+      "release_year": 2027,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.xbox.com/en-US/games/fable",
+      "release_note": {
+        "en": "Announced for 2027; its continuity with earlier games is not assumed.",
+        "es": "Anunciado para 2027; no se presupone su continuidad con juegos anteriores."
+      },
+      "release_status": "announced"
+    },
+    {
+      "id": "game--dark-souls--1",
+      "title": "Dark Souls",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--dark-souls--2",
+      "title": "Dark Souls II",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--dark-souls--3",
+      "title": "Dark Souls III",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--devil-may-cry--1",
+      "title": "Devil May Cry",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--devil-may-cry--2",
+      "title": "Devil May Cry 2",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--devil-may-cry--3",
+      "title": "Devil May Cry 3: Dante's Awakening",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--devil-may-cry--4",
+      "title": "Devil May Cry 4",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--devil-may-cry--5",
+      "title": "DmC: Devil May Cry",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "release_note": {
+        "en": "A reboot, catalogued separately from the original games’ continuity.",
+        "es": "Reinicio catalogado por separado de la continuidad de los juegos originales."
+      }
+    },
+    {
+      "id": "game--devil-may-cry--6",
+      "title": "Devil May Cry 5",
       "format": "video_game",
       "release_year": null,
       "review_status": "needs_review",
@@ -2977,7 +3599,12 @@
       "format": "video_game",
       "release_year": null,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "source_url": "https://en.bandainamcoent.eu/elden-ring/news/fromsoftware-and-bandai-namco-reveal-elden-ring-nightreign",
+      "release_note": {
+        "en": "Set in a parallel universe to Elden Ring, according to the publisher.",
+        "es": "Ambientado en un universo paralelo a Elden Ring, según la editorial."
+      }
     },
     {
       "id": "game--monster-hunter--1",
@@ -3909,6 +4536,38 @@
       "source_ids": []
     },
     {
+      "id": "membership--game--grand-theft-auto--8",
+      "work_id": "game--grand-theft-auto--8",
+      "franchise_id": "grand-theft-auto",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--grand-theft-auto--9",
+      "work_id": "game--grand-theft-auto--9",
+      "franchise_id": "grand-theft-auto",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--grand-theft-auto--10",
+      "work_id": "game--grand-theft-auto--10",
+      "franchise_id": "grand-theft-auto",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--grand-theft-auto--11",
+      "work_id": "game--grand-theft-auto--11",
+      "franchise_id": "grand-theft-auto",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
       "id": "membership--game--minecraft--1",
       "work_id": "game--minecraft--1",
       "franchise_id": "minecraft",
@@ -4039,6 +4698,14 @@
     {
       "id": "membership--game--the-witcher--4",
       "work_id": "game--the-witcher--4",
+      "franchise_id": "the-witcher",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--the-witcher--5",
+      "work_id": "game--the-witcher--5",
       "franchise_id": "the-witcher",
       "continuity_id": null,
       "review_status": "needs_review",
@@ -4215,6 +4882,62 @@
     {
       "id": "membership--game--resident-evil--5",
       "work_id": "game--resident-evil--5",
+      "franchise_id": "resident-evil",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--resident-evil--6",
+      "work_id": "game--resident-evil--6",
+      "franchise_id": "resident-evil",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--resident-evil--7",
+      "work_id": "game--resident-evil--7",
+      "franchise_id": "resident-evil",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--resident-evil--8",
+      "work_id": "game--resident-evil--8",
+      "franchise_id": "resident-evil",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--resident-evil--9",
+      "work_id": "game--resident-evil--9",
+      "franchise_id": "resident-evil",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--resident-evil--10",
+      "work_id": "game--resident-evil--10",
+      "franchise_id": "resident-evil",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--resident-evil--11",
+      "work_id": "game--resident-evil--11",
+      "franchise_id": "resident-evil",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--resident-evil--12",
+      "work_id": "game--resident-evil--12",
       "franchise_id": "resident-evil",
       "continuity_id": null,
       "review_status": "needs_review",
@@ -4837,6 +5560,102 @@
       "source_ids": []
     },
     {
+      "id": "membership--game--assassins-creed--6",
+      "work_id": "game--assassins-creed--6",
+      "franchise_id": "assassins-creed",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--assassins-creed--7",
+      "work_id": "game--assassins-creed--7",
+      "franchise_id": "assassins-creed",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--assassins-creed--8",
+      "work_id": "game--assassins-creed--8",
+      "franchise_id": "assassins-creed",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--assassins-creed--9",
+      "work_id": "game--assassins-creed--9",
+      "franchise_id": "assassins-creed",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--assassins-creed--10",
+      "work_id": "game--assassins-creed--10",
+      "franchise_id": "assassins-creed",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--assassins-creed--11",
+      "work_id": "game--assassins-creed--11",
+      "franchise_id": "assassins-creed",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--assassins-creed--12",
+      "work_id": "game--assassins-creed--12",
+      "franchise_id": "assassins-creed",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--assassins-creed--13",
+      "work_id": "game--assassins-creed--13",
+      "franchise_id": "assassins-creed",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--assassins-creed--14",
+      "work_id": "game--assassins-creed--14",
+      "franchise_id": "assassins-creed",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--assassins-creed--15",
+      "work_id": "game--assassins-creed--15",
+      "franchise_id": "assassins-creed",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--assassins-creed--16",
+      "work_id": "game--assassins-creed--16",
+      "franchise_id": "assassins-creed",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--assassins-creed--17",
+      "work_id": "game--assassins-creed--17",
+      "franchise_id": "assassins-creed",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
       "id": "membership--game--final-fantasy--1",
       "work_id": "game--final-fantasy--1",
       "franchise_id": "final-fantasy",
@@ -4909,6 +5728,54 @@
       "source_ids": []
     },
     {
+      "id": "membership--game--god-of-war--5",
+      "work_id": "game--god-of-war--5",
+      "franchise_id": "god-of-war",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--god-of-war--6",
+      "work_id": "game--god-of-war--6",
+      "franchise_id": "god-of-war",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--god-of-war--7",
+      "work_id": "game--god-of-war--7",
+      "franchise_id": "god-of-war",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--god-of-war--8",
+      "work_id": "game--god-of-war--8",
+      "franchise_id": "god-of-war",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--god-of-war--9",
+      "work_id": "game--god-of-war--9",
+      "franchise_id": "god-of-war",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--god-of-war--10",
+      "work_id": "game--god-of-war--10",
+      "franchise_id": "god-of-war",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
       "id": "membership--game--mass-effect--1",
       "work_id": "game--mass-effect--1",
       "franchise_id": "mass-effect",
@@ -4973,6 +5840,70 @@
       "source_ids": []
     },
     {
+      "id": "membership--game--uncharted--5",
+      "work_id": "game--uncharted--5",
+      "franchise_id": "uncharted",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--uncharted--6",
+      "work_id": "game--uncharted--6",
+      "franchise_id": "uncharted",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--horizon--1",
+      "work_id": "game--horizon--1",
+      "franchise_id": "horizon",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--horizon--2",
+      "work_id": "game--horizon--2",
+      "franchise_id": "horizon",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--horizon--3",
+      "work_id": "game--horizon--3",
+      "franchise_id": "horizon",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--horizon--4",
+      "work_id": "game--horizon--4",
+      "franchise_id": "horizon",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--last-of-us--1",
+      "work_id": "game--last-of-us--1",
+      "franchise_id": "last-of-us",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--last-of-us--2",
+      "work_id": "game--last-of-us--2",
+      "franchise_id": "last-of-us",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
       "id": "membership--game--halo--1",
       "work_id": "game--halo--1",
       "franchise_id": "halo",
@@ -5008,6 +5939,238 @@
       "id": "membership--game--halo--5",
       "work_id": "game--halo--5",
       "franchise_id": "halo",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--halo--6",
+      "work_id": "game--halo--6",
+      "franchise_id": "halo",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--halo--7",
+      "work_id": "game--halo--7",
+      "franchise_id": "halo",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--halo--8",
+      "work_id": "game--halo--8",
+      "franchise_id": "halo",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--halo--9",
+      "work_id": "game--halo--9",
+      "franchise_id": "halo",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--halo--10",
+      "work_id": "game--halo--10",
+      "franchise_id": "halo",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--halo--11",
+      "work_id": "game--halo--11",
+      "franchise_id": "halo",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--halo--12",
+      "work_id": "game--halo--12",
+      "franchise_id": "halo",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--gears-of-war--1",
+      "work_id": "game--gears-of-war--1",
+      "franchise_id": "gears-of-war",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--gears-of-war--2",
+      "work_id": "game--gears-of-war--2",
+      "franchise_id": "gears-of-war",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--gears-of-war--3",
+      "work_id": "game--gears-of-war--3",
+      "franchise_id": "gears-of-war",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--gears-of-war--4",
+      "work_id": "game--gears-of-war--4",
+      "franchise_id": "gears-of-war",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--gears-of-war--5",
+      "work_id": "game--gears-of-war--5",
+      "franchise_id": "gears-of-war",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--gears-of-war--6",
+      "work_id": "game--gears-of-war--6",
+      "franchise_id": "gears-of-war",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--gears-of-war--7",
+      "work_id": "game--gears-of-war--7",
+      "franchise_id": "gears-of-war",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--gears-of-war--8",
+      "work_id": "game--gears-of-war--8",
+      "franchise_id": "gears-of-war",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--fable--1",
+      "work_id": "game--fable--1",
+      "franchise_id": "fable",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--fable--2",
+      "work_id": "game--fable--2",
+      "franchise_id": "fable",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--fable--3",
+      "work_id": "game--fable--3",
+      "franchise_id": "fable",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--fable--4",
+      "work_id": "game--fable--4",
+      "franchise_id": "fable",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--fable--5",
+      "work_id": "game--fable--5",
+      "franchise_id": "fable",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--dark-souls--1",
+      "work_id": "game--dark-souls--1",
+      "franchise_id": "dark-souls",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--dark-souls--2",
+      "work_id": "game--dark-souls--2",
+      "franchise_id": "dark-souls",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--dark-souls--3",
+      "work_id": "game--dark-souls--3",
+      "franchise_id": "dark-souls",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--devil-may-cry--1",
+      "work_id": "game--devil-may-cry--1",
+      "franchise_id": "devil-may-cry",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--devil-may-cry--2",
+      "work_id": "game--devil-may-cry--2",
+      "franchise_id": "devil-may-cry",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--devil-may-cry--3",
+      "work_id": "game--devil-may-cry--3",
+      "franchise_id": "devil-may-cry",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--devil-may-cry--4",
+      "work_id": "game--devil-may-cry--4",
+      "franchise_id": "devil-may-cry",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--devil-may-cry--5",
+      "work_id": "game--devil-may-cry--5",
+      "franchise_id": "devil-may-cry",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--devil-may-cry--6",
+      "work_id": "game--devil-may-cry--6",
+      "franchise_id": "devil-may-cry",
       "continuity_id": null,
       "review_status": "needs_review",
       "source_ids": []
@@ -5632,6 +6795,30 @@
       "id": "membership--game--monster-hunter--6",
       "work_id": "game--monster-hunter--6",
       "franchise_id": "monster-hunter",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--insomniac--game--spider-man--1",
+      "work_id": "game--spider-man--1",
+      "franchise_id": "spider-man-insomniac",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--insomniac--game--spider-man--2",
+      "work_id": "game--spider-man--2",
+      "franchise_id": "spider-man-insomniac",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--insomniac--game--spider-man--3",
+      "work_id": "game--spider-man--3",
+      "franchise_id": "spider-man-insomniac",
       "continuity_id": null,
       "review_status": "needs_review",
       "source_ids": []

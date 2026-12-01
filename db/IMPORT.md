@@ -13,12 +13,16 @@ What runs today:
     npm run db:import    # entities, relations and claims; --dry-run writes nothing
     node db/import-new-games.mjs nba-2k wwe-2k  # insert only missing games in selected franchises
     node db/import-new-reading.mjs --novel-franchises narnia,foundation --text-ids text--uzumaki
+    node db/import-new-video.mjs series--halo--2022  # selected missing audiovisual works only
     npm test             # 51 tests (schema + migrations + import)
 
 The targeted game import leaves existing works, franchise rows and memberships
 untouched. New rows remain `needs_review` and keep their original seed payload.
 The targeted reading import follows the same rule for selected novel franchises
 and specific manga or comic IDs.
+The audiovisual importer inserts selected missing works, sources and
+continuities without refreshing existing records. Story collections and motion
+comics use their own formats, added by migration 013.
 
 On 2026-11-23 the local database (`db/.data`, ignored) ended with 1 source, 84
 companies, 73 franchises, 909 works, 13 tags, 141 continuities, 855 franchise

@@ -20,7 +20,7 @@ import {gameFacetCounts} from './game-facets';
 
 type View = 'cards' | 'hierarchy' | 'sequence' | 'timeline';
 type Sort = 'releaseAsc' | 'releaseDesc' | 'title' | 'titleDesc';
-type Format = 'All' | 'Film' | 'Series' | 'Short film' | 'Anime' | 'Cartoon' | 'Comic' | 'Manga' | 'Graphic novel' | 'Novel' | 'Video game';
+type Format = 'All' | 'Film' | 'Series' | 'Short film' | 'Motion comic' | 'Anime' | 'Cartoon' | 'Comic' | 'Manga' | 'Graphic novel' | 'Novel' | 'Story collection' | 'Video game';
 const FORMATS = FORMATS_BY_MEDIUM as Record<Catalogue, Exclude<Format, 'All'>[]>;
 /** Tabs per catalogue: text media has no in-world order yet. */
 const VIEWS_BY_MEDIUM: Record<Catalogue, View[]> = {all: ['cards', 'sequence', 'timeline'], video: ['cards', 'sequence', 'timeline'], text: ['cards', 'sequence', 'timeline'], game: ['cards', 'sequence', 'timeline'], 'video,text': ['cards', 'sequence', 'timeline'], 'video,game': ['cards', 'sequence', 'timeline'], 'text,game': ['cards', 'sequence', 'timeline']};

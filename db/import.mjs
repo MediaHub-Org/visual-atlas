@@ -288,7 +288,7 @@ async function keepPayload(query, array, raw, externalId = raw.id, workId = null
  */
 export async function importSeed(db, seed, { dryRun = false, chronology = [], text, games, novels } = {}) {
   seed = withText(seed, text);
-  seed = withSupplement(seed, novels, new Set(['novel']));
+  seed = withSupplement(seed, novels, new Set(['novel', 'story_collection']));
   seed = withSupplement(seed, games, new Set(['video_game', 'film']));
   checkSections(seed);
   const counts = {};

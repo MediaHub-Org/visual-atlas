@@ -5,11 +5,13 @@
 export const FORMAT_ICONS: Record<string, string> = {
   Film: '▶',
   'Short film': '▶',
+  'Motion comic': '▶',
   Series: '◫',
   Comic: '❖',
   Manga: '✎',
   'Graphic novel': '▤',
   Novel: '▤',
+  'Story collection': '▤',
   'Video game': '🎮',
 };
 

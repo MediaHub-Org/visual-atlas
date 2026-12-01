@@ -76,6 +76,15 @@ have four distinct works including the animated series, so their existing seed
 data is retained but held out of the catalogue until the minimum is met. Other
 Valve games are not grouped merely because they share a developer.
 
+The requested *The Last of Us* and *Elden Ring* selections are also retained
+as provisional records but hidden while each has fewer than five distinct
+works. *Dark Souls* is counted separately from *Elden Ring*. Franchise
+groupings do not imply that films, reboots and games share a continuity: the
+Halo television series, for example, has its own Silver Timeline. Books of
+short stories and motion comics retain their own formats. The publisher places
+*Elden Ring Nightreign* in a parallel universe to *Elden Ring*; that distinction
+is retained rather than inferred from the developer.
+
 The bare address opens a **welcome page** without the sidebar: a hero with a collage of covers spread over the
 catalogue's years (each opens its work), a stats strip, the **Watch** and **Read** doors, the eight largest
 universes (each opens its filtered dashboard), the three views, and a works-per-decade chart
