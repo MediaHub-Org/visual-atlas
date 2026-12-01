@@ -5,7 +5,7 @@ import {readFile, writeFile} from 'node:fs/promises';
 const games = [
   ['fifa-ea-sports-fc', 'FIFA / EA Sports FC', ['FIFA 21', 'FIFA 22', 'FIFA 23', 'EA Sports FC 24', 'EA Sports FC 25']],
   ['pes-efootball', 'Pro Evolution Soccer / eFootball', ['Pro Evolution Soccer 2017', 'Pro Evolution Soccer 2018', 'Pro Evolution Soccer 2019', 'eFootball PES 2020', 'eFootball']],
-  ['call-of-duty', 'Call of Duty', ['Call of Duty', 'Call of Duty 2', 'Call of Duty 4: Modern Warfare', 'Call of Duty: Black Ops', 'Call of Duty: Warzone']],
+  ['call-of-duty', 'Call of Duty', ['Call of Duty', 'Call of Duty 2', 'Call of Duty 4: Modern Warfare', 'Call of Duty: Black Ops', 'Call of Duty: Warzone', 'Call of Duty: Modern Warfare 2 (2009)', 'Call of Duty: Modern Warfare 3 (2011)', 'Call of Duty: Modern Warfare (2019)', 'Call of Duty: Modern Warfare II (2022)', 'Call of Duty: Modern Warfare III (2023)', 'Call of Duty: Black Ops II', 'Call of Duty: Black Ops III', 'Call of Duty: Black Ops 4', 'Call of Duty: Black Ops Cold War', 'Call of Duty: Black Ops 6', 'Call of Duty: Black Ops 7', 'Call of Duty: Modern Warfare 4']],
   ['grand-theft-auto', 'Grand Theft Auto', ['Grand Theft Auto', 'Grand Theft Auto 2', 'Grand Theft Auto III', 'Grand Theft Auto: Vice City', 'Grand Theft Auto: San Andreas', 'Grand Theft Auto IV', 'Grand Theft Auto V']],
   ['minecraft', 'Minecraft', ['Minecraft', 'Minecraft: Story Mode', 'Minecraft Dungeons', 'Minecraft Legends']],
   ['tetris', 'Tetris', ['Tetris', 'Tetris Effect', 'Tetris 99', 'Tetris Worlds']],
@@ -21,7 +21,7 @@ const games = [
   ['jurassic', 'Jurassic Park / Jurassic World', ['Jurassic Park: Operation Genesis', 'Jurassic World Evolution', 'Jurassic World Evolution 2', 'Jurassic Park: The Game']],
   ['wizarding-world', 'Wizarding World', ["Harry Potter and the Philosopher's Stone", 'Harry Potter and the Chamber of Secrets', 'Harry Potter and the Prisoner of Azkaban', 'Hogwarts Legacy']],
   ['spongebob', 'SpongeBob SquarePants', ['SpongeBob SquarePants: Battle for Bikini Bottom', 'The SpongeBob SquarePants Movie', 'SpongeBob SquarePants: The Cosmic Shake', 'SpongeBob SquarePants: The Yellow Avenger']],
-  ['super-mario', 'Super Mario', ['Super Mario Bros.', 'Super Mario Bros. 2', 'Super Mario Bros. 3', 'Super Mario World', 'Super Mario 64', 'Super Mario Odyssey']],
+  ['super-mario', 'Super Mario', ['Super Mario Bros.', 'Super Mario Bros. 2', 'Super Mario Bros. 3', 'Super Mario World', 'Super Mario 64', 'Super Mario Odyssey', 'Super Mario Land', 'Super Mario Land 2: 6 Golden Coins', 'Super Mario Sunshine', 'New Super Mario Bros.', 'Super Mario Galaxy', 'New Super Mario Bros. Wii', 'Super Mario Galaxy 2', 'Super Mario 3D Land', 'New Super Mario Bros. 2', 'New Super Mario Bros. U', 'Super Mario 3D World', 'Super Mario Maker', 'Super Mario Run', 'Super Mario Maker 2', 'Super Mario Bros. Wonder']],
   ['the-legend-of-zelda', 'The Legend of Zelda', ['The Legend of Zelda', 'Zelda II: The Adventure of Link', 'The Legend of Zelda: A Link to the Past', 'The Legend of Zelda: Ocarina of Time', 'The Legend of Zelda: Breath of the Wild']],
   ['sonic', 'Sonic the Hedgehog', ['Sonic the Hedgehog', 'Sonic the Hedgehog 2', 'Sonic the Hedgehog 3', 'Sonic Adventure', 'Sonic Mania']],
   ['tomb-raider', 'Tomb Raider', ['Tomb Raider', 'Tomb Raider II', 'Tomb Raider III', 'Tomb Raider: Legend', 'Rise of the Tomb Raider']],
@@ -37,6 +37,14 @@ const games = [
   ['tekken', 'Tekken', ['Tekken', 'Tekken 2', 'Tekken 3', 'Tekken 7', 'Tekken 8']],
   ['silent-hill', 'Silent Hill', ['Silent Hill', 'Silent Hill 2', 'Silent Hill 3', 'Silent Hill 4: The Room']],
   ['castlevania', 'Castlevania', ['Castlevania', "Castlevania II: Simon's Quest", "Castlevania III: Dracula's Curse", 'Castlevania: Symphony of the Night']],
+  ['counter-strike', 'Counter-Strike', ['Counter-Strike', 'Counter-Strike: Condition Zero', 'Counter-Strike: Source', 'Counter-Strike 2']],
+  ['dota', 'Dota', ['Dota 2', 'Dota Underlords', 'Artifact']],
+  ['league-of-legends', 'League of Legends', ['League of Legends', 'Legends of Runeterra', 'Ruined King: A League of Legends Story', 'The Mageseeker: A League of Legends Story', 'Song of Nunu: A League of Legends Story', 'CONVERGENCE: A League of Legends Story']],
+  ['warcraft', 'Warcraft', ['Warcraft: Orcs & Humans', 'Warcraft II: Tides of Darkness', 'Warcraft III: Reign of Chaos', 'World of Warcraft', 'Hearthstone', 'Warcraft Rumble']],
+  ['civilization', 'Civilization', ["Sid Meier's Civilization", "Sid Meier's Civilization II", "Sid Meier's Civilization III", "Sid Meier's Civilization IV", "Sid Meier's Civilization V", "Sid Meier's Civilization VI", "Sid Meier's Civilization VII"]],
+  ['fallout', 'Fallout', ['Fallout', 'Fallout 2', 'Fallout 3', 'Fallout: New Vegas', 'Fallout 4', 'Fallout 76', 'Fallout Shelter']],
+  ['elden-ring', 'Elden Ring', ['Elden Ring', 'Elden Ring Nightreign']],
+  ['monster-hunter', 'Monster Hunter', ['Monster Hunter', 'Monster Hunter Freedom', 'Monster Hunter Tri', 'Monster Hunter: World', 'Monster Hunter Rise', 'Monster Hunter Wilds']],
 ];
 const novels = [
   ['the-witcher', 'The Witcher', ['Blood of Elves', 'Time of Contempt', 'Baptism of Fire', 'The Tower of the Swallow', 'The Lady of the Lake']],
@@ -46,6 +54,7 @@ const novels = [
   ['hunger-games', 'The Hunger Games', ['The Hunger Games', 'Catching Fire', 'Mockingjay', 'The Ballad of Songbirds and Snakes', 'Sunrise on the Reaping']],
   ['game-of-thrones', 'Game of Thrones', ['A Game of Thrones', 'A Clash of Kings', 'A Storm of Swords', 'A Feast for Crows', 'A Dance with Dragons']],
   ['percy-jackson', 'Percy Jackson', ['The Lightning Thief', 'The Sea of Monsters', "The Titan's Curse", 'The Battle of the Labyrinth', 'The Last Olympian']],
+  ['warcraft', 'Warcraft', ['World of Warcraft: Arthas: Rise of the Lich King', 'World of Warcraft: The Shattering', 'World of Warcraft: Wolfheart', 'World of Warcraft: War Crimes', 'World of Warcraft: Before the Storm']],
 ];
 // Only individually sourced facts; all other fields remain unknown pending review.
 const facts = {

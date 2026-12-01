@@ -45,6 +45,11 @@
       "id": "percy-jackson",
       "name": "Percy Jackson",
       "review_status": "needs_review"
+    },
+    {
+      "id": "warcraft",
+      "name": "Warcraft",
+      "review_status": "needs_review"
     }
   ],
   "works": [
@@ -539,6 +544,46 @@
         }
       ],
       "source_url": "https://rickriordan.com/series/percy-jackson-and-the-olympians/"
+    },
+    {
+      "id": "novel--warcraft--1",
+      "title": "World of Warcraft: Arthas: Rise of the Lich King",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "novel--warcraft--2",
+      "title": "World of Warcraft: The Shattering",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "novel--warcraft--3",
+      "title": "World of Warcraft: Wolfheart",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "novel--warcraft--4",
+      "title": "World of Warcraft: War Crimes",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "novel--warcraft--5",
+      "title": "World of Warcraft: Before the Storm",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
     }
   ],
   "memberships": [
@@ -834,6 +879,46 @@
       "id": "membership--novel--percy-jackson--5",
       "work_id": "novel--percy-jackson--5",
       "franchise_id": "percy-jackson",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--warcraft--1",
+      "work_id": "novel--warcraft--1",
+      "franchise_id": "warcraft",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--warcraft--2",
+      "work_id": "novel--warcraft--2",
+      "franchise_id": "warcraft",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--warcraft--3",
+      "work_id": "novel--warcraft--3",
+      "franchise_id": "warcraft",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--warcraft--4",
+      "work_id": "novel--warcraft--4",
+      "franchise_id": "warcraft",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--warcraft--5",
+      "work_id": "novel--warcraft--5",
+      "franchise_id": "warcraft",
       "continuity_id": null,
       "review_status": "needs_review",
       "source_ids": []

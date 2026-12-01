@@ -169,6 +169,9 @@ contains three Avatar films so its games can be browsed with the films. Shared
 franchise membership does not assert shared continuity. Covers are not yet
 provided for these works; locally, the owner can upload a cover from each
 game or novel detail. `scripts/seed-games-novels.mjs` generates the pilot.
+`node scripts/fetch-steam-game-covers.mjs` can also cache a small, explicitly
+identified set of Steam covers locally; it verifies each Steam title and does
+not replace an existing image. These files are not included in the static site.
 It preserves existing work IDs when entries are reordered, and refuses to
 remove or rename a work without an explicit identity review. Sourced platform
 lists are selections, not necessarily every supported platform.

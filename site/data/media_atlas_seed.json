@@ -247,6 +247,86 @@
       "source_type": "website",
       "retrieved_at": null,
       "verification_status": "needs_review"
+    },
+    {
+      "id": "source--film--super-mario-bros--1993",
+      "title": "Super Mario Bros.",
+      "url": "https://d23.com/a-to-z/super-mario-bros-film/",
+      "source_type": "website",
+      "retrieved_at": null,
+      "verification_status": "needs_review"
+    },
+    {
+      "id": "source--film--super-mario-bros-movie--2023",
+      "title": "The Super Mario Bros. Movie",
+      "url": "https://www.nintendo.com/us/whatsnew/bring-home-the-super-mario-bros-movie/",
+      "source_type": "website",
+      "retrieved_at": null,
+      "verification_status": "needs_review"
+    },
+    {
+      "id": "source--film--super-mario-galaxy-movie--2026",
+      "title": "The Super Mario Galaxy Movie",
+      "url": "https://www.nintendo.com/ph/movie/super-mario-galaxy/index.html",
+      "source_type": "website",
+      "retrieved_at": null,
+      "verification_status": "needs_review"
+    },
+    {
+      "id": "source--series--arcane",
+      "title": "Arcane",
+      "url": "https://media.netflix.com/en/only-on-netflix/81435684",
+      "source_type": "website",
+      "retrieved_at": null,
+      "verification_status": "needs_review"
+    },
+    {
+      "id": "source--series--dota-dragons-blood--2021",
+      "title": "DOTA: Dragon's Blood",
+      "url": "https://about.netflix.com/en/news/netflix-announces-dota-dragons-blood-anime-series-based-on-the-popular-video",
+      "source_type": "website",
+      "retrieved_at": null,
+      "verification_status": "needs_review"
+    },
+    {
+      "id": "source--film--warcraft--2016",
+      "title": "Warcraft",
+      "url": "https://www.netflix.com/title/80093133",
+      "source_type": "website",
+      "retrieved_at": null,
+      "verification_status": "needs_review"
+    },
+    {
+      "id": "source--series--fallout--2024",
+      "title": "Fallout",
+      "url": "https://www.primevideo.com/detail/0HAQAA7JM43QWX0H6GUD3IOF70",
+      "source_type": "website",
+      "retrieved_at": null,
+      "verification_status": "needs_review"
+    },
+    {
+      "id": "source--film--monster-hunter--2020",
+      "title": "Monster Hunter",
+      "url": "https://www.sonypictures.com/movies/monsterhunter",
+      "source_type": "website",
+      "retrieved_at": null,
+      "verification_status": "needs_review"
+    },
+    {
+      "id": "source--film--monster-hunter-legends-of-the-guild--2021",
+      "title": "Monster Hunter: Legends of the Guild",
+      "url": "https://media.netflix.com/en/only-on-netflix/81346827",
+      "source_type": "website",
+      "retrieved_at": null,
+      "verification_status": "needs_review"
+    },
+    {
+      "id": "source--film--super-mario-great-mission--1986",
+      "title": "Super Mario Bros.: The Great Mission to Rescue Princess Peach!",
+      "url": "https://www.allcinema.net/cinema/pdf/149839",
+      "source_type": "website",
+      "retrieved_at": null,
+      "verification_status": "needs_review"
     }
   ],
   "companies": [
@@ -2941,6 +3021,48 @@
       "source_ids": [
         "source--animated-crossovers"
       ],
+      "description": null
+    },
+    {
+      "id": "super-mario",
+      "name": "Super Mario",
+      "review_status": "needs_review",
+      "source_ids": [],
+      "description": null
+    },
+    {
+      "id": "league-of-legends",
+      "name": "League of Legends",
+      "review_status": "needs_review",
+      "source_ids": [],
+      "description": null
+    },
+    {
+      "id": "dota",
+      "name": "Dota",
+      "review_status": "needs_review",
+      "source_ids": [],
+      "description": null
+    },
+    {
+      "id": "warcraft",
+      "name": "Warcraft",
+      "review_status": "needs_review",
+      "source_ids": [],
+      "description": null
+    },
+    {
+      "id": "fallout",
+      "name": "Fallout",
+      "review_status": "needs_review",
+      "source_ids": [],
+      "description": null
+    },
+    {
+      "id": "monster-hunter",
+      "name": "Monster Hunter",
+      "review_status": "needs_review",
+      "source_ids": [],
       "description": null
     }
   ],
@@ -24256,15 +24378,16 @@
       "id": "series--arcane",
       "review_status": "needs_review",
       "source_ids": [
-        "conversation"
+        "conversation",
+        "source--series--arcane"
       ],
       "format": "series",
       "title": "Arcane",
       "original_title": null,
-      "release_year": null,
+      "release_year": 2021,
       "release_date": null,
-      "release_precision": "unknown",
-      "release_calendar": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
       "release_territory": null,
       "theatrical_eligibility": "not_applicable",
       "animation_classification": "animation",
@@ -33627,6 +33750,186 @@
         "source--animated-crossovers"
       ],
       "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--super-mario-bros--1993",
+      "title": "Super Mario Bros.",
+      "format": "film",
+      "release_year": 1993,
+      "release_precision": "year",
+      "release_date": null,
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--film--super-mario-bros--1993"
+      ],
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--super-mario-bros-movie--2023",
+      "title": "The Super Mario Bros. Movie",
+      "format": "film",
+      "release_year": 2023,
+      "release_precision": "year",
+      "release_date": null,
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--film--super-mario-bros-movie--2023"
+      ],
+      "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--super-mario-galaxy-movie--2026",
+      "title": "The Super Mario Galaxy Movie",
+      "format": "film",
+      "release_year": 2026,
+      "release_precision": "year",
+      "release_date": null,
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--film--super-mario-galaxy-movie--2026"
+      ],
+      "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "series--dota-dragons-blood--2021",
+      "title": "DOTA: Dragon's Blood",
+      "format": "series",
+      "release_year": 2021,
+      "release_precision": "year",
+      "release_date": null,
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--series--dota-dragons-blood--2021"
+      ],
+      "animation_classification": "anime",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--warcraft--2016",
+      "title": "Warcraft",
+      "format": "film",
+      "release_year": 2016,
+      "release_precision": "year",
+      "release_date": null,
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--film--warcraft--2016"
+      ],
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "series--fallout--2024",
+      "title": "Fallout",
+      "format": "series",
+      "release_year": 2024,
+      "release_precision": "year",
+      "release_date": null,
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--series--fallout--2024"
+      ],
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--monster-hunter--2020",
+      "title": "Monster Hunter",
+      "format": "film",
+      "release_year": 2020,
+      "release_precision": "year",
+      "release_date": null,
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--film--monster-hunter--2020"
+      ],
+      "animation_classification": null,
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--monster-hunter-legends-of-the-guild--2021",
+      "title": "Monster Hunter: Legends of the Guild",
+      "format": "film",
+      "release_year": 2021,
+      "release_precision": "year",
+      "release_date": null,
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--film--monster-hunter-legends-of-the-guild--2021"
+      ],
+      "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--super-mario-great-mission--1986",
+      "title": "Super Mario Bros.: The Great Mission to Rescue Princess Peach!",
+      "format": "film",
+      "release_year": 1986,
+      "release_precision": "year",
+      "release_date": null,
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--film--super-mario-great-mission--1986"
+      ],
+      "animation_classification": "anime",
       "synopsis": null,
       "artwork": null,
       "episode_count": null,
@@ -48920,6 +49223,126 @@
       "review_status": "needs_review",
       "source_ids": [
         "source--animated-crossovers"
+      ]
+    },
+    {
+      "id": "super-mario--film--super-mario-bros--1993",
+      "work_id": "film--super-mario-bros--1993",
+      "franchise_id": "super-mario",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise grouping, not a continuity claim.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--film--super-mario-bros--1993"
+      ]
+    },
+    {
+      "id": "super-mario--film--super-mario-bros-movie--2023",
+      "work_id": "film--super-mario-bros-movie--2023",
+      "franchise_id": "super-mario",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise grouping, not a continuity claim.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--film--super-mario-bros-movie--2023"
+      ]
+    },
+    {
+      "id": "super-mario--film--super-mario-galaxy-movie--2026",
+      "work_id": "film--super-mario-galaxy-movie--2026",
+      "franchise_id": "super-mario",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise grouping, not a continuity claim.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--film--super-mario-galaxy-movie--2026"
+      ]
+    },
+    {
+      "id": "league-of-legends--series--arcane",
+      "work_id": "series--arcane",
+      "franchise_id": "league-of-legends",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise grouping, not a continuity claim.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--series--arcane"
+      ]
+    },
+    {
+      "id": "dota--series--dota-dragons-blood--2021",
+      "work_id": "series--dota-dragons-blood--2021",
+      "franchise_id": "dota",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise grouping, not a continuity claim.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--series--dota-dragons-blood--2021"
+      ]
+    },
+    {
+      "id": "warcraft--film--warcraft--2016",
+      "work_id": "film--warcraft--2016",
+      "franchise_id": "warcraft",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise grouping, not a continuity claim.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--film--warcraft--2016"
+      ]
+    },
+    {
+      "id": "fallout--series--fallout--2024",
+      "work_id": "series--fallout--2024",
+      "franchise_id": "fallout",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise grouping, not a continuity claim.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--series--fallout--2024"
+      ]
+    },
+    {
+      "id": "monster-hunter--film--monster-hunter--2020",
+      "work_id": "film--monster-hunter--2020",
+      "franchise_id": "monster-hunter",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise grouping, not a continuity claim.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--film--monster-hunter--2020"
+      ]
+    },
+    {
+      "id": "monster-hunter--film--monster-hunter-legends-of-the-guild--2021",
+      "work_id": "film--monster-hunter-legends-of-the-guild--2021",
+      "franchise_id": "monster-hunter",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise grouping, not a continuity claim.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--film--monster-hunter-legends-of-the-guild--2021"
+      ]
+    },
+    {
+      "id": "super-mario--film--super-mario-great-mission--1986",
+      "work_id": "film--super-mario-great-mission--1986",
+      "franchise_id": "super-mario",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise grouping, not a continuity claim.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--film--super-mario-great-mission--1986"
       ]
     }
   ],

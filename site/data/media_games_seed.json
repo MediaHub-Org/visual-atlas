@@ -180,6 +180,46 @@
       "id": "castlevania",
       "name": "Castlevania",
       "review_status": "needs_review"
+    },
+    {
+      "id": "counter-strike",
+      "name": "Counter-Strike",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "dota",
+      "name": "Dota",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "league-of-legends",
+      "name": "League of Legends",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "warcraft",
+      "name": "Warcraft",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "civilization",
+      "name": "Civilization",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "fallout",
+      "name": "Fallout",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "elden-ring",
+      "name": "Elden Ring",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "monster-hunter",
+      "name": "Monster Hunter",
+      "review_status": "needs_review"
     }
   ],
   "works": [
@@ -298,6 +338,102 @@
     {
       "id": "game--call-of-duty--5",
       "title": "Call of Duty: Warzone",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--call-of-duty--6",
+      "title": "Call of Duty: Modern Warfare 2 (2009)",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--call-of-duty--7",
+      "title": "Call of Duty: Modern Warfare 3 (2011)",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--call-of-duty--8",
+      "title": "Call of Duty: Modern Warfare (2019)",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--call-of-duty--9",
+      "title": "Call of Duty: Modern Warfare II (2022)",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--call-of-duty--10",
+      "title": "Call of Duty: Modern Warfare III (2023)",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--call-of-duty--11",
+      "title": "Call of Duty: Black Ops II",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--call-of-duty--12",
+      "title": "Call of Duty: Black Ops III",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--call-of-duty--13",
+      "title": "Call of Duty: Black Ops 4",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--call-of-duty--14",
+      "title": "Call of Duty: Black Ops Cold War",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--call-of-duty--15",
+      "title": "Call of Duty: Black Ops 6",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--call-of-duty--16",
+      "title": "Call of Duty: Black Ops 7",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--call-of-duty--17",
+      "title": "Call of Duty: Modern Warfare 4",
       "format": "video_game",
       "release_year": null,
       "review_status": "needs_review",
@@ -904,6 +1040,126 @@
       "source_ids": []
     },
     {
+      "id": "game--super-mario--7",
+      "title": "Super Mario Land",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--super-mario--8",
+      "title": "Super Mario Land 2: 6 Golden Coins",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--super-mario--9",
+      "title": "Super Mario Sunshine",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--super-mario--10",
+      "title": "New Super Mario Bros.",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--super-mario--11",
+      "title": "Super Mario Galaxy",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--super-mario--12",
+      "title": "New Super Mario Bros. Wii",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--super-mario--13",
+      "title": "Super Mario Galaxy 2",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--super-mario--14",
+      "title": "Super Mario 3D Land",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--super-mario--15",
+      "title": "New Super Mario Bros. 2",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--super-mario--16",
+      "title": "New Super Mario Bros. U",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--super-mario--17",
+      "title": "Super Mario 3D World",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--super-mario--18",
+      "title": "Super Mario Maker",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--super-mario--19",
+      "title": "Super Mario Run",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--super-mario--20",
+      "title": "Super Mario Maker 2",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--super-mario--21",
+      "title": "Super Mario Bros. Wonder",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
       "id": "game--the-legend-of-zelda--1",
       "title": "The Legend of Zelda",
       "format": "video_game",
@@ -1456,6 +1712,334 @@
       "source_ids": []
     },
     {
+      "id": "game--counter-strike--1",
+      "title": "Counter-Strike",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--counter-strike--2",
+      "title": "Counter-Strike: Condition Zero",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--counter-strike--3",
+      "title": "Counter-Strike: Source",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--counter-strike--4",
+      "title": "Counter-Strike 2",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--dota--1",
+      "title": "Dota 2",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--dota--2",
+      "title": "Dota Underlords",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--dota--3",
+      "title": "Artifact",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--league-of-legends--1",
+      "title": "League of Legends",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--league-of-legends--2",
+      "title": "Legends of Runeterra",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--league-of-legends--3",
+      "title": "Ruined King: A League of Legends Story",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--league-of-legends--4",
+      "title": "The Mageseeker: A League of Legends Story",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--league-of-legends--5",
+      "title": "Song of Nunu: A League of Legends Story",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--league-of-legends--6",
+      "title": "CONVERGENCE: A League of Legends Story",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--warcraft--1",
+      "title": "Warcraft: Orcs & Humans",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--warcraft--2",
+      "title": "Warcraft II: Tides of Darkness",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--warcraft--3",
+      "title": "Warcraft III: Reign of Chaos",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--warcraft--4",
+      "title": "World of Warcraft",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--warcraft--5",
+      "title": "Hearthstone",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--warcraft--6",
+      "title": "Warcraft Rumble",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--civilization--1",
+      "title": "Sid Meier's Civilization",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--civilization--2",
+      "title": "Sid Meier's Civilization II",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--civilization--3",
+      "title": "Sid Meier's Civilization III",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--civilization--4",
+      "title": "Sid Meier's Civilization IV",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--civilization--5",
+      "title": "Sid Meier's Civilization V",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--civilization--6",
+      "title": "Sid Meier's Civilization VI",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--civilization--7",
+      "title": "Sid Meier's Civilization VII",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--fallout--1",
+      "title": "Fallout",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--fallout--2",
+      "title": "Fallout 2",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--fallout--3",
+      "title": "Fallout 3",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--fallout--4",
+      "title": "Fallout: New Vegas",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--fallout--5",
+      "title": "Fallout 4",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--fallout--6",
+      "title": "Fallout 76",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--fallout--7",
+      "title": "Fallout Shelter",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--elden-ring--1",
+      "title": "Elden Ring",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--elden-ring--2",
+      "title": "Elden Ring Nightreign",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--monster-hunter--1",
+      "title": "Monster Hunter",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--monster-hunter--2",
+      "title": "Monster Hunter Freedom",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--monster-hunter--3",
+      "title": "Monster Hunter Tri",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--monster-hunter--4",
+      "title": "Monster Hunter: World",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--monster-hunter--5",
+      "title": "Monster Hunter Rise",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--monster-hunter--6",
+      "title": "Monster Hunter Wilds",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
       "id": "film--avatar-cameron--2009",
       "title": "Avatar",
       "format": "film",
@@ -1602,6 +2186,102 @@
     {
       "id": "membership--game--call-of-duty--5",
       "work_id": "game--call-of-duty--5",
+      "franchise_id": "call-of-duty",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--call-of-duty--6",
+      "work_id": "game--call-of-duty--6",
+      "franchise_id": "call-of-duty",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--call-of-duty--7",
+      "work_id": "game--call-of-duty--7",
+      "franchise_id": "call-of-duty",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--call-of-duty--8",
+      "work_id": "game--call-of-duty--8",
+      "franchise_id": "call-of-duty",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--call-of-duty--9",
+      "work_id": "game--call-of-duty--9",
+      "franchise_id": "call-of-duty",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--call-of-duty--10",
+      "work_id": "game--call-of-duty--10",
+      "franchise_id": "call-of-duty",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--call-of-duty--11",
+      "work_id": "game--call-of-duty--11",
+      "franchise_id": "call-of-duty",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--call-of-duty--12",
+      "work_id": "game--call-of-duty--12",
+      "franchise_id": "call-of-duty",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--call-of-duty--13",
+      "work_id": "game--call-of-duty--13",
+      "franchise_id": "call-of-duty",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--call-of-duty--14",
+      "work_id": "game--call-of-duty--14",
+      "franchise_id": "call-of-duty",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--call-of-duty--15",
+      "work_id": "game--call-of-duty--15",
+      "franchise_id": "call-of-duty",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--call-of-duty--16",
+      "work_id": "game--call-of-duty--16",
+      "franchise_id": "call-of-duty",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--call-of-duty--17",
+      "work_id": "game--call-of-duty--17",
       "franchise_id": "call-of-duty",
       "continuity_id": null,
       "review_status": "needs_review",
@@ -2184,6 +2864,126 @@
       "source_ids": []
     },
     {
+      "id": "membership--game--super-mario--7",
+      "work_id": "game--super-mario--7",
+      "franchise_id": "super-mario",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--super-mario--8",
+      "work_id": "game--super-mario--8",
+      "franchise_id": "super-mario",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--super-mario--9",
+      "work_id": "game--super-mario--9",
+      "franchise_id": "super-mario",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--super-mario--10",
+      "work_id": "game--super-mario--10",
+      "franchise_id": "super-mario",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--super-mario--11",
+      "work_id": "game--super-mario--11",
+      "franchise_id": "super-mario",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--super-mario--12",
+      "work_id": "game--super-mario--12",
+      "franchise_id": "super-mario",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--super-mario--13",
+      "work_id": "game--super-mario--13",
+      "franchise_id": "super-mario",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--super-mario--14",
+      "work_id": "game--super-mario--14",
+      "franchise_id": "super-mario",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--super-mario--15",
+      "work_id": "game--super-mario--15",
+      "franchise_id": "super-mario",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--super-mario--16",
+      "work_id": "game--super-mario--16",
+      "franchise_id": "super-mario",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--super-mario--17",
+      "work_id": "game--super-mario--17",
+      "franchise_id": "super-mario",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--super-mario--18",
+      "work_id": "game--super-mario--18",
+      "franchise_id": "super-mario",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--super-mario--19",
+      "work_id": "game--super-mario--19",
+      "franchise_id": "super-mario",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--super-mario--20",
+      "work_id": "game--super-mario--20",
+      "franchise_id": "super-mario",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--super-mario--21",
+      "work_id": "game--super-mario--21",
+      "franchise_id": "super-mario",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
       "id": "membership--game--the-legend-of-zelda--1",
       "work_id": "game--the-legend-of-zelda--1",
       "franchise_id": "the-legend-of-zelda",
@@ -2731,6 +3531,334 @@
       "id": "membership--game--castlevania--4",
       "work_id": "game--castlevania--4",
       "franchise_id": "castlevania",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--counter-strike--1",
+      "work_id": "game--counter-strike--1",
+      "franchise_id": "counter-strike",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--counter-strike--2",
+      "work_id": "game--counter-strike--2",
+      "franchise_id": "counter-strike",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--counter-strike--3",
+      "work_id": "game--counter-strike--3",
+      "franchise_id": "counter-strike",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--counter-strike--4",
+      "work_id": "game--counter-strike--4",
+      "franchise_id": "counter-strike",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--dota--1",
+      "work_id": "game--dota--1",
+      "franchise_id": "dota",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--dota--2",
+      "work_id": "game--dota--2",
+      "franchise_id": "dota",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--dota--3",
+      "work_id": "game--dota--3",
+      "franchise_id": "dota",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--league-of-legends--1",
+      "work_id": "game--league-of-legends--1",
+      "franchise_id": "league-of-legends",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--league-of-legends--2",
+      "work_id": "game--league-of-legends--2",
+      "franchise_id": "league-of-legends",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--league-of-legends--3",
+      "work_id": "game--league-of-legends--3",
+      "franchise_id": "league-of-legends",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--league-of-legends--4",
+      "work_id": "game--league-of-legends--4",
+      "franchise_id": "league-of-legends",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--league-of-legends--5",
+      "work_id": "game--league-of-legends--5",
+      "franchise_id": "league-of-legends",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--league-of-legends--6",
+      "work_id": "game--league-of-legends--6",
+      "franchise_id": "league-of-legends",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--warcraft--1",
+      "work_id": "game--warcraft--1",
+      "franchise_id": "warcraft",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--warcraft--2",
+      "work_id": "game--warcraft--2",
+      "franchise_id": "warcraft",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--warcraft--3",
+      "work_id": "game--warcraft--3",
+      "franchise_id": "warcraft",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--warcraft--4",
+      "work_id": "game--warcraft--4",
+      "franchise_id": "warcraft",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--warcraft--5",
+      "work_id": "game--warcraft--5",
+      "franchise_id": "warcraft",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--warcraft--6",
+      "work_id": "game--warcraft--6",
+      "franchise_id": "warcraft",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--civilization--1",
+      "work_id": "game--civilization--1",
+      "franchise_id": "civilization",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--civilization--2",
+      "work_id": "game--civilization--2",
+      "franchise_id": "civilization",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--civilization--3",
+      "work_id": "game--civilization--3",
+      "franchise_id": "civilization",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--civilization--4",
+      "work_id": "game--civilization--4",
+      "franchise_id": "civilization",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--civilization--5",
+      "work_id": "game--civilization--5",
+      "franchise_id": "civilization",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--civilization--6",
+      "work_id": "game--civilization--6",
+      "franchise_id": "civilization",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--civilization--7",
+      "work_id": "game--civilization--7",
+      "franchise_id": "civilization",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--fallout--1",
+      "work_id": "game--fallout--1",
+      "franchise_id": "fallout",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--fallout--2",
+      "work_id": "game--fallout--2",
+      "franchise_id": "fallout",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--fallout--3",
+      "work_id": "game--fallout--3",
+      "franchise_id": "fallout",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--fallout--4",
+      "work_id": "game--fallout--4",
+      "franchise_id": "fallout",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--fallout--5",
+      "work_id": "game--fallout--5",
+      "franchise_id": "fallout",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--fallout--6",
+      "work_id": "game--fallout--6",
+      "franchise_id": "fallout",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--fallout--7",
+      "work_id": "game--fallout--7",
+      "franchise_id": "fallout",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--elden-ring--1",
+      "work_id": "game--elden-ring--1",
+      "franchise_id": "elden-ring",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--elden-ring--2",
+      "work_id": "game--elden-ring--2",
+      "franchise_id": "elden-ring",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--monster-hunter--1",
+      "work_id": "game--monster-hunter--1",
+      "franchise_id": "monster-hunter",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--monster-hunter--2",
+      "work_id": "game--monster-hunter--2",
+      "franchise_id": "monster-hunter",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--monster-hunter--3",
+      "work_id": "game--monster-hunter--3",
+      "franchise_id": "monster-hunter",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--monster-hunter--4",
+      "work_id": "game--monster-hunter--4",
+      "franchise_id": "monster-hunter",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--monster-hunter--5",
+      "work_id": "game--monster-hunter--5",
+      "franchise_id": "monster-hunter",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--monster-hunter--6",
+      "work_id": "game--monster-hunter--6",
+      "franchise_id": "monster-hunter",
       "continuity_id": null,
       "review_status": "needs_review",
       "source_ids": []

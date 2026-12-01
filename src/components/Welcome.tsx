@@ -4,6 +4,7 @@ import type {TFn} from '../i18n';
 import type {Catalogue} from '../medium';
 import {posterUrl, type PosterLookup} from './WorkCard';
 import {MEDIUM_ICON} from './Sidebar';
+import {buildBlocks} from '../families';
 
 export type WelcomeTarget = {medium: Catalogue; view?: 'cards' | 'sequence' | 'timeline'; universe?: string; franchise?: string; decade?: number};
 
@@ -37,6 +38,8 @@ export function Welcome({dataset, posters, t, onEnter, onWork, onTv}: {
     const video = dataset.works.filter(work => work.medium === 'video' && !work.remasterOf);
     const text = dataset.works.filter(work => work.medium === 'text');
     const game = dataset.works.filter(work => work.medium === 'game');
+    const presentFranchises = new Set(dataset.works.flatMap(work => work.memberships.map(m => m.franchiseId)));
+    const universeCount = buildBlocks(dataset.franchises.filter(franchise => presentFranchises.has(franchise.id)), dataset.families).length;
     // The hero collage: one cover per stretch of the catalogue, oldest to newest.
     const sorted = video.filter(released).sort(byYear);
     const collage = spread(sorted.filter(withCover).length >= 12 ? sorted.filter(withCover) : sorted, 12);
@@ -72,7 +75,7 @@ export function Welcome({dataset, posters, t, onEnter, onWork, onTv}: {
     }
     const peak = Math.max(...decades.map(entry => entry.video + entry.text + entry.game), 1);
     return {
-      collage, universes, decades, peak,
+      collage, universes, decades, peak, universeCount,
       fans: {video: fan(video), text: fan(text), game: fan(game)},
       stats: [
         {value: video.filter(work => work.format === 'Film').length, label: t('stats.films')},
@@ -80,7 +83,7 @@ export function Welcome({dataset, posters, t, onEnter, onWork, onTv}: {
         {value: video.filter(work => work.anime).length, label: t('format.Anime')},
         {value: text.length, label: t('stats.textWorks')},
         {value: game.length, label: t('media.game')},
-        {value: dataset.franchises.length, label: t('stats.worlds')},
+        {value: universeCount, label: t('stats.worlds')},
         {value: `${Math.min(...years)}–${Math.max(...years)}`, label: t('welcome.span')},
       ],
     };
@@ -92,6 +95,7 @@ export function Welcome({dataset, posters, t, onEnter, onWork, onTv}: {
         <div className="eyebrow"><span/>{t('hero.eyebrow')}</div>
         <h1>{t('hero.title')}<br/><em>{t('hero.titleEm')}</em></h1>
         <p>{t('welcome.body')}</p>
+        <button className="w-btn" onClick={() => onEnter({medium: 'all'})}>{t('welcome.universeCount', {n: data.universeCount})} →</button>
         <div className="w-cta">
           {(['all', 'video', 'text', 'game'] as const).map(option => <button key={option} className={option === 'all' ? 'w-btn primary' : 'w-btn'} onClick={() => onEnter({medium: option})}>
             <i aria-hidden="true">{MEDIUM_ICON[option]}</i> {t(`media.${option}`)}

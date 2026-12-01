@@ -2366,6 +2366,60 @@
       "release_precision": null,
       "review_status": "needs_review",
       "source_ids": []
+    },
+    {
+      "id": "text--elden-ring-road-to-erdtree",
+      "title": "Elden Ring: The Road to the Erdtree",
+      "format": "manga_series",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://yenpress.com/series/elden-ring-the-road-to-the-erdtree"
+    },
+    {
+      "id": "text--super-mario-adventures",
+      "title": "Super Mario Adventures",
+      "format": "comic_series",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.viz.com/manga-books/manga/super-mario-adventures/product/4959"
+    },
+    {
+      "id": "text--league-of-legends-lux",
+      "title": "League of Legends: Lux",
+      "format": "comic_series",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.riotgames.com/en/news/first-lux-comic-available-now"
+    },
+    {
+      "id": "text--league-of-legends-ashe-warmother",
+      "title": "League of Legends: Ashe - Warmother",
+      "format": "comic_series",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://merch.riotgames.com/en-us/product/league-of-legends-ashe-warmother/"
+    },
+    {
+      "id": "text--warcraft-ashbringer",
+      "title": "World of Warcraft: Ashbringer",
+      "format": "comic_series",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://worldofwarcraft.blizzard.com/en-us/media/comic/world-of-warcraft-ashbringer"
+    },
+    {
+      "id": "text--warcraft-curse-of-the-worgen",
+      "title": "World of Warcraft: Curse of the Worgen",
+      "format": "comic_series",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://worldofwarcraft.blizzard.com/en-gb/media/comic/curse-of-the-worgen"
     }
   ],
   "franchises": [
@@ -2964,6 +3018,10 @@
     {
       "id": "the-arrival",
       "name": "The Arrival"
+    },
+    {
+      "id": "elden-ring",
+      "name": "Elden Ring"
     }
   ],
   "continuities": [],
@@ -4261,6 +4319,48 @@
       "continuity_id": null,
       "source_ids": [],
       "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "membership--text--elden-ring-road-to-erdtree",
+      "work_id": "text--elden-ring-road-to-erdtree",
+      "franchise_id": "elden-ring",
+      "continuity_id": null,
+      "source_ids": []
+    },
+    {
+      "id": "membership--text--super-mario-adventures",
+      "work_id": "text--super-mario-adventures",
+      "franchise_id": "super-mario",
+      "continuity_id": null,
+      "source_ids": []
+    },
+    {
+      "id": "membership--text--league-of-legends-lux",
+      "work_id": "text--league-of-legends-lux",
+      "franchise_id": "league-of-legends",
+      "continuity_id": null,
+      "source_ids": []
+    },
+    {
+      "id": "membership--text--league-of-legends-ashe-warmother",
+      "work_id": "text--league-of-legends-ashe-warmother",
+      "franchise_id": "league-of-legends",
+      "continuity_id": null,
+      "source_ids": []
+    },
+    {
+      "id": "membership--text--warcraft-ashbringer",
+      "work_id": "text--warcraft-ashbringer",
+      "franchise_id": "warcraft",
+      "continuity_id": null,
+      "source_ids": []
+    },
+    {
+      "id": "membership--text--warcraft-curse-of-the-worgen",
+      "work_id": "text--warcraft-curse-of-the-worgen",
+      "franchise_id": "warcraft",
+      "continuity_id": null,
+      "source_ids": []
     }
   ],
   "adaptations": [
