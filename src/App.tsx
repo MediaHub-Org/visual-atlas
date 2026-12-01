@@ -74,7 +74,7 @@ function hasPerson(work: Work, id: number) {
 function searchText(work: Work) {
   const credits = work.credits;
   const people = credits ? [...credits.directors, ...credits.writers, ...credits.cast].map(entry => entry.name) : [];
-  return `${work.title} ${work.sourceTitle ?? ''} ${work.memberships.map(m => m.franchise).join(' ')} ${people.join(' ')}`.toLowerCase();
+  return `${work.title} ${work.sourceTitle ?? ''} ${work.memberships.map(m => m.franchise).join(' ')} ${people.join(' ')} ${work.creators.startsWith('Not supplied') ? '' : work.creators} ${work.developer ?? ''} ${(work.platforms ?? []).join(' ')}`.toLowerCase();
 }
 
 export default function App() {

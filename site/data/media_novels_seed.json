@@ -35,6 +35,16 @@
       "id": "hunger-games",
       "name": "The Hunger Games",
       "review_status": "needs_review"
+    },
+    {
+      "id": "game-of-thrones",
+      "name": "Game of Thrones",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "percy-jackson",
+      "name": "Percy Jackson",
+      "review_status": "needs_review"
     }
   ],
   "works": [
@@ -294,6 +304,121 @@
       "release_year": null,
       "review_status": "needs_review",
       "source_ids": []
+    },
+    {
+      "id": "novel--game-of-thrones--1",
+      "title": "A Game of Thrones",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "novel--game-of-thrones--2",
+      "title": "A Clash of Kings",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "novel--game-of-thrones--3",
+      "title": "A Storm of Swords",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "novel--game-of-thrones--4",
+      "title": "A Feast for Crows",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "novel--game-of-thrones--5",
+      "title": "A Dance with Dragons",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "novel--percy-jackson--1",
+      "title": "The Lightning Thief",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Rick Riordan",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://rickriordan.com/series/percy-jackson-and-the-olympians/"
+    },
+    {
+      "id": "novel--percy-jackson--2",
+      "title": "The Sea of Monsters",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Rick Riordan",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://rickriordan.com/series/percy-jackson-and-the-olympians/"
+    },
+    {
+      "id": "novel--percy-jackson--3",
+      "title": "The Titan's Curse",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Rick Riordan",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://rickriordan.com/series/percy-jackson-and-the-olympians/"
+    },
+    {
+      "id": "novel--percy-jackson--4",
+      "title": "The Battle of the Labyrinth",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Rick Riordan",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://rickriordan.com/series/percy-jackson-and-the-olympians/"
+    },
+    {
+      "id": "novel--percy-jackson--5",
+      "title": "The Last Olympian",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Rick Riordan",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://rickriordan.com/series/percy-jackson-and-the-olympians/"
     }
   ],
   "memberships": [
@@ -501,6 +626,86 @@
       "id": "membership--novel--hunger-games--4",
       "work_id": "novel--hunger-games--4",
       "franchise_id": "hunger-games",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--game-of-thrones--1",
+      "work_id": "novel--game-of-thrones--1",
+      "franchise_id": "game-of-thrones",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--game-of-thrones--2",
+      "work_id": "novel--game-of-thrones--2",
+      "franchise_id": "game-of-thrones",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--game-of-thrones--3",
+      "work_id": "novel--game-of-thrones--3",
+      "franchise_id": "game-of-thrones",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--game-of-thrones--4",
+      "work_id": "novel--game-of-thrones--4",
+      "franchise_id": "game-of-thrones",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--game-of-thrones--5",
+      "work_id": "novel--game-of-thrones--5",
+      "franchise_id": "game-of-thrones",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--percy-jackson--1",
+      "work_id": "novel--percy-jackson--1",
+      "franchise_id": "percy-jackson",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--percy-jackson--2",
+      "work_id": "novel--percy-jackson--2",
+      "franchise_id": "percy-jackson",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--percy-jackson--3",
+      "work_id": "novel--percy-jackson--3",
+      "franchise_id": "percy-jackson",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--percy-jackson--4",
+      "work_id": "novel--percy-jackson--4",
+      "franchise_id": "percy-jackson",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--percy-jackson--5",
+      "work_id": "novel--percy-jackson--5",
+      "franchise_id": "percy-jackson",
       "continuity_id": null,
       "review_status": "needs_review",
       "source_ids": []

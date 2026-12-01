@@ -29,6 +29,9 @@ test('games and novels join their existing franchises without inventing continui
     assert.ok(avatar.platforms.includes('PlayStation 5'));
     assert.equal(avatar.developer, 'Massive Entertainment');
     assert.equal(dataset.works.find(work => work.id === 'novel--wizarding-world--1').creators, 'J.K. Rowling (Author)');
+    assert.equal(dataset.works.filter(work => work.medium === 'game' && work.memberships.some(m => m.franchiseId === 'halo')).length, 5);
+    assert.equal(dataset.works.filter(work => work.format === 'Novel' && work.memberships.some(m => m.franchiseId === 'game-of-thrones')).length, 5);
+    assert.equal(dataset.works.find(work => work.id === 'novel--percy-jackson--1').creators, 'Rick Riordan (Author)');
   } finally { await server.close(); }
 });
 

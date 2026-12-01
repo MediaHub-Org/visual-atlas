@@ -27,6 +27,16 @@ const games = [
   ['tomb-raider', 'Tomb Raider', ['Tomb Raider', 'Tomb Raider II', 'Tomb Raider III', 'Tomb Raider: Legend', 'Rise of the Tomb Raider']],
   ['assassins-creed', "Assassin's Creed", ["Assassin's Creed", "Assassin's Creed II", "Assassin's Creed Brotherhood", "Assassin's Creed Origins", "Assassin's Creed Odyssey"]],
   ['final-fantasy', 'Final Fantasy', ['Final Fantasy', 'Final Fantasy II', 'Final Fantasy III', 'Final Fantasy IV', 'Final Fantasy VII']],
+  ['god-of-war', 'God of War', ['God of War', 'God of War II', 'God of War III', 'God of War Ragnarök']],
+  ['mass-effect', 'Mass Effect', ['Mass Effect', 'Mass Effect 2', 'Mass Effect 3', 'Mass Effect: Andromeda']],
+  ['uncharted', 'Uncharted', ["Uncharted: Drake's Fortune", 'Uncharted 2: Among Thieves', "Uncharted 3: Drake's Deception", "Uncharted 4: A Thief's End"]],
+  ['halo', 'Halo', ['Halo: Combat Evolved', 'Halo 2', 'Halo 3', 'Halo 4', 'Halo Infinite']],
+  ['metal-gear', 'Metal Gear', ['Metal Gear', 'Metal Gear 2: Solid Snake', 'Metal Gear Solid', 'Metal Gear Solid 2: Sons of Liberty', 'Metal Gear Solid 3: Snake Eater']],
+  ['street-fighter', 'Street Fighter', ['Street Fighter', 'Street Fighter II', 'Street Fighter III', 'Street Fighter IV', 'Street Fighter 6']],
+  ['mortal-kombat', 'Mortal Kombat', ['Mortal Kombat', 'Mortal Kombat II', 'Mortal Kombat 3', 'Mortal Kombat 11']],
+  ['tekken', 'Tekken', ['Tekken', 'Tekken 2', 'Tekken 3', 'Tekken 7', 'Tekken 8']],
+  ['silent-hill', 'Silent Hill', ['Silent Hill', 'Silent Hill 2', 'Silent Hill 3', 'Silent Hill 4: The Room']],
+  ['castlevania', 'Castlevania', ['Castlevania', "Castlevania II: Simon's Quest", "Castlevania III: Dracula's Curse", 'Castlevania: Symphony of the Night']],
 ];
 const novels = [
   ['the-witcher', 'The Witcher', ['Blood of Elves', 'Time of Contempt', 'Baptism of Fire', 'The Tower of the Swallow', 'The Lady of the Lake']],
@@ -34,6 +44,8 @@ const novels = [
   ['wizarding-world', 'Wizarding World', ["Harry Potter and the Philosopher's Stone", 'Harry Potter and the Chamber of Secrets', 'Harry Potter and the Prisoner of Azkaban', 'Harry Potter and the Goblet of Fire', 'Harry Potter and the Order of the Phoenix', 'Harry Potter and the Half-Blood Prince', 'Harry Potter and the Deathly Hallows']],
   ['dune', 'Dune', ['Dune', 'Dune Messiah', 'Children of Dune', 'God Emperor of Dune', 'Heretics of Dune', 'Chapterhouse: Dune']],
   ['hunger-games', 'The Hunger Games', ['The Hunger Games', 'Catching Fire', 'Mockingjay', 'The Ballad of Songbirds and Snakes']],
+  ['game-of-thrones', 'Game of Thrones', ['A Game of Thrones', 'A Clash of Kings', 'A Storm of Swords', 'A Feast for Crows', 'A Dance with Dragons']],
+  ['percy-jackson', 'Percy Jackson', ['The Lightning Thief', 'The Sea of Monsters', "The Titan's Curse", 'The Battle of the Labyrinth', 'The Last Olympian']],
 ];
 // Only individually sourced facts; all other fields remain unknown pending review.
 const facts = {
@@ -72,8 +84,8 @@ for (const [filename, format, groups] of [['games', 'video_game', games], ['nove
       }
       if (retained.has(id)) throw new Error(`Duplicate work: ${title} in ${franchise}`);
       retained.add(id);
-      const author = filename === 'novels' && franchise === 'wizarding-world' ? [{name: 'J.K. Rowling', role: 'Author'}] : undefined;
-      seed.works.push({id, title, format, release_year: null, review_status: 'needs_review', source_ids: [], ...(author ? {creators: author, source_url: 'https://www.bloomsbury.com/uk/author/jk-rowling/'} : {}), ...facts[id]});
+      const author = filename === 'novels' && franchise === 'wizarding-world' ? {name: 'J.K. Rowling', source: 'https://www.bloomsbury.com/uk/author/jk-rowling/'} : filename === 'novels' && franchise === 'percy-jackson' ? {name: 'Rick Riordan', source: 'https://rickriordan.com/series/percy-jackson-and-the-olympians/'} : null;
+      seed.works.push({id, title, format, release_year: null, review_status: 'needs_review', source_ids: [], ...(author ? {creators: [{name: author.name, role: 'Author'}], source_url: author.source} : {}), ...facts[id]});
       seed.memberships.push({id: `membership--${id}`, work_id: id, franchise_id: franchise, continuity_id: null, review_status: 'needs_review', source_ids: []});
     });
   }

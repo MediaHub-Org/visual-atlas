@@ -130,6 +130,56 @@
       "id": "final-fantasy",
       "name": "Final Fantasy",
       "review_status": "needs_review"
+    },
+    {
+      "id": "god-of-war",
+      "name": "God of War",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "mass-effect",
+      "name": "Mass Effect",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "uncharted",
+      "name": "Uncharted",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "halo",
+      "name": "Halo",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "metal-gear",
+      "name": "Metal Gear",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "street-fighter",
+      "name": "Street Fighter",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "mortal-kombat",
+      "name": "Mortal Kombat",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "tekken",
+      "name": "Tekken",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "silent-hill",
+      "name": "Silent Hill",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "castlevania",
+      "name": "Castlevania",
+      "review_status": "needs_review"
     }
   ],
   "works": [
@@ -1048,6 +1098,358 @@
     {
       "id": "game--final-fantasy--5",
       "title": "Final Fantasy VII",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--god-of-war--1",
+      "title": "God of War",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--god-of-war--2",
+      "title": "God of War II",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--god-of-war--3",
+      "title": "God of War III",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--god-of-war--4",
+      "title": "God of War Ragnarök",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--mass-effect--1",
+      "title": "Mass Effect",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--mass-effect--2",
+      "title": "Mass Effect 2",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--mass-effect--3",
+      "title": "Mass Effect 3",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--mass-effect--4",
+      "title": "Mass Effect: Andromeda",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--uncharted--1",
+      "title": "Uncharted: Drake's Fortune",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--uncharted--2",
+      "title": "Uncharted 2: Among Thieves",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--uncharted--3",
+      "title": "Uncharted 3: Drake's Deception",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--uncharted--4",
+      "title": "Uncharted 4: A Thief's End",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--halo--1",
+      "title": "Halo: Combat Evolved",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--halo--2",
+      "title": "Halo 2",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--halo--3",
+      "title": "Halo 3",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--halo--4",
+      "title": "Halo 4",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--halo--5",
+      "title": "Halo Infinite",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--metal-gear--1",
+      "title": "Metal Gear",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--metal-gear--2",
+      "title": "Metal Gear 2: Solid Snake",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--metal-gear--3",
+      "title": "Metal Gear Solid",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--metal-gear--4",
+      "title": "Metal Gear Solid 2: Sons of Liberty",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--metal-gear--5",
+      "title": "Metal Gear Solid 3: Snake Eater",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--street-fighter--1",
+      "title": "Street Fighter",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--street-fighter--2",
+      "title": "Street Fighter II",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--street-fighter--3",
+      "title": "Street Fighter III",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--street-fighter--4",
+      "title": "Street Fighter IV",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--street-fighter--5",
+      "title": "Street Fighter 6",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--mortal-kombat--1",
+      "title": "Mortal Kombat",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--mortal-kombat--2",
+      "title": "Mortal Kombat II",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--mortal-kombat--3",
+      "title": "Mortal Kombat 3",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--mortal-kombat--4",
+      "title": "Mortal Kombat 11",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--tekken--1",
+      "title": "Tekken",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--tekken--2",
+      "title": "Tekken 2",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--tekken--3",
+      "title": "Tekken 3",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--tekken--4",
+      "title": "Tekken 7",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--tekken--5",
+      "title": "Tekken 8",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--silent-hill--1",
+      "title": "Silent Hill",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--silent-hill--2",
+      "title": "Silent Hill 2",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--silent-hill--3",
+      "title": "Silent Hill 3",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--silent-hill--4",
+      "title": "Silent Hill 4: The Room",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--castlevania--1",
+      "title": "Castlevania",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--castlevania--2",
+      "title": "Castlevania II: Simon's Quest",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--castlevania--3",
+      "title": "Castlevania III: Dracula's Curse",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "game--castlevania--4",
+      "title": "Castlevania: Symphony of the Night",
       "format": "video_game",
       "release_year": null,
       "review_status": "needs_review",
@@ -1977,6 +2379,358 @@
       "id": "membership--game--final-fantasy--5",
       "work_id": "game--final-fantasy--5",
       "franchise_id": "final-fantasy",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--god-of-war--1",
+      "work_id": "game--god-of-war--1",
+      "franchise_id": "god-of-war",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--god-of-war--2",
+      "work_id": "game--god-of-war--2",
+      "franchise_id": "god-of-war",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--god-of-war--3",
+      "work_id": "game--god-of-war--3",
+      "franchise_id": "god-of-war",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--god-of-war--4",
+      "work_id": "game--god-of-war--4",
+      "franchise_id": "god-of-war",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--mass-effect--1",
+      "work_id": "game--mass-effect--1",
+      "franchise_id": "mass-effect",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--mass-effect--2",
+      "work_id": "game--mass-effect--2",
+      "franchise_id": "mass-effect",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--mass-effect--3",
+      "work_id": "game--mass-effect--3",
+      "franchise_id": "mass-effect",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--mass-effect--4",
+      "work_id": "game--mass-effect--4",
+      "franchise_id": "mass-effect",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--uncharted--1",
+      "work_id": "game--uncharted--1",
+      "franchise_id": "uncharted",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--uncharted--2",
+      "work_id": "game--uncharted--2",
+      "franchise_id": "uncharted",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--uncharted--3",
+      "work_id": "game--uncharted--3",
+      "franchise_id": "uncharted",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--uncharted--4",
+      "work_id": "game--uncharted--4",
+      "franchise_id": "uncharted",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--halo--1",
+      "work_id": "game--halo--1",
+      "franchise_id": "halo",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--halo--2",
+      "work_id": "game--halo--2",
+      "franchise_id": "halo",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--halo--3",
+      "work_id": "game--halo--3",
+      "franchise_id": "halo",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--halo--4",
+      "work_id": "game--halo--4",
+      "franchise_id": "halo",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--halo--5",
+      "work_id": "game--halo--5",
+      "franchise_id": "halo",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--metal-gear--1",
+      "work_id": "game--metal-gear--1",
+      "franchise_id": "metal-gear",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--metal-gear--2",
+      "work_id": "game--metal-gear--2",
+      "franchise_id": "metal-gear",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--metal-gear--3",
+      "work_id": "game--metal-gear--3",
+      "franchise_id": "metal-gear",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--metal-gear--4",
+      "work_id": "game--metal-gear--4",
+      "franchise_id": "metal-gear",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--metal-gear--5",
+      "work_id": "game--metal-gear--5",
+      "franchise_id": "metal-gear",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--street-fighter--1",
+      "work_id": "game--street-fighter--1",
+      "franchise_id": "street-fighter",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--street-fighter--2",
+      "work_id": "game--street-fighter--2",
+      "franchise_id": "street-fighter",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--street-fighter--3",
+      "work_id": "game--street-fighter--3",
+      "franchise_id": "street-fighter",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--street-fighter--4",
+      "work_id": "game--street-fighter--4",
+      "franchise_id": "street-fighter",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--street-fighter--5",
+      "work_id": "game--street-fighter--5",
+      "franchise_id": "street-fighter",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--mortal-kombat--1",
+      "work_id": "game--mortal-kombat--1",
+      "franchise_id": "mortal-kombat",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--mortal-kombat--2",
+      "work_id": "game--mortal-kombat--2",
+      "franchise_id": "mortal-kombat",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--mortal-kombat--3",
+      "work_id": "game--mortal-kombat--3",
+      "franchise_id": "mortal-kombat",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--mortal-kombat--4",
+      "work_id": "game--mortal-kombat--4",
+      "franchise_id": "mortal-kombat",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--tekken--1",
+      "work_id": "game--tekken--1",
+      "franchise_id": "tekken",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--tekken--2",
+      "work_id": "game--tekken--2",
+      "franchise_id": "tekken",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--tekken--3",
+      "work_id": "game--tekken--3",
+      "franchise_id": "tekken",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--tekken--4",
+      "work_id": "game--tekken--4",
+      "franchise_id": "tekken",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--tekken--5",
+      "work_id": "game--tekken--5",
+      "franchise_id": "tekken",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--silent-hill--1",
+      "work_id": "game--silent-hill--1",
+      "franchise_id": "silent-hill",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--silent-hill--2",
+      "work_id": "game--silent-hill--2",
+      "franchise_id": "silent-hill",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--silent-hill--3",
+      "work_id": "game--silent-hill--3",
+      "franchise_id": "silent-hill",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--silent-hill--4",
+      "work_id": "game--silent-hill--4",
+      "franchise_id": "silent-hill",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--castlevania--1",
+      "work_id": "game--castlevania--1",
+      "franchise_id": "castlevania",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--castlevania--2",
+      "work_id": "game--castlevania--2",
+      "franchise_id": "castlevania",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--castlevania--3",
+      "work_id": "game--castlevania--3",
+      "franchise_id": "castlevania",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--castlevania--4",
+      "work_id": "game--castlevania--4",
+      "franchise_id": "castlevania",
       "continuity_id": null,
       "review_status": "needs_review",
       "source_ids": []
