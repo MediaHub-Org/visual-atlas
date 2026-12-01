@@ -8,6 +8,7 @@ import {placesOf} from '../locations';
 import {useSettings} from '../settings';
 import {formatRuntime} from '../runtime';
 import {posterSource} from '../poster';
+import {posterId} from '../poster-id';
 
 export type AdaptationLink = {workId: string; title: string; year: number | null; kind: string; certainty: 'unknown' | 'estimated' | 'confirmed'};
 
@@ -40,7 +41,7 @@ export function DetailPanel({work, t, tags, onPerson, calendar, universe, franch
       if (event.key !== 'Tab') return;
       const panel = closeRef.current?.closest('.detail') as HTMLElement | null;
       if (!panel) return;
-      const focusable = [...panel.querySelectorAll<HTMLElement>('button, a[href], input, select, [tabindex]:not([tabindex="-1"])')]
+      const focusable = [...panel.querySelectorAll<HTMLElement>('button, a[href], input, textarea, select, summary, [tabindex]:not([tabindex="-1"])')]
         .filter(element => !element.hasAttribute('disabled'));
       if (!focusable.length) return;
       const first = focusable[0], last = focusable[focusable.length - 1];
@@ -60,6 +61,7 @@ export function DetailPanel({work, t, tags, onPerson, calendar, universe, franch
   const [failedPoster, setFailedPoster] = useState<string | null>(null);
   const poster = posterUrlValue === failedPoster ? null : posterUrlValue;
   const source = poster && posterSource(work, posters);
+  const imageId = poster && posterId(work, posters.ids);
   const {language} = useSettings();
   const places = placesOf(work.id);
   return <div className="overlay" onClick={onClose}>
@@ -87,6 +89,7 @@ export function DetailPanel({work, t, tags, onPerson, calendar, universe, franch
         {work.releaseNote?.[language] && <p className="muted">{work.releaseNote[language]}</p>}
         {poster && work.medium === 'text' && <p className="muted">{t('cover.editionNote')}</p>}
         {source && <p className="muted">{t('cover.source')}: {source.url ? <a href={source.url} target="_blank" rel="noreferrer">{source.name}</a> : source.name}. {t('cover.rightsUnknown')}</p>}
+        {DEV && imageId && <ImageProvenance key={`${imageId}:${posters.version}`} id={imageId} ext={posters.types?.[imageId] ?? 'jpg'} t={t}/>}
         {work.format !== 'Film' && work.format !== 'Short film' && work.format !== 'Graphic novel' && work.format !== 'Novel' && work.format !== 'Video game' && <p className="muted">{t('card.finish')}: {work.finish ? <><a href={work.finish.source} target="_blank" rel="noreferrer">{work.finish.year}</a> ({t('card.finishSource')})</> : work.announced ? t('card.pending') : t('card.unknown')}</p>}
         {places.length > 0 && <p className="muted">{t('filter.city')}: {places.map((place, index) => <span key={place.id}>{index > 0 && ', '}<a href={place.url} target="_blank" rel="noreferrer">{language === 'es' ? place.nameEs : place.name}</a>{place.fictional && ` (${t('city.fictional')})`}</span>)}</p>}
         {work.remasterKind && <p className="muted">{t(`remaster.${work.remasterKind}`)}{remasterOriginal && <> · {t('remaster.of')} <button className="linklike" onClick={() => onWork(remasterOriginal.id)}>{remasterOriginal.title}</button></>}. {t('remaster.hint')}</p>}
@@ -137,6 +140,43 @@ export function DetailPanel({work, t, tags, onPerson, calendar, universe, franch
       </div>
     </aside>
   </div>;
+}
+
+type ImageNotes = {sha256: string; revision: number; attribution: string; licence: string; sourceUrl: string};
+
+/** Local notes are attached to the image's content hash, never to an unrelated replacement. */
+function ImageProvenance({id, ext, t}: {id: string; ext: string; t: TFn}) {
+  const [notes, setNotes] = useState<ImageNotes | null>(null);
+  const [error, setError] = useState('');
+  const [saving, setSaving] = useState(false);
+  const url = `${BASE}api/posters/provenance?workId=${encodeURIComponent(id)}&ext=${encodeURIComponent(ext)}`;
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(url, {signal: controller.signal}).then(response => { if (!response.ok) throw new Error(); return response.json(); })
+      .then(setNotes).catch(() => { if (!controller.signal.aborted) setError(t('imageNotes.error')); });
+    return () => controller.abort();
+  }, [url, t]);
+  async function save() {
+    if (!notes) return;
+    setSaving(true); setError('');
+    try {
+      const response = await fetch(url, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(notes)});
+      if (response.status === 409) { setError(t('imageNotes.conflict')); return; }
+      if (!response.ok) throw new Error();
+      setNotes(await response.json()); setError(t('imageNotes.saved'));
+    } catch { setError(t('imageNotes.error')); } finally { setSaving(false); }
+  }
+  return <details className="image-notes">
+    <summary>{t('imageNotes.title')}</summary>
+    <p className="muted">{t('imageNotes.note')}</p>
+    {notes && <div className="review-form">
+      <label>{t('imageNotes.source')}<input type="url" maxLength={2000} value={notes.sourceUrl} placeholder="https://" onChange={event => setNotes({...notes, sourceUrl: event.target.value})}/></label>
+      <label>{t('imageNotes.attribution')}<input maxLength={1000} value={notes.attribution} onChange={event => setNotes({...notes, attribution: event.target.value})}/></label>
+      <label>{t('imageNotes.licence')}<input maxLength={1000} value={notes.licence} onChange={event => setNotes({...notes, licence: event.target.value})}/></label>
+      <div><button type="button" className="chip" disabled={saving} onClick={() => void save()}>{t('imageNotes.save')}</button></div>
+    </div>}
+    {error && <p role="status">{error}</p>}
+  </details>;
 }
 
 type LocalReviewRecord = {title: string; synopsis: string | null; review_status: 'needs_review' | 'reviewed' | 'rejected'; reviewed_at: string | null; reviewed_by: string | null; editorial_source_url: string | null; editorial_revision: number};

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {mkdtemp, mkdir, rm} from 'node:fs/promises';
+import {mkdtemp, mkdir, rm, writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join, resolve} from 'node:path';
 import {test} from 'node:test';
@@ -12,6 +12,9 @@ test('local editor API saves safely and rejects cross-origin and stale writes', 
   const project = process.cwd();
   const temp = await mkdtemp(join(tmpdir(), 'atlas-editor-test-'));
   await mkdir(join(temp, 'db'));
+  await mkdir(join(temp, 'public', 'posters'), {recursive: true});
+  const image = join(temp, 'public', 'posters', 'film--test.jpg');
+  await writeFile(image, 'first image');
   const db = new PGlite(join(temp, 'db', '.data'));
   try {
     await migrate(db);
@@ -32,6 +35,23 @@ test('local editor API saves safely and rejects cross-origin and stale writes', 
     assert.equal(result.work.title, 'Correction');
     assert.equal(result.work.review_status, 'reviewed');
     assert.equal(result.work.editorial_source_url, data.source);
+    const artworkUrl = `${origin}/api/posters/provenance?workId=film--test&ext=jpg`;
+    const originalNotes = await (await fetch(artworkUrl)).json();
+    const notes = {...originalNotes, attribution: 'Example author', licence: 'Permission recorded', sourceUrl: 'https://example.org/image'};
+    const postNotes = (body, requestOrigin = origin) => fetch(artworkUrl, {method: 'POST', headers: {'Content-Type': 'application/json', Origin: requestOrigin}, body: JSON.stringify(body)});
+    assert.equal((await postNotes(notes, 'https://example.org')).status, 403);
+    assert.equal((await postNotes({...notes, sourceUrl: 'javascript:alert(1)'})).status, 400);
+    assert.equal((await postNotes(notes)).status, 200);
+    assert.equal((await postNotes(notes)).status, 409);
+    const savedNotes = await (await fetch(artworkUrl)).json();
+    assert.equal(savedNotes.attribution, 'Example author');
+    assert.equal((await postNotes({...savedNotes, attribution: 'Corrected author'})).status, 200);
+    assert.equal((await (await fetch(artworkUrl)).json()).attribution, 'Corrected author');
+    await writeFile(image, 'replacement image');
+    const replacement = await (await fetch(artworkUrl)).json();
+    assert.equal(replacement.attribution, '');
+    assert.notEqual(replacement.sha256, originalNotes.sha256);
+    assert.equal((await postNotes(notes)).status, 409);
   } finally {
     await server.close();
     process.chdir(project);

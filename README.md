@@ -130,8 +130,11 @@ check the title and year and explicitly confirm a poster. No automatic match is
 made. The key is used only by the local development server.
 
 Saved posters and their sidecar metadata are in `public/posters/`, excluded from
-Git. They can be viewed offline while the local app is running. TMDB posters are
-cached for at most 150 days, shorter than its six-month cache limit. Expired
+Git. They can be viewed offline while the local app is running. Separate local
+notes for image attribution, source and licence or permission are editable from
+the work detail. They are tied to the image's content hash, are not published,
+and do not establish or verify rights. TMDB posters are cached for at most 150
+days, shorter than its six-month cache limit. Expired
 unchanged cache files are removed when the app checks its posters; if the app is
 not started, remove expired files yourself. Replaced or manually modified files
 are not automatically removed. Review TMDB's current terms and attribution

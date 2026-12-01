@@ -87,6 +87,12 @@ function localAtlas(): Plugin {
 // and invalidated whenever a poster is saved.
 let statusCache: {at: number; body: {configured: boolean; posters: string[]; types: Record<string, string>; sources: Record<string, {name: string; url?: string}>}} | null = null;
 const COVER_TYPES = {'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp'} as Record<string, string>;
+let provenanceQueue: Promise<void> = Promise.resolve();
+function serialProvenance<T>(run: () => Promise<T>): Promise<T> {
+  const task = provenanceQueue.then(run);
+  provenanceQueue = task.then(() => undefined, () => undefined);
+  return task;
+}
 
 // Local-only development adapter, not an authenticated production API.
 function localPosters(): Plugin {
@@ -107,6 +113,40 @@ function localPosters(): Plugin {
         }
         try {
           const url = new URL(req.url ?? '/', `http://${host}`);
+          if (url.pathname === '/provenance' && (req.method === 'GET' || req.method === 'POST')) {
+            const id = url.searchParams.get('workId') ?? '';
+            const ext = url.searchParams.get('ext') ?? '';
+            if (!/^(film|series|short|text|tv|game|novel)--[a-z0-9-]+$/.test(id) || !['jpg', 'png', 'webp'].includes(ext)) return send(400, {error: 'Invalid image'});
+            if (req.method === 'POST' && (!origin || req.headers['content-type']?.split(';')[0] !== 'application/json')) return send(403, {error: 'Same-origin JSON required'});
+            let input: any = null;
+            if (req.method === 'POST') {
+              let body = '';
+              for await (const chunk of req) { body += chunk.toString(); if (body.length > 12000) return send(413, {error: 'Request too large'}); }
+              try { input = JSON.parse(body); } catch { return send(400, {error: 'Invalid JSON'}); }
+              if (!input || typeof input.sha256 !== 'string' || typeof input.revision !== 'number' || !Number.isInteger(input.revision) || input.revision < 0 ||
+                typeof input.attribution !== 'string' || input.attribution.length > 1000 || typeof input.licence !== 'string' || input.licence.length > 1000 ||
+                typeof input.sourceUrl !== 'string' || input.sourceUrl.length > 2000) return send(400, {error: 'Invalid provenance'});
+              if (input.sourceUrl.trim()) {
+                try { if (new URL(input.sourceUrl.trim()).protocol !== 'https:') throw new Error(); } catch { return send(400, {error: 'HTTPS source required'}); }
+              }
+            }
+            const result = await serialProvenance(async () => {
+              const file = join(process.cwd(), 'public', 'posters', `${id}.${ext}`);
+              const bytes = await readFile(file);
+              const sha256 = createHash('sha256').update(bytes).digest('hex');
+              const sidecar = `${file}.provenance.json`;
+              const saved = await readFile(sidecar, 'utf8').then(JSON.parse).catch(() => null);
+              const current = saved?.sha256 === sha256 ? saved : {sha256, revision: 0, attribution: '', licence: '', sourceUrl: ''};
+              if (req.method === 'GET') return {status: 200, body: current};
+              if (input.sha256 !== sha256 || input.revision !== current.revision) return {status: 409, body: {error: 'Image or notes changed'}};
+              const next = {sha256, revision: current.revision + 1, attribution: input.attribution.trim(), licence: input.licence.trim(), sourceUrl: input.sourceUrl.trim()};
+              const temp = `${sidecar}.${randomUUID()}.tmp`;
+              try { await writeFile(temp, JSON.stringify(next, null, 2)); await rename(temp, sidecar); }
+              finally { await rm(temp, {force: true}); }
+              return {status: 200, body: next};
+            });
+            return send(result.status, result.body);
+          }
           if (req.method === 'GET' && url.pathname === '/status' && statusCache && Date.now() - statusCache.at < 15000) {
             return send(200, statusCache.body);
           }
