@@ -5,8 +5,8 @@ import type {TFn} from '../i18n';
 import {inCatalogue, type Catalogue} from '../medium';
 
 /** Icon of each catalogue, shown alone on the narrow sidebar rail. */
-export const MEDIUM_ICON: Record<Catalogue, string> = {all: '✳', video: '▶', text: '❏'};
-const CATALOGUES: Catalogue[] = ['all', 'video', 'text'];
+export const MEDIUM_ICON: Record<Catalogue, string> = {all: '✳', video: '▶', text: '❏', game: '🎮'};
+const CATALOGUES: Catalogue[] = ['all', 'video', 'text', 'game'];
 /** How many media groups the sidebar lists before "More". */
 const SHORT_LIST = 10;
 

@@ -18,6 +18,8 @@ const here = dirname(fileURLToPath(import.meta.url));
 const SEED_FILE = join(here, '..', 'public', 'data', 'media_atlas_seed.json');
 const CHRONOLOGY_DIR = join(here, '..', 'public', 'data', 'chronology');
 const TEXT_SEED_FILE = join(here, '..', 'public', 'data', 'media_text_seed.json');
+const GAMES_SEED_FILE = join(here, '..', 'public', 'data', 'media_games_seed.json');
+const NOVELS_SEED_FILE = join(here, '..', 'public', 'data', 'media_novels_seed.json');
 
 /**
  * The first pass (approved 2026-11-22): the five entities with no claim
@@ -195,6 +197,34 @@ function withText(seed, text) {
   return merged;
 }
 
+/** Additional pilot works reuse known franchise ids but may never replace an existing work. */
+function withSupplement(seed, supplement, formats) {
+  if (!supplement) return seed;
+  const merged = {...seed};
+  for (const array of TEXT_ARRAYS) {
+    const existing = new Set((seed[array] ?? []).map(row => row.id));
+    const added = [];
+    for (const row of supplement[array] ?? []) {
+      if (!row || typeof row.id !== 'string' || !row.id) throw new Error(`${array}: missing supplemental id`);
+      if (existing.has(row.id)) {
+        if (array === 'franchises') continue;
+        throw new Error(`${array}: duplicate supplemental id "${row.id}"`);
+      }
+      existing.add(row.id);
+      added.push(row);
+    }
+    merged[array] = [...(seed[array] ?? []), ...added];
+  }
+  const workIds = new Set((supplement.works ?? []).map(work => {
+    if (!formats.has(work.format)) throw new Error(`unexpected supplemental format "${work.format}"`);
+    return work.id;
+  }));
+  for (const membership of supplement.memberships ?? []) {
+    if (!workIds.has(membership.work_id)) throw new Error(`supplemental membership "${membership.id}" refers to another seed`);
+  }
+  return merged;
+}
+
 function checkSections(seed) {
   const planned = new Set([...PLAN.map((step) => step.array), ...RELATION_ARRAYS]);
   for (const key of Object.keys(seed)) {
@@ -252,8 +282,10 @@ async function keepPayload(query, array, raw, externalId = raw.id, workId = null
  * work happens inside a transaction that is rolled back, so the numbers are
  * real but nothing is kept.
  */
-export async function importSeed(db, seed, { dryRun = false, chronology = [], text } = {}) {
+export async function importSeed(db, seed, { dryRun = false, chronology = [], text, games, novels } = {}) {
   seed = withText(seed, text);
+  seed = withSupplement(seed, novels, new Set(['novel']));
+  seed = withSupplement(seed, games, new Set(['video_game', 'film']));
   checkSections(seed);
   const counts = {};
   for (const table of [...PLAN.map((step) => step.table), ...RELATION_TABLES]) {
@@ -617,7 +649,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
           .map((name) => JSON.parse(readFileSync(join(CHRONOLOGY_DIR, name), 'utf8')))
       : [];
     const text = existsSync(TEXT_SEED_FILE) ? JSON.parse(readFileSync(TEXT_SEED_FILE, 'utf8')) : undefined;
-    const counts = await importSeed(db, seed, { dryRun, chronology, text });
+    const games = existsSync(GAMES_SEED_FILE) ? JSON.parse(readFileSync(GAMES_SEED_FILE, 'utf8')) : undefined;
+    const novels = existsSync(NOVELS_SEED_FILE) ? JSON.parse(readFileSync(NOVELS_SEED_FILE, 'utf8')) : undefined;
+    const counts = await importSeed(db, seed, { dryRun, chronology, text, games, novels });
     console.log(JSON.stringify({ dryRun, counts }, null, 2));
   } finally {
     await db.close();

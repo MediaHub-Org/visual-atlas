@@ -36,7 +36,7 @@ function localPosters(): Plugin {
             const files = await readdir(dir).catch(() => [] as string[]);
             const posters: string[] = [];
             const types: Record<string, string> = {};
-            const images = files.filter(f => /^(film|series|short|text|tv)--[a-z0-9-]+\.(jpg|png|webp)$/.test(f));
+            const images = files.filter(f => /^(film|series|short|text|tv|game|novel)--[a-z0-9-]+\.(jpg|png|webp)$/.test(f));
             // Metadata reads are independent. Sequential reads can keep every poster
             // invisible for minutes on Windows/cloud-backed folders.
             for (let offset = 0; offset < images.length; offset += 64) {
@@ -69,7 +69,7 @@ function localPosters(): Plugin {
             const ext = COVER_TYPES[type];
             const workId = url.searchParams.get('workId') ?? '';
             if (!origin || !ext) return send(403, {error: 'Same-origin JPEG, PNG or WebP required'});
-            if (!/^text--[a-z0-9-]+$/.test(workId)) return send(400, {error: 'Only comics and manga take an uploaded cover'});
+            if (!/^(text|novel|game)--[a-z0-9-]+$/.test(workId)) return send(400, {error: 'Only reading works and games take an uploaded cover'});
             const chunks: Buffer[] = [];
             let size = 0;
             for await (const chunk of req) { size += chunk.length; if (size > 5_000_000) return send(413, {error: 'Cover too large'}); chunks.push(chunk as Buffer); }

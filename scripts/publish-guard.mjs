@@ -20,7 +20,7 @@ export function forbiddenFiles(paths) {
   return paths.filter((path) => FORBIDDEN.some((pattern) => pattern.test(path)));
 }
 
-const REQUIRED = ['index.html', '.nojekyll', 'data/media_atlas_seed.json', 'data/media_text_seed.json', 'data/universe_families.json'];
+const REQUIRED = ['index.html', '.nojekyll', 'data/media_atlas_seed.json', 'data/media_text_seed.json', 'data/media_games_seed.json', 'data/media_novels_seed.json', 'data/universe_families.json'];
 
 /** What a publishable site must have and does not. */
 export function missingFiles(paths) {

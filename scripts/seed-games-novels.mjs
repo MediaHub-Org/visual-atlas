@@ -1,0 +1,62 @@
+// Initial editorial candidates. Titles and memberships need independent review;
+// release dates, platforms, rights and continuities are intentionally omitted.
+import {writeFile} from 'node:fs/promises';
+
+const games = [
+  ['fifa-ea-sports-fc', 'FIFA / EA Sports FC', ['FIFA 21', 'FIFA 22', 'FIFA 23', 'EA Sports FC 24', 'EA Sports FC 25']],
+  ['pes-efootball', 'Pro Evolution Soccer / eFootball', ['Pro Evolution Soccer 2017', 'Pro Evolution Soccer 2018', 'Pro Evolution Soccer 2019', 'eFootball PES 2020', 'eFootball']],
+  ['call-of-duty', 'Call of Duty', ['Call of Duty', 'Call of Duty 2', 'Call of Duty 4: Modern Warfare', 'Call of Duty: Black Ops', 'Call of Duty: Warzone']],
+  ['grand-theft-auto', 'Grand Theft Auto', ['Grand Theft Auto', 'Grand Theft Auto 2', 'Grand Theft Auto III', 'Grand Theft Auto: Vice City', 'Grand Theft Auto: San Andreas', 'Grand Theft Auto IV', 'Grand Theft Auto V']],
+  ['minecraft', 'Minecraft', ['Minecraft', 'Minecraft: Story Mode', 'Minecraft Dungeons', 'Minecraft Legends']],
+  ['tetris', 'Tetris', ['Tetris', 'Tetris Effect', 'Tetris 99', 'Tetris Worlds']],
+  ['forza-horizon', 'Forza Horizon', ['Forza Horizon', 'Forza Horizon 2', 'Forza Horizon 3', 'Forza Horizon 4', 'Forza Horizon 5']],
+  ['the-witcher', 'The Witcher', ['The Witcher', 'The Witcher 2: Assassins of Kings', 'The Witcher 3: Wild Hunt', 'Thronebreaker: The Witcher Tales']],
+  ['avatar-cameron', 'Avatar (James Cameron)', ["James Cameron's Avatar: The Game", 'Avatar: Frontiers of Pandora']],
+  ['middle-earth', 'Middle-earth', ['The Lord of the Rings: The Two Towers', 'The Lord of the Rings: The Return of the King', 'Middle-earth: Shadow of Mordor', 'Middle-earth: Shadow of War', 'The Lord of the Rings: Gollum']],
+  ['star-wars', 'Star Wars', ['Star Wars: Knights of the Old Republic', 'Star Wars: Knights of the Old Republic II: The Sith Lords', 'Star Wars Jedi: Fallen Order', 'Star Wars Jedi: Survivor']],
+  ['pokemon', 'Pokemon', ['Pokémon Red', 'Pokémon Blue', 'Pokémon Gold', 'Pokémon Silver', 'Pokémon Ruby', 'Pokémon Sapphire']],
+  ['resident-evil', 'Resident Evil', ['Resident Evil', 'Resident Evil 2', 'Resident Evil 3: Nemesis', 'Resident Evil 4', 'Resident Evil 7: Biohazard']],
+  ['spider-man', 'Spider-Man', ["Marvel's Spider-Man", "Marvel's Spider-Man: Miles Morales", "Marvel's Spider-Man 2", 'Spider-Man: Shattered Dimensions']],
+  ['toy-story', 'Toy Story / Lightyear', ['Toy Story', 'Toy Story 2: Buzz Lightyear to the Rescue', 'Toy Story 3', 'Toy Story Mania!']],
+  ['jurassic', 'Jurassic Park / Jurassic World', ['Jurassic Park: Operation Genesis', 'Jurassic World Evolution', 'Jurassic World Evolution 2', 'Jurassic Park: The Game']],
+  ['wizarding-world', 'Wizarding World', ["Harry Potter and the Philosopher's Stone", 'Harry Potter and the Chamber of Secrets', 'Harry Potter and the Prisoner of Azkaban', 'Hogwarts Legacy']],
+  ['spongebob', 'SpongeBob SquarePants', ['SpongeBob SquarePants: Battle for Bikini Bottom', 'The SpongeBob SquarePants Movie', 'SpongeBob SquarePants: The Cosmic Shake', 'SpongeBob SquarePants: The Yellow Avenger']],
+  ['super-mario', 'Super Mario', ['Super Mario Bros.', 'Super Mario Bros. 2', 'Super Mario Bros. 3', 'Super Mario World', 'Super Mario 64', 'Super Mario Odyssey']],
+  ['the-legend-of-zelda', 'The Legend of Zelda', ['The Legend of Zelda', 'Zelda II: The Adventure of Link', 'The Legend of Zelda: A Link to the Past', 'The Legend of Zelda: Ocarina of Time', 'The Legend of Zelda: Breath of the Wild']],
+  ['sonic', 'Sonic the Hedgehog', ['Sonic the Hedgehog', 'Sonic the Hedgehog 2', 'Sonic the Hedgehog 3', 'Sonic Adventure', 'Sonic Mania']],
+  ['tomb-raider', 'Tomb Raider', ['Tomb Raider', 'Tomb Raider II', 'Tomb Raider III', 'Tomb Raider: Legend', 'Rise of the Tomb Raider']],
+  ['assassins-creed', "Assassin's Creed", ["Assassin's Creed", "Assassin's Creed II", "Assassin's Creed Brotherhood", "Assassin's Creed Origins", "Assassin's Creed Odyssey"]],
+  ['final-fantasy', 'Final Fantasy', ['Final Fantasy', 'Final Fantasy II', 'Final Fantasy III', 'Final Fantasy IV', 'Final Fantasy VII']],
+];
+const novels = [
+  ['the-witcher', 'The Witcher', ['Blood of Elves', 'Time of Contempt', 'Baptism of Fire', 'The Tower of the Swallow', 'The Lady of the Lake']],
+  ['middle-earth', 'Middle-earth', ['The Hobbit', 'The Fellowship of the Ring', 'The Two Towers', 'The Return of the King']],
+  ['wizarding-world', 'Wizarding World', ["Harry Potter and the Philosopher's Stone", 'Harry Potter and the Chamber of Secrets', 'Harry Potter and the Prisoner of Azkaban', 'Harry Potter and the Goblet of Fire', 'Harry Potter and the Order of the Phoenix', 'Harry Potter and the Half-Blood Prince', 'Harry Potter and the Deathly Hallows']],
+  ['dune', 'Dune', ['Dune', 'Dune Messiah', 'Children of Dune', 'God Emperor of Dune', 'Heretics of Dune', 'Chapterhouse: Dune']],
+  ['hunger-games', 'The Hunger Games', ['The Hunger Games', 'Catching Fire', 'Mockingjay', 'The Ballad of Songbirds and Snakes']],
+];
+// Only individually sourced facts; all other fields remain unknown pending review.
+const facts = {
+  'game--grand-theft-auto--7': {release_year: 2013, developer: 'Rockstar North', source_url: 'https://www.rockstargames.com/newswire/article/o349k552518949/grand-theft-auto-v-now-available.html'},
+  'novel--wizarding-world--1': {release_year: 1997, source_url: 'https://www.bloomsbury.com/uk/author/jk-rowling/'},
+  'novel--wizarding-world--7': {release_year: 2007, source_url: 'https://www.bloomsbury.com/uk/author/jk-rowling/'},
+};
+for (const [filename, format, groups] of [['games', 'video_game', games], ['novels', 'novel', novels]]) {
+  const seed = {schema_version: 1, metadata: {status: 'needs_review', coverage: 'Initial provisional selection; not comprehensive', sources: ['https://www.callofduty.com/en/store/games', 'https://www.avatar.com/games/', 'https://www.thewitcher.com/us/en/classics', 'https://www.ea.com/news/ea-sports-fc']}, franchises: [], works: [], memberships: []};
+  for (const [franchise, name, titles] of groups) {
+    seed.franchises.push({id: franchise, name, review_status: 'needs_review'});
+    titles.forEach((title, index) => {
+      const id = `${filename === 'games' ? 'game' : 'novel'}--${franchise}--${index + 1}`;
+      const author = filename === 'novels' && franchise === 'wizarding-world' ? [{name: 'J.K. Rowling', role: 'Author'}] : undefined;
+      seed.works.push({id, title, format, release_year: null, review_status: 'needs_review', source_ids: [], ...(author ? {creators: author, source_url: 'https://www.bloomsbury.com/uk/author/jk-rowling/'} : {}), ...facts[id]});
+      seed.memberships.push({id: `membership--${id}`, work_id: id, franchise_id: franchise, continuity_id: null, review_status: 'needs_review', source_ids: []});
+    });
+  }
+  if (filename === 'games') {
+    for (const [id, title, year] of [['film--avatar-cameron--2009', 'Avatar', 2009], ['film--avatar-the-way-of-water--2022', 'Avatar: The Way of Water', 2022], ['film--avatar-fire-and-ash--2025', 'Avatar: Fire and Ash', 2025]]) {
+      seed.works.push({id, title, format: 'film', release_year: year, review_status: 'needs_review', source_ids: ['https://www.avatar.com/movies/']});
+      seed.memberships.push({id: `membership--${id}`, work_id: id, franchise_id: 'avatar-cameron', continuity_id: null, review_status: 'needs_review', source_ids: []});
+    }
+  }
+  await writeFile(`public/data/media_${filename}_seed.json`, `${JSON.stringify(seed, null, 2)}\n`);
+}

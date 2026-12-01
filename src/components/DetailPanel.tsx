@@ -68,7 +68,7 @@ export function DetailPanel({work, t, tags, onPerson, calendar, universe, franch
           <span>FRAME / {work.format.toUpperCase()}</span>
           <strong>{work.title}</strong>
         </div>
-        {DEV && work.medium === 'text' && <CoverUpload work={work} t={t} onSaved={onPosterSaved}/>}
+        {DEV && (work.medium === 'text' || work.medium === 'game') && <CoverUpload work={work} t={t} onSaved={onPosterSaved}/>}
       </div>
       <div className="detail-body">
         <span className="eyebrow">{t('detail.collection')} / {t('detail.seed')}</span>
@@ -79,13 +79,15 @@ export function DetailPanel({work, t, tags, onPerson, calendar, universe, franch
           {work.runtime && <> · {formatRuntime(work.runtime)}</>}
         </p>
         {work.runtime && <p className="muted">{t('runtime.source')}</p>}
-        {work.format !== 'Film' && work.format !== 'Short film' && work.format !== 'Graphic novel' && <p className="muted">{t('card.finish')}: {work.finish ? <><a href={work.finish.source} target="_blank" rel="noreferrer">{work.finish.year}</a> ({t('card.finishSource')})</> : work.announced ? t('card.pending') : t('card.unknown')}</p>}
+        {work.format !== 'Film' && work.format !== 'Short film' && work.format !== 'Graphic novel' && work.format !== 'Novel' && work.format !== 'Video game' && <p className="muted">{t('card.finish')}: {work.finish ? <><a href={work.finish.source} target="_blank" rel="noreferrer">{work.finish.year}</a> ({t('card.finishSource')})</> : work.announced ? t('card.pending') : t('card.unknown')}</p>}
         {places.length > 0 && <p className="muted">{t('filter.city')}: {places.map((place, index) => <span key={place.id}>{index > 0 && ', '}<a href={place.url} target="_blank" rel="noreferrer">{language === 'es' ? place.nameEs : place.name}</a>{place.fictional && ` (${t('city.fictional')})`}</span>)}</p>}
         {work.remasterKind && <p className="muted">{t(`remaster.${work.remasterKind}`)}{remasterOriginal && <> · {t('remaster.of')} <button className="linklike" onClick={() => onWork(remasterOriginal.id)}>{remasterOriginal.title}</button></>}. {t('remaster.hint')}</p>}
         {work.announced && <p className="muted"><span className="mark">{t('status.announced')}</span> {t('status.announcedHint')}</p>}
         {work.yearImported && <p className="muted">{t(work.medium === 'text' ? 'detail.yearImportedText' : 'detail.yearImported')}</p>}
         {work.medium === 'text' && !work.creators.startsWith('Not supplied') && <p className="muted">{t('detail.creators')}: {work.creators}</p>}
         {work.publisher && <p className="muted">{t('detail.publisher')}: {work.publisher}</p>}
+        {work.developer && <p className="muted">{t('detail.developer')}: {work.developer}</p>}
+        {work.editorialSource && <p className="muted"><a href={work.editorialSource} target="_blank" rel="noreferrer">{t('detail.editorialSource')}</a></p>}
         {franchiseGroups.length > 0 && <section className="detail-groups">
           <h3>{t('detail.franchises')}</h3>
           {franchiseGroups.map(group => <div className="detail-group" key={group.id}>

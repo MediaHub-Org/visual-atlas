@@ -2,7 +2,7 @@
 // from a work's format, never stored. No imports, so `node --test` can run it
 // directly (tests/medium.test.mjs).
 
-export type Medium = 'video' | 'text';
+export type Medium = 'video' | 'text' | 'game';
 /** What the dashboard shows: one medium, or both together ('all', the default). */
 export type Catalogue = Medium | 'all';
 
@@ -18,16 +18,16 @@ export type Adaptation = {
   certainty: 'unknown' | 'estimated' | 'confirmed';
 };
 
-const TEXT_FORMATS = new Set(['comic_series', 'manga_series', 'graphic_novel']);
+const TEXT_FORMATS = new Set(['comic_series', 'manga_series', 'graphic_novel', 'novel']);
 
 /** Seed/database format -> medium; an unknown format is video, never text. */
 export function mediumOfFormat(format: string): Medium {
-  return TEXT_FORMATS.has(format) ? 'text' : 'video';
+  return format === 'video_game' ? 'game' : TEXT_FORMATS.has(format) ? 'text' : 'video';
 }
 
 /** The `media` URL parameter: "video" or "text" open one catalogue; anything else (or nothing) opens both. */
 export function parseMedium(raw: string | null): Catalogue {
-  return raw === 'text' || raw === 'video' ? raw : 'all';
+  return raw === 'text' || raw === 'video' || raw === 'game' ? raw : 'all';
 }
 
 /** Franchises with at least one work of the given medium. */
@@ -74,6 +74,7 @@ const KINDS = ['anime', 'film', 'live_action', 'series', 'comic', 'novelisation'
 export function mergeTextSeed<S extends { works: Row[]; franchises: Row[]; continuities: Row[]; memberships: Row[]; companies?: Row[]; company_relationship_claims?: Row[]; work_company_credits?: Row[]; tags?: Row[]; work_tags?: Row[] }>(
   seed: S,
   raw: unknown,
+  acceptedMedium: Medium = 'text',
 ): { seed: S; adaptations: Adaptation[] } {
   if (!isRow(raw)) return { seed, adaptations: [] };
   const workIds = new Set(seed.works.map(row => row.id));
@@ -81,7 +82,7 @@ export function mergeTextSeed<S extends { works: Row[]; franchises: Row[]; conti
   const continuityIds = new Set(seed.continuities.map(row => row.id));
 
   const works = rowsOf(raw.works).filter(row => {
-    if (!isText(row.id) || !isText(row.title) || !isText(row.format) || mediumOfFormat(row.format) !== 'text' || workIds.has(row.id)) return false;
+    if (!isText(row.id) || !isText(row.title) || !isText(row.format) || mediumOfFormat(row.format) !== acceptedMedium || workIds.has(row.id)) return false;
     workIds.add(row.id);
     return true;
   });
@@ -192,12 +193,14 @@ const VIEWS_BY_MEDIUM: Record<Catalogue, string[]> = {
   all: ['cards', 'sequence', 'timeline', 'hierarchy'],
   video: ['cards', 'sequence', 'timeline', 'hierarchy'],
   text: ['cards', 'sequence', 'timeline'],
+  game: ['cards', 'sequence', 'timeline'],
 };
 /** Format filter values of each catalogue. */
 export const FORMATS_BY_MEDIUM: Record<Catalogue, string[]> = {
-  all: ['Film', 'Series', 'Short film', 'Anime', 'Cartoon', 'Manga', 'Comic', 'Graphic novel'],
+  all: ['Film', 'Series', 'Short film', 'Anime', 'Cartoon', 'Manga', 'Comic', 'Graphic novel', 'Novel', 'Video game'],
   video: ['Film', 'Series', 'Short film', 'Anime', 'Cartoon'],
-  text: ['Manga', 'Comic', 'Graphic novel'],
+  text: ['Manga', 'Comic', 'Graphic novel', 'Novel'],
+  game: ['Video game'],
 };
 
 /** A view the medium does not offer (or an unknown one) becomes 'cards'. */

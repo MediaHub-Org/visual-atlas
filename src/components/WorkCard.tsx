@@ -33,7 +33,7 @@ export function WorkCard({work, t, posters, onSelect}: {work: Work; t: TFn; post
   const poster = posterUrl(work, posters);
   const franchise = work.memberships[0]?.franchise;
   const yearMark = work.yearImported && <span className="imported-mark" title={t(work.medium === 'text' ? 'detail.yearImportedText' : 'detail.yearImported')}>*</span>;
-  const dates = <span className="card-dates">{t('card.release')}: {work.year ?? t('detail.yearUnknown')}{yearMark}{work.format !== 'Film' && work.format !== 'Short film' && work.format !== 'Graphic novel' && <> · {t('card.finish')}: {work.finish?.year ?? (work.announced ? t('card.pending') : t('card.unknown'))}</>}</span>;
+  const dates = <span className="card-dates">{t('card.release')}: {work.year ?? t('detail.yearUnknown')}{yearMark}{work.format !== 'Film' && work.format !== 'Short film' && work.format !== 'Graphic novel' && work.format !== 'Novel' && work.format !== 'Video game' && <> · {t('card.finish')}: {work.finish?.year ?? (work.announced ? t('card.pending') : t('card.unknown'))}</>}</span>;
   const format = <span className="card-format">{t(`format.${work.format}`)}{work.anime && ` · ${t('format.Anime')}`}{work.cartoon && ` · ${t('format.Cartoon')}`}{work.runtime && <span title={t('runtime.source')}> · {formatRuntime(work.runtime)}</span>}</span>;
   if (cardStyle === 'text') {
     return <button className="card text-card" onClick={() => onSelect(work.id)}>

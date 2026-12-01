@@ -36,11 +36,13 @@ export function Welcome({dataset, posters, t, onEnter, onWork, onTv}: {
     const withCover = (work: Work) => posterUrl(work, posters) !== null;
     const video = dataset.works.filter(work => work.medium === 'video' && !work.remasterOf);
     const text = dataset.works.filter(work => work.medium === 'text');
+    const game = dataset.works.filter(work => work.medium === 'game');
     // The hero collage: one cover per stretch of the catalogue, oldest to newest.
     const sorted = video.filter(released).sort(byYear);
     const collage = spread(sorted.filter(withCover).length >= 12 ? sorted.filter(withCover) : sorted, 12);
     const fan = (list: Work[]) => {
-      const pool = list.filter(released).sort(byYear);
+      const dated = list.filter(released).sort(byYear);
+      const pool = dated.length >= 3 ? dated : [...dated, ...list.filter(work => !released(work))];
       return spread(pool.filter(withCover).length >= 3 ? pool.filter(withCover) : pool, 3);
     };
     // Universes: families (Marvel, DC...) and the franchises outside them, the largest first.
@@ -66,17 +68,18 @@ export function Welcome({dataset, posters, t, onEnter, onWork, onTv}: {
     const decades = [];
     for (let decade = first; decade <= last; decade += 10) {
       const inDecade = all.filter(work => work.year! >= decade && work.year! < decade + 10);
-      decades.push({decade, video: inDecade.filter(work => work.medium === 'video').length, text: inDecade.filter(work => work.medium === 'text').length});
+      decades.push({decade, video: inDecade.filter(work => work.medium === 'video').length, text: inDecade.filter(work => work.medium === 'text').length, game: inDecade.filter(work => work.medium === 'game').length});
     }
-    const peak = Math.max(...decades.map(entry => entry.video + entry.text), 1);
+    const peak = Math.max(...decades.map(entry => entry.video + entry.text + entry.game), 1);
     return {
       collage, universes, decades, peak,
-      fans: {video: fan(video), text: fan(text)},
+      fans: {video: fan(video), text: fan(text), game: fan(game)},
       stats: [
         {value: video.filter(work => work.format === 'Film').length, label: t('stats.films')},
         {value: video.filter(work => work.format === 'Series').length, label: t('stats.series')},
         {value: video.filter(work => work.anime).length, label: t('format.Anime')},
         {value: text.length, label: t('stats.textWorks')},
+        {value: game.length, label: t('media.game')},
         {value: dataset.franchises.length, label: t('stats.worlds')},
         {value: `${Math.min(...years)}–${Math.max(...years)}`, label: t('welcome.span')},
       ],
@@ -90,7 +93,7 @@ export function Welcome({dataset, posters, t, onEnter, onWork, onTv}: {
         <h1>{t('hero.title')}<br/><em>{t('hero.titleEm')}</em></h1>
         <p>{t('welcome.body')}</p>
         <div className="w-cta">
-          {(['all', 'video', 'text'] as const).map(option => <button key={option} className={option === 'all' ? 'w-btn primary' : 'w-btn'} onClick={() => onEnter({medium: option})}>
+          {(['all', 'video', 'text', 'game'] as const).map(option => <button key={option} className={option === 'all' ? 'w-btn primary' : 'w-btn'} onClick={() => onEnter({medium: option})}>
             <i aria-hidden="true">{MEDIUM_ICON[option]}</i> {t(`media.${option}`)}
           </button>)}
           <button className="w-btn" onClick={onTv}>▣ {t('tv.entry')}</button>
@@ -106,7 +109,7 @@ export function Welcome({dataset, posters, t, onEnter, onWork, onTv}: {
     </div>
 
     <div className="doors">
-      {(['video', 'text'] as const).map(option => <button key={option} className="door" onClick={() => onEnter({medium: option})}>
+      {(['video', 'text', 'game'] as const).map(option => <button key={option} className="door" onClick={() => onEnter({medium: option})}>
         <span className="door-fan" aria-hidden="true">
           {data.fans[option].map(work => <Cover key={work.id} work={work} posters={posters}/>)}
         </span>
@@ -147,14 +150,15 @@ export function Welcome({dataset, posters, t, onEnter, onWork, onTv}: {
       <div className="eyebrow"><span/>{t('welcome.decadesEyebrow')}</div>
       <h2>{t('welcome.decadesTitle')}</h2>
       <div className="w-decades" role="img" aria-label={t('welcome.decadesTitle')}>
-        {data.decades.map(entry => <button key={entry.decade} className="w-decade" title={`${entry.decade}s · ${t('media.video')} ${entry.video} · ${t('media.text')} ${entry.text}`} aria-label={t('welcome.decadeLabel', {decade: entry.decade, video: entry.video, text: entry.text})} onClick={() => onEnter({medium: 'all', view: 'timeline', decade: entry.decade})}>
-          <span className="w-bar" style={{height: `${(entry.video + entry.text) / data.peak * 100}%`}}>
-            <span className="w-bar-text" style={{height: `${entry.text / Math.max(entry.video + entry.text, 1) * 100}%`}}/>
+        {data.decades.map(entry => <button key={entry.decade} className="w-decade" title={`${entry.decade}s · ${t('media.video')} ${entry.video} · ${t('media.text')} ${entry.text} · ${t('media.game')} ${entry.game}`} aria-label={`${t('welcome.decadeLabel', {decade: entry.decade, video: entry.video, text: entry.text})} · ${t('media.game')} ${entry.game}`} onClick={() => onEnter({medium: 'all', view: 'timeline', decade: entry.decade})}>
+          <span className="w-bar" style={{height: `${(entry.video + entry.text + entry.game) / data.peak * 100}%`}}>
+            <span className="w-bar-game" style={{height: `${entry.game / Math.max(entry.video + entry.text + entry.game, 1) * 100}%`}}/>
+            <span className="w-bar-text" style={{height: `${entry.text / Math.max(entry.video + entry.text + entry.game, 1) * 100}%`}}/>
           </span>
           <small>{String(entry.decade).slice(2)}s</small>
         </button>)}
       </div>
-      <div className="w-legend"><span className="video"/>{t('media.video')} <span className="text"/>{t('media.text')}</div>
+      <div className="w-legend"><span className="video"/>{t('media.video')} <span className="text"/>{t('media.text')} <span className="game"/>{t('media.game')}</div>
     </div>
 
   </section>;

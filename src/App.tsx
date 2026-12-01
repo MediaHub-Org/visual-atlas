@@ -18,10 +18,10 @@ import {franchiseGroups} from './franchise-groups';
 
 type View = 'cards' | 'hierarchy' | 'sequence' | 'timeline';
 type Sort = 'releaseAsc' | 'releaseDesc' | 'title' | 'titleDesc';
-type Format = 'All' | 'Film' | 'Series' | 'Short film' | 'Anime' | 'Cartoon' | 'Comic' | 'Manga' | 'Graphic novel';
+type Format = 'All' | 'Film' | 'Series' | 'Short film' | 'Anime' | 'Cartoon' | 'Comic' | 'Manga' | 'Graphic novel' | 'Novel' | 'Video game';
 const FORMATS = FORMATS_BY_MEDIUM as Record<Catalogue, Exclude<Format, 'All'>[]>;
 /** Tabs per catalogue: text media has no in-world order yet. */
-const VIEWS_BY_MEDIUM: Record<Catalogue, View[]> = {all: ['cards', 'sequence', 'timeline'], video: ['cards', 'sequence', 'timeline'], text: ['cards', 'sequence', 'timeline']};
+const VIEWS_BY_MEDIUM: Record<Catalogue, View[]> = {all: ['cards', 'sequence', 'timeline'], video: ['cards', 'sequence', 'timeline'], text: ['cards', 'sequence', 'timeline'], game: ['cards', 'sequence', 'timeline']};
 
 /** The dashboard's tabs. Hierarchy is no longer a tab: only the sidebar's "+N more" companies link opens it. */
 const VIEWS: View[] = ['cards', 'sequence', 'timeline'];
@@ -472,13 +472,14 @@ export default function App() {
                     <h2>{companyName ?? (franchise === 'All' ? (family?.name ?? t('collection.title')) : franchise)}</h2>
                     <p aria-live="polite">{filtered.length ? [
                       qty(t, filtered.length, 'noun.work', 'noun.works'),
-                      ...(medium === 'text'
+                      ...(medium === 'game' ? [`${filtered.length} ${t('format.Video game')}`] : medium === 'text'
                         ? FORMATS.text.map(option => `${filtered.filter(work => work.format === option).length} ${t(`format.${option}`)}`)
                         : [
                           qty(t, filtered.filter(work => work.format === 'Film').length, 'noun.film', 'noun.films'),
                           qty(t, filtered.filter(work => work.format === 'Series').length, 'noun.seriesOne', 'noun.seriesMany'),
                           ...(filtered.some(work => work.format === 'Short film') ? [qty(t, filtered.filter(work => work.format === 'Short film').length, 'noun.short', 'noun.shorts')] : []),
                           ...(medium === 'all' ? [`${filtered.filter(work => work.medium === 'text').length} ${t('stats.textWorks').toLowerCase()}`] : []),
+                          ...(medium === 'all' ? [`${filtered.filter(work => work.medium === 'game').length} ${t('format.Video game')}`] : []),
                         ]),
                     ].join(' · ') : t('collection.body')}</p>
                   </div>

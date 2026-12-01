@@ -113,7 +113,7 @@ export function SequenceView({dataset, works, t, posters, medium = 'video', onSe
           {/* Read has no story order: one line per universe in publication order (first year of each series). */}
           {block.printed.length > 0 && <section className="lane open">
             <h4>{t('universe.publicationOrder')}<small className="basis plain">{t('universe.publicationBasis')} · {block.printed.length}</small></h4>
-            <div className="lane-works">{publicationOrder(block.printed).map((work, index) => card(work, work.id, '', index + 1))}</div>
+            <div className="lane-works">{publicationOrder(block.printed).map((work, index) => card(work, work.id, '', work.year === null ? undefined : index + 1))}</div>
           </section>}
           {/* Works with no story-line position (series, mostly): in a universe with in-world dates they are
               shown open, ordered by when they happen; elsewhere they stay folded away. */}

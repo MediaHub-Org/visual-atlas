@@ -1,0 +1,509 @@
+{
+  "schema_version": 1,
+  "metadata": {
+    "status": "needs_review",
+    "coverage": "Initial provisional selection; not comprehensive",
+    "sources": [
+      "https://www.callofduty.com/en/store/games",
+      "https://www.avatar.com/games/",
+      "https://www.thewitcher.com/us/en/classics",
+      "https://www.ea.com/news/ea-sports-fc"
+    ]
+  },
+  "franchises": [
+    {
+      "id": "the-witcher",
+      "name": "The Witcher",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "middle-earth",
+      "name": "Middle-earth",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "wizarding-world",
+      "name": "Wizarding World",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "dune",
+      "name": "Dune",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "hunger-games",
+      "name": "The Hunger Games",
+      "review_status": "needs_review"
+    }
+  ],
+  "works": [
+    {
+      "id": "novel--the-witcher--1",
+      "title": "Blood of Elves",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "novel--the-witcher--2",
+      "title": "Time of Contempt",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "novel--the-witcher--3",
+      "title": "Baptism of Fire",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "novel--the-witcher--4",
+      "title": "The Tower of the Swallow",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "novel--the-witcher--5",
+      "title": "The Lady of the Lake",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "novel--middle-earth--1",
+      "title": "The Hobbit",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "novel--middle-earth--2",
+      "title": "The Fellowship of the Ring",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "novel--middle-earth--3",
+      "title": "The Two Towers",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "novel--middle-earth--4",
+      "title": "The Return of the King",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "novel--wizarding-world--1",
+      "title": "Harry Potter and the Philosopher's Stone",
+      "format": "novel",
+      "release_year": 1997,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "J.K. Rowling",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.bloomsbury.com/uk/author/jk-rowling/"
+    },
+    {
+      "id": "novel--wizarding-world--2",
+      "title": "Harry Potter and the Chamber of Secrets",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "J.K. Rowling",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.bloomsbury.com/uk/author/jk-rowling/"
+    },
+    {
+      "id": "novel--wizarding-world--3",
+      "title": "Harry Potter and the Prisoner of Azkaban",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "J.K. Rowling",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.bloomsbury.com/uk/author/jk-rowling/"
+    },
+    {
+      "id": "novel--wizarding-world--4",
+      "title": "Harry Potter and the Goblet of Fire",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "J.K. Rowling",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.bloomsbury.com/uk/author/jk-rowling/"
+    },
+    {
+      "id": "novel--wizarding-world--5",
+      "title": "Harry Potter and the Order of the Phoenix",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "J.K. Rowling",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.bloomsbury.com/uk/author/jk-rowling/"
+    },
+    {
+      "id": "novel--wizarding-world--6",
+      "title": "Harry Potter and the Half-Blood Prince",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "J.K. Rowling",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.bloomsbury.com/uk/author/jk-rowling/"
+    },
+    {
+      "id": "novel--wizarding-world--7",
+      "title": "Harry Potter and the Deathly Hallows",
+      "format": "novel",
+      "release_year": 2007,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "J.K. Rowling",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.bloomsbury.com/uk/author/jk-rowling/"
+    },
+    {
+      "id": "novel--dune--1",
+      "title": "Dune",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "novel--dune--2",
+      "title": "Dune Messiah",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "novel--dune--3",
+      "title": "Children of Dune",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "novel--dune--4",
+      "title": "God Emperor of Dune",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "novel--dune--5",
+      "title": "Heretics of Dune",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "novel--dune--6",
+      "title": "Chapterhouse: Dune",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "novel--hunger-games--1",
+      "title": "The Hunger Games",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "novel--hunger-games--2",
+      "title": "Catching Fire",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "novel--hunger-games--3",
+      "title": "Mockingjay",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "novel--hunger-games--4",
+      "title": "The Ballad of Songbirds and Snakes",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    }
+  ],
+  "memberships": [
+    {
+      "id": "membership--novel--the-witcher--1",
+      "work_id": "novel--the-witcher--1",
+      "franchise_id": "the-witcher",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--the-witcher--2",
+      "work_id": "novel--the-witcher--2",
+      "franchise_id": "the-witcher",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--the-witcher--3",
+      "work_id": "novel--the-witcher--3",
+      "franchise_id": "the-witcher",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--the-witcher--4",
+      "work_id": "novel--the-witcher--4",
+      "franchise_id": "the-witcher",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--the-witcher--5",
+      "work_id": "novel--the-witcher--5",
+      "franchise_id": "the-witcher",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--middle-earth--1",
+      "work_id": "novel--middle-earth--1",
+      "franchise_id": "middle-earth",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--middle-earth--2",
+      "work_id": "novel--middle-earth--2",
+      "franchise_id": "middle-earth",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--middle-earth--3",
+      "work_id": "novel--middle-earth--3",
+      "franchise_id": "middle-earth",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--middle-earth--4",
+      "work_id": "novel--middle-earth--4",
+      "franchise_id": "middle-earth",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--wizarding-world--1",
+      "work_id": "novel--wizarding-world--1",
+      "franchise_id": "wizarding-world",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--wizarding-world--2",
+      "work_id": "novel--wizarding-world--2",
+      "franchise_id": "wizarding-world",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--wizarding-world--3",
+      "work_id": "novel--wizarding-world--3",
+      "franchise_id": "wizarding-world",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--wizarding-world--4",
+      "work_id": "novel--wizarding-world--4",
+      "franchise_id": "wizarding-world",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--wizarding-world--5",
+      "work_id": "novel--wizarding-world--5",
+      "franchise_id": "wizarding-world",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--wizarding-world--6",
+      "work_id": "novel--wizarding-world--6",
+      "franchise_id": "wizarding-world",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--wizarding-world--7",
+      "work_id": "novel--wizarding-world--7",
+      "franchise_id": "wizarding-world",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--dune--1",
+      "work_id": "novel--dune--1",
+      "franchise_id": "dune",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--dune--2",
+      "work_id": "novel--dune--2",
+      "franchise_id": "dune",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--dune--3",
+      "work_id": "novel--dune--3",
+      "franchise_id": "dune",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--dune--4",
+      "work_id": "novel--dune--4",
+      "franchise_id": "dune",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--dune--5",
+      "work_id": "novel--dune--5",
+      "franchise_id": "dune",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--dune--6",
+      "work_id": "novel--dune--6",
+      "franchise_id": "dune",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--hunger-games--1",
+      "work_id": "novel--hunger-games--1",
+      "franchise_id": "hunger-games",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--hunger-games--2",
+      "work_id": "novel--hunger-games--2",
+      "franchise_id": "hunger-games",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--hunger-games--3",
+      "work_id": "novel--hunger-games--3",
+      "franchise_id": "hunger-games",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--hunger-games--4",
+      "work_id": "novel--hunger-games--4",
+      "franchise_id": "hunger-games",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    }
+  ]
+}

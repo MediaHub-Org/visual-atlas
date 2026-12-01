@@ -9,6 +9,8 @@ export const FORMAT_ICONS: Record<string, string> = {
   Comic: '❖',
   Manga: '✎',
   'Graphic novel': '▤',
+  Novel: '▤',
+  'Video game': '🎮',
 };
 
 export type Facts = {
@@ -23,7 +25,7 @@ export type Facts = {
 export function factsOf(work: {
   format: string;
   anime: boolean;
-  medium: 'video' | 'text';
+  medium: 'video' | 'text' | 'game';
   creators: string;
   credits?: { directors: { name: string }[] };
   inWorld?: unknown;

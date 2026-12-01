@@ -19,7 +19,7 @@ describe('publish guard: nothing that may not be redistributed goes into the pub
     assert.deepEqual(forbiddenFiles(['data/media_text_seed.json', 'data/universe_families.json', 'data/chronology/star-wars.json', 'tmdb-logo.svg', 'favicon.svg', 'assets/index-abc.css']), []);
   });
   it('reports what a publishable site must have', () => {
-    assert.deepEqual(missingFiles(['index.html', '.nojekyll', 'data/media_atlas_seed.json', 'data/media_text_seed.json', 'data/universe_families.json']), []);
-    assert.deepEqual(missingFiles(['index.html']), ['.nojekyll', 'data/media_atlas_seed.json', 'data/media_text_seed.json', 'data/universe_families.json']);
+    assert.deepEqual(missingFiles(['index.html', '.nojekyll', 'data/media_atlas_seed.json', 'data/media_text_seed.json', 'data/media_games_seed.json', 'data/media_novels_seed.json', 'data/universe_families.json']), []);
+    assert.deepEqual(missingFiles(['index.html']), ['.nojekyll', 'data/media_atlas_seed.json', 'data/media_text_seed.json', 'data/media_games_seed.json', 'data/media_novels_seed.json', 'data/universe_families.json']);
   });
 });

@@ -159,6 +159,17 @@ labels such as «Doctor Who: original series» or «Doraemon: 1979 series».
 
 ## Text media (comics & manga)
 
+**Games and novels pilot:** Play (`?media=game`) includes an initial, incomplete
+selection of games; novels appear in Read and All. The browser merges the
+provisional `media_games_seed.json` and `media_novels_seed.json` alongside the
+existing seeds; the database importer also imports their draft rows.
+Their titles and memberships need independent review, and unknown dates,
+platforms, creators and rights are deliberately omitted. The games seed also
+contains three Avatar films so its games can be browsed with the films. Shared
+franchise membership does not assert shared continuity. Covers are not yet
+provided for these works; locally, the owner can upload a cover from each
+game or novel detail. `scripts/seed-games-novels.mjs` generates the pilot.
+
 The **Watch** and **Read** catalogues (`?media=video`, `?media=text`) narrow the whole
 catalogue (Watch: films, series and anime; Read: comics, manga and graphic novels). Read has the same filters as
 Watch: Location, Format, **Publishers** (each work's original publisher, `work_company_credits` with role
