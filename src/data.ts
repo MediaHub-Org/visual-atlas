@@ -314,6 +314,7 @@ export function buildDataset(videoSeed: Seed, metadata?: ImportedMetadata | null
     .filter(credit => credit.role === 'original_publisher' && companyName.has(credit.company_id))
     .map(credit => [credit.work_id, credit.company_id]));
   const works: Work[] = seed.works.map((work, index) => {
+    const seedYear = Number.isInteger(work.release_year) ? work.release_year : null;
     const imported = metadata?.entries?.[work.id];
     const importedYear = imported?.year;
     // TMDB data past its cache limit is not shown; fetch-metadata.mjs re-fetches it.
@@ -324,18 +325,18 @@ export function buildDataset(videoSeed: Seed, metadata?: ImportedMetadata | null
     const gameFresh = !!gameEntry?.expires && Date.parse(gameEntry.expires) > Date.now();
     const strings = (value: unknown) => Array.isArray(value) ? [...new Set(value.filter((item): item is string => typeof item === 'string' && item.trim().length > 0).map(item => item.trim()))] : [];
     const importedGameYear = gameFresh && Number.isInteger(gameEntry?.year) && gameEntry!.year! >= 1950 && gameEntry!.year! <= new Date().getUTCFullYear() ? gameEntry!.year! : null;
-    const gameYear = work.release_year === null ? importedGameYear : null;
+    const gameYear = seedYear === null ? importedGameYear : null;
     const gameDevelopers = gameFresh ? strings(gameEntry?.developers) : [];
     const gamePlatforms = gameFresh ? strings(gameEntry?.platforms) : [];
     const gamePublishers = gameFresh ? strings(gameEntry?.publishers) : [];
     if (text?.source === 'anilist' || text?.source === 'comicvine') textSources.add(text.source);
-    const textYear = work.release_year === null ? text?.year ?? null : null;
-    const useImported = work.release_year === null && fresh && Number.isInteger(importedYear) && importedYear! > 1800 && importedYear! < 2200;
+    const textYear = seedYear === null ? text?.year ?? null : null;
+    const useImported = seedYear === null && fresh && Number.isInteger(importedYear) && importedYear! > 1800 && importedYear! < 2200;
     return {
       id: work.id,
       title: work.title,
       localizedTitle: !work.remaster_of ? titles?.entries?.[work.id] : undefined,
-      year: gameYear ?? (useImported ? importedYear! : (textYear ?? work.release_year)),
+      year: gameYear ?? (useImported ? importedYear! : (textYear ?? seedYear)),
       yearImported: useImported || textYear !== null || gameYear !== null || undefined,
       yearImportedGame: gameYear !== null || undefined,
       releaseNote: work.release_note && typeof work.release_note === 'object' ? {en: typeof work.release_note.en === 'string' ? work.release_note.en : undefined, es: typeof work.release_note.es === 'string' ? work.release_note.es : undefined} : undefined,

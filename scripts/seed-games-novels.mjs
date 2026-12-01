@@ -61,7 +61,7 @@ const facts = {
   'game--super-mario--1': {release_year: 1985, source_url: 'https://www.nintendo.com/us/explore/characters/mario/history/'},
   'game--minecraft--1': {release_year: 2009, release_note: {en: 'First public version: 2009; full release: 2011.', es: 'Primera versión pública: 2009; lanzamiento completo: 2011.'}, source_url: 'https://www.minecraft.net/en-us/about-minecraft'},
   'game--street-fighter--3': {release_year: 1997, source_url: 'https://static.capcom.com/streetfighter/manuals/SFIV_TM_SE_02252009_SML.pdf'},
-  'game--counter-strike--3': {release_year: 2004, source_url: 'https://store.steampowered.com/app/240/CounterStrike_Source/'},
+  'game--counter-strike--3': {release_year: 2004, developer: 'Valve', source_url: 'https://store.steampowered.com/app/240/CounterStrike_Source/'},
   'game--super-mario--2': {release_year: 1988, source_url: 'https://www.nintendo.com/us/explore/characters/mario/history/'},
   'game--super-mario--3': {release_year: 1988, source_url: 'https://www.nintendo.com/jp/character/mario/en/history/smb3/index.html'},
   'game--super-mario--4': {release_year: 1990, source_url: 'https://www.nintendo.com/jp/character/mario/history/world/index.html'},

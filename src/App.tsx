@@ -16,6 +16,7 @@ import {TvCatalogue} from './components/TvCatalogue';
 import {TV_FORMATS} from './tv-formats';
 import {localizedTitle} from './localized-title';
 import {franchiseGroups} from './franchise-groups';
+import {gameFacetCounts} from './game-facets';
 
 type View = 'cards' | 'hierarchy' | 'sequence' | 'timeline';
 type Sort = 'releaseAsc' | 'releaseDesc' | 'title' | 'titleDesc';
@@ -273,7 +274,7 @@ export default function App() {
   function switchMedium(next: Catalogue) {
     if (next === medium) return;
     setMedium(next);
-    setFranchise('All'); setCompany(''); setUniverse(''); setCity(''); setPlatform(''); setDeveloper(''); setGamePublisher(''); setTag(''); setPerson(''); setFormat('All');
+    setFranchise('All'); setCompany(''); setUniverse(''); setSetting('All'); setCity(''); setPlatform(''); setDeveloper(''); setGamePublisher(''); setTag(''); setPerson(''); setFormat('All');
     setSeq(''); setAt(''); setAxis(false); setSelected('');
     if (!VIEWS_BY_MEDIUM[next].includes(view)) setView('cards');
   }
@@ -293,7 +294,9 @@ export default function App() {
   const family = dataset?.families.find(entry => entry.id === universe);
   const companyWorks = useMemo(() => companyNode ? new Set(companyNode.subtreeWorkIds) : null, [companyNode]);
 
-  const filtered = useMemo(() => {
+  // Common filters are shared by results and game facets; each game facet then
+  // excludes only its own selection so alternatives remain visible.
+  const baseFiltered = useMemo(() => {
     if (!dataset) return [] as Work[];
     const needle = query.trim().toLowerCase();
     return dataset.works
@@ -306,9 +309,6 @@ export default function App() {
         matchesFormat(work, format) &&
         matchesSetting(work, setting) &&
         (!city || placesOf(work.id).some(place => place.id === city)) &&
-        (!platform || work.platforms?.includes(platform)) &&
-        (!developer || work.gameDevelopers?.includes(developer)) &&
-        (!gamePublisher || work.gamePublishers?.includes(gamePublisher)) &&
         (!tag || dataset.workTags.get(work.id)?.includes(tag)) &&
         (!person || hasPerson(work, Number(person))) &&
         (!needle || searchText(work).includes(needle)))
@@ -320,7 +320,8 @@ export default function App() {
         if (b.year === null) return -1;
         return sort === 'releaseDesc' ? b.year - a.year : a.year - b.year;
       });
-  }, [dataset, medium, query, franchise, family, companyWorks, format, setting, city, platform, developer, gamePublisher, tag, person, decade, sort]);
+  }, [dataset, medium, query, franchise, family, companyWorks, format, setting, city, tag, person, decade, sort]);
+  const filtered = useMemo(() => baseFiltered.filter(work => (!platform || work.platforms?.includes(platform)) && (!developer || work.gameDevelopers?.includes(developer)) && (!gamePublisher || work.gamePublishers?.includes(gamePublisher))), [baseFiltered, platform, developer, gamePublisher]);
 
   // Universes as pills: families (Marvel, DC, Disney / Pixar) first, then every other franchise, largest first.
   // In All a franchise counts its manga or comic and its anime or films together.
@@ -344,27 +345,10 @@ export default function App() {
   }, [dataset, medium]);
 
   const formatPills = useMemo(() => dataset ? facetLists(dataset.works, medium, format, franchise, family?.franchiseIds ?? null).formats : [], [dataset, medium, format, franchise, family]);
-  const platformOptions = useMemo(() => {
-    if (!dataset || !inCatalogue('game', medium)) return [];
-    const counts = new Map<string, number>();
-    for (const work of dataset.works) {
-      if (work.medium !== 'game' || (franchise !== 'All' && !work.memberships.some(m => m.franchise === franchise)) || (family && !work.memberships.some(m => family.franchiseIds.includes(m.franchiseId))) || (developer && !work.gameDevelopers?.includes(developer)) || (gamePublisher && !work.gamePublishers?.includes(gamePublisher))) continue;
-      for (const name of new Set(work.platforms ?? [])) counts.set(name, (counts.get(name) ?? 0) + 1);
-    }
-    return [...counts].map(([name, count]) => ({name, count})).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
-  }, [dataset, medium, franchise, family, developer, gamePublisher]);
+  const gameOptions = useMemo(() => gameFacetCounts(baseFiltered, {platform, developer, publisher: gamePublisher}), [baseFiltered, platform, developer, gamePublisher]);
+  const platformOptions = gameOptions.platforms;
   const [allPlatforms, setAllPlatforms] = useState(false);
-  const gameCompanyOptions = useMemo(() => {
-    const developers = new Map<string, number>(), publishers = new Map<string, number>();
-    if (!dataset || !inCatalogue('game', medium)) return {developers: [], publishers: []};
-    for (const work of dataset.works) {
-      if (work.medium !== 'game' || (franchise !== 'All' && !work.memberships.some(m => m.franchise === franchise)) || (family && !work.memberships.some(m => family.franchiseIds.includes(m.franchiseId))) || (platform && !work.platforms?.includes(platform))) continue;
-      for (const name of new Set(work.gameDevelopers ?? [])) developers.set(name, (developers.get(name) ?? 0) + 1);
-      for (const name of new Set(work.gamePublishers ?? [])) publishers.set(name, (publishers.get(name) ?? 0) + 1);
-    }
-    const sort = (map: Map<string, number>) => [...map].map(([name, count]) => ({name, count})).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
-    return {developers: sort(developers), publishers: sort(publishers)};
-  }, [dataset, medium, franchise, family, platform]);
+  const gameCompanyOptions = gameOptions;
 
   // How many works of this catalogue fall under each setting (labels of the filter).
   const settingTotals = useMemo(() => settingCounts((dataset?.works ?? []).filter(work => inCatalogue(work.medium, medium))), [dataset, medium]);
@@ -542,7 +526,7 @@ export default function App() {
 
                 <div className="pill-row" role="group" aria-label={t('filter.setting')}>
                   <span className="pill-label">{t('filter.setting')}</span>
-                  {SETTINGS.filter(option => settingTotals[option] > 0).map(option => <button key={option} className={`chip ${setting === option ? 'active' : ''}`} aria-pressed={setting === option} onClick={() => { setSetting(setting === option ? 'All' : option); setCity(''); }}>
+                  {SETTINGS.filter(option => settingTotals[option] > 0 || setting === option).map(option => <button key={option} className={`chip ${setting === option ? 'active' : ''}`} aria-pressed={setting === option} onClick={() => { setSetting(setting === option ? 'All' : option); setCity(''); }}>
                     {t(`setting.${option}`)} <span>{settingTotals[option]}</span>
                   </button>)}
                 </div>

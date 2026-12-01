@@ -91,7 +91,9 @@ test('fresh IGDB game metadata enriches release dates and credits without replac
     const {buildDataset} = await server.ssrLoadModule('/src/data.ts');
     const expires = new Date(Date.now() + 86400000).toISOString();
     const cache = {entries: {'game--halo--1': {year: 2001, developers: ['Bungie', 'Bungie'], publishers: ['Microsoft'], platforms: ['Xbox'], expires}, 'game--super-mario--1': {year: 1999, expires}, 'game--halo--2': {year: 2004, expires: '2000-01-01'}}};
-    const dataset = buildDataset(read('media_atlas_seed'), null, null, [], [], read('media_text_seed'), null, null, null, read('media_games_seed'), read('media_novels_seed'), cache);
+    const games = read('media_games_seed');
+    delete games.works.find(work => work.id === 'game--halo--2').release_year;
+    const dataset = buildDataset(read('media_atlas_seed'), null, null, [], [], read('media_text_seed'), null, null, null, games, read('media_novels_seed'), cache);
     const halo = dataset.worksById.get('game--halo--1');
     assert.equal(halo.year, 2001); assert.equal(halo.yearImportedGame, true);
     assert.deepEqual(halo.gameDevelopers, ['Bungie']); assert.deepEqual(halo.platforms, ['Xbox']);
