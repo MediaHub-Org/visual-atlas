@@ -71,7 +71,8 @@ Natural keys make the joins idempotent: `(work_id, franchise_id)`,
 
 - One transaction: a single bad row rolls the whole import back (tested).
 - Upsert by `seed_key`; a row still in `needs_review` is refreshed, a `reviewed`
-  row is frozen (tested).
+  row is frozen. A work edited in the local UI is also preserved while still a
+  draft; subsequent seed payloads remain available in `imported_metadata`.
 - `--dry-run` runs the real statements and rolls back (tested).
 - Re-import refreshes each payload's work link as well as its contents, so the
   audit trail remains attached to the work identified by the seed.

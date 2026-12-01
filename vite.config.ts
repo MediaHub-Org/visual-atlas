@@ -4,7 +4,7 @@ import {createHash, randomUUID} from 'node:crypto';
 import {join} from 'node:path';
 import {tmdbExpiry} from './scripts/tmdb-cache.mjs';
 import {PGlite} from '@electric-sql/pglite';
-import {reviewedWorks, workReview} from './db/atlas.mjs';
+import {reviewedWorks, workReview, saveWorkReview} from './db/atlas.mjs';
 
 // PGlite holds an exclusive filesystem lock. Queue local requests and close
 // each connection before resolving, including when a query fails.
@@ -27,7 +27,8 @@ function localAtlas(): Plugin {
       server.middlewares.use('/api/atlas', async (req, res) => {
         const host = req.headers.host;
         const origin = req.headers.origin;
-        if (req.method !== 'GET' || !host || !/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host) || (origin && origin !== `http://${host}`)) {
+        if (!host || !/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host) || (origin && origin !== `http://${host}`) ||
+          (req.method !== 'GET' && !(req.method === 'POST' && origin === `http://${host}`))) {
           res.statusCode = 403; res.end(); return;
         }
         res.setHeader('Content-Type', 'application/json');
@@ -40,11 +41,34 @@ function localAtlas(): Plugin {
         if (url.pathname === '/work' && (!id || id.length > 200)) {
           res.statusCode = 400; res.end(JSON.stringify({error: 'Invalid work id'})); return;
         }
+        if (req.method === 'POST' && (url.pathname !== '/work' || req.headers['content-type']?.split(';')[0] !== 'application/json')) {
+          res.statusCode = 400; res.end(JSON.stringify({error: 'Expected JSON work update'})); return;
+        }
         const path = join(process.cwd(), 'db', '.data');
         try { await access(path); } catch {
+          if (req.method === 'POST') { res.statusCode = 404; res.end(JSON.stringify({error: 'No database'})); return; }
           res.end(JSON.stringify(url.pathname === '/work' ? {work: null, database: false} : {works: []})); return;
         }
         try {
+          if (req.method === 'POST') {
+            let body = '';
+            for await (const chunk of req) {
+              body += chunk.toString();
+              if (body.length > 20000) { res.statusCode = 413; res.end(JSON.stringify({error: 'Request too large'})); return; }
+            }
+            let input;
+            try { input = JSON.parse(body); } catch { res.statusCode = 400; res.end(JSON.stringify({error: 'Invalid JSON'})); return; }
+            let saved: boolean;
+            try { saved = await withAtlas(path, db => saveWorkReview(db, id, input)); }
+            catch (error) {
+              if (error instanceof Error && /^(Invalid editorial fields|The source must|A source URL)/.test(error.message)) {
+                res.statusCode = 400; res.end(JSON.stringify({error: error.message})); return;
+              }
+              throw error;
+            }
+            if (!saved) { res.statusCode = 409; res.end(JSON.stringify({error: 'Record changed or not found'})); return; }
+            res.end(JSON.stringify({saved: true})); return;
+          }
           const result = await withAtlas(path, async db => url.pathname === '/work'
             ? {work: await workReview(db, id), database: true}
             : {works: await reviewedWorks(db)});

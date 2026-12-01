@@ -683,6 +683,7 @@ export default function App() {
       onAdaptation={openAdaptation}
       posters={posters}
       onPosterSaved={refreshPosters}
+      onReviewSaved={() => setAttempt(value => value + 1)}
       onClose={closeDetail}
     />}
     {settingsOpen && <SettingsPanel onClose={closeSettings} posterCount={posters.ids.size} configured={tmdbConfigured}/>}

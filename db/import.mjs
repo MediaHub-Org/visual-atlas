@@ -235,13 +235,14 @@ function checkSections(seed) {
 
 function upsertSql(table, columns) {
   const placeholders = columns.map((_, index) => `$${index + 2}`).join(', ');
-  // A reviewed row is frozen: the import only refreshes rows still in draft.
+  // Reviewed rows and works edited locally are frozen; other drafts refresh.
+  const mayRefresh = table === 'works' ? "works.review_status = 'needs_review' AND NOT works.editorial_override" : `${table}.review_status = 'needs_review'`;
   const updates = columns
     .map(
       (column) =>
-        `${column} = CASE WHEN ${table}.review_status = 'needs_review' THEN excluded.${column} ELSE ${table}.${column} END`
+        `${column} = CASE WHEN ${mayRefresh} THEN excluded.${column} ELSE ${table}.${column} END`
     )
-    .join(', ');
+    .join(', ') + (table === 'works' ? ', editorial_revision = works.editorial_revision + 1' : '');
   return `insert into ${table} (seed_key, ${columns.join(', ')}) values ($1, ${placeholders})
           on conflict (seed_key) where seed_key is not null do update set ${updates}
           returning id, (xmax = 0) as inserted`;

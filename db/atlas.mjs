@@ -15,8 +15,33 @@ export async function reviewedWorks(db) {
 export async function workReview(db, id) {
   const {rows} = await db.query(`
     select seed_key as id, title, synopsis, review_status,
-           reviewed_at::text as reviewed_at, reviewed_by
+           reviewed_at::text as reviewed_at, reviewed_by, editorial_source_url, editorial_revision
       from works where seed_key = $1
   `, [id]);
   return rows[0] ?? null;
+}
+
+/** Save exactly the fields exposed by the local editor, with optimistic locking. */
+export async function saveWorkReview(db, id, input) {
+  if (!input || typeof input.title !== 'string' || !input.title.trim() || input.title.length > 500 ||
+      typeof input.synopsis !== 'string' || input.synopsis.length > 10000 ||
+      !Number.isInteger(input.revision) || input.revision < 0 ||
+      !['needs_review', 'reviewed'].includes(input.status) || typeof input.source !== 'string' || input.source.length > 2000) {
+    throw new Error('Invalid editorial fields');
+  }
+  const source = input.source.trim();
+  if (source) {
+    try { if (new URL(source).protocol !== 'https:') throw new Error(); }
+    catch { throw new Error('The source must be an HTTPS URL'); }
+  }
+  if (input.status === 'reviewed' && !source) throw new Error('A source URL is required for review');
+  const {rows} = await db.query(`
+    update works set title = $1, synopsis = $2, review_status = $3,
+      editorial_source_url = $4, editorial_override = true,
+      reviewed_at = case when $3 = 'reviewed' then current_date else null end,
+      reviewed_by = null, editorial_revision = editorial_revision + 1
+    where seed_key = $5 and editorial_revision = $6
+    returning seed_key
+  `, [input.title.trim(), input.synopsis.trim() || null, input.status, source || null, id, input.revision]);
+  return rows.length > 0;
 }

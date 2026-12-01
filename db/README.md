@@ -8,9 +8,12 @@ database. Importing creates provisional rows, so it does not by itself replace
 those fields. Reload the page after reviewing a work. Relationships, dates,
 posters and new database-only works are not yet read from the database, and the
 static published site continues to use JSON.
-The local work details show the stored title, synopsis and review state so a
-draft can be compared with the catalogue. This view does not change the review
-state or establish independent sourcing.
+The local work details allow editing the title, synopsis and source URL. Save a
+draft or explicitly mark it reviewed (which requires an HTTPS source URL).
+Saving protects the edited record from seed reimports, and revision checks
+reject stale edits. A source URL records an editorial reference; it does not
+establish independent sourcing. Run `npm run db:migrate` after updating the app
+to apply the editor migration to an existing local database.
 The import is provisional and does not establish image rights.
 
 ## Testing it

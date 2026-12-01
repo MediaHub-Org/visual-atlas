@@ -304,6 +304,12 @@ td button:hover { color: var(--accent); }
 .detail-body h2 { font-size: 30px; margin: 12px 0 6px; }
 .detail-body h3 { font-family: 'DM Sans', sans-serif; font-size: 10px; letter-spacing: 1.6px; color: var(--accent); margin: 26px 0 8px; }
 .detail-body p { font-size: 15px; line-height: 1.65; color: var(--text-soft); }
+.review-form { display: grid; gap: 12px; }
+.review-form label { display: grid; gap: 6px; font-size: 14px; }
+.review-form input, .review-form textarea { width: 100%; padding: 9px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--panel-2); color: var(--text); font: inherit; }
+.review-form textarea { resize: vertical; }
+.review-form p { margin: 0; }
+.review-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .detail-group { margin: 12px 0 18px; }
 .detail-group-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
 .detail-group-preview { display: grid; gap: 8px; margin: 10px 0; }

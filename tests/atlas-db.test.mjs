@@ -4,7 +4,8 @@ import {test} from 'node:test';
 import {PGlite} from '@electric-sql/pglite';
 import {createServer} from 'vite';
 import {migrate} from '../db/migrate.mjs';
-import {reviewedWorks, workReview} from '../db/atlas.mjs';
+import {reviewedWorks, workReview, saveWorkReview} from '../db/atlas.mjs';
+import {importSeed} from '../db/import.mjs';
 
 test('reviewed database corrections reach the catalogue while drafts stay provisional', async () => {
   const db = new PGlite();
@@ -26,6 +27,31 @@ test('reviewed database corrections reach the catalogue while drafts stay provis
     assert.equal(pending.title, 'Draft title');
     assert.equal(await workReview(db, "' OR true --"), null);
   } finally { await server.close(); await db.close(); }
+});
+
+test('local edits survive reimport and review requires a source and current revision', async () => {
+  const db = new PGlite();
+  try {
+    await migrate(db);
+    const seed = {works: [{id: 'test-work', title: 'Seed title', format: 'film'}]};
+    await importSeed(db, seed);
+    const draft = {title: 'Edited title', synopsis: 'Edited synopsis', source: '', status: 'needs_review', revision: 0};
+    assert.equal(await saveWorkReview(db, 'test-work', draft), true);
+    assert.equal(await saveWorkReview(db, 'test-work', draft), false);
+    await importSeed(db, seed);
+    let record = await workReview(db, 'test-work');
+    assert.equal(record.title, 'Edited title');
+    assert.equal(record.review_status, 'needs_review');
+    const review = {...draft, status: 'reviewed', revision: record.editorial_revision};
+    await assert.rejects(() => saveWorkReview(db, 'test-work', review), /source URL/);
+    await assert.rejects(() => saveWorkReview(db, 'test-work', {...review, source: 'javascript:alert(1)'}), /HTTPS/);
+    assert.equal(await saveWorkReview(db, 'test-work', {...review, source: 'https://example.org/source'}), true);
+    record = await workReview(db, 'test-work');
+    assert.equal(record.review_status, 'reviewed');
+    assert.equal(record.editorial_source_url, 'https://example.org/source');
+    assert.ok(record.reviewed_at);
+    assert.equal((await reviewedWorks(db))[0].title, 'Edited title');
+  } finally { await db.close(); }
 });
 
 test('image provenance follows the cover actually displayed for a re-release', async () => {

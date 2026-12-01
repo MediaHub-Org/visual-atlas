@@ -11,7 +11,7 @@ import {posterSource} from '../poster';
 
 export type AdaptationLink = {workId: string; title: string; year: number | null; kind: string; certainty: 'unknown' | 'estimated' | 'confirmed'};
 
-export function DetailPanel({work, t, tags, onPerson, calendar, universe, franchiseGroups, onFranchise, onOpenOrder, onWork, links, onAdaptation, posters, remasterOriginal, onPosterSaved, onClose}: {
+export function DetailPanel({work, t, tags, onPerson, calendar, universe, franchiseGroups, onFranchise, onOpenOrder, onWork, links, onAdaptation, posters, remasterOriginal, onPosterSaved, onReviewSaved, onClose}: {
   work: Work;
   t: TFn;
   tags: {id: string; name: string}[];
@@ -28,6 +28,7 @@ export function DetailPanel({work, t, tags, onPerson, calendar, universe, franch
   /** The film or series this work re-releases, when it is a remaster. */
   remasterOriginal?: Work;
   onPosterSaved: () => void;
+  onReviewSaved?: () => void;
   onClose: () => void;
 }) {
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -132,26 +133,50 @@ export function DetailPanel({work, t, tags, onPerson, calendar, universe, franch
         </>}
         <h3>{t('detail.note')}</h3>
         <p>{t('detail.noteBody')}</p>
-        {DEV && <LocalReview workId={work.id} t={t}/>}
+        {DEV && <LocalReview key={work.id} workId={work.id} t={t} onSaved={onReviewSaved}/>}
       </div>
     </aside>
   </div>;
 }
 
-type LocalReviewRecord = {title: string; synopsis: string | null; review_status: 'needs_review' | 'reviewed' | 'rejected'; reviewed_at: string | null; reviewed_by: string | null};
+type LocalReviewRecord = {title: string; synopsis: string | null; review_status: 'needs_review' | 'reviewed' | 'rejected'; reviewed_at: string | null; reviewed_by: string | null; editorial_source_url: string | null; editorial_revision: number};
 
 /** Inspect the local editorial record without treating its contents as verified. */
-function LocalReview({workId, t}: {workId: string; t: TFn}) {
+function LocalReview({workId, t, onSaved}: {workId: string; t: TFn; onSaved?: () => void}) {
   const [result, setResult] = useState<{work: LocalReviewRecord | null; database: boolean} | 'error' | null>(null);
+  const [title, setTitle] = useState('');
+  const [synopsis, setSynopsis] = useState('');
+  const [source, setSource] = useState('');
+  const [message, setMessage] = useState('');
+  const [saving, setSaving] = useState(false);
   useEffect(() => {
     const controller = new AbortController();
     setResult(null);
     fetch(`${BASE}api/atlas/work?id=${encodeURIComponent(workId)}`, {signal: controller.signal})
       .then(response => { if (!response.ok) throw new Error(); return response.json(); })
-      .then(setResult)
+      .then(data => { setResult(data); if (data.work) { setTitle(data.work.title); setSynopsis(data.work.synopsis ?? ''); setSource(data.work.editorial_source_url ?? ''); } })
       .catch(() => { if (!controller.signal.aborted) setResult('error'); });
     return () => controller.abort();
   }, [workId]);
+  async function save(status: 'needs_review' | 'reviewed') {
+    if (!result || result === 'error' || !result.work) return;
+    if (!title.trim() || (status === 'reviewed' && !source.trim())) { setMessage(t('review.required')); return; }
+    setSaving(true); setMessage('');
+    try {
+      const response = await fetch(`${BASE}api/atlas/work?id=${encodeURIComponent(workId)}`, {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({title, synopsis, source, status, revision: result.work.editorial_revision}),
+      });
+      if (response.status === 409) { setMessage(t('review.conflict')); return; }
+      if (!response.ok) throw new Error();
+      const updated = await fetch(`${BASE}api/atlas/work?id=${encodeURIComponent(workId)}`);
+      if (!updated.ok) throw new Error();
+      setResult(await updated.json());
+      setMessage(t('review.saved'));
+      onSaved?.();
+    } catch { setMessage(t('review.saveError')); }
+    finally { setSaving(false); }
+  }
   return <section className="local-review" aria-live="polite">
     <h3>{t('review.title')}</h3>
     {result === null ? <p className="muted">{t('review.loading')}</p>
@@ -161,8 +186,17 @@ function LocalReview({workId, t}: {workId: string; t: TFn}) {
       : <>
         <p><strong>{t('review.state')}:</strong> {t(`review.${result.work.review_status}`)}</p>
         <p className="muted">{t('review.explanation')}</p>
-        <p><strong>{t('review.databaseTitle')}:</strong> {result.work.title}</p>
-        {result.work.synopsis && <p><strong>{t('review.databaseSynopsis')}:</strong> {result.work.synopsis}</p>}
+        <div className="review-form">
+          <label>{t('review.databaseTitle')}<input value={title} maxLength={500} onChange={event => setTitle(event.target.value)}/></label>
+          <label>{t('review.databaseSynopsis')}<textarea value={synopsis} maxLength={10000} rows={4} onChange={event => setSynopsis(event.target.value)}/></label>
+          <label>{t('review.source')}<input type="url" value={source} maxLength={2000} placeholder="https://" onChange={event => setSource(event.target.value)}/></label>
+          <p className="muted">{t('review.sourceNote')}</p>
+          <div className="review-actions">
+            <button type="button" className="chip" disabled={saving} onClick={() => void save('needs_review')}>{t('review.saveDraft')}</button>
+            <button type="button" className="chip" disabled={saving} onClick={() => void save('reviewed')}>{t('review.markReviewed')}</button>
+          </div>
+          {message && <p role="status">{message}</p>}
+        </div>
         {result.work.reviewed_at && <p className="muted">{t('review.date')}: {result.work.reviewed_at}{result.work.reviewed_by && ` · ${result.work.reviewed_by}`}</p>}
       </>}
   </section>;
