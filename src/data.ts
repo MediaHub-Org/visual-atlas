@@ -41,6 +41,7 @@ export type Work = {
   /** True when the year came from imported TMDB metadata, not the curated seed. */
   yearImported?: boolean;
   yearImportedGame?: boolean;
+  yearFromDatabase?: boolean;
   releaseNote?: {en?: string; es?: string};
   /** Approximate duration of this film, from the local TMDB cache, while fresh. */
   runtime?: number;
@@ -135,6 +136,7 @@ type SeedWork = {
   title: string;
   databaseOnly?: boolean;
   databaseReleases?: DatabaseRelease[];
+  yearFromDatabase?: boolean;
   format: string;
   release_year: number | null;
   synopsis: string | null;
@@ -284,10 +286,9 @@ export function buildDataset(videoSeed: Seed, metadata?: ImportedMetadata | null
   }
   const extraWorks: SeedWork[] = (database?.works ?? []).filter(work => !existing.has(work.id)).map(work => {
     const releases = releasesByWork.get(work.id) ?? [];
-    const years = new Set(releases.map(release => release.year));
     return {
       id: work.id, title: work.title, synopsis: work.synopsis, format: work.format, setting: work.setting,
-      release_status: work.release_status, release_year: years.size === 1 ? releases[0].year : null, databaseOnly: true, databaseReleases: releases,
+      release_status: work.release_status, release_year: null, databaseOnly: true, databaseReleases: releases,
       animation_classification: work.is_anime ? 'anime' : work.is_animation ? 'animation' : null,
       remaster_of: work.remaster_of ?? undefined, remaster_kind: work.remaster_of ? work.remaster_kind ?? undefined : undefined,
     };
@@ -301,9 +302,13 @@ export function buildDataset(videoSeed: Seed, metadata?: ImportedMetadata | null
     continuities: unique(games.seed.continuities, database?.continuities ?? []),
     memberships: [...games.seed.memberships, ...(database?.memberships ?? []).filter(row => extraIds.has(row.work_id))],
     works: [...games.seed.works, ...extraWorks].map(work => {
-    const row = corrections.get(work.id);
-    return row ? {...work, title: row.title, synopsis: row.synopsis} : work;
-  })};
+      const row = corrections.get(work.id);
+      const releases = releasesByWork.get(work.id) ?? [];
+      const years = new Set(releases.map(release => release.year));
+      const yearFromDatabase = !Number.isInteger(work.release_year) && years.size === 1;
+      return {...work, ...(row ? {title: row.title, synopsis: row.synopsis} : {}), databaseReleases: releases,
+        release_year: yearFromDatabase ? releases[0].year : work.release_year, yearFromDatabase};
+    })};
   const adaptations = [...text.adaptations, ...novels.adaptations, ...games.adaptations];
   const franchiseNames = new Map(seed.franchises.map(f => [f.id, f.name]));
 
@@ -393,6 +398,7 @@ export function buildDataset(videoSeed: Seed, metadata?: ImportedMetadata | null
       year: gameYear ?? (useImported ? importedYear! : (textYear ?? seedYear)),
       yearImported: useImported || textYear !== null || gameYear !== null || undefined,
       yearImportedGame: gameYear !== null || undefined,
+      yearFromDatabase: work.yearFromDatabase || undefined,
       releaseNote: work.release_note && typeof work.release_note === 'object' ? {en: typeof work.release_note.en === 'string' ? work.release_note.en : undefined, es: typeof work.release_note.es === 'string' ? work.release_note.es : undefined} : undefined,
       runtime: (work.format === 'film' || work.format === 'short_film') && !work.remaster_of ? runtimeMinutes(runtimes?.entries?.[work.id]) : undefined,
       finish: work.id === 'text--dragon-ball-manga' ? {year: 1995, source: 'https://en.dragon-ball-official.com/news/01_962.html'} : undefined,

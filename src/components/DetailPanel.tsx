@@ -105,6 +105,7 @@ export function DetailPanel({work, t, tags, onPerson, calendar, universe, franch
         {work.remasterKind && <p className="muted">{t(`remaster.${work.remasterKind}`)}{remasterOriginal && <> · {t('remaster.of')} <button className="linklike" onClick={() => onWork(remasterOriginal.id)}>{remasterOriginal.title}</button></>}. {t('remaster.hint')}</p>}
         {work.announced && <p className="muted"><span className="mark">{t('status.announced')}</span> {t('status.announcedHint')}</p>}
         {work.yearImported && <p className="muted">{t(work.yearImportedGame ? 'detail.yearImportedGame' : work.medium === 'text' ? 'detail.yearImportedText' : 'detail.yearImported')}</p>}
+        {work.yearFromDatabase && <p className="muted">{t('detail.yearDatabase')}</p>}
         {work.medium === 'text' && !work.creators.startsWith('Not supplied') && <p className="muted">{t('detail.creators')}: {work.creators}</p>}
         {work.publisher && <p className="muted">{t('detail.publisher')}: {work.publisher}</p>}
         {work.developer && <p className="muted">{t('detail.developer')}: {work.developer}</p>}
