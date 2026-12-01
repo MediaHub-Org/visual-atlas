@@ -191,6 +191,15 @@ Then run `node --env-file-if-exists=.env scripts/fetch-igdb-covers.mjs` (optiona
 checks a release year when supplied, and records the IGDB ID and provisional
 matching evidence in local sidecars. It does not publish the downloaded images.
 Never put credentials in the client or commit them.
+`node --env-file-if-exists=.env scripts/fetch-igdb-game-metadata.mjs` retrieves
+provisional release years, platforms, developers and publishers for games whose
+IGDB cover IDs have already been matched. It caches the results locally in
+`public/data/igdb_game_metadata.json`; the release timeline and game filters use
+fresh local entries, with curated years taking priority. The cache is ignored by
+Git and excluded from static builds. A platform or credit can refer to a later
+port or another region; it is not an ownership claim. Games without a sourced
+in-universe position are grouped separately and ordered by release only, never
+presented as a story chronology.
 `node scripts/fetch-novel-covers.mjs` and `node scripts/fetch-comic-covers.mjs`
 use conservative Open Library title/author matching and retain source details
 in local sidecars. A cover represents one edition or volume and is not assumed

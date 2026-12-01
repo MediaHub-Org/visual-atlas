@@ -501,9 +501,14 @@
       "id": "game--minecraft--1",
       "title": "Minecraft",
       "format": "video_game",
-      "release_year": null,
+      "release_year": 2009,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "release_note": {
+        "en": "First public version: 2009; full release: 2011.",
+        "es": "Primera versión pública: 2009; lanzamiento completo: 2011."
+      },
+      "source_url": "https://www.minecraft.net/en-us/about-minecraft"
     },
     {
       "id": "game--minecraft--2",
@@ -1567,9 +1572,10 @@
       "id": "game--street-fighter--3",
       "title": "Street Fighter III",
       "format": "video_game",
-      "release_year": null,
+      "release_year": 1997,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "source_url": "https://static.capcom.com/streetfighter/manuals/SFIV_TM_SE_02252009_SML.pdf"
     },
     {
       "id": "game--street-fighter--4",
@@ -1747,9 +1753,10 @@
       "id": "game--counter-strike--3",
       "title": "Counter-Strike: Source",
       "format": "video_game",
-      "release_year": null,
+      "release_year": 2004,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "source_url": "https://store.steampowered.com/app/240/CounterStrike_Source/"
     },
     {
       "id": "game--counter-strike--4",

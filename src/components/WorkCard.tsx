@@ -32,7 +32,7 @@ export function WorkCard({work, t, posters, onSelect}: {work: Work; t: TFn; post
   const {cardStyle} = useSettings();
   const poster = posterUrl(work, posters);
   const franchise = work.memberships[0]?.franchise;
-  const yearMark = work.yearImported && <span className="imported-mark" title={t(work.medium === 'text' ? 'detail.yearImportedText' : 'detail.yearImported')}>*</span>;
+  const yearMark = work.yearImported && <span className="imported-mark" title={t(work.yearImportedGame ? 'detail.yearImportedGame' : work.medium === 'text' ? 'detail.yearImportedText' : 'detail.yearImported')}>*</span>;
   const dates = <span className="card-dates">{t('card.release')}: {work.year ?? t('detail.yearUnknown')}{yearMark}{work.format !== 'Film' && work.format !== 'Short film' && work.format !== 'Graphic novel' && work.format !== 'Novel' && work.format !== 'Video game' && <> · {t('card.finish')}: {work.finish?.year ?? (work.announced ? t('card.pending') : t('card.unknown'))}</>}</span>;
   const format = <span className="card-format">{t(`format.${work.format}`)}{work.anime && ` · ${t('format.Anime')}`}{work.cartoon && ` · ${t('format.Cartoon')}`}{work.runtime && <span title={t('runtime.source')}> · {formatRuntime(work.runtime)}</span>}</span>;
   if (cardStyle === 'text') {
@@ -59,12 +59,13 @@ export function WorkCard({work, t, posters, onSelect}: {work: Work; t: TFn; post
   </button>;
 }
 
-export function MiniWork({work, t, posters, onSelect, id, focus = false, badge, note, when}: {
+export function MiniWork({work, t, posters, onSelect, id, focus = false, badge, note, when, yearInNote = false}: {
   work: Work; t: TFn; posters: PosterLookup; onSelect: (id: string) => void;
   /** DOM id (lanes scroll to it), highlight, a corner badge (position) and a line replacing the format. */
   id?: string; focus?: boolean; badge?: React.ReactNode; note?: string;
   /** When the story happens (in-world year or epoch, e.g. "32 BBY"), shown above the title. */
   when?: string;
+  yearInNote?: boolean;
 }) {
   const {cardStyle} = useSettings();
   const poster = posterUrl(work, posters);
@@ -78,7 +79,7 @@ export function MiniWork({work, t, posters, onSelect, id, focus = false, badge, 
     <span className="mini-text">
       {when && <span className="mini-when" title={t('mini.whenHint')}>◷ {when}</span>}
       <strong>{work.title}</strong>
-      <small>{note ?? `${work.year ?? t('detail.yearUnknown')} · ${t(`format.${work.format}`)}`}</small>
+      <small>{note ?? `${work.year ?? t('detail.yearUnknown')} · ${t(`format.${work.format}`)}`}{work.yearImported && (yearInNote || !note) && <span className="imported-mark" title={t(work.yearImportedGame ? 'detail.yearImportedGame' : work.medium === 'text' ? 'detail.yearImportedText' : 'detail.yearImported')}> *</span>}</small>
       {(work.remasterKind || work.announced) && <small><Marks work={work} t={t}/></small>}
       {textOnly && <Facts work={work} t={t}/>}
     </span>

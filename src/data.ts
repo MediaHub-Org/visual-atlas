@@ -35,6 +35,8 @@ export type Work = {
   year: number | null;
   /** True when the year came from imported TMDB metadata, not the curated seed. */
   yearImported?: boolean;
+  yearImportedGame?: boolean;
+  releaseNote?: {en?: string; es?: string};
   /** Approximate duration of this film, from the local TMDB cache, while fresh. */
   runtime?: number;
   /** A sourced end year for this particular run, where available. */
@@ -53,7 +55,10 @@ export type Work = {
   /** Original publisher of a comic or manga (a seed claim, needs_review); absent on films and series. */
   publisher?: string;
   developer?: string;
+  gameDevelopers?: string[];
   platforms?: string[];
+  gamePublishers?: string[];
+  gameMetadataImported?: boolean;
   editorialSource?: string;
   /** Where the story is set; 'unknown' until the owner classifies it. */
   setting: 'earth' | 'earth_fantasy' | 'fictional_world' | 'unknown';
@@ -135,6 +140,7 @@ type SeedWork = {
   developer?: string;
   platforms?: unknown;
   source_url?: string;
+  release_note?: {en?: unknown; es?: unknown};
   /** 'earth', 'earth_fantasy' or 'fictional_world'; absent means not classified yet. */
   setting?: string;
 };
@@ -164,6 +170,7 @@ type ImportedMetadata = {
 };
 type ImportedRuntimes = {entries?: Record<string, RuntimeEntry>};
 type ImportedTitles = {entries?: Record<string, LocalizedTitleEntry>};
+type ImportedGameMetadata = {entries?: Record<string, {year?: number | null; platforms?: unknown; developers?: unknown; publishers?: unknown; expires?: string}>};
 
 /**
  * The local TMDB years cache, or null. It is optional (ignored by Git, stripped
@@ -219,9 +226,9 @@ function validPeriod(raw: unknown): Period | null {
 }
 
 export async function loadAtlas(url = `${BASE}data/media_atlas_seed.json`): Promise<Dataset> {
-  const [seedResponse, metadata, credits, chronology, familiesFile, textSeed, textCache, runtimes, titles, gamesSeed, novelsSeed] = await Promise.all([fetch(url), loadImportedMetadata(), loadImportedCredits(), loadChronology(), loadLocalJson<unknown>(`${BASE}data/universe_families.json`), loadLocalJson<unknown>(`${BASE}data/media_text_seed.json`), (DEV ? loadLocalJson<unknown>(`${BASE}data/text_metadata.json`) : Promise.resolve(null)), (DEV ? loadLocalJson<ImportedRuntimes>(`${BASE}data/tmdb_runtimes.json`) : Promise.resolve(null)), (DEV ? loadLocalJson<ImportedTitles>(`${BASE}data/tmdb_titles.json`) : Promise.resolve(null)), loadLocalJson<unknown>(`${BASE}data/media_games_seed.json`), loadLocalJson<unknown>(`${BASE}data/media_novels_seed.json`)]);
+  const [seedResponse, metadata, credits, chronology, familiesFile, textSeed, textCache, runtimes, titles, gamesSeed, novelsSeed, gameMetadata] = await Promise.all([fetch(url), loadImportedMetadata(), loadImportedCredits(), loadChronology(), loadLocalJson<unknown>(`${BASE}data/universe_families.json`), loadLocalJson<unknown>(`${BASE}data/media_text_seed.json`), (DEV ? loadLocalJson<unknown>(`${BASE}data/text_metadata.json`) : Promise.resolve(null)), (DEV ? loadLocalJson<ImportedRuntimes>(`${BASE}data/tmdb_runtimes.json`) : Promise.resolve(null)), (DEV ? loadLocalJson<ImportedTitles>(`${BASE}data/tmdb_titles.json`) : Promise.resolve(null)), loadLocalJson<unknown>(`${BASE}data/media_games_seed.json`), loadLocalJson<unknown>(`${BASE}data/media_novels_seed.json`), (DEV ? loadLocalJson<ImportedGameMetadata>(`${BASE}data/igdb_game_metadata.json`) : Promise.resolve(null))]);
   if (!seedResponse.ok) throw new Error(`Unable to load the atlas dataset (${seedResponse.status}).`);
-  return buildDataset(await seedResponse.json() as Seed, metadata, credits, chronology, parseFamilies(familiesFile), textSeed, textCache, runtimes, titles, gamesSeed, novelsSeed);
+  return buildDataset(await seedResponse.json() as Seed, metadata, credits, chronology, parseFamilies(familiesFile), textSeed, textCache, runtimes, titles, gamesSeed, novelsSeed, gameMetadata);
 }
 
 /** Credits past their cache limit are not shown; fetch-credits.mjs re-fetches them. */
@@ -239,7 +246,7 @@ function freshCredits(entry?: ImportedCreditsEntry): Credits | undefined {
 
 const FORMATS: Record<string, Work['format']> = { film: 'Film', short_film: 'Short film', comic_series: 'Comic', manga_series: 'Manga', graphic_novel: 'Graphic novel', novel: 'Novel', video_game: 'Video game' };
 
-export function buildDataset(videoSeed: Seed, metadata?: ImportedMetadata | null, credits?: ImportedCredits | null, chronology: ChronologyFile[] = [], families: Family[] = [], textSeed?: unknown, textCache?: unknown, runtimes?: ImportedRuntimes | null, titles?: ImportedTitles | null, gamesSeed?: unknown, novelsSeed?: unknown): Dataset {
+export function buildDataset(videoSeed: Seed, metadata?: ImportedMetadata | null, credits?: ImportedCredits | null, chronology: ChronologyFile[] = [], families: Family[] = [], textSeed?: unknown, textCache?: unknown, runtimes?: ImportedRuntimes | null, titles?: ImportedTitles | null, gamesSeed?: unknown, novelsSeed?: unknown, gameMetadata?: ImportedGameMetadata | null): Dataset {
   // Comics and manga ride in the same arrays; with no (or a malformed) text seed this is the video seed itself.
   const text = mergeTextSeed(videoSeed, textSeed);
   const novels = mergeTextSeed(text.seed, novelsSeed);
@@ -313,6 +320,14 @@ export function buildDataset(videoSeed: Seed, metadata?: ImportedMetadata | null
     const fresh = Boolean(imported?.expires) && Date.parse(imported!.expires!) > Date.now();
     // Comics and manga: year and creators from the local AniList / Comic Vine cache, never over a seed value.
     const text = mediumOfFormat(work.format) === 'text' ? textMetadataFor(textCache, work.id) : null;
+    const gameEntry = work.format === 'video_game' ? gameMetadata?.entries?.[work.id] : undefined;
+    const gameFresh = !!gameEntry?.expires && Date.parse(gameEntry.expires) > Date.now();
+    const strings = (value: unknown) => Array.isArray(value) ? [...new Set(value.filter((item): item is string => typeof item === 'string' && item.trim().length > 0).map(item => item.trim()))] : [];
+    const importedGameYear = gameFresh && Number.isInteger(gameEntry?.year) && gameEntry!.year! >= 1950 && gameEntry!.year! <= new Date().getUTCFullYear() ? gameEntry!.year! : null;
+    const gameYear = work.release_year === null ? importedGameYear : null;
+    const gameDevelopers = gameFresh ? strings(gameEntry?.developers) : [];
+    const gamePlatforms = gameFresh ? strings(gameEntry?.platforms) : [];
+    const gamePublishers = gameFresh ? strings(gameEntry?.publishers) : [];
     if (text?.source === 'anilist' || text?.source === 'comicvine') textSources.add(text.source);
     const textYear = work.release_year === null ? text?.year ?? null : null;
     const useImported = work.release_year === null && fresh && Number.isInteger(importedYear) && importedYear! > 1800 && importedYear! < 2200;
@@ -320,8 +335,10 @@ export function buildDataset(videoSeed: Seed, metadata?: ImportedMetadata | null
       id: work.id,
       title: work.title,
       localizedTitle: !work.remaster_of ? titles?.entries?.[work.id] : undefined,
-      year: useImported ? importedYear! : (textYear ?? work.release_year),
-      yearImported: useImported || textYear !== null || undefined,
+      year: gameYear ?? (useImported ? importedYear! : (textYear ?? work.release_year)),
+      yearImported: useImported || textYear !== null || gameYear !== null || undefined,
+      yearImportedGame: gameYear !== null || undefined,
+      releaseNote: work.release_note && typeof work.release_note === 'object' ? {en: typeof work.release_note.en === 'string' ? work.release_note.en : undefined, es: typeof work.release_note.es === 'string' ? work.release_note.es : undefined} : undefined,
       runtime: (work.format === 'film' || work.format === 'short_film') && !work.remaster_of ? runtimeMinutes(runtimes?.entries?.[work.id]) : undefined,
       finish: work.id === 'text--dragon-ball-manga' ? {year: 1995, source: 'https://en.dragon-ball-official.com/news/01_962.html'} : undefined,
       format: FORMATS[work.format] ?? 'Series',
@@ -336,8 +353,11 @@ export function buildDataset(videoSeed: Seed, metadata?: ImportedMetadata | null
         return people.length ? people.map(entry => entry.role ? `${entry.name} (${entry.role})` : entry.name).join(', ') : 'Not supplied in seed';
       })(),
       publisher: companyName.get(publisherOf.get(work.id) ?? ''),
-      developer: typeof work.developer === 'string' ? work.developer : undefined,
-      platforms: Array.isArray(work.platforms) ? work.platforms.filter((entry): entry is string => typeof entry === 'string' && entry.trim().length > 0) : undefined,
+      developer: typeof work.developer === 'string' ? work.developer : gameDevelopers.length ? gameDevelopers.join(', ') : undefined,
+      gameDevelopers: gameDevelopers.length ? gameDevelopers : typeof work.developer === 'string' ? [work.developer] : [],
+      platforms: gamePlatforms.length ? gamePlatforms : strings(work.platforms),
+      gamePublishers: gamePublishers.length ? gamePublishers : undefined,
+      gameMetadataImported: gameFresh || undefined,
       editorialSource: isHttps(work.source_url) ? work.source_url : undefined,
       setting: work.setting === 'earth' || work.setting === 'earth_fantasy' || work.setting === 'fictional_world' ? work.setting : 'unknown',
       announced: work.release_status === 'announced',

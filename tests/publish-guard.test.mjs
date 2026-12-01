@@ -15,6 +15,9 @@ describe('publish guard: nothing that may not be redistributed goes into the pub
     const bad = forbiddenFiles(['.env', '.env.local', 'db/.data/base/1', 'node_modules/react/index.js', 'poster.jpg.json']);
     assert.equal(bad.length, 5);
   });
+  it('does not publish the local IGDB metadata cache', () => {
+    assert.deepEqual(forbiddenFiles(['data/igdb_game_metadata.json']), ['data/igdb_game_metadata.json']);
+  });
   it('lets the curated data and the attribution logo through', () => {
     assert.deepEqual(forbiddenFiles(['data/media_text_seed.json', 'data/universe_families.json', 'data/chronology/star-wars.json', 'tmdb-logo.svg', 'favicon.svg', 'assets/index-abc.css']), []);
   });

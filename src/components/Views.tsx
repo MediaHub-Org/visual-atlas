@@ -47,10 +47,11 @@ export function SequenceView({dataset, works, t, posters, medium = 'video', onSe
     const members = works.filter(work => work.memberships.some(m => ids.has(m.franchiseId)));
     // Comics and manga have no story order: they get a publication-order line, in Read and in All alike.
     const printed = members.filter(work => work.medium === 'text');
-    const unplaced = members.filter(work => !placed.has(work.id) && work.medium !== 'text');
+    const games = members.filter(work => !placed.has(work.id) && work.medium === 'game');
+    const unplaced = members.filter(work => !placed.has(work.id) && work.medium !== 'text' && work.medium !== 'game');
     const calendar = calendars.find(entry => block.franchiseIds.some(id => franchiseOf.get(id)?.name === entry.franchise));
     const notes = new Map((dataset.families.find(family => family.id === block.id)?.sameWorld ?? []).map(note => [note.continuityId, note.asContinuityId]));
-    return {...block, lanes, members, unplaced, printed, calendar, notes};
+    return {...block, lanes, members, unplaced, printed, games, calendar, notes};
   }).filter(block => block.members.length > 0 || block.lanes.length > 0);
   const orphans = works.filter(work => work.medium !== 'text' && !placed.has(work.id) && !blocks.some(block => block.members.includes(work)));
   const openByDefault = blocks.length <= 3;
@@ -71,7 +72,7 @@ export function SequenceView({dataset, works, t, posters, medium = 'video', onSe
     work={work} t={t} posters={posters} onSelect={onSelect}
     id={sequenceId ? `seq-${sequenceId}-${work.id}` : undefined}
     focus={work.id === focusWork && sequenceId === openId}
-    badge={position} when={inWorldOf(work)} note={`${work.year ?? t('detail.yearUnknown')} · ${t(`format.${work.format}`)}${extra}`}/>;
+    badge={position} when={inWorldOf(work)} yearInNote note={`${work.year ?? t('detail.yearUnknown')} · ${t(`format.${work.format}`)}${extra}`}/>;
 
   return <div className="groups universe-blocks">
     <p>{t(read ? 'universe.readNote' : 'sequence.note')}</p>
@@ -82,11 +83,11 @@ export function SequenceView({dataset, works, t, posters, medium = 'video', onSe
         open={openByDefault || block.lanes.some(lane => lane.id === openId) || onAxisNow}>
         <summary>
           <strong>{block.name}</strong>
-          <small className="basis">{read ? '' : `${block.lanes.length} ${t(block.lanes.length === 1 ? 'universe.laneOne' : 'universe.lanesCount')} · `}{qty(t, block.members.length, 'noun.work', 'noun.works')}</small>
+          <small className="basis">{!read && block.lanes.length > 0 ? `${block.lanes.length} ${t(block.lanes.length === 1 ? 'universe.laneOne' : 'universe.lanesCount')} · ` : ''}{qty(t, block.members.length, 'noun.work', 'noun.works')}</small>
           {block.family && (dataset.families.find(family => family.id === block.id)?.theory
             ? <span className="badge proposal" title={t('universe.theoryHint')}>{t('universe.theory')}</span>
             : <span className="badge" title={t('universe.familyHint')}>{t('universe.family')}</span>)}
-          {!read && <span className="badge proposal" title={t('sequence.badgeHint')}>{t('sequence.badge')}</span>}
+          {!read && block.lanes.length > 0 && <span className="badge proposal" title={t('sequence.badgeHint')}>{t('sequence.badge')}</span>}
         </summary>
         {/* Only a universe with in-world dates (its own calendar) can switch; elsewhere there is nothing to switch to. */}
         {block.calendar && onAxis && !read && <div className="axis-switch">
@@ -114,6 +115,10 @@ export function SequenceView({dataset, works, t, posters, medium = 'video', onSe
           {block.printed.length > 0 && <section className="lane open">
             <h4>{t('universe.publicationOrder')}<small className="basis plain">{t('universe.publicationBasis')} · {block.printed.length}</small></h4>
             <div className="lane-works">{publicationOrder(block.printed).map((work, index) => card(work, work.id, '', work.year === null ? undefined : index + 1))}</div>
+          </section>}
+          {block.games.length > 0 && <section className="lane open">
+            <h4>{t('game.storyUnknown')}<small className="basis plain">{t('game.releaseNotStory')} · {block.games.length}</small></h4>
+            <div className="lane-works wide">{publicationOrder(block.games).map(work => card(work, work.id))}</div>
           </section>}
           {/* Works with no story-line position (series, mostly): in a universe with in-world dates they are
               shown open, ordered by when they happen; elsewhere they stay folded away. */}

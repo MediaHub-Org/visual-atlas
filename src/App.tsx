@@ -52,6 +52,9 @@ function readUrl() {
     universe: params.get('universe') ?? '',
     setting: parseSetting(params.get('setting')),
     city: params.get('city') ?? '',
+    platform: inCatalogue('game', media) ? params.get('platform') ?? '' : '',
+    developer: inCatalogue('game', media) ? params.get('developer') ?? '' : '',
+    gamePublisher: inCatalogue('game', media) ? params.get('gamePublisher') ?? '' : '',
     tag: params.get('tag') ?? '',
     person: params.get('person') ?? '',
     seq: params.get('seq') ?? '',
@@ -75,7 +78,7 @@ function hasPerson(work: Work, id: number) {
 function searchText(work: Work) {
   const credits = work.credits;
   const people = credits ? [...credits.directors, ...credits.writers, ...credits.cast].map(entry => entry.name) : [];
-  return `${work.title} ${work.sourceTitle ?? ''} ${work.memberships.map(m => m.franchise).join(' ')} ${people.join(' ')} ${work.creators.startsWith('Not supplied') ? '' : work.creators} ${work.developer ?? ''} ${(work.platforms ?? []).join(' ')}`.toLowerCase();
+  return `${work.title} ${work.sourceTitle ?? ''} ${work.memberships.map(m => m.franchise).join(' ')} ${people.join(' ')} ${work.creators.startsWith('Not supplied') ? '' : work.creators} ${work.developer ?? ''} ${(work.gamePublishers ?? []).join(' ')} ${(work.platforms ?? []).join(' ')}`.toLowerCase();
 }
 
 export default function App() {
@@ -100,6 +103,9 @@ export default function App() {
   const [universe, setUniverse] = useState(initial.universe);
   const [setting, setSetting] = useState<SettingFilter>(initial.setting);
   const [city, setCity] = useState(initial.city);
+  const [platform, setPlatform] = useState(initial.platform);
+  const [developer, setDeveloper] = useState(initial.developer);
+  const [gamePublisher, setGamePublisher] = useState(initial.gamePublisher);
   const [tag, setTag] = useState(initial.tag);
   const [person, setPerson] = useState(initial.person);
   const [seq, setSeq] = useState(initial.seq);
@@ -176,6 +182,9 @@ export default function App() {
     if (universe) params.set('universe', universe);
     if (setting !== 'All') params.set('setting', setting);
     if (city) params.set('city', city);
+    if (platform) params.set('platform', platform);
+    if (developer) params.set('developer', developer);
+    if (gamePublisher) params.set('gamePublisher', gamePublisher);
     if (tag) params.set('tag', tag);
     if (person) params.set('person', person);
     if (seq) params.set('seq', seq);
@@ -188,14 +197,14 @@ export default function App() {
     if (selected) params.set('work', selected);
     const next = `${location.pathname}${params.size ? `?${params}` : ''}`;
     if (next !== `${location.pathname}${location.search}`) history[page](null, '', next);
-  }, [showTv, welcome, query, franchise, company, universe, setting, city, tag, person, seq, at, decade, axis, medium, format, sort, view, selected]);
+  }, [showTv, welcome, query, franchise, company, universe, setting, city, platform, developer, gamePublisher, tag, person, seq, at, decade, axis, medium, format, sort, view, selected]);
 
   useEffect(() => {
     const onPop = () => {
       const next = readUrl();
       setShowTv(next.tv);
       lastWelcome.current = next.welcome;
-      setWelcome(next.welcome); setQuery(next.query); setFranchise(next.franchise); setCompany(next.company); setUniverse(next.universe); setSetting(next.setting); setCity(next.city); setTag(next.tag); setPerson(next.person); setSeq(next.seq); setAt(next.at); setDecade(next.decade); setAxis(next.axis);
+      setWelcome(next.welcome); setQuery(next.query); setFranchise(next.franchise); setCompany(next.company); setUniverse(next.universe); setSetting(next.setting); setCity(next.city); setPlatform(next.platform); setDeveloper(next.developer); setGamePublisher(next.gamePublisher); setTag(next.tag); setPerson(next.person); setSeq(next.seq); setAt(next.at); setDecade(next.decade); setAxis(next.axis);
       setMedium(next.media); setFormat(next.format); setSort(next.sort); setView(next.view);
       setSelected(next.work);
     };
@@ -208,7 +217,7 @@ export default function App() {
   /** Open one universe's in-world order at a work, clearing filters that would hide part of it. */
   function openOrder(sequenceId: string, workId: string) {
     setWelcome(false); setMedium(current => includeMedium(current, 'video')); setSeq(sequenceId); setAt(workId); setAxis(false); setView('sequence'); setSelected('');
-    setQuery(''); setFranchise('All'); setCompany(''); setUniverse(''); setSetting('All'); setCity(''); setTag(''); setPerson(''); setFormat('All');
+    setQuery(''); setFranchise('All'); setCompany(''); setUniverse(''); setSetting('All'); setCity(''); setPlatform(''); setDeveloper(''); setGamePublisher(''); setTag(''); setPerson(''); setFormat('All');
   }
   // A link or reload can name a work or franchise of the other catalogue: follow the work's medium
   // and drop a franchise this catalogue does not have, once the data is known.
@@ -225,7 +234,7 @@ export default function App() {
   function goHome() {
     setShowTv(false);
     setWelcome(true);
-    setMedium('all'); setQuery(''); setFranchise('All'); setCompany(''); setUniverse(''); setSetting('All'); setCity(''); setTag(''); setPerson(''); setFormat('All');
+    setMedium('all'); setQuery(''); setFranchise('All'); setCompany(''); setUniverse(''); setSetting('All'); setCity(''); setPlatform(''); setDeveloper(''); setGamePublisher(''); setTag(''); setPerson(''); setFormat('All');
     setSeq(''); setAt(''); setAxis(false); setSort('releaseAsc'); setView('cards'); setSelected('');
     setDecade(null);
     setSettingsOpen(false);
@@ -264,7 +273,7 @@ export default function App() {
   function switchMedium(next: Catalogue) {
     if (next === medium) return;
     setMedium(next);
-    setFranchise('All'); setCompany(''); setUniverse(''); setCity(''); setTag(''); setPerson(''); setFormat('All');
+    setFranchise('All'); setCompany(''); setUniverse(''); setCity(''); setPlatform(''); setDeveloper(''); setGamePublisher(''); setTag(''); setPerson(''); setFormat('All');
     setSeq(''); setAt(''); setAxis(false); setSelected('');
     if (!VIEWS_BY_MEDIUM[next].includes(view)) setView('cards');
   }
@@ -297,6 +306,9 @@ export default function App() {
         matchesFormat(work, format) &&
         matchesSetting(work, setting) &&
         (!city || placesOf(work.id).some(place => place.id === city)) &&
+        (!platform || work.platforms?.includes(platform)) &&
+        (!developer || work.gameDevelopers?.includes(developer)) &&
+        (!gamePublisher || work.gamePublishers?.includes(gamePublisher)) &&
         (!tag || dataset.workTags.get(work.id)?.includes(tag)) &&
         (!person || hasPerson(work, Number(person))) &&
         (!needle || searchText(work).includes(needle)))
@@ -308,7 +320,7 @@ export default function App() {
         if (b.year === null) return -1;
         return sort === 'releaseDesc' ? b.year - a.year : a.year - b.year;
       });
-  }, [dataset, medium, query, franchise, family, companyWorks, format, setting, city, tag, person, decade, sort]);
+  }, [dataset, medium, query, franchise, family, companyWorks, format, setting, city, platform, developer, gamePublisher, tag, person, decade, sort]);
 
   // Universes as pills: families (Marvel, DC, Disney / Pixar) first, then every other franchise, largest first.
   // In All a franchise counts its manga or comic and its anime or films together.
@@ -332,6 +344,27 @@ export default function App() {
   }, [dataset, medium]);
 
   const formatPills = useMemo(() => dataset ? facetLists(dataset.works, medium, format, franchise, family?.franchiseIds ?? null).formats : [], [dataset, medium, format, franchise, family]);
+  const platformOptions = useMemo(() => {
+    if (!dataset || !inCatalogue('game', medium)) return [];
+    const counts = new Map<string, number>();
+    for (const work of dataset.works) {
+      if (work.medium !== 'game' || (franchise !== 'All' && !work.memberships.some(m => m.franchise === franchise)) || (family && !work.memberships.some(m => family.franchiseIds.includes(m.franchiseId))) || (developer && !work.gameDevelopers?.includes(developer)) || (gamePublisher && !work.gamePublishers?.includes(gamePublisher))) continue;
+      for (const name of new Set(work.platforms ?? [])) counts.set(name, (counts.get(name) ?? 0) + 1);
+    }
+    return [...counts].map(([name, count]) => ({name, count})).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+  }, [dataset, medium, franchise, family, developer, gamePublisher]);
+  const [allPlatforms, setAllPlatforms] = useState(false);
+  const gameCompanyOptions = useMemo(() => {
+    const developers = new Map<string, number>(), publishers = new Map<string, number>();
+    if (!dataset || !inCatalogue('game', medium)) return {developers: [], publishers: []};
+    for (const work of dataset.works) {
+      if (work.medium !== 'game' || (franchise !== 'All' && !work.memberships.some(m => m.franchise === franchise)) || (family && !work.memberships.some(m => family.franchiseIds.includes(m.franchiseId))) || (platform && !work.platforms?.includes(platform))) continue;
+      for (const name of new Set(work.gameDevelopers ?? [])) developers.set(name, (developers.get(name) ?? 0) + 1);
+      for (const name of new Set(work.gamePublishers ?? [])) publishers.set(name, (publishers.get(name) ?? 0) + 1);
+    }
+    const sort = (map: Map<string, number>) => [...map].map(([name, count]) => ({name, count})).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+    return {developers: sort(developers), publishers: sort(publishers)};
+  }, [dataset, medium, franchise, family, platform]);
 
   // How many works of this catalogue fall under each setting (labels of the filter).
   const settingTotals = useMemo(() => settingCounts((dataset?.works ?? []).filter(work => inCatalogue(work.medium, medium))), [dataset, medium]);
@@ -407,6 +440,7 @@ export default function App() {
     const id = dataset?.franchises.find(entry => entry.name === name)?.id;
     if (!dataset?.families.some(entry => entry.id === universe && id && entry.franchiseIds.includes(id))) setUniverse('');
     setCompany('');
+    setDeveloper(''); setGamePublisher(''); setPlatform('');
     setView('cards');
     setSelected('');
     setWelcome(false);
@@ -415,6 +449,7 @@ export default function App() {
   function pickCompany(id: string) {
     setCompany(id === company ? '' : id);
     setFranchise('All'); setUniverse('');
+    setDeveloper(''); setGamePublisher(''); setPlatform('');
     setView('cards');
     setSelected('');
   }
@@ -422,7 +457,7 @@ export default function App() {
   /** Show the whole franchise, including both Watch and Read, without stale filters. */
   function openFranchise(name: string) {
     setWelcome(false); setMedium('all'); setFranchise(name); setCompany(''); setUniverse('');
-    setQuery(''); setSetting('All'); setCity(''); setTag(''); setPerson(''); setFormat('All');
+    setQuery(''); setSetting('All'); setCity(''); setPlatform(''); setDeveloper(''); setGamePublisher(''); setTag(''); setPerson(''); setFormat('All');
     setDecade(null); setSeq(''); setAt(''); setAxis(false); setView('cards'); setSelected('');
     window.scrollTo({top: 0});
   }
@@ -437,6 +472,12 @@ export default function App() {
       onCompany={pickCompany}
       onHome={goHome}
       onTv={openTv}
+      franchise={franchise}
+      onFranchise={pickFranchise}
+      developer={developer}
+      onDeveloper={name => { setDeveloper(current => current === name ? '' : name); setGamePublisher(''); setFranchise('All'); setUniverse(''); setCompany(''); setPlatform(''); setView('cards'); setSelected(''); }}
+      gamePublisher={gamePublisher}
+      onGamePublisher={name => { setGamePublisher(current => current === name ? '' : name); setDeveloper(''); setFranchise('All'); setUniverse(''); setCompany(''); setPlatform(''); setView('cards'); setSelected(''); }}
     />}
     <main>
       <header className="topbar">
@@ -447,7 +488,7 @@ export default function App() {
             <span>/</span>
             <button onClick={() => { setFranchise('All'); setUniverse(''); setCompany(''); setView('cards'); }}>{t(`media.${medium}`)}</button>
             <span>/</span>
-            <strong>{showTv ? t('tv.entry') : companyName ?? (franchise === 'All' ? (family?.name ?? t('nav.explore')) : franchise)}</strong>
+            <strong>{showTv ? t('tv.entry') : developer || gamePublisher || companyName || (franchise === 'All' ? (family?.name ?? t('nav.explore')) : franchise)}</strong>
           </>}
         </div>
         {/* Search lives in the top bar, on every page: typing on the welcome page opens the results. */}
@@ -475,7 +516,7 @@ export default function App() {
                 <div className="section-heading">
                   <div>
                     <div className="eyebrow"><span/>{t(`media.${medium}`).toUpperCase()} · {t('collection.eyebrow')}</div>
-                    <h2>{companyName ?? (franchise === 'All' ? (family?.name ?? t('collection.title')) : franchise)}</h2>
+                    <h2>{developer || gamePublisher || companyName || (franchise === 'All' ? (family?.name ?? t('collection.title')) : franchise)}</h2>
                     <p aria-live="polite">{filtered.length ? [
                       qty(t, filtered.length, 'noun.work', 'noun.works'),
                       ...(medium === 'game' ? [`${filtered.length} ${t('format.Video game')}`] : medium === 'text'
@@ -521,6 +562,15 @@ export default function App() {
                   </button>)}
                   {inCatalogue('video', medium) && <button className="chip" onClick={openTv}>▣ {t('tv.entry')} <span>{TV_FORMATS.reduce((total, entry) => total + entry.versions.length, 0)}</span></button>}
                 </div>
+                {platformOptions.length > 0 && <div className="pill-row" role="group" aria-label={t('filter.platform')}>
+                  <span className="pill-label" title={t('game.metadataNote')}>{t('filter.platform')}</span>
+                  {platformOptions.filter((entry, index) => allPlatforms || index < 10 || entry.name === platform).map(entry => <button key={entry.name} className={`chip ${platform === entry.name ? 'active' : ''}`} aria-pressed={platform === entry.name} title={t('game.metadataNote')} onClick={() => setPlatform(platform === entry.name ? '' : entry.name)}>{entry.name} <span>{entry.count}</span></button>)}
+                  {platformOptions.length > 10 && <button className="chip" aria-expanded={allPlatforms} onClick={() => setAllPlatforms(value => !value)}>{allPlatforms ? t('pills.fewer') : t('pills.more', {n: platformOptions.length - 10})}</button>}
+                </div>}
+                {(gameCompanyOptions.developers.length > 0 || gameCompanyOptions.publishers.length > 0 || developer || gamePublisher) && <div className="game-company-filters" title={t('game.metadataNote')}>
+                  {(gameCompanyOptions.developers.length > 0 || developer) && <label>{t('nav.gameDevelopers')} <select value={developer} onChange={event => setDeveloper(event.target.value)}><option value="">{t('filter.all')}</option>{developer && !gameCompanyOptions.developers.some(entry => entry.name === developer) && <option value={developer}>{developer} (0)</option>}{gameCompanyOptions.developers.map(entry => <option key={entry.name} value={entry.name}>{entry.name} ({entry.count})</option>)}</select></label>}
+                  {(gameCompanyOptions.publishers.length > 0 || gamePublisher) && <label>{t('nav.gamePublishers')} <select value={gamePublisher} onChange={event => setGamePublisher(event.target.value)}><option value="">{t('filter.all')}</option>{gamePublisher && !gameCompanyOptions.publishers.some(entry => entry.name === gamePublisher) && <option value={gamePublisher}>{gamePublisher} (0)</option>}{gameCompanyOptions.publishers.map(entry => <option key={entry.name} value={entry.name}>{entry.name} ({entry.count})</option>)}</select></label>}
+                </div>}
 
                 {/* Universes: families first, then the largest; the rest behind "+N more". */}
                 {universePills.length > 0 && <div className="pill-row universe-pills" role="group" aria-label={t('nav.universes')}>
@@ -551,7 +601,10 @@ export default function App() {
                   </button>)}
                 </div>}
 
-                {(companyName || family || franchise !== 'All' || city || tag || person || decade !== null) && <div className="active-filters">
+                {(companyName || family || franchise !== 'All' || city || platform || developer || gamePublisher || tag || person || decade !== null) && <div className="active-filters">
+                  {gamePublisher && <button className="chip active" onClick={() => setGamePublisher('')}>{gamePublisher} ✕</button>}
+                  {platform && <button className="chip active" onClick={() => setPlatform('')}>{platform} ✕</button>}
+                  {developer && <button className="chip active" onClick={() => setDeveloper('')}>{developer} ✕</button>}
                   {city && <button className="chip active" onClick={() => setCity('')}>{cityOptions.find(place => place.id === city)?.[settings.language === 'es' ? 'nameEs' : 'name'] ?? city} ✕</button>}
                   {decade !== null && <button className="chip active" onClick={() => setDecade(null)}>{t('filter.decade', {decade})} ✕</button>}
                   {family && <button className="chip active" onClick={() => setUniverse('')}>{family.name} ✕</button>}
@@ -621,6 +674,7 @@ export default function App() {
                     </span>)} ({licence})
                   </span>)}</span>}
                   {inCatalogue('text', medium) && dataset.textSources.map(source => <span key={source}><a href={source === 'anilist' ? 'https://anilist.co/' : 'https://comicvine.gamespot.com/'} target="_blank" rel="noreferrer">{t(`textSource.${source}`)}</a></span>)}
+                  {inCatalogue('game', medium) && dataset.works.some(work => work.gameMetadataImported) && <span>{t('game.metadataAttribution')} <a href="https://www.igdb.com/" target="_blank" rel="noreferrer">IGDB</a>.</span>}
                   <span className="footer-tmdb"><a href="https://www.themoviedb.org/" target="_blank" rel="noreferrer"><img src={`${BASE}tmdb-logo.svg`} alt="TMDB" width="44"/></a> {t('poster.attribution')}</span>
                 </p>
               </footer>

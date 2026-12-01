@@ -9,6 +9,7 @@ const FORBIDDEN = [
   /\.(jpg|png|webp)\.json$/,                                   // a cover's provenance sidecar
   /(^|\/)tmdb_(metadata|credits|runtimes|titles|tv_details)\.json$/, // imported TMDB metadata
   /(^|\/)text_metadata\.json$/,                                // AniList / Comic Vine cache
+  /(^|\/)igdb_game_metadata\.json$/,                           // local IGDB metadata cache
   /(^|\/)text_adaptation_proposals\.json$/,                    // AniList adaptation proposals
   /(^|\/)\.env(\..*)?$/,                                       // secrets
   /(^|\/)node_modules\//,

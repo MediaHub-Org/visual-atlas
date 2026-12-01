@@ -61,11 +61,11 @@ a { color: var(--accent); }
 .brand-icon { font-size: 23px; margin-right: 6px; }
 .sidebar-label { font-size: 10px; letter-spacing: 2px; color: var(--muted); margin: 8px 0 14px 6px; }
 .side-scroll { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-.side-filters { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-/* Only the Universes list scrolls; the catalogue switch and Format list stay put. */
-.side-list { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; margin: 0 -6px; padding: 0 6px; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
-.side-list::-webkit-scrollbar { width: 6px; }
-.side-list::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 3px; }
+.side-filters { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+/* The filter sections scroll together while the catalogue switch stays fixed. */
+.side-list { flex: none; margin: 0 -6px; padding: 0 6px; }
+.side-filters::-webkit-scrollbar { width: 6px; }
+.side-filters::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 3px; }
 .side-section { font-size: 10px; letter-spacing: 1.6px; color: var(--muted); margin: 22px 8px 9px; }
 .side-link {
   border: 0; background: none; color: var(--text-soft); text-align: left;
@@ -675,6 +675,9 @@ a.brand { display: block; color: inherit; text-decoration: none; }
 .tv-country-filters { display: flex; flex-wrap: wrap; gap: 12px 20px; margin-top: 18px; }
 .tv-country-filters label { color: var(--muted); font-size: 12px; display: flex; align-items: center; gap: 8px; }
 .tv-country-filters select { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 7px 9px; max-width: 200px; }
+.game-company-filters { display: flex; flex-wrap: wrap; gap: 12px 20px; margin: 12px 0; }
+.game-company-filters label { color: var(--muted); font-size: 12px; display: flex; align-items: center; gap: 8px; }
+.game-company-filters select { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 7px 9px; max-width: 220px; }
 .tv-family { margin-top: 48px; }
 .tv-family-header { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
 .tv-family-header h2 { margin: 0 0 4px; font-size: 23px; }

@@ -47,12 +47,12 @@ test('undated games remain accessible in the release timeline', async () => {
       server.ssrLoadModule('/src/data.ts'), server.ssrLoadModule('/src/i18n.ts'),
     ]);
     const dataset = buildDataset(read('media_atlas_seed'), null, null, [], [], read('media_text_seed'), null, null, null, read('media_games_seed'), read('media_novels_seed'));
-    const work = dataset.works.find(item => item.id === 'game--minecraft--1');
+    const work = dataset.works.find(item => item.id === 'game--tetris--1');
     const html = renderToStaticMarkup(React.createElement(SettingsProvider, null, React.createElement(TimelineView, {
       works: [work], t: (key, values) => translate('es', key, values), posters: {ids: new Set(), version: 0}, onSelect() {},
     })));
     assert.match(html, /<details[^>]*open=""/);
-    assert.match(html, /Minecraft/);
+    assert.match(html, /Tetris/);
   } finally { await server.close(); }
 });
 
@@ -82,5 +82,51 @@ test('welcome can feature a games-only franchise', async () => {
     dataset.franchises = dataset.franchises.filter(franchise => ['halo', 'super-mario'].includes(franchise.id));
     const html = renderToStaticMarkup(React.createElement(Welcome, {dataset, posters: {ids: new Set(), version: 0}, t: (key, values) => translate('es', key, values), onEnter() {}, onWork() {}, onTv() {}}));
     assert.match(html, /<strong>Halo<\/strong>/);
+  } finally { await server.close(); }
+});
+
+test('fresh IGDB game metadata enriches release dates and credits without replacing curated years', async () => {
+  const server = await createServer({configFile: false, server: {middlewareMode: true}, appType: 'custom', logLevel: 'silent'});
+  try {
+    const {buildDataset} = await server.ssrLoadModule('/src/data.ts');
+    const expires = new Date(Date.now() + 86400000).toISOString();
+    const cache = {entries: {'game--halo--1': {year: 2001, developers: ['Bungie', 'Bungie'], publishers: ['Microsoft'], platforms: ['Xbox'], expires}, 'game--super-mario--1': {year: 1999, expires}, 'game--halo--2': {year: 2004, expires: '2000-01-01'}}};
+    const dataset = buildDataset(read('media_atlas_seed'), null, null, [], [], read('media_text_seed'), null, null, null, read('media_games_seed'), read('media_novels_seed'), cache);
+    const halo = dataset.worksById.get('game--halo--1');
+    assert.equal(halo.year, 2001); assert.equal(halo.yearImportedGame, true);
+    assert.deepEqual(halo.gameDevelopers, ['Bungie']); assert.deepEqual(halo.platforms, ['Xbox']);
+    assert.deepEqual(halo.gamePublishers, ['Microsoft']);
+    assert.equal(dataset.worksById.get('game--super-mario--1').year, 1985);
+    assert.equal(dataset.worksById.get('game--halo--2').year, null);
+  } finally { await server.close(); }
+});
+
+test('game story view groups works without inventing their narrative order', async () => {
+  const server = await createServer({configFile: false, server: {middlewareMode: true}, appType: 'custom', logLevel: 'silent'});
+  try {
+    const [{SequenceView}, {SettingsProvider}, {buildDataset}, {translate}] = await Promise.all([
+      server.ssrLoadModule('/src/components/Views.tsx'), server.ssrLoadModule('/src/settings.tsx'), server.ssrLoadModule('/src/data.ts'), server.ssrLoadModule('/src/i18n.ts'),
+    ]);
+    const dataset = buildDataset(read('media_atlas_seed'), null, null, [], [], read('media_text_seed'), null, null, null, read('media_games_seed'), read('media_novels_seed'));
+    const works = dataset.works.filter(work => work.medium === 'game' && work.memberships.some(m => m.franchiseId === 'halo'));
+    const html = renderToStaticMarkup(React.createElement(SettingsProvider, null, React.createElement(SequenceView, {dataset, works, medium: 'game', t: (key, values) => translate('es', key, values), posters: {ids: new Set(), version: 0}, onSelect() {}})));
+    assert.match(html, /Juegos sin posición confirmada en la historia/);
+    assert.match(html, /Ordenados por estreno cuando se conoce, no por la historia/);
+    assert.match(html, /Halo: Combat Evolved/);
+  } finally { await server.close(); }
+});
+
+test('Play sidebar exposes game franchises and known developers', async () => {
+  const server = await createServer({configFile: false, server: {middlewareMode: true}, appType: 'custom', logLevel: 'silent'});
+  try {
+    const [{Sidebar}, {buildDataset}, {translate}] = await Promise.all([
+      server.ssrLoadModule('/src/components/Sidebar.tsx'), server.ssrLoadModule('/src/data.ts'), server.ssrLoadModule('/src/i18n.ts'),
+    ]);
+    const cache = {entries: {'game--halo--1': {year: 2001, developers: ['Bungie'], publishers: ['Microsoft'], expires: new Date(Date.now() + 86400000).toISOString()}}};
+    const dataset = buildDataset(read('media_atlas_seed'), null, null, [], [], read('media_text_seed'), null, null, null, read('media_games_seed'), read('media_novels_seed'), cache);
+    const html = renderToStaticMarkup(React.createElement(Sidebar, {dataset, medium: 'game', t: (key, values) => translate('es', key, values), company: '', franchise: 'All', developer: '', gamePublisher: '', onMedium() {}, onCompany() {}, onHome() {}, onTv() {}, onFranchise() {}, onDeveloper() {}, onGamePublisher() {}}));
+    assert.match(html, /Sagas de videojuegos/); assert.match(html, /Call of Duty/);
+    assert.match(html, /Desarrolladoras/); assert.match(html, /Bungie/);
+    assert.match(html, /Editoras de videojuegos/); assert.match(html, /Microsoft/);
   } finally { await server.close(); }
 });

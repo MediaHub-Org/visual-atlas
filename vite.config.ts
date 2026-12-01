@@ -110,6 +110,7 @@ function stripTmdbCache(): Plugin {
       await rm(join(outDir, 'data', 'tmdb_titles.json'), {force: true});
       await rm(join(outDir, 'data', 'tmdb_tv_details.json'), {force: true});
       await rm(join(outDir, 'data', 'text_metadata.json'), {force: true});
+      await rm(join(outDir, 'data', 'igdb_game_metadata.json'), {force: true});
       await rm(join(outDir, 'data', 'text_adaptation_proposals.json'), {force: true});
     },
   };
