@@ -34,7 +34,9 @@ for (const work of works) {
   attempted++;
   try {
     const {title} = queryOf(work);
-    const query = `search ${JSON.stringify(title)}; fields name,cover.image_id,first_release_date,game_type.type; limit 50;`;
+    // Search is relevance-ranked and may truncate the exact record behind mods.
+    // Equality returns homonyms together so the year/type checks can reject ties.
+    const query = `fields name,cover.image_id,first_release_date,game_type.type; where name = ${JSON.stringify(title)}; limit 50;`;
     const response = await fetch('https://api.igdb.com/v4/games', {method: 'POST', headers: {'Client-ID': clientId, Authorization: `Bearer ${auth.access_token}`, Accept: 'application/json'}, body: query, signal: AbortSignal.timeout(15000)});
     if (!response.ok) throw new Error(`IGDB HTTP ${response.status}`);
     const match = chooseIgdbGame(work, await response.json());

@@ -12,4 +12,8 @@ test('IGDB matches exactly and uses a title year to distinguish releases', () =>
   assert.equal(chooseIgdbGame({title: 'Modern Warfare'}, [{...row, cover: {image_id: '../bad'}}]), null);
   assert.equal(chooseIgdbGame({title: 'Modern Warfare'}, [{...row, name: 'Modern Warfare Remastered'}]), null);
   assert.equal(chooseIgdbGame({title: 'Modern Warfare'}, [row, ...Array.from({length: 49}, (_, index) => ({...row, id: index + 10, name: `Other ${index}`}))]), null);
+  assert.deepEqual(queryOf({id: 'game--pokemon--1', title: 'Pokémon Red'}), {title: 'Pokémon Red Version', year: 1996});
+  const mario = {id: 1067, name: 'Super Mario Bros. 2', cover: {image_id: 'co123'}, first_release_date: Date.UTC(1988, 0, 1) / 1000, game_type: {type: 'Port'}};
+  assert.equal(chooseIgdbGame({id: 'game--super-mario--2', title: 'Super Mario Bros. 2'}, [mario]), mario);
+  assert.equal(chooseIgdbGame({id: 'game--super-mario--2', title: 'Super Mario Bros. 2'}, [{...mario, id: 163155}]), null);
 });

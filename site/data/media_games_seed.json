@@ -803,9 +803,10 @@
       "id": "game--resident-evil--2",
       "title": "Resident Evil 2",
       "format": "video_game",
-      "release_year": null,
+      "release_year": 1998,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "source_url": "https://game.capcom.com/residentevil/it/re-history.html"
     },
     {
       "id": "game--resident-evil--3",
@@ -995,33 +996,37 @@
       "id": "game--super-mario--1",
       "title": "Super Mario Bros.",
       "format": "video_game",
-      "release_year": null,
+      "release_year": 1985,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "source_url": "https://www.nintendo.com/us/explore/characters/mario/history/"
     },
     {
       "id": "game--super-mario--2",
       "title": "Super Mario Bros. 2",
       "format": "video_game",
-      "release_year": null,
+      "release_year": 1988,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "source_url": "https://www.nintendo.com/us/explore/characters/mario/history/"
     },
     {
       "id": "game--super-mario--3",
       "title": "Super Mario Bros. 3",
       "format": "video_game",
-      "release_year": null,
+      "release_year": 1988,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "source_url": "https://www.nintendo.com/jp/character/mario/en/history/smb3/index.html"
     },
     {
       "id": "game--super-mario--4",
       "title": "Super Mario World",
       "format": "video_game",
-      "release_year": null,
+      "release_year": 1990,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "source_url": "https://www.nintendo.com/jp/character/mario/history/world/index.html"
     },
     {
       "id": "game--super-mario--5",
@@ -1203,9 +1208,10 @@
       "id": "game--sonic--1",
       "title": "Sonic the Hedgehog",
       "format": "video_game",
-      "release_year": null,
+      "release_year": 1991,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "source_url": "https://manuals.sega.com/origins/en/?pid=1"
     },
     {
       "id": "game--sonic--2",
@@ -1219,9 +1225,10 @@
       "id": "game--sonic--3",
       "title": "Sonic the Hedgehog 3",
       "format": "video_game",
-      "release_year": null,
+      "release_year": 1994,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "source_url": "https://manuals.sega.com/wp-content/uploads/2022/06/SM_Sonic_Origin_En_220617.pdf"
     },
     {
       "id": "game--sonic--4",
@@ -1243,9 +1250,10 @@
       "id": "game--tomb-raider--1",
       "title": "Tomb Raider",
       "format": "video_game",
-      "release_year": null,
+      "release_year": 1996,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "source_url": "https://blog.playstation.com/2023/09/14/tomb-raider-i-iii-remastered-launches-feb-14-on-ps4-ps5/"
     },
     {
       "id": "game--tomb-raider--2",
@@ -1339,9 +1347,10 @@
       "id": "game--final-fantasy--3",
       "title": "Final Fantasy III",
       "format": "video_game",
-      "release_year": null,
+      "release_year": 1990,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "source_url": "https://eu.finalfantasy.com/news/971"
     },
     {
       "id": "game--final-fantasy--4",
@@ -1363,9 +1372,10 @@
       "id": "game--god-of-war--1",
       "title": "God of War",
       "format": "video_game",
-      "release_year": null,
+      "release_year": 2005,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "source_url": "https://blog.playstation.com/2026/02/12/god-of-war-greek-trilogy-remake-in-development-god-of-war-sons-of-sparta-out-now/"
     },
     {
       "id": "game--god-of-war--2",
@@ -1499,9 +1509,10 @@
       "id": "game--metal-gear--1",
       "title": "Metal Gear",
       "format": "video_game",
-      "release_year": null,
+      "release_year": 1987,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "source_url": "https://www.konami.com/games/eu/en/topics/17164/"
     },
     {
       "id": "game--metal-gear--2",
@@ -1547,9 +1558,10 @@
       "id": "game--street-fighter--2",
       "title": "Street Fighter II",
       "format": "video_game",
-      "release_year": null,
+      "release_year": 1991,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "source_url": "https://captown.capcom.com/en/classic_games/23"
     },
     {
       "id": "game--street-fighter--3",
@@ -1579,25 +1591,28 @@
       "id": "game--mortal-kombat--1",
       "title": "Mortal Kombat",
       "format": "video_game",
-      "release_year": null,
+      "release_year": 1992,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "source_url": "https://blog.playstation.com/2022/10/07/ed-boon-talks-30-years-of-mortal-kombat/"
     },
     {
       "id": "game--mortal-kombat--2",
       "title": "Mortal Kombat II",
       "format": "video_game",
-      "release_year": null,
+      "release_year": 1993,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "source_url": "https://blog.playstation.com/?p=405478"
     },
     {
       "id": "game--mortal-kombat--3",
       "title": "Mortal Kombat 3",
       "format": "video_game",
-      "release_year": null,
+      "release_year": 1995,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "source_url": "https://blog.playstation.com/?p=405478"
     },
     {
       "id": "game--mortal-kombat--4",
@@ -1683,9 +1698,10 @@
       "id": "game--castlevania--1",
       "title": "Castlevania",
       "format": "video_game",
-      "release_year": null,
+      "release_year": 1986,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "source_url": "https://www.konami.com/games/castlevania/us/en-us/history"
     },
     {
       "id": "game--castlevania--2",
@@ -1995,9 +2011,10 @@
       "id": "game--monster-hunter--1",
       "title": "Monster Hunter",
       "format": "video_game",
-      "release_year": null,
+      "release_year": 2004,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "source_url": "https://media.netflix.com/en/only-on-netflix/81346827"
     },
     {
       "id": "game--monster-hunter--2",

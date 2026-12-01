@@ -17,6 +17,8 @@ const entries = [
   ['game--civilization--6', 289070, "Sid Meier's Civilization VI"],
   ['game--fallout--5', 377160, 'Fallout 4'],
   ['game--monster-hunter--4', 582010, 'Monster Hunter: World'],
+  ['game--minecraft--4', 1928870, 'Minecraft Legends'],
+  ['game--league-of-legends--6', 1276800, 'CONVERGENCE: A League of Legends Story'],
 ];
 const seed = JSON.parse(await readFile('public/data/media_games_seed.json', 'utf8'));
 const ids = new Set(seed.works.filter(work => work.format === 'video_game').map(work => work.id));

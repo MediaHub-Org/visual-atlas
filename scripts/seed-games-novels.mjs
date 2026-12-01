@@ -58,6 +58,23 @@ const novels = [
 ];
 // Only individually sourced facts; all other fields remain unknown pending review.
 const facts = {
+  'game--super-mario--1': {release_year: 1985, source_url: 'https://www.nintendo.com/us/explore/characters/mario/history/'},
+  'game--super-mario--2': {release_year: 1988, source_url: 'https://www.nintendo.com/us/explore/characters/mario/history/'},
+  'game--super-mario--3': {release_year: 1988, source_url: 'https://www.nintendo.com/jp/character/mario/en/history/smb3/index.html'},
+  'game--super-mario--4': {release_year: 1990, source_url: 'https://www.nintendo.com/jp/character/mario/history/world/index.html'},
+  'game--sonic--1': {release_year: 1991, source_url: 'https://manuals.sega.com/origins/en/?pid=1'},
+  'game--sonic--3': {release_year: 1994, source_url: 'https://manuals.sega.com/wp-content/uploads/2022/06/SM_Sonic_Origin_En_220617.pdf'},
+  'game--resident-evil--2': {release_year: 1998, source_url: 'https://game.capcom.com/residentevil/it/re-history.html'},
+  'game--god-of-war--1': {release_year: 2005, source_url: 'https://blog.playstation.com/2026/02/12/god-of-war-greek-trilogy-remake-in-development-god-of-war-sons-of-sparta-out-now/'},
+  'game--tomb-raider--1': {release_year: 1996, source_url: 'https://blog.playstation.com/2023/09/14/tomb-raider-i-iii-remastered-launches-feb-14-on-ps4-ps5/'},
+  'game--metal-gear--1': {release_year: 1987, source_url: 'https://www.konami.com/games/eu/en/topics/17164/'},
+  'game--mortal-kombat--1': {release_year: 1992, source_url: 'https://blog.playstation.com/2022/10/07/ed-boon-talks-30-years-of-mortal-kombat/'},
+  'game--mortal-kombat--2': {release_year: 1993, source_url: 'https://blog.playstation.com/?p=405478'},
+  'game--mortal-kombat--3': {release_year: 1995, source_url: 'https://blog.playstation.com/?p=405478'},
+  'game--final-fantasy--3': {release_year: 1990, source_url: 'https://eu.finalfantasy.com/news/971'},
+  'game--street-fighter--2': {release_year: 1991, source_url: 'https://captown.capcom.com/en/classic_games/23'},
+  'game--castlevania--1': {release_year: 1986, source_url: 'https://www.konami.com/games/castlevania/us/en-us/history'},
+  'game--monster-hunter--1': {release_year: 2004, source_url: 'https://media.netflix.com/en/only-on-netflix/81346827'},
   'game--grand-theft-auto--7': {release_year: 2013, developer: 'Rockstar North', source_url: 'https://www.rockstargames.com/newswire/article/o349k552518949/grand-theft-auto-v-now-available.html'},
   'game--avatar-cameron--2': {release_year: 2023, developer: 'Massive Entertainment', platforms: ['PC', 'PlayStation 5', 'Xbox Series X|S'], source_url: 'https://store.ubisoft.com/us/avatar--frontiers-of-pandora-tm-/60c30ca40d253c1914049e93.html'},
   'game--minecraft--3': {release_year: 2020, developer: 'Mojang Studios', platforms: ['PC', 'Xbox One', 'Nintendo Switch', 'PlayStation 4'], source_url: 'https://news.xbox.com/en-us/2020/05/26/minecraft-dungeons-available-now/'},
