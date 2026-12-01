@@ -4,7 +4,19 @@ import {createHash, randomUUID} from 'node:crypto';
 import {join} from 'node:path';
 import {tmdbExpiry} from './scripts/tmdb-cache.mjs';
 import {PGlite} from '@electric-sql/pglite';
-import {reviewedWorks} from './db/atlas.mjs';
+import {reviewedWorks, workReview} from './db/atlas.mjs';
+
+// PGlite holds an exclusive filesystem lock. Queue local requests and close
+// each connection before resolving, including when a query fails.
+let atlasQueue: Promise<void> = Promise.resolve();
+function withAtlas<T>(path: string, run: (db: PGlite) => Promise<T>): Promise<T> {
+  const task = atlasQueue.then(async () => {
+    const db = new PGlite(path);
+    try { return await run(db); } finally { await db.close(); }
+  });
+  atlasQueue = task.then(() => undefined, () => undefined);
+  return task;
+}
 
 // Development only: use a pre-existing, migrated database; never create or
 // modify it as a side effect of opening the application.
@@ -12,7 +24,7 @@ function localAtlas(): Plugin {
   return {
     name: 'local-atlas',
     configureServer(server) {
-      server.middlewares.use('/api/atlas/reviewed-works', async (req, res) => {
+      server.middlewares.use('/api/atlas', async (req, res) => {
         const host = req.headers.host;
         const origin = req.headers.origin;
         if (req.method !== 'GET' || !host || !/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host) || (origin && origin !== `http://${host}`)) {
@@ -20,17 +32,28 @@ function localAtlas(): Plugin {
         }
         res.setHeader('Content-Type', 'application/json');
         res.setHeader('Cache-Control', 'no-store');
+        const url = new URL(req.url ?? '/', `http://${host}`);
+        const id = url.searchParams.get('id');
+        if (url.pathname !== '/reviewed-works' && url.pathname !== '/work') {
+          res.statusCode = 404; res.end(JSON.stringify({error: 'Not found'})); return;
+        }
+        if (url.pathname === '/work' && (!id || id.length > 200)) {
+          res.statusCode = 400; res.end(JSON.stringify({error: 'Invalid work id'})); return;
+        }
         const path = join(process.cwd(), 'db', '.data');
-        try { await access(path); } catch { res.end(JSON.stringify({works: []})); return; }
-        let db: PGlite | undefined;
+        try { await access(path); } catch {
+          res.end(JSON.stringify(url.pathname === '/work' ? {work: null, database: false} : {works: []})); return;
+        }
         try {
-          db = new PGlite(path);
-          res.end(JSON.stringify({works: await reviewedWorks(db)}));
+          const result = await withAtlas(path, async db => url.pathname === '/work'
+            ? {work: await workReview(db, id), database: true}
+            : {works: await reviewedWorks(db)});
+          res.end(JSON.stringify(result));
         } catch (error) {
           console.error('Unable to read the local atlas database:', error);
           res.statusCode = 500;
           res.end(JSON.stringify({error: 'Unable to read the local atlas database'}));
-        } finally { await db?.close(); }
+        }
       });
     },
   };

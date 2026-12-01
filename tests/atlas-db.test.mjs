@@ -4,7 +4,7 @@ import {test} from 'node:test';
 import {PGlite} from '@electric-sql/pglite';
 import {createServer} from 'vite';
 import {migrate} from '../db/migrate.mjs';
-import {reviewedWorks} from '../db/atlas.mjs';
+import {reviewedWorks, workReview} from '../db/atlas.mjs';
 
 test('reviewed database corrections reach the catalogue while drafts stay provisional', async () => {
   const db = new PGlite();
@@ -21,6 +21,10 @@ test('reviewed database corrections reach the catalogue while drafts stay provis
     assert.equal(data.worksById.get(reviewed.id).title, 'Reviewed title');
     assert.equal(data.worksById.get(reviewed.id).description, 'Reviewed synopsis');
     assert.equal(data.worksById.get(draft.id).title, draft.title);
+    const pending = await workReview(db, draft.id);
+    assert.equal(pending.review_status, 'needs_review');
+    assert.equal(pending.title, 'Draft title');
+    assert.equal(await workReview(db, "' OR true --"), null);
   } finally { await server.close(); await db.close(); }
 });
 

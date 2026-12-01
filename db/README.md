@@ -8,6 +8,9 @@ database. Importing creates provisional rows, so it does not by itself replace
 those fields. Reload the page after reviewing a work. Relationships, dates,
 posters and new database-only works are not yet read from the database, and the
 static published site continues to use JSON.
+The local work details show the stored title, synopsis and review state so a
+draft can be compared with the catalogue. This view does not change the review
+state or establish independent sourcing.
 The import is provisional and does not establish image rights.
 
 ## Testing it

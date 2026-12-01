@@ -3,7 +3,7 @@ import type {Work} from '../data';
 import type {TFn} from '../i18n';
 import {MiniWork, posterUrl, type PosterLookup} from './WorkCard';
 import {formatSpan, type Calendar} from '../chronology';
-import {DEV} from '../base';
+import {BASE, DEV} from '../base';
 import {placesOf} from '../locations';
 import {useSettings} from '../settings';
 import {formatRuntime} from '../runtime';
@@ -132,9 +132,40 @@ export function DetailPanel({work, t, tags, onPerson, calendar, universe, franch
         </>}
         <h3>{t('detail.note')}</h3>
         <p>{t('detail.noteBody')}</p>
+        {DEV && <LocalReview workId={work.id} t={t}/>}
       </div>
     </aside>
   </div>;
+}
+
+type LocalReviewRecord = {title: string; synopsis: string | null; review_status: 'needs_review' | 'reviewed' | 'rejected'; reviewed_at: string | null; reviewed_by: string | null};
+
+/** Inspect the local editorial record without treating its contents as verified. */
+function LocalReview({workId, t}: {workId: string; t: TFn}) {
+  const [result, setResult] = useState<{work: LocalReviewRecord | null; database: boolean} | 'error' | null>(null);
+  useEffect(() => {
+    const controller = new AbortController();
+    setResult(null);
+    fetch(`${BASE}api/atlas/work?id=${encodeURIComponent(workId)}`, {signal: controller.signal})
+      .then(response => { if (!response.ok) throw new Error(); return response.json(); })
+      .then(setResult)
+      .catch(() => { if (!controller.signal.aborted) setResult('error'); });
+    return () => controller.abort();
+  }, [workId]);
+  return <section className="local-review" aria-live="polite">
+    <h3>{t('review.title')}</h3>
+    {result === null ? <p className="muted">{t('review.loading')}</p>
+      : result === 'error' ? <p className="muted">{t('review.error')}</p>
+      : !result.database ? <p className="muted">{t('review.noDatabase')}</p>
+      : !result.work ? <p className="muted">{t('review.noRecord')}</p>
+      : <>
+        <p><strong>{t('review.state')}:</strong> {t(`review.${result.work.review_status}`)}</p>
+        <p className="muted">{t('review.explanation')}</p>
+        <p><strong>{t('review.databaseTitle')}:</strong> {result.work.title}</p>
+        {result.work.synopsis && <p><strong>{t('review.databaseSynopsis')}:</strong> {result.work.synopsis}</p>}
+        {result.work.reviewed_at && <p className="muted">{t('review.date')}: {result.work.reviewed_at}{result.work.reviewed_by && ` · ${result.work.reviewed_by}`}</p>}
+      </>}
+  </section>;
 }
 
 /** "Add cover": the owner picks an image file for a comic or manga; the local server stores it. */

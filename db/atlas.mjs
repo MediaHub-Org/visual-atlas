@@ -10,3 +10,13 @@ export async function reviewedWorks(db) {
   `);
   return rows;
 }
+
+/** Local editorial record for one seed work; no review state is changed. */
+export async function workReview(db, id) {
+  const {rows} = await db.query(`
+    select seed_key as id, title, synopsis, review_status,
+           reviewed_at::text as reviewed_at, reviewed_by
+      from works where seed_key = $1
+  `, [id]);
+  return rows[0] ?? null;
+}
