@@ -87,6 +87,7 @@ export function DetailPanel({work, t, tags, onPerson, calendar, universe, franch
         {work.medium === 'text' && !work.creators.startsWith('Not supplied') && <p className="muted">{t('detail.creators')}: {work.creators}</p>}
         {work.publisher && <p className="muted">{t('detail.publisher')}: {work.publisher}</p>}
         {work.developer && <p className="muted">{t('detail.developer')}: {work.developer}</p>}
+        {work.platforms && work.platforms.length > 0 && <p className="muted">{t('detail.platforms')}: {work.platforms.join(' · ')}</p>}
         {work.editorialSource && <p className="muted"><a href={work.editorialSource} target="_blank" rel="noreferrer">{t('detail.editorialSource')}</a></p>}
         {franchiseGroups.length > 0 && <section className="detail-groups">
           <h3>{t('detail.franchises')}</h3>

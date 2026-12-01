@@ -331,17 +331,32 @@
       "id": "game--minecraft--3",
       "title": "Minecraft Dungeons",
       "format": "video_game",
-      "release_year": null,
+      "release_year": 2020,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "developer": "Mojang Studios",
+      "platforms": [
+        "PC",
+        "Xbox One",
+        "Nintendo Switch",
+        "PlayStation 4"
+      ],
+      "source_url": "https://news.xbox.com/en-us/2020/05/26/minecraft-dungeons-available-now/"
     },
     {
       "id": "game--minecraft--4",
       "title": "Minecraft Legends",
       "format": "video_game",
-      "release_year": null,
+      "release_year": 2023,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "developer": "Mojang Studios · Blackbird Interactive",
+      "platforms": [
+        "PC",
+        "Xbox One",
+        "Xbox Series X|S"
+      ],
+      "source_url": "https://news.xbox.com/en-us/2023/01/25/minecraft-legends-releases-april-18/"
     },
     {
       "id": "game--tetris--1",
@@ -459,9 +474,16 @@
       "id": "game--avatar-cameron--2",
       "title": "Avatar: Frontiers of Pandora",
       "format": "video_game",
-      "release_year": null,
+      "release_year": 2023,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "developer": "Massive Entertainment",
+      "platforms": [
+        "PC",
+        "PlayStation 5",
+        "Xbox Series X|S"
+      ],
+      "source_url": "https://store.ubisoft.com/us/avatar--frontiers-of-pandora-tm-/60c30ca40d253c1914049e93.html"
     },
     {
       "id": "game--middle-earth--1",

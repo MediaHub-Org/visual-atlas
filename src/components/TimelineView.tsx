@@ -49,6 +49,9 @@ export function TimelineView({works, t, posters, onSelect}: {
         })}
       </div>
     </>}
-    {undated.length > 0 && <p className="timeline-undated">{t('timeline.undated', {n: qty(t, undated.length, 'noun.work', 'noun.works')})}</p>}
+    {undated.length > 0 && <details className="timeline-undated" open={years.length === 0}>
+      <summary>{t('timeline.undated', {n: qty(t, undated.length, 'noun.work', 'noun.works')})}</summary>
+      <div className="tl-works">{undated.map(work => <MiniWork key={work.id} work={work} t={t} posters={posters} onSelect={onSelect}/>)}</div>
+    </details>}
   </section>;
 }

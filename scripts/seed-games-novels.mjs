@@ -1,6 +1,6 @@
 // Initial editorial candidates. Titles and memberships need independent review;
 // release dates, platforms, rights and continuities are intentionally omitted.
-import {writeFile} from 'node:fs/promises';
+import {readFile, writeFile} from 'node:fs/promises';
 
 const games = [
   ['fifa-ea-sports-fc', 'FIFA / EA Sports FC', ['FIFA 21', 'FIFA 22', 'FIFA 23', 'EA Sports FC 24', 'EA Sports FC 25']],
@@ -38,20 +38,46 @@ const novels = [
 // Only individually sourced facts; all other fields remain unknown pending review.
 const facts = {
   'game--grand-theft-auto--7': {release_year: 2013, developer: 'Rockstar North', source_url: 'https://www.rockstargames.com/newswire/article/o349k552518949/grand-theft-auto-v-now-available.html'},
+  'game--avatar-cameron--2': {release_year: 2023, developer: 'Massive Entertainment', platforms: ['PC', 'PlayStation 5', 'Xbox Series X|S'], source_url: 'https://store.ubisoft.com/us/avatar--frontiers-of-pandora-tm-/60c30ca40d253c1914049e93.html'},
+  'game--minecraft--3': {release_year: 2020, developer: 'Mojang Studios', platforms: ['PC', 'Xbox One', 'Nintendo Switch', 'PlayStation 4'], source_url: 'https://news.xbox.com/en-us/2020/05/26/minecraft-dungeons-available-now/'},
+  'game--minecraft--4': {release_year: 2023, developer: 'Mojang Studios · Blackbird Interactive', platforms: ['PC', 'Xbox One', 'Xbox Series X|S'], source_url: 'https://news.xbox.com/en-us/2023/01/25/minecraft-legends-releases-april-18/'},
   'novel--wizarding-world--1': {release_year: 1997, source_url: 'https://www.bloomsbury.com/uk/author/jk-rowling/'},
+  'novel--wizarding-world--2': {release_year: 1998, source_url: 'https://www.harrypotter.com/news/new-hogwarts-house-editions-of-chamber-of-secrets-to-be-published-this-summer'},
+  'novel--wizarding-world--4': {release_year: 2000, source_url: 'https://www.harrypotter.com/features/back-to-hogwarts-gift-guide-2025'},
   'novel--wizarding-world--7': {release_year: 2007, source_url: 'https://www.bloomsbury.com/uk/author/jk-rowling/'},
 };
 for (const [filename, format, groups] of [['games', 'video_game', games], ['novels', 'novel', novels]]) {
+  // IDs are already used by deep links, uploads and database imports. Preserve
+  // them across reordering; never recycle a removed work's identifier.
+  const previous = await readFile(`public/data/media_${filename}_seed.json`, 'utf8').then(JSON.parse).catch(error => {
+    if (error.code === 'ENOENT') return null;
+    throw error;
+  });
+  const oldMemberships = new Map((previous?.memberships ?? []).map(row => [row.work_id, row.franchise_id]));
+  const existing = new Map((previous?.works ?? []).filter(row => row.format === format).map(row => [`${oldMemberships.get(row.id)}\0${row.title}`, row.id]));
+  const used = new Set((previous?.works ?? []).map(row => row.id));
+  const retained = new Set();
   const seed = {schema_version: 1, metadata: {status: 'needs_review', coverage: 'Initial provisional selection; not comprehensive', sources: ['https://www.callofduty.com/en/store/games', 'https://www.avatar.com/games/', 'https://www.thewitcher.com/us/en/classics', 'https://www.ea.com/news/ea-sports-fc']}, franchises: [], works: [], memberships: []};
   for (const [franchise, name, titles] of groups) {
     seed.franchises.push({id: franchise, name, review_status: 'needs_review'});
-    titles.forEach((title, index) => {
-      const id = `${filename === 'games' ? 'game' : 'novel'}--${franchise}--${index + 1}`;
+    titles.forEach(title => {
+      const key = `${franchise}\0${title}`;
+      let id = existing.get(key);
+      if (!id) {
+        let next = 1;
+        const prefix = `${filename === 'games' ? 'game' : 'novel'}--${franchise}--`;
+        while (used.has(`${prefix}${next}`)) next++;
+        id = `${prefix}${next}`;
+        used.add(id);
+      }
+      if (retained.has(id)) throw new Error(`Duplicate work: ${title} in ${franchise}`);
+      retained.add(id);
       const author = filename === 'novels' && franchise === 'wizarding-world' ? [{name: 'J.K. Rowling', role: 'Author'}] : undefined;
       seed.works.push({id, title, format, release_year: null, review_status: 'needs_review', source_ids: [], ...(author ? {creators: author, source_url: 'https://www.bloomsbury.com/uk/author/jk-rowling/'} : {}), ...facts[id]});
       seed.memberships.push({id: `membership--${id}`, work_id: id, franchise_id: franchise, continuity_id: null, review_status: 'needs_review', source_ids: []});
     });
   }
+  for (const id of existing.values()) if (!retained.has(id)) throw new Error(`Refusing to remove or rename ${id}; review links and data before changing its identity`);
   if (filename === 'games') {
     for (const [id, title, year] of [['film--avatar-cameron--2009', 'Avatar', 2009], ['film--avatar-the-way-of-water--2022', 'Avatar: The Way of Water', 2022], ['film--avatar-fire-and-ash--2025', 'Avatar: Fire and Ash', 2025]]) {
       seed.works.push({id, title, format: 'film', release_year: year, review_status: 'needs_review', source_ids: ['https://www.avatar.com/movies/']});

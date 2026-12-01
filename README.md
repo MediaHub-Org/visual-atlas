@@ -169,6 +169,9 @@ contains three Avatar films so its games can be browsed with the films. Shared
 franchise membership does not assert shared continuity. Covers are not yet
 provided for these works; locally, the owner can upload a cover from each
 game or novel detail. `scripts/seed-games-novels.mjs` generates the pilot.
+It preserves existing work IDs when entries are reordered, and refuses to
+remove or rename a work without an explicit identity review. Sourced platform
+lists are selections, not necessarily every supported platform.
 
 The **Watch** and **Read** catalogues (`?media=video`, `?media=text`) narrow the whole
 catalogue (Watch: films, series and anime; Read: comics, manga and graphic novels). Read has the same filters as

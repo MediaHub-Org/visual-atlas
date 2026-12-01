@@ -53,6 +53,7 @@ export type Work = {
   /** Original publisher of a comic or manga (a seed claim, needs_review); absent on films and series. */
   publisher?: string;
   developer?: string;
+  platforms?: string[];
   editorialSource?: string;
   /** Where the story is set; 'unknown' until the owner classifies it. */
   setting: 'earth' | 'earth_fantasy' | 'fictional_world' | 'unknown';
@@ -132,6 +133,7 @@ type SeedWork = {
   /** Curated people of a comic or manga; they win over the imported ones. */
   creators?: unknown;
   developer?: string;
+  platforms?: unknown;
   source_url?: string;
   /** 'earth', 'earth_fantasy' or 'fictional_world'; absent means not classified yet. */
   setting?: string;
@@ -335,6 +337,7 @@ export function buildDataset(videoSeed: Seed, metadata?: ImportedMetadata | null
       })(),
       publisher: companyName.get(publisherOf.get(work.id) ?? ''),
       developer: typeof work.developer === 'string' ? work.developer : undefined,
+      platforms: Array.isArray(work.platforms) ? work.platforms.filter((entry): entry is string => typeof entry === 'string' && entry.trim().length > 0) : undefined,
       editorialSource: isHttps(work.source_url) ? work.source_url : undefined,
       setting: work.setting === 'earth' || work.setting === 'earth_fantasy' || work.setting === 'fictional_world' ? work.setting : 'unknown',
       announced: work.release_status === 'announced',

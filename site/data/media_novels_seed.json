@@ -129,7 +129,7 @@
       "id": "novel--wizarding-world--2",
       "title": "Harry Potter and the Chamber of Secrets",
       "format": "novel",
-      "release_year": null,
+      "release_year": 1998,
       "review_status": "needs_review",
       "source_ids": [],
       "creators": [
@@ -138,7 +138,7 @@
           "role": "Author"
         }
       ],
-      "source_url": "https://www.bloomsbury.com/uk/author/jk-rowling/"
+      "source_url": "https://www.harrypotter.com/news/new-hogwarts-house-editions-of-chamber-of-secrets-to-be-published-this-summer"
     },
     {
       "id": "novel--wizarding-world--3",
@@ -159,7 +159,7 @@
       "id": "novel--wizarding-world--4",
       "title": "Harry Potter and the Goblet of Fire",
       "format": "novel",
-      "release_year": null,
+      "release_year": 2000,
       "review_status": "needs_review",
       "source_ids": [],
       "creators": [
@@ -168,7 +168,7 @@
           "role": "Author"
         }
       ],
-      "source_url": "https://www.bloomsbury.com/uk/author/jk-rowling/"
+      "source_url": "https://www.harrypotter.com/features/back-to-hogwarts-gift-guide-2025"
     },
     {
       "id": "novel--wizarding-world--5",
