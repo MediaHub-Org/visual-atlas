@@ -686,6 +686,6 @@ export default function App() {
       onReviewSaved={() => setAttempt(value => value + 1)}
       onClose={closeDetail}
     />}
-    {settingsOpen && <SettingsPanel onClose={closeSettings} posterCount={posters.ids.size} configured={tmdbConfigured}/>}
+    {settingsOpen && <SettingsPanel onClose={closeSettings} posterCount={posters.ids.size} configured={tmdbConfigured} available={new Set(dataset?.worksById.keys() ?? [])} onWork={id => { setSettingsOpen(false); setSelected(id); }}/>}
   </div>;
 }

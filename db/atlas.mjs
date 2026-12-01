@@ -10,6 +10,14 @@ export async function reviewedWorks(db) {
   return rows;
 }
 
+/** A bounded, searchable queue; status remains provisional until a person reviews it. */
+export async function pendingWorks(db, search = '', offset = 0) {
+  const where = "review_status = 'needs_review' and seed_key is not null and position(lower($1) in lower(title)) > 0";
+  const total = (await db.query(`select count(*)::int as count from works where ${where}`, [search])).rows[0].count;
+  const {rows} = await db.query(`select seed_key as id, title, format from works where ${where} order by lower(title), seed_key limit 25 offset $2`, [search, offset]);
+  return {works: rows, total, offset};
+}
+
 /** Local editorial record for one seed work; no review state is changed. */
 export async function workReview(db, id) {
   const {rows} = await db.query(`

@@ -310,6 +310,12 @@ td button:hover { color: var(--accent); }
 .review-form textarea { resize: vertical; }
 .review-form p { margin: 0; }
 .review-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.review-queue { margin-top: 24px; }
+.review-queue summary { cursor: pointer; color: var(--accent); }
+.review-queue ul { padding-left: 20px; }
+.review-queue li { margin: 8px 0; }
+.review-search { display: grid; gap: 6px; }
+.review-search input { padding: 9px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--panel-2); color: var(--text); font: inherit; }
 .detail-group { margin: 12px 0 18px; }
 .detail-group-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
 .detail-group-preview { display: grid; gap: 8px; margin: 10px 0; }

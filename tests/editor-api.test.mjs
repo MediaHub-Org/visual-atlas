@@ -19,6 +19,7 @@ test('local editor API saves safely and rejects cross-origin and stale writes', 
   try {
     await migrate(db);
     await importSeed(db, {works: [{id: 'test-work', title: 'Seed', format: 'film'}]});
+    await db.query("insert into works (seed_key, title, format) select 'work-' || n, 'Queue ' || lpad(n::text, 2, '0'), 'film' from generate_series(1, 30) n");
   } finally { await db.close(); }
   process.chdir(temp);
   const server = await createServer({root: project, configFile: join(project, 'vite.config.ts'), server: {host: '127.0.0.1', port: 0}, logLevel: 'silent'});
@@ -26,6 +27,14 @@ test('local editor API saves safely and rejects cross-origin and stale writes', 
     await server.listen();
     const origin = `http://127.0.0.1:${server.httpServer.address().port}`;
     const url = `${origin}/api/atlas/work?id=test-work`;
+    const pending = `${origin}/api/atlas/pending`;
+    const first = await (await fetch(`${pending}?q=queue`)).json();
+    assert.equal(first.total, 30);
+    assert.equal(first.works.length, 25);
+    const last = await (await fetch(`${pending}?q=QUEUE&offset=25`)).json();
+    assert.equal(last.works.length, 5);
+    assert.equal((await (await fetch(`${pending}?q=%25`)).json()).total, 0);
+    assert.equal((await fetch(`${pending}?offset=-1`)).status, 400);
     const data = {title: 'Correction', synopsis: '', source: 'https://example.org/source', status: 'reviewed', revision: 0};
     const post = (body, requestOrigin = origin) => fetch(url, {method: 'POST', headers: {'Content-Type': 'application/json', Origin: requestOrigin}, body: JSON.stringify(body)});
     assert.equal((await post(data, 'https://example.org')).status, 403);
@@ -35,6 +44,7 @@ test('local editor API saves safely and rejects cross-origin and stale writes', 
     assert.equal(result.work.title, 'Correction');
     assert.equal(result.work.review_status, 'reviewed');
     assert.equal(result.work.editorial_source_url, data.source);
+    assert.equal((await (await fetch(`${pending}?q=Seed`)).json()).total, 0);
     const artworkUrl = `${origin}/api/posters/provenance?workId=film--test&ext=jpg`;
     const originalNotes = await (await fetch(artworkUrl)).json();
     const notes = {...originalNotes, attribution: 'Example author', licence: 'Permission recorded', sourceUrl: 'https://example.org/image'};

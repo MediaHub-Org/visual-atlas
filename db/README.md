@@ -15,6 +15,9 @@ reject stale edits. A source URL records an editorial reference; it does not
 establish independent sourcing. Run `npm run db:migrate` after updating the app
 to apply the editor migration to an existing local database.
 The import is provisional and does not establish image rights.
+In local development, Settings contains a searchable, paginated queue of works
+still marked `needs_review`. Records not present in the JSON catalogue are
+listed but cannot yet be opened in the UI.
 
 ## Testing it
 

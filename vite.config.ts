@@ -4,7 +4,7 @@ import {createHash, randomUUID} from 'node:crypto';
 import {join} from 'node:path';
 import {tmdbExpiry} from './scripts/tmdb-cache.mjs';
 import {PGlite} from '@electric-sql/pglite';
-import {reviewedWorks, workReview, saveWorkReview} from './db/atlas.mjs';
+import {reviewedWorks, workReview, saveWorkReview, pendingWorks} from './db/atlas.mjs';
 
 // PGlite holds an exclusive filesystem lock. Queue local requests and close
 // each connection before resolving, including when a query fails.
@@ -35,11 +35,16 @@ function localAtlas(): Plugin {
         res.setHeader('Cache-Control', 'no-store');
         const url = new URL(req.url ?? '/', `http://${host}`);
         const id = url.searchParams.get('id');
-        if (url.pathname !== '/reviewed-works' && url.pathname !== '/work') {
+        if (url.pathname !== '/reviewed-works' && url.pathname !== '/work' && url.pathname !== '/pending') {
           res.statusCode = 404; res.end(JSON.stringify({error: 'Not found'})); return;
         }
         if (url.pathname === '/work' && (!id || id.length > 200)) {
           res.statusCode = 400; res.end(JSON.stringify({error: 'Invalid work id'})); return;
+        }
+        const search = url.searchParams.get('q') ?? '';
+        const offsetText = url.searchParams.get('offset') ?? '0';
+        if (url.pathname === '/pending' && (search.length > 200 || !/^\d{1,7}$/.test(offsetText))) {
+          res.statusCode = 400; res.end(JSON.stringify({error: 'Invalid search'})); return;
         }
         if (req.method === 'POST' && (url.pathname !== '/work' || req.headers['content-type']?.split(';')[0] !== 'application/json')) {
           res.statusCode = 400; res.end(JSON.stringify({error: 'Expected JSON work update'})); return;
@@ -47,7 +52,7 @@ function localAtlas(): Plugin {
         const path = join(process.cwd(), 'db', '.data');
         try { await access(path); } catch {
           if (req.method === 'POST') { res.statusCode = 404; res.end(JSON.stringify({error: 'No database'})); return; }
-          res.end(JSON.stringify(url.pathname === '/work' ? {work: null, database: false} : {works: []})); return;
+          res.end(JSON.stringify(url.pathname === '/work' ? {work: null, database: false} : url.pathname === '/pending' ? {works: [], total: 0, offset: 0, database: false} : {works: []})); return;
         }
         try {
           if (req.method === 'POST') {
@@ -71,6 +76,7 @@ function localAtlas(): Plugin {
           }
           const result = await withAtlas(path, async db => url.pathname === '/work'
             ? {work: await workReview(db, id), database: true}
+            : url.pathname === '/pending' ? {...await pendingWorks(db, search, Number(offsetText)), database: true}
             : {works: await reviewedWorks(db)});
           res.end(JSON.stringify(result));
         } catch (error) {
