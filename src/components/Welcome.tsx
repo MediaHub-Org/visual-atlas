@@ -26,13 +26,12 @@ function Cover({work, posters, className = ''}: {work: Work; posters: PosterLook
   </span>;
 }
 
-export function Welcome({dataset, posters, t, onEnter, onWork, onTv}: {
+export function Welcome({dataset, posters, t, onEnter, onWork}: {
   dataset: Dataset;
   posters: PosterLookup;
   t: TFn;
   onEnter: (target: WelcomeTarget) => void;
   onWork: (id: string) => void;
-  onTv: () => void;
 }) {
   const data = useMemo(() => {
     const withCover = (work: Work) => posterUrl(work, posters) !== null;

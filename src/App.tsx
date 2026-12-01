@@ -2,7 +2,7 @@ import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {loadAtlas, type Dataset, type Work} from './data';
 import {useSettings} from './settings';
 import {qty} from './i18n';
-import {adaptationsFor, catalogueFranchises, clampFormat, facetLists, clampView, FORMATS_BY_MEDIUM, matchesFormat, matchesSetting, parseMedium, parseSetting, settingCounts, includeMedium, withoutRemasters, inCatalogue, type Catalogue, type Medium, type SettingFilter} from './medium';
+import {adaptationsFor, catalogueFranchises, clampFormat, facetLists, clampView, FORMATS_BY_MEDIUM, matchesFormat, matchesSetting, parseMedium, parseSetting, settingCounts, includeMedium, withoutRemasters, inCatalogue, type Catalogue, type SettingFilter} from './medium';
 import {Sidebar} from './components/Sidebar';
 import {Welcome, type WelcomeTarget} from './components/Welcome';
 import {WorkCard, type PosterLookup} from './components/WorkCard';
@@ -371,7 +371,6 @@ export default function App() {
       .map(entry => ({...entry, count: inMedium.filter(list => list.includes(entry.id)).length}))
       .filter(entry => entry.count > 0);
   }, [dataset, medium]);
-  const franchiseOptions = useMemo(() => dataset ? catalogueFranchises(dataset.franchises, dataset.works, medium) : [], [dataset, medium]);
   const links = useMemo(() => {
     if (!selected || !dataset) return {asSource: [], asAdapted: []};
     const found = adaptationsFor(selected, dataset.adaptations, id => dataset.worksById.has(id));
@@ -412,11 +411,6 @@ export default function App() {
     if (!selectedWork || !dataset) return [];
     return franchiseGroups(selectedWork, dataset.works);
   }, [selectedWork, dataset]);
-  // Counts for the welcome page's two doors.
-  const doorCounts = useMemo(() => {
-    const works = dataset?.works ?? [];
-    return {video: works.filter(work => work.medium === 'video').length, text: works.filter(work => work.medium === 'text').length};
-  }, [dataset]);
 
   function pickFranchise(name: string) {
     setFranchise(name === franchise ? 'All' : name);
@@ -455,7 +449,6 @@ export default function App() {
       company={company}
       onCompany={pickCompany}
       onHome={goHome}
-      onTv={openTv}
       franchise={franchise}
       onFranchise={pickFranchise}
       developer={developer}
@@ -495,7 +488,7 @@ export default function App() {
           : !dataset
             ? <div className="state"><p>{t('common.loading')}</p></div>
             : <>
-              {welcome ? <Welcome dataset={dataset} posters={posters} t={t} onEnter={openFromWelcome} onTv={openTv}
+              {welcome ? <Welcome dataset={dataset} posters={posters} t={t} onEnter={openFromWelcome}
                 onWork={id => { const work = dataset.worksById.get(id); if (work) { enter(work.medium); setDecade(null); setSelected(id); } }}/> : showTv ? <TvCatalogue embedded t={t} language={settings.language} onLanguage={language => settings.set({language})} onHome={() => setShowTv(false)} posters={posters} cardStyle={settings.cardStyle} onCardStyle={cardStyle => settings.set({cardStyle})}/> : <section className="collection">
                 <div className="section-heading">
                   <div>

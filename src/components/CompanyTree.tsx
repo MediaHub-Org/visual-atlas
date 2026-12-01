@@ -35,10 +35,7 @@ export function CompanyTree({dataset, mode, t, onFranchise, focusId}: {
   return <div className="company-tree">
     {mode === 'corporate'
       ? dataset.roots.map(rootId => <CompanyNode key={rootId} id={rootId} dataset={dataset} t={t} onFranchise={onFranchise} renderFranchises={renderFranchises} autoOpen={autoOpen}/>)
-      : studioIds.map(id => {
-          const company = dataset.companies.get(id)!;
-          return <CompanyNode key={id} id={id} dataset={dataset} t={t} onFranchise={onFranchise} renderFranchises={renderFranchises} autoOpen={autoOpen} flat/>;
-        })}
+      : studioIds.map(id => <CompanyNode key={id} id={id} dataset={dataset} t={t} onFranchise={onFranchise} renderFranchises={renderFranchises} autoOpen={autoOpen} flat/>)}
   </div>;
 }
 

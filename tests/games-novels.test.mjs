@@ -66,7 +66,7 @@ test('welcome counts only present universe groups across all media', async () =>
     const dataset = buildDataset(read('media_atlas_seed'), null, null, [], parseFamilies(read('universe_families')), read('media_text_seed'), null, null, null, read('media_games_seed'), read('media_novels_seed'));
     const present = new Set(dataset.works.flatMap(work => work.memberships.map(m => m.franchiseId)));
     const expected = buildBlocks(dataset.franchises.filter(f => present.has(f.id)), dataset.families).length;
-    const html = renderToStaticMarkup(React.createElement(Welcome, {dataset, posters: {ids: new Set(), version: 0}, t: (key, values) => translate('es', key, values), onEnter() {}, onWork() {}, onTv() {}}));
+    const html = renderToStaticMarkup(React.createElement(Welcome, {dataset, posters: {ids: new Set(), version: 0}, t: (key, values) => translate('es', key, values), onEnter() {}, onWork() {}}));
     assert.match(html, new RegExp(`${expected} universos y agrupaciones`));
   } finally { await server.close(); }
 });
@@ -80,7 +80,7 @@ test('welcome can feature a games-only franchise', async () => {
     const dataset = buildDataset(read('media_atlas_seed'), null, null, [], [], read('media_text_seed'), null, null, null, read('media_games_seed'), read('media_novels_seed'));
     dataset.works = dataset.works.filter(work => work.memberships.some(m => m.franchiseId === 'halo') || work.id === 'film--super-mario-bros-movie--2023');
     dataset.franchises = dataset.franchises.filter(franchise => ['halo', 'super-mario'].includes(franchise.id));
-    const html = renderToStaticMarkup(React.createElement(Welcome, {dataset, posters: {ids: new Set(), version: 0}, t: (key, values) => translate('es', key, values), onEnter() {}, onWork() {}, onTv() {}}));
+    const html = renderToStaticMarkup(React.createElement(Welcome, {dataset, posters: {ids: new Set(), version: 0}, t: (key, values) => translate('es', key, values), onEnter() {}, onWork() {}}));
     assert.match(html, /<strong>Halo<\/strong>/);
   } finally { await server.close(); }
 });
@@ -126,7 +126,7 @@ test('Play sidebar exposes game franchises and known developers', async () => {
     ]);
     const cache = {entries: {'game--halo--1': {year: 2001, developers: ['Bungie'], publishers: ['Microsoft'], expires: new Date(Date.now() + 86400000).toISOString()}}};
     const dataset = buildDataset(read('media_atlas_seed'), null, null, [], [], read('media_text_seed'), null, null, null, read('media_games_seed'), read('media_novels_seed'), cache);
-    const html = renderToStaticMarkup(React.createElement(Sidebar, {dataset, medium: 'game', t: (key, values) => translate('es', key, values), company: '', franchise: 'All', developer: '', gamePublisher: '', onMedium() {}, onCompany() {}, onHome() {}, onTv() {}, onFranchise() {}, onDeveloper() {}, onGamePublisher() {}}));
+    const html = renderToStaticMarkup(React.createElement(Sidebar, {dataset, medium: 'game', t: (key, values) => translate('es', key, values), company: '', franchise: 'All', developer: '', gamePublisher: '', onMedium() {}, onCompany() {}, onHome() {}, onFranchise() {}, onDeveloper() {}, onGamePublisher() {}}));
     assert.match(html, /Sagas de videojuegos/); assert.match(html, /Call of Duty/);
     assert.match(html, /Desarrolladoras/); assert.match(html, /Bungie/);
     assert.match(html, /Editoras de videojuegos/); assert.match(html, /Microsoft/);

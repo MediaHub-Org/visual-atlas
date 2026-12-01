@@ -24,7 +24,7 @@ export function MediaSwitch({medium, onMedium, t}: {medium: Catalogue | null; on
  * Hitotsubashi...) that own the works on show, largest first. A group opens to its companies (studios and
  * publishers); universes are pills on the dashboard, not a sidebar list.
  */
-export function Sidebar({dataset, t, medium, onMedium, company, onCompany, onHome, onTv, franchise, onFranchise, developer, onDeveloper, gamePublisher, onGamePublisher}: {
+export function Sidebar({dataset, t, medium, onMedium, company, onCompany, onHome, franchise, onFranchise, developer, onDeveloper, gamePublisher, onGamePublisher}: {
   dataset: Dataset;
   t: TFn;
   medium: Catalogue;
@@ -33,7 +33,6 @@ export function Sidebar({dataset, t, medium, onMedium, company, onCompany, onHom
   company: string;
   onCompany: (id: string) => void;
   onHome: () => void;
-  onTv: () => void;
   franchise: string;
   onFranchise: (name: string) => void;
   developer: string;
