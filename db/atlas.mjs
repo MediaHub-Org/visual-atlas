@@ -31,7 +31,15 @@ export async function catalogueRecords(db) {
       left join continuities c on c.id = cm.continuity_id and c.review_status <> 'rejected'
      where fm.review_status <> 'rejected' and w.seed_key is not null and f.seed_key is not null
   `)).rows;
-  return {works, franchises, continuities, memberships};
+  const releases = (await db.query(`
+    select w.seed_key as work_id, r.release_year as year, r.release_month as month, r.release_day as day,
+           r.territory, r.release_kind as kind, s.title as source_title, s.url as source_url
+      from releases r join works w on w.id = r.work_id
+      left join sources s on s.id = r.source_id
+     where w.seed_key is not null and w.review_status <> 'rejected'
+     order by w.seed_key, r.release_year, r.release_month nulls first, r.release_day nulls first, r.id
+  `)).rows;
+  return {works, franchises, continuities, memberships, releases};
 }
 
 /** A bounded, searchable queue; status remains provisional until a person reviews it. */

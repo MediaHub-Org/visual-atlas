@@ -27,11 +27,13 @@ export type InWorld = {
 };
 
 export type Membership = { franchiseId: string; franchise: string; continuity: string };
+export type DatabaseRelease = {work_id: string; year: number; month: number | null; day: number | null; territory: string | null; kind: string | null; source_title: string | null; source_url: string | null};
 export type Work = {
   id: string;
   title: string;
   /** Available locally from the database, outside the static catalogue. */
   databaseOnly?: boolean;
+  databaseReleases?: DatabaseRelease[];
   /** The seed title remains available to search if a localized title is displayed. */
   sourceTitle?: string;
   localizedTitle?: LocalizedTitleEntry;
@@ -132,6 +134,7 @@ type SeedWork = {
   id: string;
   title: string;
   databaseOnly?: boolean;
+  databaseReleases?: DatabaseRelease[];
   format: string;
   release_year: number | null;
   synopsis: string | null;
@@ -180,7 +183,7 @@ type ImportedGameMetadata = {entries?: Record<string, {year?: number | null; pla
 export type ReviewedWork = {id: string; title: string; synopsis: string | null};
 export type DatabaseCatalogue = {
   works: {id: string; title: string; synopsis: string | null; format: string; setting: string; release_status: string; is_animation: boolean; is_anime: boolean; remaster_of: string | null; remaster_kind: string | null}[];
-  franchises: Seed['franchises']; continuities: Seed['continuities']; memberships: Seed['memberships'];
+  franchises: Seed['franchises']; continuities: Seed['continuities']; memberships: Seed['memberships']; releases?: DatabaseRelease[];
 };
 
 async function loadLocalCatalogue(): Promise<{works: ReviewedWork[]; catalogue?: DatabaseCatalogue}> {
@@ -274,12 +277,21 @@ export function buildDataset(videoSeed: Seed, metadata?: ImportedMetadata | null
   const games = mergeTextSeed(supplementalVideo.seed, gamesSeed, 'game');
   const corrections = new Map(reviewed.map(work => [work.id, work]));
   const existing = new Set(games.seed.works.map(work => work.id));
-  const extraWorks: SeedWork[] = (database?.works ?? []).filter(work => !existing.has(work.id)).map(work => ({
-    id: work.id, title: work.title, synopsis: work.synopsis, format: work.format, setting: work.setting,
-    release_status: work.release_status, release_year: null, databaseOnly: true,
-    animation_classification: work.is_anime ? 'anime' : work.is_animation ? 'animation' : null,
-    remaster_of: work.remaster_of ?? undefined, remaster_kind: work.remaster_of ? work.remaster_kind ?? undefined : undefined,
-  }));
+  const releasesByWork = new Map<string, DatabaseRelease[]>();
+  for (const release of database?.releases ?? []) {
+    const list = releasesByWork.get(release.work_id) ?? [];
+    list.push(release); releasesByWork.set(release.work_id, list);
+  }
+  const extraWorks: SeedWork[] = (database?.works ?? []).filter(work => !existing.has(work.id)).map(work => {
+    const releases = releasesByWork.get(work.id) ?? [];
+    const years = new Set(releases.map(release => release.year));
+    return {
+      id: work.id, title: work.title, synopsis: work.synopsis, format: work.format, setting: work.setting,
+      release_status: work.release_status, release_year: years.size === 1 ? releases[0].year : null, databaseOnly: true, databaseReleases: releases,
+      animation_classification: work.is_anime ? 'anime' : work.is_animation ? 'animation' : null,
+      remaster_of: work.remaster_of ?? undefined, remaster_kind: work.remaster_of ? work.remaster_kind ?? undefined : undefined,
+    };
+  });
   const extraIds = new Set(extraWorks.map(work => work.id));
   const unique = <T extends {id: string}>(existingRows: T[], additions: T[]) => {
     const ids = new Set(existingRows.map(row => row.id));
@@ -354,6 +366,7 @@ export function buildDataset(videoSeed: Seed, metadata?: ImportedMetadata | null
     .map(credit => [credit.work_id, credit.company_id]));
   const works: Work[] = seed.works.map((work, index) => {
     const seedYear = Number.isInteger(work.release_year) ? work.release_year : null;
+    const conflictingDatabaseYears = (work.databaseReleases?.length ?? 0) > 0 && seedYear === null;
     const imported = metadata?.entries?.[work.id];
     const importedYear = imported?.year;
     // TMDB data past its cache limit is not shown; fetch-metadata.mjs re-fetches it.
@@ -364,17 +377,18 @@ export function buildDataset(videoSeed: Seed, metadata?: ImportedMetadata | null
     const gameFresh = !!gameEntry?.expires && Date.parse(gameEntry.expires) > Date.now();
     const strings = (value: unknown) => Array.isArray(value) ? [...new Set(value.filter((item): item is string => typeof item === 'string' && item.trim().length > 0).map(item => item.trim()))] : [];
     const importedGameYear = gameFresh && Number.isInteger(gameEntry?.year) && gameEntry!.year! >= 1950 && gameEntry!.year! <= new Date().getUTCFullYear() ? gameEntry!.year! : null;
-    const gameYear = seedYear === null ? importedGameYear : null;
+    const gameYear = seedYear === null && !conflictingDatabaseYears ? importedGameYear : null;
     const gameDevelopers = gameFresh ? strings(gameEntry?.developers) : [];
     const gamePlatforms = gameFresh ? strings(gameEntry?.platforms) : [];
     const gamePublishers = gameFresh ? strings(gameEntry?.publishers) : [];
     if (text?.source === 'anilist' || text?.source === 'comicvine') textSources.add(text.source);
-    const textYear = seedYear === null ? text?.year ?? null : null;
-    const useImported = seedYear === null && fresh && Number.isInteger(importedYear) && importedYear! > 1800 && importedYear! < 2200;
+    const textYear = seedYear === null && !conflictingDatabaseYears ? text?.year ?? null : null;
+    const useImported = seedYear === null && !conflictingDatabaseYears && fresh && Number.isInteger(importedYear) && importedYear! > 1800 && importedYear! < 2200;
     return {
       id: work.id,
       title: work.title,
       databaseOnly: work.databaseOnly,
+      databaseReleases: work.databaseReleases,
       localizedTitle: !work.remaster_of && !corrections.has(work.id) ? titles?.entries?.[work.id] : undefined,
       year: gameYear ?? (useImported ? importedYear! : (textYear ?? seedYear)),
       yearImported: useImported || textYear !== null || gameYear !== null || undefined,

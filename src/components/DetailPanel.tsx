@@ -88,6 +88,15 @@ export function DetailPanel({work, t, tags, onPerson, calendar, universe, franch
         </p>
         {work.runtime && <p className="muted">{t('runtime.source')}</p>}
         {work.releaseNote?.[language] && <p className="muted">{work.releaseNote[language]}</p>}
+        {work.databaseReleases && work.databaseReleases.length > 0 && <section className="database-releases">
+          <h3>{t('release.records')}</h3>
+          <p className="muted">{t('release.provisional')}</p>
+          <ul>{work.databaseReleases.map((release, index) => {
+            const date = [release.year, release.month, release.day].filter(value => value !== null).map((value, part) => part ? String(value).padStart(2, '0') : String(value)).join('-');
+            const sourceUrl = release.source_url && /^https:\/\//i.test(release.source_url) ? release.source_url : null;
+            return <li key={index}>{date}{release.territory && ` · ${release.territory}`}{release.kind && ` · ${release.kind}`} · {release.source_title ? (sourceUrl ? <a href={sourceUrl} target="_blank" rel="noreferrer">{release.source_title}</a> : release.source_title) : t('release.noSource')}</li>;
+          })}</ul>
+        </section>}
         {poster && work.medium === 'text' && <p className="muted">{t('cover.editionNote')}</p>}
         {source && <p className="muted">{t('cover.source')}: {source.url ? <a href={source.url} target="_blank" rel="noreferrer">{source.name}</a> : source.name}. {t('cover.rightsUnknown')}</p>}
         {DEV && imageId && <ImageProvenance key={`${imageId}:${posters.version}`} id={imageId} ext={posters.types?.[imageId] ?? 'jpg'} t={t}/>}

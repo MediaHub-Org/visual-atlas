@@ -36,10 +36,14 @@ test('database-only works join the local catalogue without inventing dates or re
   const server = await createServer({configFile: false, server: {middlewareMode: true}, appType: 'custom', logLevel: 'silent'});
   try {
     await migrate(db);
-    await db.query("insert into works (seed_key, title, format) values ('local-work', 'Local work', 'film'), ('rejected-work', 'Rejected', 'film')");
+    await db.query("insert into works (seed_key, title, format) values ('local-work', 'Local work', 'film'), ('local-year', 'Single year', 'film'), ('rejected-work', 'Rejected', 'film')");
     await db.query("update works set review_status = 'rejected' where seed_key = 'rejected-work'");
     await db.query("insert into franchises (seed_key, name) values ('local-franchise', 'Local franchise'), ('rejected-franchise', 'Rejected franchise')");
     await db.query("insert into franchise_memberships (work_id, franchise_id, review_status) select w.id, f.id, case when f.seed_key = 'rejected-franchise' then 'rejected' else 'needs_review' end from works w cross join franchises f where w.seed_key = 'local-work'");
+    await db.query("insert into sources (title, url) values ('Reference', 'https://example.org/release')");
+    await db.query("insert into releases (work_id, release_year, release_month, release_day, source_id) select id, 2001, null, null, null from works where seed_key = 'local-work'");
+    await db.query("insert into releases (work_id, release_year, release_month, release_day, territory, source_id) select w.id, 2002, 3, 5, 'ES', s.id from works w cross join sources s where w.seed_key = 'local-work' and s.title = 'Reference'");
+    await db.query("insert into releases (work_id, release_year, release_month) select id, 2010, 7 from works where seed_key = 'local-year'");
     const catalogue = await catalogueRecords(db);
     const seed = JSON.parse(readFileSync(new URL('../public/data/media_atlas_seed.json', import.meta.url), 'utf8'));
     const {buildDataset} = await server.ssrLoadModule('/src/data.ts');
@@ -47,6 +51,12 @@ test('database-only works join the local catalogue without inventing dates or re
     const work = data.worksById.get('local-work');
     assert.equal(work.databaseOnly, true);
     assert.equal(work.year, null);
+    assert.equal(work.databaseReleases.length, 2);
+    assert.equal(work.databaseReleases[0].month, null);
+    assert.equal(work.databaseReleases[1].source_url, 'https://example.org/release');
+    assert.equal(work.databaseReleases[1].territory, 'ES');
+    assert.equal(data.worksById.get('local-year').year, 2010);
+    assert.equal(data.worksById.get('local-year').databaseReleases[0].day, null);
     assert.equal(work.animated, false);
     assert.deepEqual(work.memberships.map(item => item.franchiseId), ['local-franchise']);
     assert.equal(data.worksById.has('rejected-work'), false);

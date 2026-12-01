@@ -8,8 +8,10 @@ database. Importing creates provisional rows, so it does not by itself replace
 those fields. Reload the page after reviewing a work. Locally, standalone works
 with a stable `seed_key` that are absent from JSON are also shown, along with
 their non-rejected franchise and continuity memberships. Their details and links
-remain provisional, and no release date is inferred. Other relationships, dates
-and posters are not yet read from the database; the static site uses JSON.
+remain provisional. Their release records retain their recorded precision,
+territory and source; a catalogue year is shown only when all records agree on
+the year. Other relationships and posters are not yet read from the database;
+the static site uses JSON.
 The local work details allow editing the title, synopsis and source URL. Save a
 draft or explicitly mark it reviewed (which requires an HTTPS source URL).
 Saving protects the edited title and synopsis from seed reimports, and revision checks
