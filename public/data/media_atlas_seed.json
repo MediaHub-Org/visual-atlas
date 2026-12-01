@@ -207,6 +207,46 @@
       "title": "Mortadelo y Filemón: animated adaptations",
       "url": "https://radixanimacion.com/articulos/mortadelo-filemon-donde-ver-adaptaciones-animadas/",
       "verification_status": "needs_review"
+    },
+    {
+      "id": "source--simpsons-collection",
+      "title": "The Simpsons collection",
+      "url": "https://www.disneyplus.com/explore/articles/the-simpsons-collection-guide",
+      "source_type": "website",
+      "retrieved_at": null,
+      "verification_status": "needs_review"
+    },
+    {
+      "id": "source--simpsons-shorts",
+      "title": "The Simpsons shorts",
+      "url": "https://press.disneyplus.com/press.disneyplus.com/news/disney-plus-the-simpsons-new-short-may-the-12th-be-with-you-premiering-may-10",
+      "source_type": "website",
+      "retrieved_at": null,
+      "verification_status": "needs_review"
+    },
+    {
+      "id": "source--futurama-films",
+      "title": "Futurama films",
+      "url": "https://ir.paramount.com/static-files/70bc4c84-fbb6-435c-b755-5116b6b4e99c",
+      "source_type": "website",
+      "retrieved_at": null,
+      "verification_status": "needs_review"
+    },
+    {
+      "id": "source--animated-crossovers",
+      "title": "Animation crossover episodes",
+      "url": "https://www.disneyplus.com/explore/articles/hulu-animayhem-crossover-episodes",
+      "source_type": "website",
+      "retrieved_at": null,
+      "verification_status": "needs_review"
+    },
+    {
+      "id": "source--family-guy-film",
+      "title": "Stewie Griffin: The Untold Story",
+      "url": "https://images.bestbuy.com/BestBuy_US/en_US/images/musicmoviegame/movies/promos/DVDInsider_BacktoSchool.pdf",
+      "source_type": "website",
+      "retrieved_at": null,
+      "verification_status": "needs_review"
     }
   ],
   "companies": [
@@ -2864,6 +2904,42 @@
       "review_status": "needs_review",
       "source_ids": [
         "source--tadeo-jones"
+      ],
+      "description": null
+    },
+    {
+      "id": "the-simpsons",
+      "name": "The Simpsons",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--simpsons-collection"
+      ],
+      "description": null
+    },
+    {
+      "id": "futurama",
+      "name": "Futurama",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--futurama-films"
+      ],
+      "description": null
+    },
+    {
+      "id": "family-guy",
+      "name": "Family Guy",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--animated-crossovers"
+      ],
+      "description": null
+    },
+    {
+      "id": "american-dad",
+      "name": "American Dad!",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--animated-crossovers"
       ],
       "description": null
     }
@@ -24072,15 +24148,16 @@
       "id": "series--the-simpsons",
       "review_status": "needs_review",
       "source_ids": [
-        "conversation"
+        "conversation",
+        "source--simpsons-collection"
       ],
       "format": "series",
       "title": "The Simpsons",
       "original_title": null,
-      "release_year": null,
+      "release_year": 1989,
       "release_date": null,
-      "release_precision": "unknown",
-      "release_calendar": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
       "release_territory": null,
       "theatrical_eligibility": "not_applicable",
       "animation_classification": "animation",
@@ -33127,6 +33204,427 @@
       "review_status": "needs_review",
       "source_ids": [
         "source--mortadelo-classics"
+      ],
+      "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--the-simpsons-movie--2007",
+      "title": "The Simpsons Movie",
+      "format": "film",
+      "release_year": 2007,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--simpsons-collection"
+      ],
+      "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--the-simpsons-movie-sequel--2027",
+      "title": "The Simpsons Movie sequel",
+      "format": "film",
+      "release_year": 2027,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--simpsons-collection"
+      ],
+      "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {},
+      "release_status": "announced"
+    },
+    {
+      "id": "short--simpsons-longest-daycare--2012",
+      "title": "Maggie Simpson in \"The Longest Daycare\"",
+      "format": "short_film",
+      "release_year": 2012,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--simpsons-shorts"
+      ],
+      "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "short--simpsons-playdate-with-destiny--2020",
+      "title": "Maggie Simpson in \"Playdate with Destiny\"",
+      "format": "short_film",
+      "release_year": 2020,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--simpsons-shorts"
+      ],
+      "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "short--simpsons-force-awakens-from-its-nap--2021",
+      "title": "Maggie Simpson in \"The Force Awakens from Its Nap\"",
+      "format": "short_film",
+      "release_year": 2021,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--simpsons-shorts"
+      ],
+      "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "short--simpsons-good-bart-loki--2021",
+      "title": "The Good, the Bart, and the Loki",
+      "format": "short_film",
+      "release_year": 2021,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--simpsons-shorts"
+      ],
+      "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "short--simpsons-plusaversary--2021",
+      "title": "The Simpsons in Plusaversary",
+      "format": "short_film",
+      "release_year": 2021,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--simpsons-shorts"
+      ],
+      "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "short--simpsons-when-billie-met-lisa--2022",
+      "title": "When Billie Met Lisa",
+      "format": "short_film",
+      "release_year": 2022,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--simpsons-shorts"
+      ],
+      "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "short--simpsons-welcome-to-the-club--2022",
+      "title": "Welcome to the Club",
+      "format": "short_film",
+      "release_year": 2022,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--simpsons-shorts"
+      ],
+      "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "short--simpsons-feliz-navidad--2022",
+      "title": "The Simpsons Meet the Bocellis in \"Feliz Navidad\"",
+      "format": "short_film",
+      "release_year": 2022,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--simpsons-shorts"
+      ],
+      "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "short--simpsons-rogue-not-quite-one--2023",
+      "title": "Maggie Simpson in \"Rogue Not Quite One\"",
+      "format": "short_film",
+      "release_year": 2023,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--simpsons-shorts"
+      ],
+      "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "short--simpsons-may-the-12th-be-with-you--2024",
+      "title": "May the 12th Be With You",
+      "format": "short_film",
+      "release_year": 2024,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--simpsons-shorts"
+      ],
+      "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "series--futurama--1999",
+      "title": "Futurama",
+      "format": "series",
+      "release_year": 1999,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--futurama-films"
+      ],
+      "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--futurama-benders-big-score--2007",
+      "title": "Futurama: Bender's Big Score",
+      "format": "film",
+      "release_year": 2007,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--futurama-films"
+      ],
+      "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--futurama-beast-billion-backs--2008",
+      "title": "Futurama: The Beast with a Billion Backs",
+      "format": "film",
+      "release_year": 2008,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--futurama-films"
+      ],
+      "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--futurama-benders-game--2008",
+      "title": "Futurama: Bender's Game",
+      "format": "film",
+      "release_year": 2008,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--futurama-films"
+      ],
+      "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--futurama-into-wild-green-yonder--2009",
+      "title": "Futurama: Into the Wild Green Yonder",
+      "format": "film",
+      "release_year": 2009,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--futurama-films"
+      ],
+      "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "series--family-guy--1999",
+      "title": "Family Guy",
+      "format": "series",
+      "release_year": 1999,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--animated-crossovers"
+      ],
+      "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "series--the-cleveland-show--2009",
+      "title": "The Cleveland Show",
+      "format": "series",
+      "release_year": 2009,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--animated-crossovers"
+      ],
+      "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "film--stewie-griffin-untold-story--2005",
+      "title": "Stewie Griffin: The Untold Story",
+      "format": "film",
+      "release_year": 2005,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--family-guy-film"
+      ],
+      "animation_classification": "animation",
+      "synopsis": null,
+      "artwork": null,
+      "episode_count": null,
+      "external_ids": {}
+    },
+    {
+      "id": "series--american-dad--2005",
+      "title": "American Dad!",
+      "format": "series",
+      "release_year": 2005,
+      "release_date": null,
+      "release_precision": "year",
+      "release_calendar": "gregory",
+      "release_territory": null,
+      "original_title": null,
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--animated-crossovers"
       ],
       "animation_classification": "animation",
       "synopsis": null,
@@ -48158,6 +48656,270 @@
       "review_status": "needs_review",
       "source_ids": [
         "source--mortadelo-classics"
+      ]
+    },
+    {
+      "id": "the-simpsons--series--the-simpsons",
+      "work_id": "series--the-simpsons",
+      "franchise_id": "the-simpsons",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; no cross-franchise continuity implied.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--simpsons-collection"
+      ]
+    },
+    {
+      "id": "the-simpsons--film--the-simpsons-movie--2007",
+      "work_id": "film--the-simpsons-movie--2007",
+      "franchise_id": "the-simpsons",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; no cross-franchise continuity implied.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--simpsons-collection"
+      ]
+    },
+    {
+      "id": "the-simpsons--film--the-simpsons-movie-sequel--2027",
+      "work_id": "film--the-simpsons-movie-sequel--2027",
+      "franchise_id": "the-simpsons",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; no cross-franchise continuity implied.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--simpsons-collection"
+      ]
+    },
+    {
+      "id": "the-simpsons--short--simpsons-longest-daycare--2012",
+      "work_id": "short--simpsons-longest-daycare--2012",
+      "franchise_id": "the-simpsons",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; no cross-franchise continuity implied.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--simpsons-collection"
+      ]
+    },
+    {
+      "id": "the-simpsons--short--simpsons-playdate-with-destiny--2020",
+      "work_id": "short--simpsons-playdate-with-destiny--2020",
+      "franchise_id": "the-simpsons",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; no cross-franchise continuity implied.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--simpsons-collection"
+      ]
+    },
+    {
+      "id": "the-simpsons--short--simpsons-force-awakens-from-its-nap--2021",
+      "work_id": "short--simpsons-force-awakens-from-its-nap--2021",
+      "franchise_id": "the-simpsons",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; no cross-franchise continuity implied.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--simpsons-collection"
+      ]
+    },
+    {
+      "id": "the-simpsons--short--simpsons-good-bart-loki--2021",
+      "work_id": "short--simpsons-good-bart-loki--2021",
+      "franchise_id": "the-simpsons",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; no cross-franchise continuity implied.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--simpsons-collection"
+      ]
+    },
+    {
+      "id": "the-simpsons--short--simpsons-plusaversary--2021",
+      "work_id": "short--simpsons-plusaversary--2021",
+      "franchise_id": "the-simpsons",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; no cross-franchise continuity implied.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--simpsons-collection"
+      ]
+    },
+    {
+      "id": "the-simpsons--short--simpsons-when-billie-met-lisa--2022",
+      "work_id": "short--simpsons-when-billie-met-lisa--2022",
+      "franchise_id": "the-simpsons",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; no cross-franchise continuity implied.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--simpsons-collection"
+      ]
+    },
+    {
+      "id": "the-simpsons--short--simpsons-welcome-to-the-club--2022",
+      "work_id": "short--simpsons-welcome-to-the-club--2022",
+      "franchise_id": "the-simpsons",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; no cross-franchise continuity implied.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--simpsons-collection"
+      ]
+    },
+    {
+      "id": "the-simpsons--short--simpsons-feliz-navidad--2022",
+      "work_id": "short--simpsons-feliz-navidad--2022",
+      "franchise_id": "the-simpsons",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; no cross-franchise continuity implied.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--simpsons-collection"
+      ]
+    },
+    {
+      "id": "the-simpsons--short--simpsons-rogue-not-quite-one--2023",
+      "work_id": "short--simpsons-rogue-not-quite-one--2023",
+      "franchise_id": "the-simpsons",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; no cross-franchise continuity implied.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--simpsons-collection"
+      ]
+    },
+    {
+      "id": "the-simpsons--short--simpsons-may-the-12th-be-with-you--2024",
+      "work_id": "short--simpsons-may-the-12th-be-with-you--2024",
+      "franchise_id": "the-simpsons",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; no cross-franchise continuity implied.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--simpsons-collection"
+      ]
+    },
+    {
+      "id": "futurama--series--futurama--1999",
+      "work_id": "series--futurama--1999",
+      "franchise_id": "futurama",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; no cross-franchise continuity implied.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--futurama-films"
+      ]
+    },
+    {
+      "id": "futurama--film--futurama-benders-big-score--2007",
+      "work_id": "film--futurama-benders-big-score--2007",
+      "franchise_id": "futurama",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; no cross-franchise continuity implied.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--futurama-films"
+      ]
+    },
+    {
+      "id": "futurama--film--futurama-beast-billion-backs--2008",
+      "work_id": "film--futurama-beast-billion-backs--2008",
+      "franchise_id": "futurama",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; no cross-franchise continuity implied.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--futurama-films"
+      ]
+    },
+    {
+      "id": "futurama--film--futurama-benders-game--2008",
+      "work_id": "film--futurama-benders-game--2008",
+      "franchise_id": "futurama",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; no cross-franchise continuity implied.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--futurama-films"
+      ]
+    },
+    {
+      "id": "futurama--film--futurama-into-wild-green-yonder--2009",
+      "work_id": "film--futurama-into-wild-green-yonder--2009",
+      "franchise_id": "futurama",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; no cross-franchise continuity implied.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--futurama-films"
+      ]
+    },
+    {
+      "id": "family-guy--series--family-guy--1999",
+      "work_id": "series--family-guy--1999",
+      "franchise_id": "family-guy",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; no cross-franchise continuity implied.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--animated-crossovers"
+      ]
+    },
+    {
+      "id": "family-guy--series--the-cleveland-show--2009",
+      "work_id": "series--the-cleveland-show--2009",
+      "franchise_id": "family-guy",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; no cross-franchise continuity implied.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--animated-crossovers"
+      ]
+    },
+    {
+      "id": "family-guy--film--stewie-griffin-untold-story--2005",
+      "work_id": "film--stewie-griffin-untold-story--2005",
+      "franchise_id": "family-guy",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; no cross-franchise continuity implied.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--animated-crossovers"
+      ]
+    },
+    {
+      "id": "american-dad--series--american-dad--2005",
+      "work_id": "series--american-dad--2005",
+      "franchise_id": "american-dad",
+      "continuity_id": null,
+      "membership_type": "included",
+      "notes": "Franchise membership; no cross-franchise continuity implied.",
+      "review_status": "needs_review",
+      "source_ids": [
+        "source--animated-crossovers"
       ]
     }
   ],
@@ -65847,6 +66609,12 @@
       "name": "Franchise Linked",
       "tag_type": "editorial_collection",
       "selection_rationale": "Candidate selected during project planning; editorial influence evidence has not yet been attached."
+    },
+    {
+      "id": "animation-crossovers",
+      "name": "Animation crossovers",
+      "tag_type": "editorial_collection",
+      "selection_rationale": "The Simpsons, Futurama, Family Guy, The Cleveland Show and American Dad have crossover episodes; this does not establish a single canon. https://www.disneyplus.com/explore/articles/hulu-animayhem-crossover-episodes"
     }
   ],
   "work_tags": [
@@ -66217,6 +66985,26 @@
     {
       "work_id": "series--doraemon-2005-series",
       "tag_id": "franchise-linked"
+    },
+    {
+      "work_id": "series--the-simpsons",
+      "tag_id": "animation-crossovers"
+    },
+    {
+      "work_id": "series--futurama--1999",
+      "tag_id": "animation-crossovers"
+    },
+    {
+      "work_id": "series--family-guy--1999",
+      "tag_id": "animation-crossovers"
+    },
+    {
+      "work_id": "series--the-cleveland-show--2009",
+      "tag_id": "animation-crossovers"
+    },
+    {
+      "work_id": "series--american-dad--2005",
+      "tag_id": "animation-crossovers"
     }
   ],
   "people": [],

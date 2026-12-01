@@ -79,7 +79,7 @@ for (const work of seed.works) {
     continue;
   }
 
-  const kind = work.format === 'film' ? 'movie' : 'tv';
+  const kind = work.format === 'film' || work.format === 'short_film' ? 'movie' : 'tv';
   const rule = titleRules[work.id];
   const query = rule?.query ?? work.title;
   let body;

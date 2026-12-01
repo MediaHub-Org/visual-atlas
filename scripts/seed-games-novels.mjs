@@ -43,7 +43,7 @@ const novels = [
   ['middle-earth', 'Middle-earth', ['The Hobbit', 'The Fellowship of the Ring', 'The Two Towers', 'The Return of the King']],
   ['wizarding-world', 'Wizarding World', ["Harry Potter and the Philosopher's Stone", 'Harry Potter and the Chamber of Secrets', 'Harry Potter and the Prisoner of Azkaban', 'Harry Potter and the Goblet of Fire', 'Harry Potter and the Order of the Phoenix', 'Harry Potter and the Half-Blood Prince', 'Harry Potter and the Deathly Hallows']],
   ['dune', 'Dune', ['Dune', 'Dune Messiah', 'Children of Dune', 'God Emperor of Dune', 'Heretics of Dune', 'Chapterhouse: Dune']],
-  ['hunger-games', 'The Hunger Games', ['The Hunger Games', 'Catching Fire', 'Mockingjay', 'The Ballad of Songbirds and Snakes']],
+  ['hunger-games', 'The Hunger Games', ['The Hunger Games', 'Catching Fire', 'Mockingjay', 'The Ballad of Songbirds and Snakes', 'Sunrise on the Reaping']],
   ['game-of-thrones', 'Game of Thrones', ['A Game of Thrones', 'A Clash of Kings', 'A Storm of Swords', 'A Feast for Crows', 'A Dance with Dragons']],
   ['percy-jackson', 'Percy Jackson', ['The Lightning Thief', 'The Sea of Monsters', "The Titan's Curse", 'The Battle of the Labyrinth', 'The Last Olympian']],
 ];
@@ -57,6 +57,7 @@ const facts = {
   'novel--wizarding-world--2': {release_year: 1998, source_url: 'https://www.harrypotter.com/news/new-hogwarts-house-editions-of-chamber-of-secrets-to-be-published-this-summer'},
   'novel--wizarding-world--4': {release_year: 2000, source_url: 'https://www.harrypotter.com/features/back-to-hogwarts-gift-guide-2025'},
   'novel--wizarding-world--7': {release_year: 2007, source_url: 'https://www.bloomsbury.com/uk/author/jk-rowling/'},
+  'novel--hunger-games--5': {release_year: 2025, source_url: 'https://www.suzannecollinsbooks.com/works.htm'},
 };
 for (const [filename, format, groups] of [['games', 'video_game', games], ['novels', 'novel', novels]]) {
   // IDs are already used by deep links, uploads and database imports. Preserve
@@ -84,7 +85,7 @@ for (const [filename, format, groups] of [['games', 'video_game', games], ['nove
       }
       if (retained.has(id)) throw new Error(`Duplicate work: ${title} in ${franchise}`);
       retained.add(id);
-      const author = filename === 'novels' && franchise === 'wizarding-world' ? {name: 'J.K. Rowling', source: 'https://www.bloomsbury.com/uk/author/jk-rowling/'} : filename === 'novels' && franchise === 'percy-jackson' ? {name: 'Rick Riordan', source: 'https://rickriordan.com/series/percy-jackson-and-the-olympians/'} : null;
+      const author = filename === 'novels' && franchise === 'wizarding-world' ? {name: 'J.K. Rowling', source: 'https://www.bloomsbury.com/uk/author/jk-rowling/'} : filename === 'novels' && franchise === 'percy-jackson' ? {name: 'Rick Riordan', source: 'https://rickriordan.com/series/percy-jackson-and-the-olympians/'} : filename === 'novels' && franchise === 'hunger-games' ? {name: 'Suzanne Collins', source: 'https://www.suzannecollinsbooks.com/works.htm'} : filename === 'novels' && franchise === 'game-of-thrones' ? {name: 'George R. R. Martin', source: 'https://georgerrmartin.com/bibliography/'} : filename === 'novels' && franchise === 'dune' ? {name: 'Frank Herbert', source: 'https://www.penguinrandomhouse.com/authors/12693/frank-herbert/'} : null;
       seed.works.push({id, title, format, release_year: null, review_status: 'needs_review', source_ids: [], ...(author ? {creators: [{name: author.name, role: 'Author'}], source_url: author.source} : {}), ...facts[id]});
       seed.memberships.push({id: `membership--${id}`, work_id: id, franchise_id: franchise, continuity_id: null, review_status: 'needs_review', source_ids: []});
     });

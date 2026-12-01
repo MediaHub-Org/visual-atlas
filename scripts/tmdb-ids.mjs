@@ -3,6 +3,38 @@
 // from the id directly (no title guessing), and fetch-credits.mjs finds the id in the poster's sidecar.
 // An id is not an image: nothing here is TMDB content, and the cache stays local and expiring.
 export const tmdbIds = {
+  // Spanish originals matched against TMDB's English titles and release years.
+  'film--torrente--torrente-2-mision-en-marbella--2001': 1284,
+  'film--torrente--torrente-5-operacion-eurovegas--2014': 254869,
+  'film--torrente--torrente-presidente--2026': 1217584,
+  // TMDB lists the Wallace & Gromit short in 1996; another 1995 film has the same title.
+  'short--wallace-gromit-a-close-shave--1995': 532,
+  // Original titles and dates checked against each TMDB detail record.
+  'film--rec--rec-2--2009': 10664,
+  'film--rec--rec-3-genesis--2012': 80280,
+  'film--rec--rec-4-apocalipsis--2014': 185341,
+  'film--padre-no-hay-mas-que-uno--padre-no-hay-mas-que-uno--2019': 587272,
+  'film--padre-no-hay-mas-que-uno--padre-no-hay-mas-que-uno-2-la-llegada-de-la-suegra--2020': 668742,
+  'film--padre-no-hay-mas-que-uno--padre-no-hay-mas-que-uno-4-campanas-de-boda--2024': 1030076,
+  'film--tadeo-jones--las-aventuras-de-tadeo-jones--2012': 121734,
+  'film--tadeo-jones--tadeo-jones-2-el-secreto-del-rey-midas--2017': 452773,
+  'film--tadeo-jones--tadeo-jones-3-la-tabla-esmeralda--2022': 676701,
+  'film--tadeo-jones--tadeo-jones-y-la-lampara-maravillosa--2026': 1187326,
+  'short--tadeo-jones--tadeo-jones--2004': 156910,
+  'short--tadeo-jones--tadeo-jones-y-el-sotano-maldito--undated': 205432,
+  'film--fack-ju-gohte--fack-ju-gohte--2013': 233063,
+  'film--fack-ju-gohte--fack-ju-gohte-2--2015': 329263,
+  'film--fack-ju-gohte--fack-ju-gohte-3--2017': 437670,
+  'film--fack-ju-gohte--chantal-im-marchenland--2024': 1119774,
+  'film--turma-da-monica--turma-da-monica-lacos--2019': 459670,
+  'film--turma-da-monica--turma-da-monica-licoes--2021': 662745,
+  'series--turma-da-monica--turma-da-monica-a-serie--2022': 157485,
+  'series--turma-da-monica--turma-da-monica-origens--2024': 241818,
+  'film--huevos--una-pelicula-de-huevos--2006': 16761,
+  'film--huevos--otra-pelicula-de-huevos-y-un-pollo--2009': 37221,
+  'film--huevos--un-gallo-con-muchos-huevos--2015': 264419,
+  'film--huevos--un-rescate-de-huevitos--2021': 573164,
+  'film--huevos--huevitos-congelados--2022': 573171,
   // Seed title "Spiral" also matched an unrelated 2021 film (#940997); this is the Saw film.
   'film--spiral--2021': 602734,
   // TMDB lists it as "Pokémon Horizons" (no ": The Series").

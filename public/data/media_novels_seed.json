@@ -231,7 +231,14 @@
       "format": "novel",
       "release_year": null,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Frank Herbert",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.penguinrandomhouse.com/authors/12693/frank-herbert/"
     },
     {
       "id": "novel--dune--2",
@@ -239,7 +246,14 @@
       "format": "novel",
       "release_year": null,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Frank Herbert",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.penguinrandomhouse.com/authors/12693/frank-herbert/"
     },
     {
       "id": "novel--dune--3",
@@ -247,7 +261,14 @@
       "format": "novel",
       "release_year": null,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Frank Herbert",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.penguinrandomhouse.com/authors/12693/frank-herbert/"
     },
     {
       "id": "novel--dune--4",
@@ -255,7 +276,14 @@
       "format": "novel",
       "release_year": null,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Frank Herbert",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.penguinrandomhouse.com/authors/12693/frank-herbert/"
     },
     {
       "id": "novel--dune--5",
@@ -263,7 +291,14 @@
       "format": "novel",
       "release_year": null,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Frank Herbert",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.penguinrandomhouse.com/authors/12693/frank-herbert/"
     },
     {
       "id": "novel--dune--6",
@@ -271,7 +306,14 @@
       "format": "novel",
       "release_year": null,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Frank Herbert",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.penguinrandomhouse.com/authors/12693/frank-herbert/"
     },
     {
       "id": "novel--hunger-games--1",
@@ -279,7 +321,14 @@
       "format": "novel",
       "release_year": null,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Suzanne Collins",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.suzannecollinsbooks.com/works.htm"
     },
     {
       "id": "novel--hunger-games--2",
@@ -287,7 +336,14 @@
       "format": "novel",
       "release_year": null,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Suzanne Collins",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.suzannecollinsbooks.com/works.htm"
     },
     {
       "id": "novel--hunger-games--3",
@@ -295,7 +351,14 @@
       "format": "novel",
       "release_year": null,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Suzanne Collins",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.suzannecollinsbooks.com/works.htm"
     },
     {
       "id": "novel--hunger-games--4",
@@ -303,7 +366,29 @@
       "format": "novel",
       "release_year": null,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Suzanne Collins",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.suzannecollinsbooks.com/works.htm"
+    },
+    {
+      "id": "novel--hunger-games--5",
+      "title": "Sunrise on the Reaping",
+      "format": "novel",
+      "release_year": 2025,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Suzanne Collins",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.suzannecollinsbooks.com/works.htm"
     },
     {
       "id": "novel--game-of-thrones--1",
@@ -311,7 +396,14 @@
       "format": "novel",
       "release_year": null,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "George R. R. Martin",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://georgerrmartin.com/bibliography/"
     },
     {
       "id": "novel--game-of-thrones--2",
@@ -319,7 +411,14 @@
       "format": "novel",
       "release_year": null,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "George R. R. Martin",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://georgerrmartin.com/bibliography/"
     },
     {
       "id": "novel--game-of-thrones--3",
@@ -327,7 +426,14 @@
       "format": "novel",
       "release_year": null,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "George R. R. Martin",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://georgerrmartin.com/bibliography/"
     },
     {
       "id": "novel--game-of-thrones--4",
@@ -335,7 +441,14 @@
       "format": "novel",
       "release_year": null,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "George R. R. Martin",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://georgerrmartin.com/bibliography/"
     },
     {
       "id": "novel--game-of-thrones--5",
@@ -343,7 +456,14 @@
       "format": "novel",
       "release_year": null,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "George R. R. Martin",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://georgerrmartin.com/bibliography/"
     },
     {
       "id": "novel--percy-jackson--1",
@@ -625,6 +745,14 @@
     {
       "id": "membership--novel--hunger-games--4",
       "work_id": "novel--hunger-games--4",
+      "franchise_id": "hunger-games",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--hunger-games--5",
+      "work_id": "novel--hunger-games--5",
       "franchise_id": "hunger-games",
       "continuity_id": null,
       "review_status": "needs_review",

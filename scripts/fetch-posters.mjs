@@ -132,7 +132,7 @@ for (const work of works.slice(0, limit)) {
   const existing = await readFile(join(posterDir, `${work.id}.jpg`)).catch(() => null);
   if (existing && !force) continue;
 
-  const kind = work.format === 'film' ? 'movie' : 'tv';
+  const kind = work.format === 'film' || work.format === 'short_film' ? 'movie' : 'tv';
   // A known TMDB id (translated or renamed films): no title search, the record is fetched directly.
   if (tmdbIds[work.id]) {
     const detail = await api(`/${kind}/${tmdbIds[work.id]}`).catch(() => null);
