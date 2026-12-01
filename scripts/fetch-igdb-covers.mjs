@@ -1,6 +1,6 @@
 // Local, provisional IGDB cover cache. Never exposes credentials to the browser
 // or overwrites an existing user cover. Ambiguous results are skipped.
-// node --env-file-if-exists=.env scripts/fetch-igdb-covers.mjs [--limit N] [--only work-id]
+// node --env-file-if-exists=.env scripts/fetch-igdb-covers.mjs [--limit N] [--only work-id] [--franchises id,id]
 import {createHash} from 'node:crypto';
 import {readFile, writeFile, mkdir} from 'node:fs/promises';
 import {join} from 'node:path';
@@ -18,7 +18,10 @@ const option = name => { const i = args.indexOf(`--${name}`); return i < 0 ? und
 const limit = Number(option('limit') ?? 300);
 if (!Number.isInteger(limit) || limit < 1 || limit > 10000) throw new Error('Invalid --limit');
 const seed = JSON.parse(await readFile('public/data/media_games_seed.json', 'utf8'));
-const works = seed.works.filter(work => work.format === 'video_game' && (!option('only') || work.id === option('only')));
+const franchises = option('franchises')?.split(',').filter(Boolean);
+if (franchises?.some(id => !seed.franchises.some(row => row.id === id))) throw new Error('Unknown franchise id');
+const allowedWorks = franchises && new Set(seed.memberships.filter(row => franchises.includes(row.franchise_id)).map(row => row.work_id));
+const works = seed.works.filter(work => work.format === 'video_game' && (!option('only') || work.id === option('only')) && (!allowedWorks || allowedWorks.has(work.id)));
 if (option('only') && !works.length) throw new Error('Unknown game id');
 const authResponse = await fetch('https://id.twitch.tv/oauth2/token', {method: 'POST', headers: {'Content-Type': 'application/x-www-form-urlencoded'}, body: new URLSearchParams({client_id: clientId, client_secret: clientSecret, grant_type: 'client_credentials'}), signal: AbortSignal.timeout(15000)});
 if (!authResponse.ok) throw new Error(`Twitch authentication failed (HTTP ${authResponse.status})`);

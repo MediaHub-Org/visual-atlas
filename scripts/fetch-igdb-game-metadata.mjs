@@ -14,6 +14,7 @@ if (!authResponse.ok) throw new Error(`Twitch authentication failed (HTTP ${auth
 const auth = await authResponse.json();
 if (!auth.access_token) throw new Error('No access token');
 const seed = JSON.parse(await readFile('public/data/media_games_seed.json', 'utf8'));
+const previous = await readFile('public/data/igdb_game_metadata.json', 'utf8').then(JSON.parse).catch(() => null);
 const byId = new Map();
 const steamWorks = new Map();
 for (const work of seed.works.filter(row => row.format === 'video_game')) {
@@ -49,7 +50,9 @@ if (steamWorks.size) {
   }
 }
 const ids = [...byId.keys()];
-const entries = {};
+// Retain previously cached entries when an individual cover or provider record
+// is temporarily unavailable; the reader still ignores expired entries.
+const entries = previous?.source === 'IGDB' && previous.entries && typeof previous.entries === 'object' && !Array.isArray(previous.entries) ? {...previous.entries} : {};
 // These catalog entries are broader than IGDB's particular computer or port
 // record. Do not misrepresent that edition's release as the original release.
 const noYear = new Set(['game--minecraft--1', 'game--tetris--1', 'game--castlevania--3', 'game--monster-hunter--2']);

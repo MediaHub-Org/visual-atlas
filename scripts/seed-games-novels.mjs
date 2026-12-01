@@ -3,8 +3,18 @@
 import {readFile, writeFile} from 'node:fs/promises';
 
 const games = [
-  ['fifa-ea-sports-fc', 'FIFA / EA Sports FC', ['FIFA 21', 'FIFA 22', 'FIFA 23', 'EA Sports FC 24', 'EA Sports FC 25']],
-  ['pes-efootball', 'Pro Evolution Soccer / eFootball', ['Pro Evolution Soccer 2017', 'Pro Evolution Soccer 2018', 'Pro Evolution Soccer 2019', 'eFootball PES 2020', 'eFootball']],
+  ['fifa-ea-sports-fc', 'FIFA / EA Sports FC', ['FIFA 21', 'FIFA 22', 'FIFA 23', 'EA Sports FC 24', 'EA Sports FC 25', 'FIFA 12', 'FIFA 13', 'FIFA 14', 'FIFA 15', 'FIFA 16', 'FIFA 17', 'FIFA 18', 'FIFA 19', 'FIFA 20', 'EA Sports FC 26', 'EA Sports FC 27']],
+  ['pes-efootball', 'Pro Evolution Soccer / eFootball', ['Pro Evolution Soccer 2017', 'Pro Evolution Soccer 2018', 'Pro Evolution Soccer 2019', 'eFootball PES 2020', 'eFootball', 'eFootball PES 2021 SEASON UPDATE']],
+  ['nba-2k', 'NBA 2K', ['NBA 2K22', 'NBA 2K23', 'NBA 2K24', 'NBA 2K25', 'NBA 2K26', 'NBA 2K27']],
+  ['nba-live', 'NBA Live', ['NBA Live 15', 'NBA Live 16', 'NBA Live 18']],
+  ['wwe-2k', 'WWE 2K', ['WWE 2K23', 'WWE 2K24', 'WWE 2K25', 'WWE 2K26', 'WWE 2K Battlegrounds']],
+  ['ea-sports-ufc', 'EA Sports UFC', ['EA Sports UFC', 'EA Sports UFC 2', 'EA Sports UFC 3', 'EA Sports UFC 4', 'EA Sports UFC 5']],
+  ['madden-nfl', 'Madden NFL', ['Madden NFL 15', 'Madden NFL 16', 'Madden NFL 17', 'Madden NFL 18', 'Madden NFL 19', 'Madden NFL 20', 'Madden NFL 21', 'Madden NFL 22', 'Madden NFL 23', 'Madden NFL 24']],
+  ['ea-sports-nhl', 'EA Sports NHL', ['NHL 15', 'NHL 16', 'NHL 17', 'NHL 18', 'NHL 19', 'NHL 22', 'NHL 23', 'NHL 24', 'NHL 25', 'NHL 26']],
+  ['mlb-the-show', 'MLB The Show', ['MLB The Show 21', 'MLB The Show 22', 'MLB The Show 23', 'MLB The Show 24', 'MLB The Show 25']],
+  ['pga-tour-2k', 'PGA Tour 2K', ['PGA TOUR 2K23', 'PGA TOUR 2K25']],
+  ['topspin', 'TopSpin', ['TopSpin 2K25']],
+  ['f1-games', 'F1', ['F1 2019', 'F1 2020', 'F1 25']],
   ['call-of-duty', 'Call of Duty', ['Call of Duty', 'Call of Duty 2', 'Call of Duty 4: Modern Warfare', 'Call of Duty: Black Ops', 'Call of Duty: Warzone', 'Call of Duty: Modern Warfare 2 (2009)', 'Call of Duty: Modern Warfare 3 (2011)', 'Call of Duty: Modern Warfare (2019)', 'Call of Duty: Modern Warfare II (2022)', 'Call of Duty: Modern Warfare III (2023)', 'Call of Duty: Black Ops II', 'Call of Duty: Black Ops III', 'Call of Duty: Black Ops 4', 'Call of Duty: Black Ops Cold War', 'Call of Duty: Black Ops 6', 'Call of Duty: Black Ops 7', 'Call of Duty: Modern Warfare 4']],
   ['grand-theft-auto', 'Grand Theft Auto', ['Grand Theft Auto', 'Grand Theft Auto 2', 'Grand Theft Auto III', 'Grand Theft Auto: Vice City', 'Grand Theft Auto: San Andreas', 'Grand Theft Auto IV', 'Grand Theft Auto V']],
   ['minecraft', 'Minecraft', ['Minecraft', 'Minecraft: Story Mode', 'Minecraft Dungeons', 'Minecraft Legends']],
@@ -56,6 +66,29 @@ const novels = [
   ['percy-jackson', 'Percy Jackson', ['The Lightning Thief', 'The Sea of Monsters', "The Titan's Curse", 'The Battle of the Labyrinth', 'The Last Olympian']],
   ['warcraft', 'Warcraft', ['World of Warcraft: Arthas: Rise of the Lich King', 'World of Warcraft: The Shattering', 'World of Warcraft: Wolfheart', 'World of Warcraft: War Crimes', 'World of Warcraft: Before the Storm']],
 ];
+// These URLs support the existence/names of the listed games, not a release
+// year, rights claim or narrative continuity. Catalogue entries stay drafts.
+const sportsSources = {
+  'fifa-ea-sports-fc': title => ['EA Sports FC 24', 'EA Sports FC 25'].includes(title) ? 'https://www.ea.com/games/ea-sports-fc/fc-25/news/fc-25-release-dates' : title.startsWith('EA Sports FC') ? 'https://www.ea.com/games/library/simulation/sport-simulation' : 'https://www.ea.com/legal/service-updates/a-h',
+  'pes-efootball': title => title === 'eFootball PES 2021 SEASON UPDATE' ? 'https://www.konami.com/games/eu/en/products/pes2021/' : undefined,
+  'nba-2k': title => ['NBA 2K22', 'NBA 2K23', 'NBA 2K24'].includes(title) ? 'https://support.2k.com/hc/en-us/articles/33058906107667-2K-Online-Services-Status' : 'https://newsroom.2k.com/games',
+  'nba-live': () => 'https://www.ea.com/es-es/ea-play/terms/service-games-updates',
+  'wwe-2k': () => 'https://support.2k.com/hc/en-us/articles/33058906107667-2K-Online-Services-Status',
+  'ea-sports-ufc': title => ['EA Sports UFC', 'EA Sports UFC 2'].includes(title) ? 'https://www.ea.com/es-es/ea-play/terms/service-games-updates' : 'https://help.ea.com/en/articles/ufc/report-a-player/',
+  'madden-nfl': title => title === 'Madden NFL 21' ? 'https://ir.ea.com/files/doc_financials/2021/q1/Q1-FY21-Earnings-Release-Final.pdf' : 'https://www.ea.com/legal/service-updates/i-q',
+  'ea-sports-nhl': title => ['NHL 22', 'NHL 23', 'NHL 24', 'NHL 25', 'NHL 26'].includes(title) ? 'https://forums.ea.com/category/nhl-en/' : 'https://www.ea.com/es-es/ea-play/terms/service-games-updates',
+  'mlb-the-show': title => ['MLB The Show 24', 'MLB The Show 25'].includes(title) ? 'https://blog.playstation.com/2024/11/21/first-details-on-mlb-the-show-25-plus-looking-towards-the-future-of-mlb-the-show/' : 'https://blog.playstation.com/tag/mlb-the-show/',
+  'pga-tour-2k': title => title === 'PGA TOUR 2K23' ? 'https://newsroom-uk.2k.com/games/' : 'https://newsroom.2k.com/games',
+  'topspin': () => 'https://newsroom.2k.com/games',
+  'f1-games': title => title === 'F1 25' ? 'https://www.ea.com/games/library/simulation/sport-simulation' : 'https://www.ea.com/legal/service-updates/a-h',
+};
+// Release years below are explicitly stated by the cited pages, not inferred
+// from an annual edition's number. Other editions stay undated.
+const sportsYears = {
+  'eFootball PES 2021 SEASON UPDATE': 2020,
+  'NBA 2K22': 2021, 'NBA 2K23': 2022, 'NBA 2K24': 2023,
+  'WWE 2K23': 2023, 'WWE 2K24': 2024, 'WWE 2K25': 2025, 'WWE 2K26': 2026,
+};
 // Only individually sourced facts; all other fields remain unknown pending review.
 const facts = {
   'game--super-mario--1': {release_year: 1985, source_url: 'https://www.nintendo.com/us/explore/characters/mario/history/'},
@@ -124,7 +157,8 @@ for (const [filename, format, groups] of [['games', 'video_game', games], ['nove
       if (retained.has(id)) throw new Error(`Duplicate work: ${title} in ${franchise}`);
       retained.add(id);
       const author = filename === 'novels' && franchise === 'wizarding-world' ? {name: 'J.K. Rowling', source: 'https://www.bloomsbury.com/uk/author/jk-rowling/'} : filename === 'novels' && franchise === 'percy-jackson' ? {name: 'Rick Riordan', source: 'https://rickriordan.com/series/percy-jackson-and-the-olympians/'} : filename === 'novels' && franchise === 'hunger-games' ? {name: 'Suzanne Collins', source: 'https://www.suzannecollinsbooks.com/works.htm'} : filename === 'novels' && franchise === 'game-of-thrones' ? {name: 'George R. R. Martin', source: 'https://georgerrmartin.com/bibliography/'} : filename === 'novels' && franchise === 'dune' ? {name: 'Frank Herbert', source: 'https://www.penguinrandomhouse.com/authors/12693/frank-herbert/'} : filename === 'novels' && franchise === 'middle-earth' ? {name: 'J.R.R. Tolkien', source: 'https://www.tolkienestate.com/writing/the-lord-of-the-rings/'} : filename === 'novels' && franchise === 'the-witcher' ? {name: 'Andrzej Sapkowski', source: 'https://www.hachettebookgroup.com/series-list/andrzej-sapkowskis-witcher-series/'} : null;
-      seed.works.push({id, title, format, release_year: null, review_status: 'needs_review', source_ids: [], ...(author ? {creators: [{name: author.name, role: 'Author'}], source_url: author.source} : {}), ...facts[id]});
+      const sportsSource = filename === 'games' ? sportsSources[franchise]?.(title) : undefined;
+      seed.works.push({id, title, format, release_year: filename === 'games' ? sportsYears[title] ?? null : null, review_status: 'needs_review', source_ids: [], ...(sportsSource ? {source_url: sportsSource} : {}), ...(author ? {creators: [{name: author.name, role: 'Author'}], source_url: author.source} : {}), ...facts[id]});
       seed.memberships.push({id: `membership--${id}`, work_id: id, franchise_id: franchise, continuity_id: null, review_status: 'needs_review', source_ids: []});
     });
   }

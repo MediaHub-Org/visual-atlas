@@ -11,7 +11,11 @@ What runs today:
 
     npm run db:migrate   # schema.sql + db/migrations/*.sql into db/.data (ignored)
     npm run db:import    # entities, relations and claims; --dry-run writes nothing
+    node db/import-new-games.mjs nba-2k wwe-2k  # insert only missing games in selected franchises
     npm test             # 51 tests (schema + migrations + import)
+
+The targeted game import leaves existing works, franchise rows and memberships
+untouched. New rows remain `needs_review` and keep their original seed payload.
 
 On 2026-11-23 the local database (`db/.data`, ignored) ended with 1 source, 84
 companies, 73 franchises, 909 works, 13 tags, 141 continuities, 855 franchise

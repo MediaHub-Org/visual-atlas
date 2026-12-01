@@ -22,6 +22,56 @@
       "review_status": "needs_review"
     },
     {
+      "id": "nba-2k",
+      "name": "NBA 2K",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "nba-live",
+      "name": "NBA Live",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "wwe-2k",
+      "name": "WWE 2K",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "ea-sports-ufc",
+      "name": "EA Sports UFC",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "madden-nfl",
+      "name": "Madden NFL",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "ea-sports-nhl",
+      "name": "EA Sports NHL",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "mlb-the-show",
+      "name": "MLB The Show",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "pga-tour-2k",
+      "name": "PGA Tour 2K",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "topspin",
+      "name": "TopSpin",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "f1-games",
+      "name": "F1",
+      "review_status": "needs_review"
+    },
+    {
       "id": "call-of-duty",
       "name": "Call of Duty",
       "review_status": "needs_review"
@@ -229,7 +279,8 @@
       "format": "video_game",
       "release_year": null,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "source_url": "https://www.ea.com/legal/service-updates/a-h"
     },
     {
       "id": "game--fifa-ea-sports-fc--2",
@@ -237,7 +288,8 @@
       "format": "video_game",
       "release_year": null,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "source_url": "https://www.ea.com/legal/service-updates/a-h"
     },
     {
       "id": "game--fifa-ea-sports-fc--3",
@@ -245,7 +297,8 @@
       "format": "video_game",
       "release_year": null,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "source_url": "https://www.ea.com/legal/service-updates/a-h"
     },
     {
       "id": "game--fifa-ea-sports-fc--4",
@@ -253,7 +306,8 @@
       "format": "video_game",
       "release_year": null,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "source_url": "https://www.ea.com/games/ea-sports-fc/fc-25/news/fc-25-release-dates"
     },
     {
       "id": "game--fifa-ea-sports-fc--5",
@@ -261,7 +315,107 @@
       "format": "video_game",
       "release_year": null,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "source_url": "https://www.ea.com/games/ea-sports-fc/fc-25/news/fc-25-release-dates"
+    },
+    {
+      "id": "game--fifa-ea-sports-fc--6",
+      "title": "FIFA 12",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.ea.com/legal/service-updates/a-h"
+    },
+    {
+      "id": "game--fifa-ea-sports-fc--7",
+      "title": "FIFA 13",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.ea.com/legal/service-updates/a-h"
+    },
+    {
+      "id": "game--fifa-ea-sports-fc--8",
+      "title": "FIFA 14",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.ea.com/legal/service-updates/a-h"
+    },
+    {
+      "id": "game--fifa-ea-sports-fc--9",
+      "title": "FIFA 15",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.ea.com/legal/service-updates/a-h"
+    },
+    {
+      "id": "game--fifa-ea-sports-fc--10",
+      "title": "FIFA 16",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.ea.com/legal/service-updates/a-h"
+    },
+    {
+      "id": "game--fifa-ea-sports-fc--11",
+      "title": "FIFA 17",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.ea.com/legal/service-updates/a-h"
+    },
+    {
+      "id": "game--fifa-ea-sports-fc--12",
+      "title": "FIFA 18",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.ea.com/legal/service-updates/a-h"
+    },
+    {
+      "id": "game--fifa-ea-sports-fc--13",
+      "title": "FIFA 19",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.ea.com/legal/service-updates/a-h"
+    },
+    {
+      "id": "game--fifa-ea-sports-fc--14",
+      "title": "FIFA 20",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.ea.com/legal/service-updates/a-h"
+    },
+    {
+      "id": "game--fifa-ea-sports-fc--15",
+      "title": "EA Sports FC 26",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.ea.com/games/library/simulation/sport-simulation"
+    },
+    {
+      "id": "game--fifa-ea-sports-fc--16",
+      "title": "EA Sports FC 27",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.ea.com/games/library/simulation/sport-simulation"
     },
     {
       "id": "game--pes-efootball--1",
@@ -302,6 +456,465 @@
       "release_year": null,
       "review_status": "needs_review",
       "source_ids": []
+    },
+    {
+      "id": "game--pes-efootball--6",
+      "title": "eFootball PES 2021 SEASON UPDATE",
+      "format": "video_game",
+      "release_year": 2020,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.konami.com/games/eu/en/products/pes2021/"
+    },
+    {
+      "id": "game--nba-2k--1",
+      "title": "NBA 2K22",
+      "format": "video_game",
+      "release_year": 2021,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://support.2k.com/hc/en-us/articles/33058906107667-2K-Online-Services-Status"
+    },
+    {
+      "id": "game--nba-2k--2",
+      "title": "NBA 2K23",
+      "format": "video_game",
+      "release_year": 2022,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://support.2k.com/hc/en-us/articles/33058906107667-2K-Online-Services-Status"
+    },
+    {
+      "id": "game--nba-2k--3",
+      "title": "NBA 2K24",
+      "format": "video_game",
+      "release_year": 2023,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://support.2k.com/hc/en-us/articles/33058906107667-2K-Online-Services-Status"
+    },
+    {
+      "id": "game--nba-2k--4",
+      "title": "NBA 2K25",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://newsroom.2k.com/games"
+    },
+    {
+      "id": "game--nba-2k--5",
+      "title": "NBA 2K26",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://newsroom.2k.com/games"
+    },
+    {
+      "id": "game--nba-2k--6",
+      "title": "NBA 2K27",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://newsroom.2k.com/games"
+    },
+    {
+      "id": "game--nba-live--1",
+      "title": "NBA Live 15",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.ea.com/es-es/ea-play/terms/service-games-updates"
+    },
+    {
+      "id": "game--nba-live--2",
+      "title": "NBA Live 16",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.ea.com/es-es/ea-play/terms/service-games-updates"
+    },
+    {
+      "id": "game--nba-live--3",
+      "title": "NBA Live 18",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.ea.com/es-es/ea-play/terms/service-games-updates"
+    },
+    {
+      "id": "game--wwe-2k--1",
+      "title": "WWE 2K23",
+      "format": "video_game",
+      "release_year": 2023,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://support.2k.com/hc/en-us/articles/33058906107667-2K-Online-Services-Status"
+    },
+    {
+      "id": "game--wwe-2k--2",
+      "title": "WWE 2K24",
+      "format": "video_game",
+      "release_year": 2024,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://support.2k.com/hc/en-us/articles/33058906107667-2K-Online-Services-Status"
+    },
+    {
+      "id": "game--wwe-2k--3",
+      "title": "WWE 2K25",
+      "format": "video_game",
+      "release_year": 2025,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://support.2k.com/hc/en-us/articles/33058906107667-2K-Online-Services-Status"
+    },
+    {
+      "id": "game--wwe-2k--4",
+      "title": "WWE 2K26",
+      "format": "video_game",
+      "release_year": 2026,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://support.2k.com/hc/en-us/articles/33058906107667-2K-Online-Services-Status"
+    },
+    {
+      "id": "game--wwe-2k--5",
+      "title": "WWE 2K Battlegrounds",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://support.2k.com/hc/en-us/articles/33058906107667-2K-Online-Services-Status"
+    },
+    {
+      "id": "game--ea-sports-ufc--1",
+      "title": "EA Sports UFC",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.ea.com/es-es/ea-play/terms/service-games-updates"
+    },
+    {
+      "id": "game--ea-sports-ufc--2",
+      "title": "EA Sports UFC 2",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.ea.com/es-es/ea-play/terms/service-games-updates"
+    },
+    {
+      "id": "game--ea-sports-ufc--3",
+      "title": "EA Sports UFC 3",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://help.ea.com/en/articles/ufc/report-a-player/"
+    },
+    {
+      "id": "game--ea-sports-ufc--4",
+      "title": "EA Sports UFC 4",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://help.ea.com/en/articles/ufc/report-a-player/"
+    },
+    {
+      "id": "game--ea-sports-ufc--5",
+      "title": "EA Sports UFC 5",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://help.ea.com/en/articles/ufc/report-a-player/"
+    },
+    {
+      "id": "game--madden-nfl--1",
+      "title": "Madden NFL 15",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.ea.com/legal/service-updates/i-q"
+    },
+    {
+      "id": "game--madden-nfl--2",
+      "title": "Madden NFL 16",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.ea.com/legal/service-updates/i-q"
+    },
+    {
+      "id": "game--madden-nfl--3",
+      "title": "Madden NFL 17",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.ea.com/legal/service-updates/i-q"
+    },
+    {
+      "id": "game--madden-nfl--4",
+      "title": "Madden NFL 18",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.ea.com/legal/service-updates/i-q"
+    },
+    {
+      "id": "game--madden-nfl--5",
+      "title": "Madden NFL 19",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.ea.com/legal/service-updates/i-q"
+    },
+    {
+      "id": "game--madden-nfl--6",
+      "title": "Madden NFL 20",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.ea.com/legal/service-updates/i-q"
+    },
+    {
+      "id": "game--madden-nfl--7",
+      "title": "Madden NFL 21",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://ir.ea.com/files/doc_financials/2021/q1/Q1-FY21-Earnings-Release-Final.pdf"
+    },
+    {
+      "id": "game--madden-nfl--8",
+      "title": "Madden NFL 22",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.ea.com/legal/service-updates/i-q"
+    },
+    {
+      "id": "game--madden-nfl--9",
+      "title": "Madden NFL 23",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.ea.com/legal/service-updates/i-q"
+    },
+    {
+      "id": "game--madden-nfl--10",
+      "title": "Madden NFL 24",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.ea.com/legal/service-updates/i-q"
+    },
+    {
+      "id": "game--ea-sports-nhl--1",
+      "title": "NHL 15",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.ea.com/es-es/ea-play/terms/service-games-updates"
+    },
+    {
+      "id": "game--ea-sports-nhl--2",
+      "title": "NHL 16",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.ea.com/es-es/ea-play/terms/service-games-updates"
+    },
+    {
+      "id": "game--ea-sports-nhl--3",
+      "title": "NHL 17",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.ea.com/es-es/ea-play/terms/service-games-updates"
+    },
+    {
+      "id": "game--ea-sports-nhl--4",
+      "title": "NHL 18",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.ea.com/es-es/ea-play/terms/service-games-updates"
+    },
+    {
+      "id": "game--ea-sports-nhl--5",
+      "title": "NHL 19",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.ea.com/es-es/ea-play/terms/service-games-updates"
+    },
+    {
+      "id": "game--ea-sports-nhl--6",
+      "title": "NHL 22",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://forums.ea.com/category/nhl-en/"
+    },
+    {
+      "id": "game--ea-sports-nhl--7",
+      "title": "NHL 23",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://forums.ea.com/category/nhl-en/"
+    },
+    {
+      "id": "game--ea-sports-nhl--8",
+      "title": "NHL 24",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://forums.ea.com/category/nhl-en/"
+    },
+    {
+      "id": "game--ea-sports-nhl--9",
+      "title": "NHL 25",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://forums.ea.com/category/nhl-en/"
+    },
+    {
+      "id": "game--ea-sports-nhl--10",
+      "title": "NHL 26",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://forums.ea.com/category/nhl-en/"
+    },
+    {
+      "id": "game--mlb-the-show--1",
+      "title": "MLB The Show 21",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://blog.playstation.com/tag/mlb-the-show/"
+    },
+    {
+      "id": "game--mlb-the-show--2",
+      "title": "MLB The Show 22",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://blog.playstation.com/tag/mlb-the-show/"
+    },
+    {
+      "id": "game--mlb-the-show--3",
+      "title": "MLB The Show 23",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://blog.playstation.com/tag/mlb-the-show/"
+    },
+    {
+      "id": "game--mlb-the-show--4",
+      "title": "MLB The Show 24",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://blog.playstation.com/2024/11/21/first-details-on-mlb-the-show-25-plus-looking-towards-the-future-of-mlb-the-show/"
+    },
+    {
+      "id": "game--mlb-the-show--5",
+      "title": "MLB The Show 25",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://blog.playstation.com/2024/11/21/first-details-on-mlb-the-show-25-plus-looking-towards-the-future-of-mlb-the-show/"
+    },
+    {
+      "id": "game--pga-tour-2k--1",
+      "title": "PGA TOUR 2K23",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://newsroom-uk.2k.com/games/"
+    },
+    {
+      "id": "game--pga-tour-2k--2",
+      "title": "PGA TOUR 2K25",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://newsroom.2k.com/games"
+    },
+    {
+      "id": "game--topspin--1",
+      "title": "TopSpin 2K25",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://newsroom.2k.com/games"
+    },
+    {
+      "id": "game--f1-games--1",
+      "title": "F1 2019",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.ea.com/legal/service-updates/a-h"
+    },
+    {
+      "id": "game--f1-games--2",
+      "title": "F1 2020",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.ea.com/legal/service-updates/a-h"
+    },
+    {
+      "id": "game--f1-games--3",
+      "title": "F1 25",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.ea.com/games/library/simulation/sport-simulation"
     },
     {
       "id": "game--call-of-duty--1",
@@ -2137,6 +2750,94 @@
       "source_ids": []
     },
     {
+      "id": "membership--game--fifa-ea-sports-fc--6",
+      "work_id": "game--fifa-ea-sports-fc--6",
+      "franchise_id": "fifa-ea-sports-fc",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--fifa-ea-sports-fc--7",
+      "work_id": "game--fifa-ea-sports-fc--7",
+      "franchise_id": "fifa-ea-sports-fc",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--fifa-ea-sports-fc--8",
+      "work_id": "game--fifa-ea-sports-fc--8",
+      "franchise_id": "fifa-ea-sports-fc",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--fifa-ea-sports-fc--9",
+      "work_id": "game--fifa-ea-sports-fc--9",
+      "franchise_id": "fifa-ea-sports-fc",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--fifa-ea-sports-fc--10",
+      "work_id": "game--fifa-ea-sports-fc--10",
+      "franchise_id": "fifa-ea-sports-fc",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--fifa-ea-sports-fc--11",
+      "work_id": "game--fifa-ea-sports-fc--11",
+      "franchise_id": "fifa-ea-sports-fc",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--fifa-ea-sports-fc--12",
+      "work_id": "game--fifa-ea-sports-fc--12",
+      "franchise_id": "fifa-ea-sports-fc",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--fifa-ea-sports-fc--13",
+      "work_id": "game--fifa-ea-sports-fc--13",
+      "franchise_id": "fifa-ea-sports-fc",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--fifa-ea-sports-fc--14",
+      "work_id": "game--fifa-ea-sports-fc--14",
+      "franchise_id": "fifa-ea-sports-fc",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--fifa-ea-sports-fc--15",
+      "work_id": "game--fifa-ea-sports-fc--15",
+      "franchise_id": "fifa-ea-sports-fc",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--fifa-ea-sports-fc--16",
+      "work_id": "game--fifa-ea-sports-fc--16",
+      "franchise_id": "fifa-ea-sports-fc",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
       "id": "membership--game--pes-efootball--1",
       "work_id": "game--pes-efootball--1",
       "franchise_id": "pes-efootball",
@@ -2172,6 +2873,414 @@
       "id": "membership--game--pes-efootball--5",
       "work_id": "game--pes-efootball--5",
       "franchise_id": "pes-efootball",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--pes-efootball--6",
+      "work_id": "game--pes-efootball--6",
+      "franchise_id": "pes-efootball",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--nba-2k--1",
+      "work_id": "game--nba-2k--1",
+      "franchise_id": "nba-2k",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--nba-2k--2",
+      "work_id": "game--nba-2k--2",
+      "franchise_id": "nba-2k",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--nba-2k--3",
+      "work_id": "game--nba-2k--3",
+      "franchise_id": "nba-2k",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--nba-2k--4",
+      "work_id": "game--nba-2k--4",
+      "franchise_id": "nba-2k",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--nba-2k--5",
+      "work_id": "game--nba-2k--5",
+      "franchise_id": "nba-2k",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--nba-2k--6",
+      "work_id": "game--nba-2k--6",
+      "franchise_id": "nba-2k",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--nba-live--1",
+      "work_id": "game--nba-live--1",
+      "franchise_id": "nba-live",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--nba-live--2",
+      "work_id": "game--nba-live--2",
+      "franchise_id": "nba-live",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--nba-live--3",
+      "work_id": "game--nba-live--3",
+      "franchise_id": "nba-live",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--wwe-2k--1",
+      "work_id": "game--wwe-2k--1",
+      "franchise_id": "wwe-2k",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--wwe-2k--2",
+      "work_id": "game--wwe-2k--2",
+      "franchise_id": "wwe-2k",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--wwe-2k--3",
+      "work_id": "game--wwe-2k--3",
+      "franchise_id": "wwe-2k",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--wwe-2k--4",
+      "work_id": "game--wwe-2k--4",
+      "franchise_id": "wwe-2k",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--wwe-2k--5",
+      "work_id": "game--wwe-2k--5",
+      "franchise_id": "wwe-2k",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--ea-sports-ufc--1",
+      "work_id": "game--ea-sports-ufc--1",
+      "franchise_id": "ea-sports-ufc",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--ea-sports-ufc--2",
+      "work_id": "game--ea-sports-ufc--2",
+      "franchise_id": "ea-sports-ufc",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--ea-sports-ufc--3",
+      "work_id": "game--ea-sports-ufc--3",
+      "franchise_id": "ea-sports-ufc",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--ea-sports-ufc--4",
+      "work_id": "game--ea-sports-ufc--4",
+      "franchise_id": "ea-sports-ufc",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--ea-sports-ufc--5",
+      "work_id": "game--ea-sports-ufc--5",
+      "franchise_id": "ea-sports-ufc",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--madden-nfl--1",
+      "work_id": "game--madden-nfl--1",
+      "franchise_id": "madden-nfl",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--madden-nfl--2",
+      "work_id": "game--madden-nfl--2",
+      "franchise_id": "madden-nfl",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--madden-nfl--3",
+      "work_id": "game--madden-nfl--3",
+      "franchise_id": "madden-nfl",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--madden-nfl--4",
+      "work_id": "game--madden-nfl--4",
+      "franchise_id": "madden-nfl",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--madden-nfl--5",
+      "work_id": "game--madden-nfl--5",
+      "franchise_id": "madden-nfl",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--madden-nfl--6",
+      "work_id": "game--madden-nfl--6",
+      "franchise_id": "madden-nfl",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--madden-nfl--7",
+      "work_id": "game--madden-nfl--7",
+      "franchise_id": "madden-nfl",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--madden-nfl--8",
+      "work_id": "game--madden-nfl--8",
+      "franchise_id": "madden-nfl",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--madden-nfl--9",
+      "work_id": "game--madden-nfl--9",
+      "franchise_id": "madden-nfl",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--madden-nfl--10",
+      "work_id": "game--madden-nfl--10",
+      "franchise_id": "madden-nfl",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--ea-sports-nhl--1",
+      "work_id": "game--ea-sports-nhl--1",
+      "franchise_id": "ea-sports-nhl",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--ea-sports-nhl--2",
+      "work_id": "game--ea-sports-nhl--2",
+      "franchise_id": "ea-sports-nhl",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--ea-sports-nhl--3",
+      "work_id": "game--ea-sports-nhl--3",
+      "franchise_id": "ea-sports-nhl",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--ea-sports-nhl--4",
+      "work_id": "game--ea-sports-nhl--4",
+      "franchise_id": "ea-sports-nhl",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--ea-sports-nhl--5",
+      "work_id": "game--ea-sports-nhl--5",
+      "franchise_id": "ea-sports-nhl",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--ea-sports-nhl--6",
+      "work_id": "game--ea-sports-nhl--6",
+      "franchise_id": "ea-sports-nhl",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--ea-sports-nhl--7",
+      "work_id": "game--ea-sports-nhl--7",
+      "franchise_id": "ea-sports-nhl",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--ea-sports-nhl--8",
+      "work_id": "game--ea-sports-nhl--8",
+      "franchise_id": "ea-sports-nhl",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--ea-sports-nhl--9",
+      "work_id": "game--ea-sports-nhl--9",
+      "franchise_id": "ea-sports-nhl",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--ea-sports-nhl--10",
+      "work_id": "game--ea-sports-nhl--10",
+      "franchise_id": "ea-sports-nhl",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--mlb-the-show--1",
+      "work_id": "game--mlb-the-show--1",
+      "franchise_id": "mlb-the-show",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--mlb-the-show--2",
+      "work_id": "game--mlb-the-show--2",
+      "franchise_id": "mlb-the-show",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--mlb-the-show--3",
+      "work_id": "game--mlb-the-show--3",
+      "franchise_id": "mlb-the-show",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--mlb-the-show--4",
+      "work_id": "game--mlb-the-show--4",
+      "franchise_id": "mlb-the-show",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--mlb-the-show--5",
+      "work_id": "game--mlb-the-show--5",
+      "franchise_id": "mlb-the-show",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--pga-tour-2k--1",
+      "work_id": "game--pga-tour-2k--1",
+      "franchise_id": "pga-tour-2k",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--pga-tour-2k--2",
+      "work_id": "game--pga-tour-2k--2",
+      "franchise_id": "pga-tour-2k",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--topspin--1",
+      "work_id": "game--topspin--1",
+      "franchise_id": "topspin",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--f1-games--1",
+      "work_id": "game--f1-games--1",
+      "franchise_id": "f1-games",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--f1-games--2",
+      "work_id": "game--f1-games--2",
+      "franchise_id": "f1-games",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--f1-games--3",
+      "work_id": "game--f1-games--3",
+      "franchise_id": "f1-games",
       "continuity_id": null,
       "review_status": "needs_review",
       "source_ids": []
