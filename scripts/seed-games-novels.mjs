@@ -57,15 +57,43 @@ const games = [
   ['monster-hunter', 'Monster Hunter', ['Monster Hunter', 'Monster Hunter Freedom', 'Monster Hunter Tri', 'Monster Hunter: World', 'Monster Hunter Rise', 'Monster Hunter Wilds']],
 ];
 const novels = [
-  ['the-witcher', 'The Witcher', ['Blood of Elves', 'Time of Contempt', 'Baptism of Fire', 'The Tower of the Swallow', 'The Lady of the Lake']],
+  ['the-witcher', 'The Witcher', ['Blood of Elves', 'Time of Contempt', 'Baptism of Fire', 'The Tower of the Swallow', 'The Lady of the Lake', 'Season of Storms', 'Crossroads of Ravens']],
   ['middle-earth', 'Middle-earth', ['The Hobbit', 'The Fellowship of the Ring', 'The Two Towers', 'The Return of the King']],
   ['wizarding-world', 'Wizarding World', ["Harry Potter and the Philosopher's Stone", 'Harry Potter and the Chamber of Secrets', 'Harry Potter and the Prisoner of Azkaban', 'Harry Potter and the Goblet of Fire', 'Harry Potter and the Order of the Phoenix', 'Harry Potter and the Half-Blood Prince', 'Harry Potter and the Deathly Hallows']],
   ['dune', 'Dune', ['Dune', 'Dune Messiah', 'Children of Dune', 'God Emperor of Dune', 'Heretics of Dune', 'Chapterhouse: Dune']],
   ['hunger-games', 'The Hunger Games', ['The Hunger Games', 'Catching Fire', 'Mockingjay', 'The Ballad of Songbirds and Snakes', 'Sunrise on the Reaping']],
   ['game-of-thrones', 'Game of Thrones', ['A Game of Thrones', 'A Clash of Kings', 'A Storm of Swords', 'A Feast for Crows', 'A Dance with Dragons']],
-  ['percy-jackson', 'Percy Jackson', ['The Lightning Thief', 'The Sea of Monsters', "The Titan's Curse", 'The Battle of the Labyrinth', 'The Last Olympian']],
+  ['percy-jackson', 'Percy Jackson', ['The Lightning Thief', 'The Sea of Monsters', "The Titan's Curse", 'The Battle of the Labyrinth', 'The Last Olympian', 'The Chalice of the Gods', 'Wrath of the Triple Goddess', 'The Lost Hero', 'The Son of Neptune', 'The Mark of Athena', 'The House of Hades', 'The Blood of Olympus']],
   ['warcraft', 'Warcraft', ['World of Warcraft: Arthas: Rise of the Lich King', 'World of Warcraft: The Shattering', 'World of Warcraft: Wolfheart', 'World of Warcraft: War Crimes', 'World of Warcraft: Before the Storm']],
+  ['narnia', 'The Chronicles of Narnia', ['The Lion, the Witch and the Wardrobe', 'Prince Caspian', 'The Voyage of the Dawn Treader', 'The Silver Chair', 'The Horse and His Boy', "The Magician's Nephew", 'The Last Battle']],
+  ['foundation', 'Foundation', ['Foundation', 'Foundation and Empire', 'Second Foundation', "Foundation's Edge", 'Foundation and Earth', 'Prelude to Foundation', 'Forward the Foundation']],
+  ['mistborn', 'Mistborn', ['Mistborn: The Final Empire', 'The Well of Ascension', 'The Hero of Ages']],
+  ['stormlight-archive', 'The Stormlight Archive', ['The Way of Kings', 'Words of Radiance', 'Oathbringer', 'Rhythm of War', 'Wind and Truth']],
+  ['red-rising', 'Red Rising', ['Red Rising', 'Golden Son', 'Morning Star', 'Iron Gold', 'Dark Age', 'Light Bringer']],
+  ['hercule-poirot', 'Hercule Poirot', ['The Mysterious Affair at Styles', 'Murder on the Orient Express', 'The ABC Murders', 'Death on the Nile', 'Five Little Pigs', 'Curtain']],
 ];
+const extraNovelSources = {
+  'narnia': {name: 'C. S. Lewis', source: 'https://www.cslewis.com/the-narnian-order-of-things/'},
+  'foundation': {name: 'Isaac Asimov', source: 'https://www.penguinrandomhouse.com/series/FOU/foundation/'},
+  'mistborn': {name: 'Brandon Sanderson', source: 'https://www.brandonsanderson.com/pages/the-mistborn-saga-the-original-trilogy'},
+  'stormlight-archive': {name: 'Brandon Sanderson', source: 'https://www.brandonsanderson.com/pages/the-stormlight-archive-series'},
+  'red-rising': {name: 'Pierce Brown', source: 'https://www.penguinrandomhouse.com/series/RRT/red-rising-series/'},
+  'hercule-poirot': {name: 'Agatha Christie', source: 'https://www.agathachristie.com/en/news/2021/read-christie-2021'},
+};
+const extraNovelTitleSources = {
+  'Season of Storms': 'https://www.hachettebookgroup.com/series/the-witcher/',
+  'Crossroads of Ravens': 'https://prod-grasset-dev.hachettebookgroup.com/series/andrzej-sapkowski/the-witcher/',
+  'The Chalice of the Gods': 'https://rickriordan.com/series/percy-jackson-and-the-olympians/',
+  'Wrath of the Triple Goddess': 'https://rickriordan.com/series/percy-jackson-and-the-olympians/',
+  'The Lost Hero': 'https://rickriordan.com/series/the-heroes-of-olympus/',
+  'The Son of Neptune': 'https://rickriordan.com/series/the-heroes-of-olympus/',
+  'The Mark of Athena': 'https://rickriordan.com/series/the-heroes-of-olympus/',
+  'The House of Hades': 'https://rickriordan.com/series/the-heroes-of-olympus/',
+  'The Blood of Olympus': 'https://rickriordan.com/series/the-heroes-of-olympus/',
+  'Murder on the Orient Express': 'https://www.agathachristie.com/stories/murder-on-the-orient-express',
+};
+// Years are included only when the cited author page explicitly states them.
+const extraNovelYears = {'Mistborn: The Final Empire': 2006, 'The Well of Ascension': 2007, 'The Hero of Ages': 2008};
 // These URLs support the existence/names of the listed games, not a release
 // year, rights claim or narrative continuity. Catalogue entries stay drafts.
 const sportsSources = {
@@ -156,9 +184,9 @@ for (const [filename, format, groups] of [['games', 'video_game', games], ['nove
       }
       if (retained.has(id)) throw new Error(`Duplicate work: ${title} in ${franchise}`);
       retained.add(id);
-      const author = filename === 'novels' && franchise === 'wizarding-world' ? {name: 'J.K. Rowling', source: 'https://www.bloomsbury.com/uk/author/jk-rowling/'} : filename === 'novels' && franchise === 'percy-jackson' ? {name: 'Rick Riordan', source: 'https://rickriordan.com/series/percy-jackson-and-the-olympians/'} : filename === 'novels' && franchise === 'hunger-games' ? {name: 'Suzanne Collins', source: 'https://www.suzannecollinsbooks.com/works.htm'} : filename === 'novels' && franchise === 'game-of-thrones' ? {name: 'George R. R. Martin', source: 'https://georgerrmartin.com/bibliography/'} : filename === 'novels' && franchise === 'dune' ? {name: 'Frank Herbert', source: 'https://www.penguinrandomhouse.com/authors/12693/frank-herbert/'} : filename === 'novels' && franchise === 'middle-earth' ? {name: 'J.R.R. Tolkien', source: 'https://www.tolkienestate.com/writing/the-lord-of-the-rings/'} : filename === 'novels' && franchise === 'the-witcher' ? {name: 'Andrzej Sapkowski', source: 'https://www.hachettebookgroup.com/series-list/andrzej-sapkowskis-witcher-series/'} : null;
+      const author = filename === 'novels' && franchise === 'wizarding-world' ? {name: 'J.K. Rowling', source: 'https://www.bloomsbury.com/uk/author/jk-rowling/'} : filename === 'novels' && franchise === 'percy-jackson' ? {name: 'Rick Riordan', source: 'https://rickriordan.com/series/percy-jackson-and-the-olympians/'} : filename === 'novels' && franchise === 'hunger-games' ? {name: 'Suzanne Collins', source: 'https://www.suzannecollinsbooks.com/works.htm'} : filename === 'novels' && franchise === 'game-of-thrones' ? {name: 'George R. R. Martin', source: 'https://georgerrmartin.com/bibliography/'} : filename === 'novels' && franchise === 'dune' ? {name: 'Frank Herbert', source: 'https://www.penguinrandomhouse.com/authors/12693/frank-herbert/'} : filename === 'novels' && franchise === 'middle-earth' ? {name: 'J.R.R. Tolkien', source: 'https://www.tolkienestate.com/writing/the-lord-of-the-rings/'} : filename === 'novels' && franchise === 'the-witcher' ? {name: 'Andrzej Sapkowski', source: 'https://www.hachettebookgroup.com/series-list/andrzej-sapkowskis-witcher-series/'} : filename === 'novels' ? extraNovelSources[franchise] : null;
       const sportsSource = filename === 'games' ? sportsSources[franchise]?.(title) : undefined;
-      seed.works.push({id, title, format, release_year: filename === 'games' ? sportsYears[title] ?? null : null, review_status: 'needs_review', source_ids: [], ...(sportsSource ? {source_url: sportsSource} : {}), ...(author ? {creators: [{name: author.name, role: 'Author'}], source_url: author.source} : {}), ...facts[id]});
+      seed.works.push({id, title, format, release_year: filename === 'games' ? sportsYears[title] ?? null : extraNovelYears[title] ?? null, review_status: 'needs_review', source_ids: [], ...(sportsSource ? {source_url: sportsSource} : {}), ...(author ? {creators: [{name: author.name, role: 'Author'}], source_url: extraNovelTitleSources[title] ?? author.source} : {}), ...facts[id]});
       seed.memberships.push({id: `membership--${id}`, work_id: id, franchise_id: franchise, continuity_id: null, review_status: 'needs_review', source_ids: []});
     });
   }

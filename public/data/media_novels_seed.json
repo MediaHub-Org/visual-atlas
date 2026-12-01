@@ -50,6 +50,36 @@
       "id": "warcraft",
       "name": "Warcraft",
       "review_status": "needs_review"
+    },
+    {
+      "id": "narnia",
+      "name": "The Chronicles of Narnia",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "foundation",
+      "name": "Foundation",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "mistborn",
+      "name": "Mistborn",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "stormlight-archive",
+      "name": "The Stormlight Archive",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "red-rising",
+      "name": "Red Rising",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "hercule-poirot",
+      "name": "Hercule Poirot",
+      "review_status": "needs_review"
     }
   ],
   "works": [
@@ -127,6 +157,36 @@
         }
       ],
       "source_url": "https://www.hachettebookgroup.com/series-list/andrzej-sapkowskis-witcher-series/"
+    },
+    {
+      "id": "novel--the-witcher--6",
+      "title": "Season of Storms",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Andrzej Sapkowski",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.hachettebookgroup.com/series/the-witcher/"
+    },
+    {
+      "id": "novel--the-witcher--7",
+      "title": "Crossroads of Ravens",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Andrzej Sapkowski",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://prod-grasset-dev.hachettebookgroup.com/series/andrzej-sapkowski/the-witcher/"
     },
     {
       "id": "novel--middle-earth--1",
@@ -609,6 +669,111 @@
       "source_url": "https://rickriordan.com/series/percy-jackson-and-the-olympians/"
     },
     {
+      "id": "novel--percy-jackson--6",
+      "title": "The Chalice of the Gods",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Rick Riordan",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://rickriordan.com/series/percy-jackson-and-the-olympians/"
+    },
+    {
+      "id": "novel--percy-jackson--7",
+      "title": "Wrath of the Triple Goddess",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Rick Riordan",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://rickriordan.com/series/percy-jackson-and-the-olympians/"
+    },
+    {
+      "id": "novel--percy-jackson--8",
+      "title": "The Lost Hero",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Rick Riordan",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://rickriordan.com/series/the-heroes-of-olympus/"
+    },
+    {
+      "id": "novel--percy-jackson--9",
+      "title": "The Son of Neptune",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Rick Riordan",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://rickriordan.com/series/the-heroes-of-olympus/"
+    },
+    {
+      "id": "novel--percy-jackson--10",
+      "title": "The Mark of Athena",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Rick Riordan",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://rickriordan.com/series/the-heroes-of-olympus/"
+    },
+    {
+      "id": "novel--percy-jackson--11",
+      "title": "The House of Hades",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Rick Riordan",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://rickriordan.com/series/the-heroes-of-olympus/"
+    },
+    {
+      "id": "novel--percy-jackson--12",
+      "title": "The Blood of Olympus",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Rick Riordan",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://rickriordan.com/series/the-heroes-of-olympus/"
+    },
+    {
       "id": "novel--warcraft--1",
       "title": "World of Warcraft: Arthas: Rise of the Lich King",
       "format": "novel",
@@ -682,6 +847,516 @@
         }
       ],
       "source_url": "https://worldofwarcraft.blizzard.com/en-gb/media/book/before-the-storm"
+    },
+    {
+      "id": "novel--narnia--1",
+      "title": "The Lion, the Witch and the Wardrobe",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "C. S. Lewis",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.cslewis.com/the-narnian-order-of-things/"
+    },
+    {
+      "id": "novel--narnia--2",
+      "title": "Prince Caspian",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "C. S. Lewis",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.cslewis.com/the-narnian-order-of-things/"
+    },
+    {
+      "id": "novel--narnia--3",
+      "title": "The Voyage of the Dawn Treader",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "C. S. Lewis",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.cslewis.com/the-narnian-order-of-things/"
+    },
+    {
+      "id": "novel--narnia--4",
+      "title": "The Silver Chair",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "C. S. Lewis",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.cslewis.com/the-narnian-order-of-things/"
+    },
+    {
+      "id": "novel--narnia--5",
+      "title": "The Horse and His Boy",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "C. S. Lewis",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.cslewis.com/the-narnian-order-of-things/"
+    },
+    {
+      "id": "novel--narnia--6",
+      "title": "The Magician's Nephew",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "C. S. Lewis",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.cslewis.com/the-narnian-order-of-things/"
+    },
+    {
+      "id": "novel--narnia--7",
+      "title": "The Last Battle",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "C. S. Lewis",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.cslewis.com/the-narnian-order-of-things/"
+    },
+    {
+      "id": "novel--foundation--1",
+      "title": "Foundation",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Isaac Asimov",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.penguinrandomhouse.com/series/FOU/foundation/"
+    },
+    {
+      "id": "novel--foundation--2",
+      "title": "Foundation and Empire",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Isaac Asimov",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.penguinrandomhouse.com/series/FOU/foundation/"
+    },
+    {
+      "id": "novel--foundation--3",
+      "title": "Second Foundation",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Isaac Asimov",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.penguinrandomhouse.com/series/FOU/foundation/"
+    },
+    {
+      "id": "novel--foundation--4",
+      "title": "Foundation's Edge",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Isaac Asimov",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.penguinrandomhouse.com/series/FOU/foundation/"
+    },
+    {
+      "id": "novel--foundation--5",
+      "title": "Foundation and Earth",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Isaac Asimov",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.penguinrandomhouse.com/series/FOU/foundation/"
+    },
+    {
+      "id": "novel--foundation--6",
+      "title": "Prelude to Foundation",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Isaac Asimov",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.penguinrandomhouse.com/series/FOU/foundation/"
+    },
+    {
+      "id": "novel--foundation--7",
+      "title": "Forward the Foundation",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Isaac Asimov",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.penguinrandomhouse.com/series/FOU/foundation/"
+    },
+    {
+      "id": "novel--mistborn--1",
+      "title": "Mistborn: The Final Empire",
+      "format": "novel",
+      "release_year": 2006,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Brandon Sanderson",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.brandonsanderson.com/pages/the-mistborn-saga-the-original-trilogy"
+    },
+    {
+      "id": "novel--mistborn--2",
+      "title": "The Well of Ascension",
+      "format": "novel",
+      "release_year": 2007,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Brandon Sanderson",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.brandonsanderson.com/pages/the-mistborn-saga-the-original-trilogy"
+    },
+    {
+      "id": "novel--mistborn--3",
+      "title": "The Hero of Ages",
+      "format": "novel",
+      "release_year": 2008,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Brandon Sanderson",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.brandonsanderson.com/pages/the-mistborn-saga-the-original-trilogy"
+    },
+    {
+      "id": "novel--stormlight-archive--1",
+      "title": "The Way of Kings",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Brandon Sanderson",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.brandonsanderson.com/pages/the-stormlight-archive-series"
+    },
+    {
+      "id": "novel--stormlight-archive--2",
+      "title": "Words of Radiance",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Brandon Sanderson",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.brandonsanderson.com/pages/the-stormlight-archive-series"
+    },
+    {
+      "id": "novel--stormlight-archive--3",
+      "title": "Oathbringer",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Brandon Sanderson",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.brandonsanderson.com/pages/the-stormlight-archive-series"
+    },
+    {
+      "id": "novel--stormlight-archive--4",
+      "title": "Rhythm of War",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Brandon Sanderson",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.brandonsanderson.com/pages/the-stormlight-archive-series"
+    },
+    {
+      "id": "novel--stormlight-archive--5",
+      "title": "Wind and Truth",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Brandon Sanderson",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.brandonsanderson.com/pages/the-stormlight-archive-series"
+    },
+    {
+      "id": "novel--red-rising--1",
+      "title": "Red Rising",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Pierce Brown",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.penguinrandomhouse.com/series/RRT/red-rising-series/"
+    },
+    {
+      "id": "novel--red-rising--2",
+      "title": "Golden Son",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Pierce Brown",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.penguinrandomhouse.com/series/RRT/red-rising-series/"
+    },
+    {
+      "id": "novel--red-rising--3",
+      "title": "Morning Star",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Pierce Brown",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.penguinrandomhouse.com/series/RRT/red-rising-series/"
+    },
+    {
+      "id": "novel--red-rising--4",
+      "title": "Iron Gold",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Pierce Brown",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.penguinrandomhouse.com/series/RRT/red-rising-series/"
+    },
+    {
+      "id": "novel--red-rising--5",
+      "title": "Dark Age",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Pierce Brown",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.penguinrandomhouse.com/series/RRT/red-rising-series/"
+    },
+    {
+      "id": "novel--red-rising--6",
+      "title": "Light Bringer",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Pierce Brown",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.penguinrandomhouse.com/series/RRT/red-rising-series/"
+    },
+    {
+      "id": "novel--hercule-poirot--1",
+      "title": "The Mysterious Affair at Styles",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Agatha Christie",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.agathachristie.com/en/news/2021/read-christie-2021"
+    },
+    {
+      "id": "novel--hercule-poirot--2",
+      "title": "Murder on the Orient Express",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Agatha Christie",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.agathachristie.com/stories/murder-on-the-orient-express"
+    },
+    {
+      "id": "novel--hercule-poirot--3",
+      "title": "The ABC Murders",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Agatha Christie",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.agathachristie.com/en/news/2021/read-christie-2021"
+    },
+    {
+      "id": "novel--hercule-poirot--4",
+      "title": "Death on the Nile",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Agatha Christie",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.agathachristie.com/en/news/2021/read-christie-2021"
+    },
+    {
+      "id": "novel--hercule-poirot--5",
+      "title": "Five Little Pigs",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Agatha Christie",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.agathachristie.com/en/news/2021/read-christie-2021"
+    },
+    {
+      "id": "novel--hercule-poirot--6",
+      "title": "Curtain",
+      "format": "novel",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "creators": [
+        {
+          "name": "Agatha Christie",
+          "role": "Author"
+        }
+      ],
+      "source_url": "https://www.agathachristie.com/en/news/2021/read-christie-2021"
     }
   ],
   "memberships": [
@@ -720,6 +1395,22 @@
     {
       "id": "membership--novel--the-witcher--5",
       "work_id": "novel--the-witcher--5",
+      "franchise_id": "the-witcher",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--the-witcher--6",
+      "work_id": "novel--the-witcher--6",
+      "franchise_id": "the-witcher",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--the-witcher--7",
+      "work_id": "novel--the-witcher--7",
       "franchise_id": "the-witcher",
       "continuity_id": null,
       "review_status": "needs_review",
@@ -982,6 +1673,62 @@
       "source_ids": []
     },
     {
+      "id": "membership--novel--percy-jackson--6",
+      "work_id": "novel--percy-jackson--6",
+      "franchise_id": "percy-jackson",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--percy-jackson--7",
+      "work_id": "novel--percy-jackson--7",
+      "franchise_id": "percy-jackson",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--percy-jackson--8",
+      "work_id": "novel--percy-jackson--8",
+      "franchise_id": "percy-jackson",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--percy-jackson--9",
+      "work_id": "novel--percy-jackson--9",
+      "franchise_id": "percy-jackson",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--percy-jackson--10",
+      "work_id": "novel--percy-jackson--10",
+      "franchise_id": "percy-jackson",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--percy-jackson--11",
+      "work_id": "novel--percy-jackson--11",
+      "franchise_id": "percy-jackson",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--percy-jackson--12",
+      "work_id": "novel--percy-jackson--12",
+      "franchise_id": "percy-jackson",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
       "id": "membership--novel--warcraft--1",
       "work_id": "novel--warcraft--1",
       "franchise_id": "warcraft",
@@ -1017,6 +1764,278 @@
       "id": "membership--novel--warcraft--5",
       "work_id": "novel--warcraft--5",
       "franchise_id": "warcraft",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--narnia--1",
+      "work_id": "novel--narnia--1",
+      "franchise_id": "narnia",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--narnia--2",
+      "work_id": "novel--narnia--2",
+      "franchise_id": "narnia",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--narnia--3",
+      "work_id": "novel--narnia--3",
+      "franchise_id": "narnia",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--narnia--4",
+      "work_id": "novel--narnia--4",
+      "franchise_id": "narnia",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--narnia--5",
+      "work_id": "novel--narnia--5",
+      "franchise_id": "narnia",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--narnia--6",
+      "work_id": "novel--narnia--6",
+      "franchise_id": "narnia",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--narnia--7",
+      "work_id": "novel--narnia--7",
+      "franchise_id": "narnia",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--foundation--1",
+      "work_id": "novel--foundation--1",
+      "franchise_id": "foundation",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--foundation--2",
+      "work_id": "novel--foundation--2",
+      "franchise_id": "foundation",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--foundation--3",
+      "work_id": "novel--foundation--3",
+      "franchise_id": "foundation",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--foundation--4",
+      "work_id": "novel--foundation--4",
+      "franchise_id": "foundation",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--foundation--5",
+      "work_id": "novel--foundation--5",
+      "franchise_id": "foundation",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--foundation--6",
+      "work_id": "novel--foundation--6",
+      "franchise_id": "foundation",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--foundation--7",
+      "work_id": "novel--foundation--7",
+      "franchise_id": "foundation",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--mistborn--1",
+      "work_id": "novel--mistborn--1",
+      "franchise_id": "mistborn",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--mistborn--2",
+      "work_id": "novel--mistborn--2",
+      "franchise_id": "mistborn",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--mistborn--3",
+      "work_id": "novel--mistborn--3",
+      "franchise_id": "mistborn",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--stormlight-archive--1",
+      "work_id": "novel--stormlight-archive--1",
+      "franchise_id": "stormlight-archive",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--stormlight-archive--2",
+      "work_id": "novel--stormlight-archive--2",
+      "franchise_id": "stormlight-archive",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--stormlight-archive--3",
+      "work_id": "novel--stormlight-archive--3",
+      "franchise_id": "stormlight-archive",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--stormlight-archive--4",
+      "work_id": "novel--stormlight-archive--4",
+      "franchise_id": "stormlight-archive",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--stormlight-archive--5",
+      "work_id": "novel--stormlight-archive--5",
+      "franchise_id": "stormlight-archive",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--red-rising--1",
+      "work_id": "novel--red-rising--1",
+      "franchise_id": "red-rising",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--red-rising--2",
+      "work_id": "novel--red-rising--2",
+      "franchise_id": "red-rising",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--red-rising--3",
+      "work_id": "novel--red-rising--3",
+      "franchise_id": "red-rising",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--red-rising--4",
+      "work_id": "novel--red-rising--4",
+      "franchise_id": "red-rising",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--red-rising--5",
+      "work_id": "novel--red-rising--5",
+      "franchise_id": "red-rising",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--red-rising--6",
+      "work_id": "novel--red-rising--6",
+      "franchise_id": "red-rising",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--hercule-poirot--1",
+      "work_id": "novel--hercule-poirot--1",
+      "franchise_id": "hercule-poirot",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--hercule-poirot--2",
+      "work_id": "novel--hercule-poirot--2",
+      "franchise_id": "hercule-poirot",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--hercule-poirot--3",
+      "work_id": "novel--hercule-poirot--3",
+      "franchise_id": "hercule-poirot",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--hercule-poirot--4",
+      "work_id": "novel--hercule-poirot--4",
+      "franchise_id": "hercule-poirot",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--hercule-poirot--5",
+      "work_id": "novel--hercule-poirot--5",
+      "franchise_id": "hercule-poirot",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--novel--hercule-poirot--6",
+      "work_id": "novel--hercule-poirot--6",
+      "franchise_id": "hercule-poirot",
       "continuity_id": null,
       "review_status": "needs_review",
       "source_ids": []

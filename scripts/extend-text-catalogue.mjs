@@ -11,7 +11,12 @@ const manga = [
   'Made in Abyss', 'The Apothecary Diaries', 'Delicious in Dungeon', 'Pluto', 'Parasyte', 'Beastars',
   'Dorohedoro', 'Claymore', 'Nana', 'Natsume’s Book of Friends', 'Kaguya-sama: Love Is War',
   'Sakamoto Days', 'Vagabond' /* existing rows are skipped */,
+  'Uzumaki', 'Tomie', 'Gyo', 'Kagurabachi', 'Blue Box', 'Witch Watch', 'Undead Unluck',
 ];
+const references = Object.fromEntries([
+  ...['Uzumaki', 'Tomie', 'Gyo'].map(title => [title, 'https://www.viz.com/uzumaki']),
+  ...['Kagurabachi', 'Blue Box', 'Witch Watch', 'Undead Unluck'].map(title => [title, 'https://www.viz.com/blog/posts/mangaka-musings-12-22-2024']),
+]);
 const comics = [
   'The Umbrella Academy', 'Locke & Key', 'Paper Girls', 'Y: The Last Man', 'Transmetropolitan',
   'The Crow', '30 Days of Night', 'The Wicked + The Divine', 'Monstress', 'Chew', 'East of West',
@@ -37,11 +42,12 @@ for (const [title, format, linked] of [...manga.map(title => [title, 'manga_seri
   if (seed.works.some(row => row.id === id)) throw new Error(`Duplicate work id: ${id}`);
   const franchise = linked ?? key;
   if (!franchiseIds.has(franchise)) { seed.franchises.push({id: franchise, name: title}); franchiseIds.add(franchise); }
-  seed.works.push({id, title, format, release_year: null, original_title: null, release_precision: null, review_status: 'needs_review', source_ids: []});
-  seed.memberships.push({id: `text-m-${key}`, work_id: id, franchise_id: franchise, continuity_id: null, source_ids: [], notes: 'Editorial grouping; continuity not asserted.'});
+  seed.works.push({id, title, format, release_year: null, original_title: null, release_precision: null, review_status: 'needs_review', source_ids: [], ...(references[title] ? {source_url: references[title]} : {})});
+  seed.memberships.push({id: `text-m-${key}`, work_id: id, franchise_id: franchise, continuity_id: null, review_status: 'needs_review', source_ids: [], notes: 'Editorial grouping; continuity not asserted.'});
   titles.add(norm(title));
   added++;
 }
-seed.metadata.note += ' Additional reading candidates are provisional; years, publishers, continuity and adaptation links are not assumed.';
+const note = ' Additional reading candidates are provisional; years, publishers, continuity and adaptation links are not assumed.';
+if (!seed.metadata.note.includes(note.trim())) seed.metadata.note += note;
 await writeFile(path, `${JSON.stringify(seed, null, 2)}\n`);
 console.log(`Added ${added} provisional reading works.`);

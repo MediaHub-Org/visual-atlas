@@ -4,6 +4,7 @@ import {PGlite} from '@electric-sql/pglite';
 import {migrate} from '../migrate.mjs';
 import {importSeed} from '../import.mjs';
 import {importNewGames} from '../import-new-games.mjs';
+import {importNewReading} from '../import-new-reading.mjs';
 
 test('games and novels import as distinct provisional works under a shared franchise', async () => {
   const db = new PGlite();
@@ -18,6 +19,24 @@ test('games and novels import as distinct provisional works under a shared franc
     assert.equal((await db.query('select count(*)::int as n from franchise_memberships')).rows[0].n, 2);
     await assert.rejects(() => db.query("insert into works (title, format, is_animation) values ('bad', 'video_game', true)"), {code: '23514'});
     await assert.rejects(() => importSeed(db, seed, {games: {...games, works: [{id: 'game', title: 'Invalid', format: 'podcast'}]}}), /unexpected supplemental format/);
+  } finally { await db.close(); }
+});
+
+test('adding reading works preserves existing edits and can be repeated', async () => {
+  const db = new PGlite();
+  try {
+    await migrate(db);
+    await importSeed(db, {franchises: [{id: 'series', name: 'Edited series'}], works: [{id: 'old', title: 'Edited book', format: 'novel'}]});
+    const text = {franchises: [{id: 'manga', name: 'Manga'}], works: [{id: 'text-new', title: 'Manga title', format: 'manga_series'}], memberships: [{id: 'm-text', work_id: 'text-new', franchise_id: 'manga'}]};
+    const novels = {franchises: [{id: 'series', name: 'Original series'}], works: [{id: 'old', title: 'Original book', format: 'novel'}, {id: 'new', title: 'New book', format: 'novel'}], memberships: [{id: 'm-old', work_id: 'old', franchise_id: 'series'}, {id: 'm-new', work_id: 'new', franchise_id: 'series'}]};
+    const first = await importNewReading(db, text, novels, ['text-new'], ['series']);
+    assert.equal(first.textWorks, 1);
+    assert.equal(first.novels, 1);
+    const again = await importNewReading(db, text, novels, ['text-new'], ['series']);
+    assert.equal(again.textWorks + again.novels, 0);
+    assert.equal((await db.query("select title from works where seed_key = 'old'")).rows[0].title, 'Edited book');
+    assert.equal((await db.query("select name from franchises where seed_key = 'series'")).rows[0].name, 'Edited series');
+    assert.equal((await db.query("select count(*)::int as n from works where seed_key in ('new', 'text-new') and review_status = 'needs_review'")).rows[0].n, 2);
   } finally { await db.close(); }
 });
 

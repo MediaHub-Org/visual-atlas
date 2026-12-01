@@ -2420,6 +2420,83 @@
       "review_status": "needs_review",
       "source_ids": [],
       "source_url": "https://worldofwarcraft.blizzard.com/en-gb/media/comic/curse-of-the-worgen"
+    },
+    {
+      "id": "text--uzumaki",
+      "title": "Uzumaki",
+      "format": "manga_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.viz.com/uzumaki"
+    },
+    {
+      "id": "text--tomie",
+      "title": "Tomie",
+      "format": "manga_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.viz.com/uzumaki"
+    },
+    {
+      "id": "text--gyo",
+      "title": "Gyo",
+      "format": "manga_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.viz.com/uzumaki"
+    },
+    {
+      "id": "text--kagurabachi",
+      "title": "Kagurabachi",
+      "format": "manga_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.viz.com/blog/posts/mangaka-musings-12-22-2024"
+    },
+    {
+      "id": "text--blue-box",
+      "title": "Blue Box",
+      "format": "manga_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.viz.com/blog/posts/mangaka-musings-12-22-2024"
+    },
+    {
+      "id": "text--witch-watch",
+      "title": "Witch Watch",
+      "format": "manga_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.viz.com/blog/posts/mangaka-musings-12-22-2024"
+    },
+    {
+      "id": "text--undead-unluck",
+      "title": "Undead Unluck",
+      "format": "manga_series",
+      "release_year": null,
+      "original_title": null,
+      "release_precision": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.viz.com/blog/posts/mangaka-musings-12-22-2024"
     }
   ],
   "franchises": [
@@ -3022,6 +3099,34 @@
     {
       "id": "elden-ring",
       "name": "Elden Ring"
+    },
+    {
+      "id": "uzumaki",
+      "name": "Uzumaki"
+    },
+    {
+      "id": "tomie",
+      "name": "Tomie"
+    },
+    {
+      "id": "gyo",
+      "name": "Gyo"
+    },
+    {
+      "id": "kagurabachi",
+      "name": "Kagurabachi"
+    },
+    {
+      "id": "blue-box",
+      "name": "Blue Box"
+    },
+    {
+      "id": "witch-watch",
+      "name": "Witch Watch"
+    },
+    {
+      "id": "undead-unluck",
+      "name": "Undead Unluck"
     }
   ],
   "continuities": [],
@@ -4361,6 +4466,69 @@
       "franchise_id": "warcraft",
       "continuity_id": null,
       "source_ids": []
+    },
+    {
+      "id": "text-m-uzumaki",
+      "work_id": "text--uzumaki",
+      "franchise_id": "uzumaki",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-tomie",
+      "work_id": "text--tomie",
+      "franchise_id": "tomie",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-gyo",
+      "work_id": "text--gyo",
+      "franchise_id": "gyo",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-kagurabachi",
+      "work_id": "text--kagurabachi",
+      "franchise_id": "kagurabachi",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-blue-box",
+      "work_id": "text--blue-box",
+      "franchise_id": "blue-box",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-witch-watch",
+      "work_id": "text--witch-watch",
+      "franchise_id": "witch-watch",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
+    },
+    {
+      "id": "text-m-undead-unluck",
+      "work_id": "text--undead-unluck",
+      "franchise_id": "undead-unluck",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "notes": "Editorial grouping; continuity not asserted."
     }
   ],
   "adaptations": [
