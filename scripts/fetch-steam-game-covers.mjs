@@ -19,14 +19,19 @@ const entries = [
   ['game--monster-hunter--4', 582010, 'Monster Hunter: World'],
   ['game--minecraft--4', 1928870, 'Minecraft Legends'],
   ['game--league-of-legends--6', 1276800, 'CONVERGENCE: A League of Legends Story'],
+  ['game--portal--1', 400, 'Portal'],
 ];
 const seed = JSON.parse(await readFile('public/data/media_games_seed.json', 'utf8'));
 const ids = new Set(seed.works.filter(work => work.format === 'video_game').map(work => work.id));
 const dir = join(process.cwd(), 'public', 'posters');
 await mkdir(dir, {recursive: true});
 let saved = 0, skipped = 0;
+const onlyAt = process.argv.indexOf('--only');
+const only = onlyAt < 0 ? null : process.argv[onlyAt + 1];
+if (onlyAt >= 0 && !entries.some(([id]) => id === only)) throw new Error('Unknown reviewed Steam game id');
 const normaliseTitle = text => typeof text === 'string' ? text.replace(/[®™]/g, '').replace(/[’‘]/g, "'").trim().toLowerCase() : '';
 for (const [id, steamId, expected] of entries) {
+  if (only && id !== only) continue;
   if (!ids.has(id)) throw new Error(`Unknown game ${id}`);
   const file = join(dir, `${id}.jpg`);
   const existing = await Promise.all(['jpg', 'png', 'webp'].map(ext => readFile(join(dir, `${id}.${ext}`)).then(() => true).catch(() => false)));

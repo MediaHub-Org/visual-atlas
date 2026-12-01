@@ -67,6 +67,15 @@ To publish a change: `npm run test`, `npm run site:build`, commit `site/` with t
 
 ## Views, settings and grouping
 
+For the Valve candidates requested for the catalogue, a group must contain at
+least five distinct works across media. Half-Life and Portal are separate
+franchises grouped as a shared world, based on a [statement by Gabe Newell](https://store.steampowered.com/news/posts/?appids=620%3A93&enddate=1304854934),
+without asserting a story order. Counter-Strike has five separately catalogued
+releases; CS2 was distributed as an upgrade to CS:GO. Dota and Artifact currently
+have four distinct works including the animated series, so their existing seed
+data is retained but held out of the catalogue until the minimum is met. Other
+Valve games are not grouped merely because they share a developer.
+
 The bare address opens a **welcome page** without the sidebar: a hero with a collage of covers spread over the
 catalogue's years (each opens its work), a stats strip, the **Watch** and **Read** doors, the eight largest
 universes (each opens its filtered dashboard), the three views, and a works-per-decade chart

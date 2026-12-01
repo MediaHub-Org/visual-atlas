@@ -73,6 +73,17 @@
         "disney-animation"
       ],
       "same_world": []
+    },
+    {
+      "id": "half-life-portal",
+      "name": "Half-Life / Portal",
+      "franchises": [
+        "half-life",
+        "portal"
+      ],
+      "same_world": [],
+      "source_url": "https://store.steampowered.com/news/posts/?appids=620%3A93&enddate=1304854934",
+      "note": "Shared-world statement attributed to Valve co-founder Gabe Newell; grouping does not assert an order or merge continuities."
     }
   ]
 }

@@ -3,8 +3,8 @@
 import {readFile, writeFile} from 'node:fs/promises';
 
 const games = [
-  ['fifa-ea-sports-fc', 'FIFA / EA Sports FC', ['FIFA 21', 'FIFA 22', 'FIFA 23', 'EA Sports FC 24', 'EA Sports FC 25', 'FIFA 12', 'FIFA 13', 'FIFA 14', 'FIFA 15', 'FIFA 16', 'FIFA 17', 'FIFA 18', 'FIFA 19', 'FIFA 20', 'EA Sports FC 26', 'EA Sports FC 27']],
-  ['pes-efootball', 'Pro Evolution Soccer / eFootball', ['Pro Evolution Soccer 2017', 'Pro Evolution Soccer 2018', 'Pro Evolution Soccer 2019', 'eFootball PES 2020', 'eFootball', 'eFootball PES 2021 SEASON UPDATE']],
+  ['fifa-ea-sports-fc', 'FIFA / EA Sports FC', ['FIFA 21', 'FIFA 22', 'FIFA 23', 'EA Sports FC 24', 'EA Sports FC 25', 'FIFA 12', 'FIFA 13', 'FIFA 14', 'FIFA 15', 'FIFA 16', 'FIFA 17', 'FIFA 18', 'FIFA 19', 'FIFA 20', 'EA Sports FC 26', 'EA Sports FC 27', 'FIFA 2005', 'FIFA 06', 'FIFA 07', 'FIFA 08', 'FIFA 09', 'FIFA 10', 'FIFA 11']],
+  ['pes-efootball', 'Pro Evolution Soccer / eFootball', ['Pro Evolution Soccer 2017', 'Pro Evolution Soccer 2018', 'Pro Evolution Soccer 2019', 'eFootball PES 2020', 'eFootball', 'eFootball PES 2021 SEASON UPDATE', 'Pro Evolution Soccer 2014', 'Pro Evolution Soccer 2015', 'Pro Evolution Soccer 2016']],
   ['nba-2k', 'NBA 2K', ['NBA 2K22', 'NBA 2K23', 'NBA 2K24', 'NBA 2K25', 'NBA 2K26', 'NBA 2K27']],
   ['nba-live', 'NBA Live', ['NBA Live 15', 'NBA Live 16', 'NBA Live 18']],
   ['wwe-2k', 'WWE 2K', ['WWE 2K23', 'WWE 2K24', 'WWE 2K25', 'WWE 2K26', 'WWE 2K Battlegrounds']],
@@ -32,7 +32,7 @@ const games = [
   ['wizarding-world', 'Wizarding World', ["Harry Potter and the Philosopher's Stone", 'Harry Potter and the Chamber of Secrets', 'Harry Potter and the Prisoner of Azkaban', 'Hogwarts Legacy']],
   ['spongebob', 'SpongeBob SquarePants', ['SpongeBob SquarePants: Battle for Bikini Bottom', 'The SpongeBob SquarePants Movie', 'SpongeBob SquarePants: The Cosmic Shake', 'SpongeBob SquarePants: The Yellow Avenger']],
   ['super-mario', 'Super Mario', ['Super Mario Bros.', 'Super Mario Bros. 2', 'Super Mario Bros. 3', 'Super Mario World', 'Super Mario 64', 'Super Mario Odyssey', 'Super Mario Land', 'Super Mario Land 2: 6 Golden Coins', 'Super Mario Sunshine', 'New Super Mario Bros.', 'Super Mario Galaxy', 'New Super Mario Bros. Wii', 'Super Mario Galaxy 2', 'Super Mario 3D Land', 'New Super Mario Bros. 2', 'New Super Mario Bros. U', 'Super Mario 3D World', 'Super Mario Maker', 'Super Mario Run', 'Super Mario Maker 2', 'Super Mario Bros. Wonder']],
-  ['the-legend-of-zelda', 'The Legend of Zelda', ['The Legend of Zelda', 'Zelda II: The Adventure of Link', 'The Legend of Zelda: A Link to the Past', 'The Legend of Zelda: Ocarina of Time', 'The Legend of Zelda: Breath of the Wild']],
+  ['the-legend-of-zelda', 'The Legend of Zelda', ['The Legend of Zelda', 'Zelda II: The Adventure of Link', 'The Legend of Zelda: A Link to the Past', 'The Legend of Zelda: Ocarina of Time', 'The Legend of Zelda: Breath of the Wild', "The Legend of Zelda: Link's Awakening", "The Legend of Zelda: Majora's Mask", 'The Legend of Zelda: Oracle of Seasons', 'The Legend of Zelda: Oracle of Ages', 'The Legend of Zelda: Four Swords', 'The Legend of Zelda: The Wind Waker', 'The Legend of Zelda: Four Swords Adventures', 'The Legend of Zelda: The Minish Cap', 'The Legend of Zelda: Twilight Princess', 'The Legend of Zelda: Phantom Hourglass', 'The Legend of Zelda: Spirit Tracks', 'The Legend of Zelda: Skyward Sword', 'The Legend of Zelda: A Link Between Worlds', 'The Legend of Zelda: Tri Force Heroes', 'The Legend of Zelda: Tears of the Kingdom', 'The Legend of Zelda: Echoes of Wisdom']],
   ['sonic', 'Sonic the Hedgehog', ['Sonic the Hedgehog', 'Sonic the Hedgehog 2', 'Sonic the Hedgehog 3', 'Sonic Adventure', 'Sonic Mania']],
   ['tomb-raider', 'Tomb Raider', ['Tomb Raider', 'Tomb Raider II', 'Tomb Raider III', 'Tomb Raider: Legend', 'Rise of the Tomb Raider']],
   ['assassins-creed', "Assassin's Creed", ["Assassin's Creed", "Assassin's Creed II", "Assassin's Creed Brotherhood", "Assassin's Creed Origins", "Assassin's Creed Odyssey"]],
@@ -47,7 +47,9 @@ const games = [
   ['tekken', 'Tekken', ['Tekken', 'Tekken 2', 'Tekken 3', 'Tekken 7', 'Tekken 8']],
   ['silent-hill', 'Silent Hill', ['Silent Hill', 'Silent Hill 2', 'Silent Hill 3', 'Silent Hill 4: The Room']],
   ['castlevania', 'Castlevania', ['Castlevania', "Castlevania II: Simon's Quest", "Castlevania III: Dracula's Curse", 'Castlevania: Symphony of the Night']],
-  ['counter-strike', 'Counter-Strike', ['Counter-Strike', 'Counter-Strike: Condition Zero', 'Counter-Strike: Source', 'Counter-Strike 2']],
+  ['counter-strike', 'Counter-Strike', ['Counter-Strike', 'Counter-Strike: Condition Zero', 'Counter-Strike: Source', 'Counter-Strike 2', 'Counter-Strike: Global Offensive']],
+  ['half-life', 'Half-Life', ['Half-Life', 'Half-Life: Opposing Force', 'Half-Life: Blue Shift', 'Half-Life 2', 'Half-Life 2: Episode One', 'Half-Life 2: Episode Two', 'Half-Life: Alyx']],
+  ['portal', 'Portal', ['Portal', 'Portal 2']],
   ['dota', 'Dota', ['Dota 2', 'Dota Underlords', 'Artifact']],
   ['league-of-legends', 'League of Legends', ['League of Legends', 'Legends of Runeterra', 'Ruined King: A League of Legends Story', 'The Mageseeker: A League of Legends Story', 'Song of Nunu: A League of Legends Story', 'CONVERGENCE: A League of Legends Story']],
   ['warcraft', 'Warcraft', ['Warcraft: Orcs & Humans', 'Warcraft II: Tides of Darkness', 'Warcraft III: Reign of Chaos', 'World of Warcraft', 'Hearthstone', 'Warcraft Rumble']],
@@ -98,7 +100,7 @@ const extraNovelYears = {'Mistborn: The Final Empire': 2006, 'The Well of Ascens
 // year, rights claim or narrative continuity. Catalogue entries stay drafts.
 const sportsSources = {
   'fifa-ea-sports-fc': title => ['EA Sports FC 24', 'EA Sports FC 25'].includes(title) ? 'https://www.ea.com/games/ea-sports-fc/fc-25/news/fc-25-release-dates' : title.startsWith('EA Sports FC') ? 'https://www.ea.com/games/library/simulation/sport-simulation' : 'https://www.ea.com/legal/service-updates/a-h',
-  'pes-efootball': title => title === 'eFootball PES 2021 SEASON UPDATE' ? 'https://www.konami.com/games/eu/en/products/pes2021/' : undefined,
+  'pes-efootball': title => ({'eFootball PES 2021 SEASON UPDATE': 'https://www.konami.com/games/eu/en/products/pes2021/', 'Pro Evolution Soccer 2014': 'https://www.konami.com/games/eu/en/products/pes2014/', 'Pro Evolution Soccer 2015': 'https://www.konami.com/games/us/en/topics/26/', 'Pro Evolution Soccer 2016': 'https://www.konami.com/games/eu/en/products/pes2016/'})[title],
   'nba-2k': title => ['NBA 2K22', 'NBA 2K23', 'NBA 2K24'].includes(title) ? 'https://support.2k.com/hc/en-us/articles/33058906107667-2K-Online-Services-Status' : 'https://newsroom.2k.com/games',
   'nba-live': () => 'https://www.ea.com/es-es/ea-play/terms/service-games-updates',
   'wwe-2k': () => 'https://support.2k.com/hc/en-us/articles/33058906107667-2K-Online-Services-Status',
@@ -114,8 +116,20 @@ const sportsSources = {
 // from an annual edition's number. Other editions stay undated.
 const sportsYears = {
   'eFootball PES 2021 SEASON UPDATE': 2020,
+  'Pro Evolution Soccer 2014': 2013, 'Pro Evolution Soccer 2015': 2014,
   'NBA 2K22': 2021, 'NBA 2K23': 2022, 'NBA 2K24': 2023,
   'WWE 2K23': 2023, 'WWE 2K24': 2024, 'WWE 2K25': 2025, 'WWE 2K26': 2026,
+};
+const catalogueSources = {
+  'the-legend-of-zelda': title => title === 'The Legend of Zelda: Four Swords' ? 'https://zelda.nintendo.com/about/' : 'https://www.nintendo.com/us/explore/characters/zelda/history/',
+  'half-life': title => ({'Half-Life': 'https://store.steampowered.com/app/70/HalfLife/', 'Half-Life: Opposing Force': 'https://store.steampowered.com/app/50/HalfLife_Opposing_Force/', 'Half-Life: Blue Shift': 'https://store.steampowered.com/app/130/HalfLife_Blue_Shift/', 'Half-Life 2': 'https://store.steampowered.com/app/220/HalfLife_2/', 'Half-Life 2: Episode One': 'https://store.steampowered.com/oldnews/?appids=70%2C220%2C380%2C420&feed=steam_announce', 'Half-Life 2: Episode Two': 'https://store.steampowered.com/oldnews/?appids=70%2C220%2C380%2C420&feed=steam_announce', 'Half-Life: Alyx': 'https://store.steampowered.com/app/546560/HalfLife_Alyx/'})[title],
+  'portal': title => title === 'Portal' ? 'https://store.steampowered.com/app/400/Portal/' : 'https://store.steampowered.com/app/620/Portal_2/',
+  'counter-strike': title => title === 'Counter-Strike: Global Offensive' ? 'https://store.steampowered.com/app/730/' : undefined,
+};
+const catalogueNotes = {
+  'Counter-Strike: Global Offensive': {en: 'Counter-Strike 2 was distributed as an upgrade to CS:GO; these are catalogued as distinct releases.', es: 'Counter-Strike 2 se distribuyó como actualización de CS:GO; se catalogan como lanzamientos distintos.'},
+  'Half-Life 2: Episode One': {en: 'Originally released separately; now included with Half-Life 2 on Steam.', es: 'Publicado originalmente por separado; ahora incluido con Half-Life 2 en Steam.'},
+  'Half-Life 2: Episode Two': {en: 'Originally released separately; now included with Half-Life 2 on Steam.', es: 'Publicado originalmente por separado; ahora incluido con Half-Life 2 en Steam.'},
 };
 // Only individually sourced facts; all other fields remain unknown pending review.
 const facts = {
@@ -185,8 +199,8 @@ for (const [filename, format, groups] of [['games', 'video_game', games], ['nove
       if (retained.has(id)) throw new Error(`Duplicate work: ${title} in ${franchise}`);
       retained.add(id);
       const author = filename === 'novels' && franchise === 'wizarding-world' ? {name: 'J.K. Rowling', source: 'https://www.bloomsbury.com/uk/author/jk-rowling/'} : filename === 'novels' && franchise === 'percy-jackson' ? {name: 'Rick Riordan', source: 'https://rickriordan.com/series/percy-jackson-and-the-olympians/'} : filename === 'novels' && franchise === 'hunger-games' ? {name: 'Suzanne Collins', source: 'https://www.suzannecollinsbooks.com/works.htm'} : filename === 'novels' && franchise === 'game-of-thrones' ? {name: 'George R. R. Martin', source: 'https://georgerrmartin.com/bibliography/'} : filename === 'novels' && franchise === 'dune' ? {name: 'Frank Herbert', source: 'https://www.penguinrandomhouse.com/authors/12693/frank-herbert/'} : filename === 'novels' && franchise === 'middle-earth' ? {name: 'J.R.R. Tolkien', source: 'https://www.tolkienestate.com/writing/the-lord-of-the-rings/'} : filename === 'novels' && franchise === 'the-witcher' ? {name: 'Andrzej Sapkowski', source: 'https://www.hachettebookgroup.com/series-list/andrzej-sapkowskis-witcher-series/'} : filename === 'novels' ? extraNovelSources[franchise] : null;
-      const sportsSource = filename === 'games' ? sportsSources[franchise]?.(title) : undefined;
-      seed.works.push({id, title, format, release_year: filename === 'games' ? sportsYears[title] ?? null : extraNovelYears[title] ?? null, review_status: 'needs_review', source_ids: [], ...(sportsSource ? {source_url: sportsSource} : {}), ...(author ? {creators: [{name: author.name, role: 'Author'}], source_url: extraNovelTitleSources[title] ?? author.source} : {}), ...facts[id]});
+      const sportsSource = filename === 'games' ? sportsSources[franchise]?.(title) ?? catalogueSources[franchise]?.(title) : undefined;
+      seed.works.push({id, title, format, release_year: filename === 'games' ? sportsYears[title] ?? null : extraNovelYears[title] ?? null, review_status: 'needs_review', source_ids: [], ...(sportsSource ? {source_url: sportsSource} : {}), ...(filename === 'games' && catalogueNotes[title] ? {release_note: catalogueNotes[title]} : {}), ...(author ? {creators: [{name: author.name, role: 'Author'}], source_url: extraNovelTitleSources[title] ?? author.source} : {}), ...facts[id]});
       seed.memberships.push({id: `membership--${id}`, work_id: id, franchise_id: franchise, continuity_id: null, review_status: 'needs_review', source_ids: []});
     });
   }

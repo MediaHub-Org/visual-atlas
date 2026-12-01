@@ -5,6 +5,7 @@ import { catalogueFranchises, creatorsOf, franchiseWorkIds, mediumOfFormat, merg
 import {runtimeMinutes, type RuntimeEntry} from './runtime';
 import type {LocalizedTitleEntry} from './localized-title';
 import {parseGameSequences} from './game-sequences';
+import {holdSmallUniverses} from './catalogue-policy';
 
 export type Person = { id: number; name: string };
 export type Credits = {
@@ -298,10 +299,14 @@ export function buildDataset(videoSeed: Seed, metadata?: ImportedMetadata | null
     const ids = new Set(existingRows.map(row => row.id));
     return [...existingRows, ...additions.filter(row => !ids.has(row.id))];
   };
+  const combinedMemberships = [...games.seed.memberships, ...(database?.memberships ?? []).filter(row => extraIds.has(row.work_id))];
+  // The user's minimum applies to the candidates under review, not unrelated
+  // existing franchises. Dota has four distinct works across media today.
+  const eligible = holdSmallUniverses([...games.seed.works, ...extraWorks], combinedMemberships, ['dota']);
   const seed = {...games.seed, franchises: unique(games.seed.franchises, database?.franchises ?? []),
     continuities: unique(games.seed.continuities, database?.continuities ?? []),
-    memberships: [...games.seed.memberships, ...(database?.memberships ?? []).filter(row => extraIds.has(row.work_id))],
-    works: [...games.seed.works, ...extraWorks].map(work => {
+    memberships: eligible.memberships,
+    works: eligible.works.map(work => {
       const row = corrections.get(work.id);
       const releases = releasesByWork.get(work.id) ?? [];
       const years = new Set(releases.map(release => release.year));

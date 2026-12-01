@@ -237,6 +237,16 @@
       "review_status": "needs_review"
     },
     {
+      "id": "half-life",
+      "name": "Half-Life",
+      "review_status": "needs_review"
+    },
+    {
+      "id": "portal",
+      "name": "Portal",
+      "review_status": "needs_review"
+    },
+    {
       "id": "dota",
       "name": "Dota",
       "review_status": "needs_review"
@@ -418,6 +428,69 @@
       "source_url": "https://www.ea.com/games/library/simulation/sport-simulation"
     },
     {
+      "id": "game--fifa-ea-sports-fc--17",
+      "title": "FIFA 2005",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.ea.com/legal/service-updates/a-h"
+    },
+    {
+      "id": "game--fifa-ea-sports-fc--18",
+      "title": "FIFA 06",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.ea.com/legal/service-updates/a-h"
+    },
+    {
+      "id": "game--fifa-ea-sports-fc--19",
+      "title": "FIFA 07",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.ea.com/legal/service-updates/a-h"
+    },
+    {
+      "id": "game--fifa-ea-sports-fc--20",
+      "title": "FIFA 08",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.ea.com/legal/service-updates/a-h"
+    },
+    {
+      "id": "game--fifa-ea-sports-fc--21",
+      "title": "FIFA 09",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.ea.com/legal/service-updates/a-h"
+    },
+    {
+      "id": "game--fifa-ea-sports-fc--22",
+      "title": "FIFA 10",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.ea.com/legal/service-updates/a-h"
+    },
+    {
+      "id": "game--fifa-ea-sports-fc--23",
+      "title": "FIFA 11",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.ea.com/legal/service-updates/a-h"
+    },
+    {
       "id": "game--pes-efootball--1",
       "title": "Pro Evolution Soccer 2017",
       "format": "video_game",
@@ -465,6 +538,33 @@
       "review_status": "needs_review",
       "source_ids": [],
       "source_url": "https://www.konami.com/games/eu/en/products/pes2021/"
+    },
+    {
+      "id": "game--pes-efootball--7",
+      "title": "Pro Evolution Soccer 2014",
+      "format": "video_game",
+      "release_year": 2013,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.konami.com/games/eu/en/products/pes2014/"
+    },
+    {
+      "id": "game--pes-efootball--8",
+      "title": "Pro Evolution Soccer 2015",
+      "format": "video_game",
+      "release_year": 2014,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.konami.com/games/us/en/topics/26/"
+    },
+    {
+      "id": "game--pes-efootball--9",
+      "title": "Pro Evolution Soccer 2016",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.konami.com/games/eu/en/products/pes2016/"
     },
     {
       "id": "game--nba-2k--1",
@@ -1788,7 +1888,8 @@
       "format": "video_game",
       "release_year": null,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "source_url": "https://www.nintendo.com/us/explore/characters/zelda/history/"
     },
     {
       "id": "game--the-legend-of-zelda--2",
@@ -1796,7 +1897,8 @@
       "format": "video_game",
       "release_year": null,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "source_url": "https://www.nintendo.com/us/explore/characters/zelda/history/"
     },
     {
       "id": "game--the-legend-of-zelda--3",
@@ -1804,7 +1906,8 @@
       "format": "video_game",
       "release_year": null,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "source_url": "https://www.nintendo.com/us/explore/characters/zelda/history/"
     },
     {
       "id": "game--the-legend-of-zelda--4",
@@ -1812,7 +1915,8 @@
       "format": "video_game",
       "release_year": null,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "source_url": "https://www.nintendo.com/us/explore/characters/zelda/history/"
     },
     {
       "id": "game--the-legend-of-zelda--5",
@@ -1820,7 +1924,152 @@
       "format": "video_game",
       "release_year": null,
       "review_status": "needs_review",
-      "source_ids": []
+      "source_ids": [],
+      "source_url": "https://www.nintendo.com/us/explore/characters/zelda/history/"
+    },
+    {
+      "id": "game--the-legend-of-zelda--6",
+      "title": "The Legend of Zelda: Link's Awakening",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.nintendo.com/us/explore/characters/zelda/history/"
+    },
+    {
+      "id": "game--the-legend-of-zelda--7",
+      "title": "The Legend of Zelda: Majora's Mask",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.nintendo.com/us/explore/characters/zelda/history/"
+    },
+    {
+      "id": "game--the-legend-of-zelda--8",
+      "title": "The Legend of Zelda: Oracle of Seasons",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.nintendo.com/us/explore/characters/zelda/history/"
+    },
+    {
+      "id": "game--the-legend-of-zelda--9",
+      "title": "The Legend of Zelda: Oracle of Ages",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.nintendo.com/us/explore/characters/zelda/history/"
+    },
+    {
+      "id": "game--the-legend-of-zelda--10",
+      "title": "The Legend of Zelda: Four Swords",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://zelda.nintendo.com/about/"
+    },
+    {
+      "id": "game--the-legend-of-zelda--11",
+      "title": "The Legend of Zelda: The Wind Waker",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.nintendo.com/us/explore/characters/zelda/history/"
+    },
+    {
+      "id": "game--the-legend-of-zelda--12",
+      "title": "The Legend of Zelda: Four Swords Adventures",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.nintendo.com/us/explore/characters/zelda/history/"
+    },
+    {
+      "id": "game--the-legend-of-zelda--13",
+      "title": "The Legend of Zelda: The Minish Cap",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.nintendo.com/us/explore/characters/zelda/history/"
+    },
+    {
+      "id": "game--the-legend-of-zelda--14",
+      "title": "The Legend of Zelda: Twilight Princess",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.nintendo.com/us/explore/characters/zelda/history/"
+    },
+    {
+      "id": "game--the-legend-of-zelda--15",
+      "title": "The Legend of Zelda: Phantom Hourglass",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.nintendo.com/us/explore/characters/zelda/history/"
+    },
+    {
+      "id": "game--the-legend-of-zelda--16",
+      "title": "The Legend of Zelda: Spirit Tracks",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.nintendo.com/us/explore/characters/zelda/history/"
+    },
+    {
+      "id": "game--the-legend-of-zelda--17",
+      "title": "The Legend of Zelda: Skyward Sword",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.nintendo.com/us/explore/characters/zelda/history/"
+    },
+    {
+      "id": "game--the-legend-of-zelda--18",
+      "title": "The Legend of Zelda: A Link Between Worlds",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.nintendo.com/us/explore/characters/zelda/history/"
+    },
+    {
+      "id": "game--the-legend-of-zelda--19",
+      "title": "The Legend of Zelda: Tri Force Heroes",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.nintendo.com/us/explore/characters/zelda/history/"
+    },
+    {
+      "id": "game--the-legend-of-zelda--20",
+      "title": "The Legend of Zelda: Tears of the Kingdom",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.nintendo.com/us/explore/characters/zelda/history/"
+    },
+    {
+      "id": "game--the-legend-of-zelda--21",
+      "title": "The Legend of Zelda: Echoes of Wisdom",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://www.nintendo.com/us/explore/characters/zelda/history/"
     },
     {
       "id": "game--sonic--1",
@@ -2381,6 +2630,108 @@
       "source_ids": []
     },
     {
+      "id": "game--counter-strike--5",
+      "title": "Counter-Strike: Global Offensive",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://store.steampowered.com/app/730/",
+      "release_note": {
+        "en": "Counter-Strike 2 was distributed as an upgrade to CS:GO; these are catalogued as distinct releases.",
+        "es": "Counter-Strike 2 se distribuyó como actualización de CS:GO; se catalogan como lanzamientos distintos."
+      }
+    },
+    {
+      "id": "game--half-life--1",
+      "title": "Half-Life",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://store.steampowered.com/app/70/HalfLife/"
+    },
+    {
+      "id": "game--half-life--2",
+      "title": "Half-Life: Opposing Force",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://store.steampowered.com/app/50/HalfLife_Opposing_Force/"
+    },
+    {
+      "id": "game--half-life--3",
+      "title": "Half-Life: Blue Shift",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://store.steampowered.com/app/130/HalfLife_Blue_Shift/"
+    },
+    {
+      "id": "game--half-life--4",
+      "title": "Half-Life 2",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://store.steampowered.com/app/220/HalfLife_2/"
+    },
+    {
+      "id": "game--half-life--5",
+      "title": "Half-Life 2: Episode One",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://store.steampowered.com/oldnews/?appids=70%2C220%2C380%2C420&feed=steam_announce",
+      "release_note": {
+        "en": "Originally released separately; now included with Half-Life 2 on Steam.",
+        "es": "Publicado originalmente por separado; ahora incluido con Half-Life 2 en Steam."
+      }
+    },
+    {
+      "id": "game--half-life--6",
+      "title": "Half-Life 2: Episode Two",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://store.steampowered.com/oldnews/?appids=70%2C220%2C380%2C420&feed=steam_announce",
+      "release_note": {
+        "en": "Originally released separately; now included with Half-Life 2 on Steam.",
+        "es": "Publicado originalmente por separado; ahora incluido con Half-Life 2 en Steam."
+      }
+    },
+    {
+      "id": "game--half-life--7",
+      "title": "Half-Life: Alyx",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://store.steampowered.com/app/546560/HalfLife_Alyx/"
+    },
+    {
+      "id": "game--portal--1",
+      "title": "Portal",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://store.steampowered.com/app/400/Portal/"
+    },
+    {
+      "id": "game--portal--2",
+      "title": "Portal 2",
+      "format": "video_game",
+      "release_year": null,
+      "review_status": "needs_review",
+      "source_ids": [],
+      "source_url": "https://store.steampowered.com/app/620/Portal_2/"
+    },
+    {
       "id": "game--dota--1",
       "title": "Dota 2",
       "format": "video_game",
@@ -2838,6 +3189,62 @@
       "source_ids": []
     },
     {
+      "id": "membership--game--fifa-ea-sports-fc--17",
+      "work_id": "game--fifa-ea-sports-fc--17",
+      "franchise_id": "fifa-ea-sports-fc",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--fifa-ea-sports-fc--18",
+      "work_id": "game--fifa-ea-sports-fc--18",
+      "franchise_id": "fifa-ea-sports-fc",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--fifa-ea-sports-fc--19",
+      "work_id": "game--fifa-ea-sports-fc--19",
+      "franchise_id": "fifa-ea-sports-fc",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--fifa-ea-sports-fc--20",
+      "work_id": "game--fifa-ea-sports-fc--20",
+      "franchise_id": "fifa-ea-sports-fc",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--fifa-ea-sports-fc--21",
+      "work_id": "game--fifa-ea-sports-fc--21",
+      "franchise_id": "fifa-ea-sports-fc",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--fifa-ea-sports-fc--22",
+      "work_id": "game--fifa-ea-sports-fc--22",
+      "franchise_id": "fifa-ea-sports-fc",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--fifa-ea-sports-fc--23",
+      "work_id": "game--fifa-ea-sports-fc--23",
+      "franchise_id": "fifa-ea-sports-fc",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
       "id": "membership--game--pes-efootball--1",
       "work_id": "game--pes-efootball--1",
       "franchise_id": "pes-efootball",
@@ -2880,6 +3287,30 @@
     {
       "id": "membership--game--pes-efootball--6",
       "work_id": "game--pes-efootball--6",
+      "franchise_id": "pes-efootball",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--pes-efootball--7",
+      "work_id": "game--pes-efootball--7",
+      "franchise_id": "pes-efootball",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--pes-efootball--8",
+      "work_id": "game--pes-efootball--8",
+      "franchise_id": "pes-efootball",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--pes-efootball--9",
+      "work_id": "game--pes-efootball--9",
       "franchise_id": "pes-efootball",
       "continuity_id": null,
       "review_status": "needs_review",
@@ -4158,6 +4589,134 @@
       "source_ids": []
     },
     {
+      "id": "membership--game--the-legend-of-zelda--6",
+      "work_id": "game--the-legend-of-zelda--6",
+      "franchise_id": "the-legend-of-zelda",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--the-legend-of-zelda--7",
+      "work_id": "game--the-legend-of-zelda--7",
+      "franchise_id": "the-legend-of-zelda",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--the-legend-of-zelda--8",
+      "work_id": "game--the-legend-of-zelda--8",
+      "franchise_id": "the-legend-of-zelda",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--the-legend-of-zelda--9",
+      "work_id": "game--the-legend-of-zelda--9",
+      "franchise_id": "the-legend-of-zelda",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--the-legend-of-zelda--10",
+      "work_id": "game--the-legend-of-zelda--10",
+      "franchise_id": "the-legend-of-zelda",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--the-legend-of-zelda--11",
+      "work_id": "game--the-legend-of-zelda--11",
+      "franchise_id": "the-legend-of-zelda",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--the-legend-of-zelda--12",
+      "work_id": "game--the-legend-of-zelda--12",
+      "franchise_id": "the-legend-of-zelda",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--the-legend-of-zelda--13",
+      "work_id": "game--the-legend-of-zelda--13",
+      "franchise_id": "the-legend-of-zelda",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--the-legend-of-zelda--14",
+      "work_id": "game--the-legend-of-zelda--14",
+      "franchise_id": "the-legend-of-zelda",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--the-legend-of-zelda--15",
+      "work_id": "game--the-legend-of-zelda--15",
+      "franchise_id": "the-legend-of-zelda",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--the-legend-of-zelda--16",
+      "work_id": "game--the-legend-of-zelda--16",
+      "franchise_id": "the-legend-of-zelda",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--the-legend-of-zelda--17",
+      "work_id": "game--the-legend-of-zelda--17",
+      "franchise_id": "the-legend-of-zelda",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--the-legend-of-zelda--18",
+      "work_id": "game--the-legend-of-zelda--18",
+      "franchise_id": "the-legend-of-zelda",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--the-legend-of-zelda--19",
+      "work_id": "game--the-legend-of-zelda--19",
+      "franchise_id": "the-legend-of-zelda",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--the-legend-of-zelda--20",
+      "work_id": "game--the-legend-of-zelda--20",
+      "franchise_id": "the-legend-of-zelda",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--the-legend-of-zelda--21",
+      "work_id": "game--the-legend-of-zelda--21",
+      "franchise_id": "the-legend-of-zelda",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
       "id": "membership--game--sonic--1",
       "work_id": "game--sonic--1",
       "franchise_id": "sonic",
@@ -4697,6 +5256,86 @@
       "id": "membership--game--counter-strike--4",
       "work_id": "game--counter-strike--4",
       "franchise_id": "counter-strike",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--counter-strike--5",
+      "work_id": "game--counter-strike--5",
+      "franchise_id": "counter-strike",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--half-life--1",
+      "work_id": "game--half-life--1",
+      "franchise_id": "half-life",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--half-life--2",
+      "work_id": "game--half-life--2",
+      "franchise_id": "half-life",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--half-life--3",
+      "work_id": "game--half-life--3",
+      "franchise_id": "half-life",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--half-life--4",
+      "work_id": "game--half-life--4",
+      "franchise_id": "half-life",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--half-life--5",
+      "work_id": "game--half-life--5",
+      "franchise_id": "half-life",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--half-life--6",
+      "work_id": "game--half-life--6",
+      "franchise_id": "half-life",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--half-life--7",
+      "work_id": "game--half-life--7",
+      "franchise_id": "half-life",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--portal--1",
+      "work_id": "game--portal--1",
+      "franchise_id": "portal",
+      "continuity_id": null,
+      "review_status": "needs_review",
+      "source_ids": []
+    },
+    {
+      "id": "membership--game--portal--2",
+      "work_id": "game--portal--2",
+      "franchise_id": "portal",
       "continuity_id": null,
       "review_status": "needs_review",
       "source_ids": []

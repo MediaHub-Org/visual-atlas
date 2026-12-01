@@ -59,7 +59,8 @@ describe('the committed families file', () => {
   const seed = JSON.parse(readFileSync(new URL('../public/data/media_atlas_seed.json', import.meta.url), 'utf8'));
   it('only names franchises and continuities that exist in the seed', () => {
     const text = JSON.parse(readFileSync(new URL('../public/data/media_text_seed.json', import.meta.url), 'utf8'));
-    const franchiseIds = new Set([...seed.franchises, ...text.franchises].map(f => f.id));
+    const games = JSON.parse(readFileSync(new URL('../public/data/media_games_seed.json', import.meta.url), 'utf8'));
+    const franchiseIds = new Set([...seed.franchises, ...text.franchises, ...games.franchises].map(f => f.id));
     const continuityIds = new Set(seed.continuities.map(c => c.id));
     for (const family of parseFamilies(file)) {
       for (const id of family.franchiseIds) assert.ok(franchiseIds.has(id), id);
@@ -69,10 +70,10 @@ describe('the committed families file', () => {
       }
     }
   });
-  it('holds exactly the families the owner approved (Marvel, DC, Disney/Pixar as a fan theory) and not Insidious', () => {
+  it('keeps the approved families and the sourced Half-Life / Portal group', () => {
     const families = parseFamilies(file);
-    assert.deepEqual(families.map(f => f.id), ['marvel', 'dc', 'disney-pixar']);
-    assert.deepEqual(families.map(f => f.theory), [false, false, true]);
+    assert.deepEqual(families.map(f => f.id), ['marvel', 'dc', 'disney-pixar', 'half-life-portal']);
+    assert.deepEqual(families.map(f => f.theory), [false, false, true, false]);
     assert.ok(!families.some(f => f.franchiseIds.includes('insidious')));
     assert.ok(file.approved_by_owner === true);
   });
