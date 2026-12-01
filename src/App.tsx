@@ -13,6 +13,7 @@ import {BASE, DEV} from './base';
 import {SettingsPanel} from './components/SettingsPanel';
 import {placesOf} from './locations';
 import {TvCatalogue} from './components/TvCatalogue';
+import {TV_FORMATS} from './tv-formats';
 import {localizedTitle} from './localized-title';
 import {franchiseGroups} from './franchise-groups';
 
@@ -21,7 +22,7 @@ type Sort = 'releaseAsc' | 'releaseDesc' | 'title' | 'titleDesc';
 type Format = 'All' | 'Film' | 'Series' | 'Short film' | 'Anime' | 'Cartoon' | 'Comic' | 'Manga' | 'Graphic novel' | 'Novel' | 'Video game';
 const FORMATS = FORMATS_BY_MEDIUM as Record<Catalogue, Exclude<Format, 'All'>[]>;
 /** Tabs per catalogue: text media has no in-world order yet. */
-const VIEWS_BY_MEDIUM: Record<Catalogue, View[]> = {all: ['cards', 'sequence', 'timeline'], video: ['cards', 'sequence', 'timeline'], text: ['cards', 'sequence', 'timeline'], game: ['cards', 'sequence', 'timeline']};
+const VIEWS_BY_MEDIUM: Record<Catalogue, View[]> = {all: ['cards', 'sequence', 'timeline'], video: ['cards', 'sequence', 'timeline'], text: ['cards', 'sequence', 'timeline'], game: ['cards', 'sequence', 'timeline'], 'video,text': ['cards', 'sequence', 'timeline'], 'video,game': ['cards', 'sequence', 'timeline'], 'text,game': ['cards', 'sequence', 'timeline']};
 
 /** The dashboard's tabs. Hierarchy is no longer a tab: only the sidebar's "+N more" companies link opens it. */
 const VIEWS: View[] = ['cards', 'sequence', 'timeline'];
@@ -40,11 +41,11 @@ function readUrl() {
   const sort = params.get('sort') as Sort | null;
   const format = params.get('format');
   // The catalogue decides which views and formats exist: a URL cannot ask for a hidden one.
-  const media = parseMedium(params.get('media'));
+  const media = params.get('media') === 'tv' ? 'video' : parseMedium(params.get('media'));
   return {
     // A bare address is the welcome page; any parameter (the dashboard always writes media=) opens a catalogue.
     welcome: params.size === 0,
-    tv: params.get('media') === 'tv',
+    tv: params.get('media') === 'tv' || (params.get('section') === 'tv' && inCatalogue('video', media)),
     query: params.get('q') ?? '',
     franchise: params.get('franchise') ?? 'All',
     company: params.get('company') ?? '',
@@ -233,12 +234,18 @@ export default function App() {
   /** Open a catalogue's dashboard (from the welcome page or the sidebar switch). */
   function enter(next: Catalogue) {
     setWelcome(false);
+    setShowTv(false);
     switchMedium(next);
     window.scrollTo({top: 0});
   }
 
   function openTv() {
-    history.pushState(null, '', `${location.pathname}?media=tv`);
+    const next = inCatalogue('video', medium) ? medium : 'video';
+    setMedium(next);
+    setWelcome(false);
+    setSelected('');
+    const params = new URLSearchParams({media: next, section: 'tv'});
+    history.pushState(null, '', `${location.pathname}?${params}`);
     setShowTv(true);
     window.scrollTo({top: 0});
   }
@@ -419,8 +426,6 @@ export default function App() {
     window.scrollTo({top: 0});
   }
 
-  if (showTv) return <TvCatalogue t={t} language={settings.language} onLanguage={language => settings.set({language})} onHome={goHome} posters={posters} cardStyle={settings.cardStyle} onCardStyle={cardStyle => settings.set({cardStyle})}/>;
-
   return <div className={`app ${welcome ? 'is-welcome' : ''}`}>
     {!welcome && <Sidebar
       dataset={dataset ?? {works: [], worksById: new Map(), people: new Map(), calendars: new Map(), families: [], adaptations: [], textSources: [], chronologySources: [], franchises: [], companies: new Map(), roots: [], sequences: [], tags: [], workTags: new Map(), publishers: [], stats: {films: 0, series: 0, textWorks: 0, franchises: 0, companies: 0}}}
@@ -441,17 +446,17 @@ export default function App() {
             <span>/</span>
             <button onClick={() => { setFranchise('All'); setUniverse(''); setCompany(''); setView('cards'); }}>{t(`media.${medium}`)}</button>
             <span>/</span>
-            <strong>{companyName ?? (franchise === 'All' ? (family?.name ?? t('nav.explore')) : franchise)}</strong>
+            <strong>{showTv ? t('tv.entry') : companyName ?? (franchise === 'All' ? (family?.name ?? t('nav.explore')) : franchise)}</strong>
           </>}
         </div>
         {/* Search lives in the top bar, on every page: typing on the welcome page opens the results. */}
-        <label className="search top-search">
+        {!showTv && <label className="search top-search">
           <span aria-hidden="true">⌕</span>
           <input ref={searchRef} type="search" aria-label={t('search.label')} placeholder={t('search.placeholder')} value={query}
             onChange={event => { setQuery(event.target.value); if (welcome && event.target.value) { setWelcome(false); setView('cards'); setSelected(''); } }}/>
           {query && <button type="button" className="search-clear" aria-label={t('search.clear')} onClick={() => { setQuery(''); searchRef.current?.focus(); }}>✕</button>}
           <kbd aria-hidden="true">/</kbd>
-        </label>
+        </label>}
         <div className="top-actions">
           <span className="top-note">{t('top.note')} <b>✳</b></span>
           <button className="icon-button settings-button" aria-label={t('nav.settings')} title={t('nav.settings')} onClick={() => setSettingsOpen(true)}>⚙</button>
@@ -465,7 +470,7 @@ export default function App() {
             ? <div className="state"><p>{t('common.loading')}</p></div>
             : <>
               {welcome ? <Welcome dataset={dataset} posters={posters} t={t} onEnter={openFromWelcome} onTv={openTv}
-                onWork={id => { const work = dataset.worksById.get(id); if (work) { enter(work.medium); setDecade(null); setSelected(id); } }}/> :               <section className="collection">
+                onWork={id => { const work = dataset.worksById.get(id); if (work) { enter(work.medium); setDecade(null); setSelected(id); } }}/> : showTv ? <TvCatalogue embedded t={t} language={settings.language} onLanguage={language => settings.set({language})} onHome={() => setShowTv(false)} posters={posters} cardStyle={settings.cardStyle} onCardStyle={cardStyle => settings.set({cardStyle})}/> : <section className="collection">
                 <div className="section-heading">
                   <div>
                     <div className="eyebrow"><span/>{t(`media.${medium}`).toUpperCase()} · {t('collection.eyebrow')}</div>
@@ -475,17 +480,19 @@ export default function App() {
                       ...(medium === 'game' ? [`${filtered.length} ${t('format.Video game')}`] : medium === 'text'
                         ? FORMATS.text.map(option => `${filtered.filter(work => work.format === option).length} ${t(`format.${option}`)}`)
                         : [
+                          ...(inCatalogue('video', medium) ? [
                           qty(t, filtered.filter(work => work.format === 'Film').length, 'noun.film', 'noun.films'),
                           qty(t, filtered.filter(work => work.format === 'Series').length, 'noun.seriesOne', 'noun.seriesMany'),
                           ...(filtered.some(work => work.format === 'Short film') ? [qty(t, filtered.filter(work => work.format === 'Short film').length, 'noun.short', 'noun.shorts')] : []),
-                          ...(medium === 'all' ? [`${filtered.filter(work => work.medium === 'text').length} ${t('stats.textWorks').toLowerCase()}`] : []),
-                          ...(medium === 'all' ? [`${filtered.filter(work => work.medium === 'game').length} ${t('format.Video game')}`] : []),
+                          ] : []),
+                          ...(inCatalogue('text', medium) ? [`${filtered.filter(work => work.medium === 'text').length} ${t('stats.textWorks').toLowerCase()}`] : []),
+                          ...(inCatalogue('game', medium) ? [`${filtered.filter(work => work.medium === 'game').length} ${t('format.Video game')}`] : []),
                         ]),
                     ].join(' · ') : t('collection.body')}</p>
                   </div>
                 </div>
 
-                {medium !== 'text' && remasterCount > 0 && <div className="toolbar">
+                {inCatalogue('video', medium) && remasterCount > 0 && <div className="toolbar">
                   <button className={`chip ${settings.remasters ? 'active' : ''}`} aria-pressed={settings.remasters} title={t('remaster.hint')} onClick={() => settings.set({remasters: !settings.remasters})}>
                     {t('remaster.label')}: {t(settings.remasters ? 'remaster.on' : 'remaster.off')} ({remasterCount})
                   </button>
@@ -511,6 +518,7 @@ export default function App() {
                   {formatPills.map(entry => <button key={entry.id} className={`chip ${format === entry.id ? 'active' : ''}`} aria-pressed={format === entry.id} onClick={() => setFormat(format === entry.id ? 'All' : entry.id as Format)}>
                     {t(`format.${entry.id}` as 'format.Manga')} <span>{entry.count}</span>
                   </button>)}
+                  {inCatalogue('video', medium) && <button className="chip" onClick={openTv}>▣ {t('tv.entry')} <span>{TV_FORMATS.reduce((total, entry) => total + entry.versions.length, 0)}</span></button>}
                 </div>
 
                 {/* Universes: families first, then the largest; the rest behind "+N more". */}
@@ -606,12 +614,12 @@ export default function App() {
                 </p>
                 <p className="footer-credits">
                   {/* Wikis grouped by licence: Memory Alpha is CC BY-NC, the others CC BY-SA. */}
-                  {medium !== 'text' && dataset.chronologySources.length > 0 && <span>{t('inworld.footer')} {[...new Set(dataset.chronologySources.map(source => source.licence))].map((licence, group) => <span key={licence}>
+                  {inCatalogue('video', medium) && dataset.chronologySources.length > 0 && <span>{t('inworld.footer')} {[...new Set(dataset.chronologySources.map(source => source.licence))].map((licence, group) => <span key={licence}>
                     {group > 0 && '; '}{dataset.chronologySources.filter(source => source.licence === licence).map((source, index) => <span key={source.name}>
                       {index > 0 && ', '}<a href={source.licenceUrl || undefined} target="_blank" rel="noreferrer">{source.name}</a>
                     </span>)} ({licence})
                   </span>)}</span>}
-                  {medium !== 'video' && dataset.textSources.map(source => <span key={source}><a href={source === 'anilist' ? 'https://anilist.co/' : 'https://comicvine.gamespot.com/'} target="_blank" rel="noreferrer">{t(`textSource.${source}`)}</a></span>)}
+                  {inCatalogue('text', medium) && dataset.textSources.map(source => <span key={source}><a href={source === 'anilist' ? 'https://anilist.co/' : 'https://comicvine.gamespot.com/'} target="_blank" rel="noreferrer">{t(`textSource.${source}`)}</a></span>)}
                   <span className="footer-tmdb"><a href="https://www.themoviedb.org/" target="_blank" rel="noreferrer"><img src={`${BASE}tmdb-logo.svg`} alt="TMDB" width="44"/></a> {t('poster.attribution')}</span>
                 </p>
               </footer>

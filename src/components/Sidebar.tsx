@@ -2,18 +2,18 @@ import {useMemo, useState} from 'react';
 import type {Dataset} from '../data';
 import {BASE} from '../base';
 import type {TFn} from '../i18n';
-import {inCatalogue, type Catalogue} from '../medium';
+import {inCatalogue, toggleMedium, type Catalogue, type Medium} from '../medium';
 
 /** Icon of each catalogue, shown alone on the narrow sidebar rail. */
-export const MEDIUM_ICON: Record<Catalogue, string> = {all: '✳', video: '▶', text: '❏', game: '🎮'};
-const CATALOGUES: Catalogue[] = ['all', 'video', 'text', 'game'];
+export const MEDIUM_ICON: Record<'all' | Medium, string> = {all: '✳', video: '▶', text: '❏', game: '🎮'};
+const CATALOGUES: Medium[] = ['video', 'text', 'game'];
 /** How many media groups the sidebar lists before "More". */
 const SHORT_LIST = 10;
 
 /** All | Watch | Read catalogue switch. It lives only in the sidebar and on the welcome page. */
 export function MediaSwitch({medium, onMedium, t}: {medium: Catalogue | null; onMedium: (medium: Catalogue) => void; t: TFn}) {
   return <div className="segmented media-switch" role="group" aria-label={t('media.label')}>
-    {CATALOGUES.map(option => <button key={option} className={medium === option ? 'selected' : ''} aria-pressed={medium === option} aria-label={t(`media.${option}`)} title={t(`media.${option}Hint`)} onClick={() => onMedium(option)}>
+    {CATALOGUES.map(option => <button key={option} className={medium && inCatalogue(option, medium) ? 'selected' : ''} aria-pressed={!!medium && inCatalogue(option, medium)} aria-label={t(`media.${option}`)} title={t(`media.${option}Hint`)} onClick={() => onMedium(toggleMedium(medium ?? option, option))}>
       <i aria-hidden="true">{MEDIUM_ICON[option]}</i><b>{t(`media.${option}`)}</b>
     </button>)}
   </div>;
@@ -89,7 +89,6 @@ export function Sidebar({dataset, t, medium, onMedium, company, onCompany, onHom
 
     <div className="side-scroll">
       <MediaSwitch medium={medium} onMedium={onMedium} t={t}/>
-      <button className="chip tv-side-entry" title={t('tv.entry')} aria-label={t('tv.entry')} onClick={onTv}><span aria-hidden="true">▣</span><b>{t('tv.entry')}</b></button>
 
       <div className="side-filters">
         <div className="side-section">{t('nav.groups')}</div>

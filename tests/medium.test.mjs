@@ -1,6 +1,19 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { adaptationsFor, catalogueFranchises, clampFormat, clampView, franchiseWorkIds, mediumOfFormat, mergeTextSeed, matchesFormat, parseMedium, facetLists, withoutRemasters, creatorsOf, matchesSetting, parseSetting, settingCounts } from '../src/medium.ts';
+import { adaptationsFor, catalogueFranchises, clampFormat, clampView, franchiseWorkIds, mediumOfFormat, mergeTextSeed, matchesFormat, parseMedium, facetLists, withoutRemasters, creatorsOf, matchesSetting, parseSetting, settingCounts, toggleMedium, inCatalogue } from '../src/medium.ts';
+
+it('supports independent and combined media without allowing an empty selection', () => {
+  assert.equal(toggleMedium('all', 'game'), 'video,text');
+  assert.equal(toggleMedium('video,text', 'text'), 'video');
+  assert.equal(toggleMedium('video', 'video'), 'video');
+  assert.equal(toggleMedium('video', 'game'), 'video,game');
+  assert.equal(toggleMedium('video,game', 'text'), 'all');
+  assert.equal(parseMedium('game,text'), 'text,game');
+  assert.equal(inCatalogue('video', 'text,game'), false);
+  assert.equal(inCatalogue('text', 'text,game'), true);
+  assert.equal(clampFormat('Video game', 'video,game'), 'Video game');
+  assert.equal(clampFormat('Novel', 'video,game'), 'All');
+});
 
 describe('mediumOfFormat', () => {
   it('maps the four video formats and the three text formats', () => {

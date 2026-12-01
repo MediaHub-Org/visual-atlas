@@ -159,6 +159,15 @@ labels such as «Doctor Who: original series» or «Doraemon: 1979 series».
 
 ## Text media (comics & manga)
 
+The sidebar's Watch, Read and Play buttons can be selected independently or in
+combination. At least one stays active; the welcome page's All button selects
+all three. Pair selections use `?media=video,text`, `?media=video,game` or
+`?media=text,game`; existing single-media and `?media=all` links still work.
+TV formats are reached through the Format row whenever Watch is selected, and
+open inside the atlas with the sidebar. Existing `?media=tv` links still open
+the TV view. TV versions have their own filters and are not included in the
+other works' counts or timelines.
+
 **Games and novels pilot:** Play (`?media=game`) includes an initial, incomplete
 selection of games; novels appear in Read and All. The browser merges the
 provisional `media_games_seed.json` and `media_novels_seed.json` alongside the

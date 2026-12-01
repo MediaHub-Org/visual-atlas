@@ -59,7 +59,7 @@ function TvDetailPanel({format, version, counts, posters, language, t, onClose, 
   </div>;
 }
 
-export function TvCatalogue({t, language, onLanguage, onHome, posters, cardStyle, onCardStyle}: {t: TFn; language: Language; onLanguage: (language: Language) => void; onHome: () => void; posters: PosterLookup; cardStyle: CardStyle; onCardStyle: (style: CardStyle) => void}) {
+export function TvCatalogue({t, language, onLanguage, onHome, posters, cardStyle, onCardStyle, embedded = false}: {t: TFn; language: Language; onLanguage: (language: Language) => void; onHome: () => void; posters: PosterLookup; cardStyle: CardStyle; onCardStyle: (style: CardStyle) => void; embedded?: boolean}) {
   const [query, setQuery] = useState('');
   const [family, setFamily] = useState('');
   const [kind, setKind] = useState('');
@@ -97,7 +97,8 @@ export function TvCatalogue({t, language, onLanguage, onHome, posters, cardStyle
   }, []);
   const openDetail = useCallback((id: string) => {
     const params = new URLSearchParams(location.search);
-    params.set('media', 'tv'); params.set('tvwork', id);
+    if (params.get('media') !== 'tv') params.set('section', 'tv');
+    params.set('tvwork', id);
     history.pushState(null, '', `${location.pathname}?${params}`);
     setSelectedId(id);
   }, []);
@@ -108,9 +109,11 @@ export function TvCatalogue({t, language, onLanguage, onHome, posters, cardStyle
     setSelectedId('');
   }, []);
   const selection = findTvVersion(selectedId);
-  return <main className="tv-page">
-    <header className="tv-header"><button className="brand" onClick={onHome}><span className="brand-icon">✳</span> FRAME<span className="brand-dot">.</span></button><div className="tv-header-actions"><button className="chip" aria-label={t('tv.language')} onClick={() => onLanguage(language === 'es' ? 'en' : 'es')}>{language === 'es' ? 'ES / EN' : 'EN / ES'}</button><button className="chip" onClick={onHome}>← {t('tv.back')}</button></div></header>
+  const Root = embedded ? 'div' : 'main';
+  return <Root className={`tv-page${embedded ? ' tv-embedded' : ''}`}>
+    {!embedded && <header className="tv-header"><button className="brand" onClick={onHome}><span className="brand-icon">✳</span> FRAME<span className="brand-dot">.</span></button><div className="tv-header-actions"><button className="chip" aria-label={t('tv.language')} onClick={() => onLanguage(language === 'es' ? 'en' : 'es')}>{language === 'es' ? 'ES / EN' : 'EN / ES'}</button><button className="chip" onClick={onHome}>← {t('tv.back')}</button></div></header>}
     <section className="tv-content">
+      {embedded && <button className="chip" onClick={onHome}>← {t('tv.back')}</button>}
       <div className="eyebrow"><span/> {t('tv.eyebrow')}</div>
       <h1>{t('tv.title')}</h1>
       <p className="tv-intro">{t('tv.intro')}</p>
@@ -136,5 +139,5 @@ export function TvCatalogue({t, language, onLanguage, onHome, posters, cardStyle
       <p className="muted footer-tmdb"><img src={`${BASE}tmdb-logo.svg`} alt="TMDB" width="44"/> {t('poster.attribution')}</p>
     </section>
     {selection && <TvDetailPanel format={selection.format} version={selection.version} counts={tvCounts(details[selectedId])} posters={posters} language={language} t={t} onClose={closeDetail} onSelect={openDetail}/>}
-  </main>;
+  </Root>;
 }

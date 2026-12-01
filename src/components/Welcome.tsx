@@ -100,7 +100,6 @@ export function Welcome({dataset, posters, t, onEnter, onWork, onTv}: {
           {(['all', 'video', 'text', 'game'] as const).map(option => <button key={option} className={option === 'all' ? 'w-btn primary' : 'w-btn'} onClick={() => onEnter({medium: option})}>
             <i aria-hidden="true">{MEDIUM_ICON[option]}</i> {t(`media.${option}`)}
           </button>)}
-          <button className="w-btn" onClick={onTv}>▣ {t('tv.entry')}</button>
         </div>
       </div>
       <div className="w-collage">

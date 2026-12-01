@@ -4,11 +4,20 @@
 
 export type Medium = 'video' | 'text' | 'game';
 /** What the dashboard shows: one medium, or both together ('all', the default). */
-export type Catalogue = Medium | 'all';
+export type Catalogue = Medium | 'all' | 'video,text' | 'video,game' | 'text,game';
 
 /** Whether a work of `medium` belongs to the open catalogue. */
 export function inCatalogue(medium: Medium, catalogue: Catalogue): boolean {
-  return catalogue === 'all' || medium === catalogue;
+  return catalogue === 'all' || catalogue.split(',').includes(medium);
+}
+/** Toggle one medium, keeping at least one selected and a canonical URL order. */
+export function toggleMedium(catalogue: Catalogue, medium: Medium): Catalogue {
+  const all: Medium[] = ['video', 'text', 'game'];
+  const selected = all.filter(item => inCatalogue(item, catalogue));
+  const next = selected.includes(medium) ? selected.filter(item => item !== medium) : [...selected, medium];
+  if (!next.length) return catalogue;
+  if (next.length === 3) return 'all';
+  return all.filter(item => next.includes(item)).join(',') as Catalogue;
 }
 export type Adaptation = {
   id: string;
@@ -27,7 +36,12 @@ export function mediumOfFormat(format: string): Medium {
 
 /** The `media` URL parameter: "video" or "text" open one catalogue; anything else (or nothing) opens both. */
 export function parseMedium(raw: string | null): Catalogue {
-  return raw === 'text' || raw === 'video' || raw === 'game' ? raw : 'all';
+  if (raw === 'text' || raw === 'video' || raw === 'game') return raw;
+  const items = raw?.split(',') ?? [];
+  if (items.length === 2 && new Set(items).size === 2 && items.every(item => ['video', 'text', 'game'].includes(item))) {
+    return ['video', 'text', 'game'].filter(item => items.includes(item)).join(',') as Catalogue;
+  }
+  return 'all';
 }
 
 /** Franchises with at least one work of the given medium. */
@@ -194,6 +208,9 @@ const VIEWS_BY_MEDIUM: Record<Catalogue, string[]> = {
   video: ['cards', 'sequence', 'timeline', 'hierarchy'],
   text: ['cards', 'sequence', 'timeline'],
   game: ['cards', 'sequence', 'timeline'],
+  'video,text': ['cards', 'sequence', 'timeline', 'hierarchy'],
+  'video,game': ['cards', 'sequence', 'timeline', 'hierarchy'],
+  'text,game': ['cards', 'sequence', 'timeline'],
 };
 /** Format filter values of each catalogue. */
 export const FORMATS_BY_MEDIUM: Record<Catalogue, string[]> = {
@@ -201,6 +218,9 @@ export const FORMATS_BY_MEDIUM: Record<Catalogue, string[]> = {
   video: ['Film', 'Series', 'Short film', 'Anime', 'Cartoon'],
   text: ['Manga', 'Comic', 'Graphic novel', 'Novel'],
   game: ['Video game'],
+  'video,text': ['Film', 'Series', 'Short film', 'Anime', 'Cartoon', 'Manga', 'Comic', 'Graphic novel', 'Novel'],
+  'video,game': ['Film', 'Series', 'Short film', 'Anime', 'Cartoon', 'Video game'],
+  'text,game': ['Manga', 'Comic', 'Graphic novel', 'Novel', 'Video game'],
 };
 
 /** A view the medium does not offer (or an unknown one) becomes 'cards'. */
