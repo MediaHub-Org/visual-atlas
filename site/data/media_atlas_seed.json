@@ -451,7 +451,7 @@
     {
       "id": "source--film--elden-ring-a24",
       "title": "Elden Ring (Film)",
-      "url": "https://a24films.com/films/elden-ring",
+      "url": "https://www.imdb.com/title/tt32896542/",
       "source_type": "website",
       "retrieved_at": null,
       "verification_status": "needs_review"
@@ -34442,7 +34442,7 @@
       "source_ids": [
         "source--film--elden-ring-a24"
       ],
-      "source_url": "https://a24films.com/films/elden-ring",
+      "source_url": "https://www.imdb.com/title/tt32896542/",
       "animation_classification": null,
       "synopsis": null,
       "artwork": null,
