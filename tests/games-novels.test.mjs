@@ -104,6 +104,20 @@ test('fresh IGDB game metadata enriches release dates and credits without replac
   } finally { await server.close(); }
 });
 
+test('a recorded source page becomes the origin link of a game and a comic', async () => {
+  const server = await createServer({configFile: false, server: {middlewareMode: true}, appType: 'custom', logLevel: 'silent'});
+  try {
+    const {buildDataset} = await server.ssrLoadModule('/src/data.ts');
+    const pages = read('source_pages');
+    const dataset = buildDataset(read('media_atlas_seed'), null, null, [], [], read('media_text_seed'), null, null, null, read('media_games_seed'), read('media_novels_seed'), null, null, [], undefined, pages);
+    for (const id of ['game--portal--2', 'text--amazing-spider-man-comic']) {
+      const work = dataset.worksById.get(id);
+      assert.ok(work, `${id} is in the catalogue`);
+      assert.deepEqual(work.originLinks.filter(link => link.url === pages.entries[id].url).map(link => link.label), [pages.entries[id].provider === 'igdb' ? 'IGDB' : 'Comic Vine']);
+    }
+  } finally { await server.close(); }
+});
+
 test('game story view groups works without inventing their narrative order', async () => {
   const server = await createServer({configFile: false, server: {middlewareMode: true}, appType: 'custom', logLevel: 'silent'});
   try {
