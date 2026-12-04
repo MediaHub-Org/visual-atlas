@@ -36,6 +36,7 @@ if (!key) {
 const seedPath = join(root, 'public', 'data', 'media_text_seed.json');
 const sourcePath = join(root, 'public', 'data', 'source_pages.json');
 const reviewPath = join(root, 'docs', 'comicvine-review.md');
+const NOTES_MARKER = '<!-- curator notes: kept across runs -->';
 const cachePath = join(root, 'out', 'audit', 'comicvine-candidates.json');
 const seed = await readJson(seedPath, {works: [], companies: [], work_company_credits: []});
 const previous = await readJson(sourcePath, {entries: {}});
@@ -43,7 +44,9 @@ const cached = flag('refresh') ? {works: {}} : await readJson(cachePath, {works:
 if (typeof cached.works !== 'object' || cached.works === null) cached.works = {};
 const entries = {...publicSourcePages(previous).entries};
 
-const companies = new Map((Array.isArray(seed.companies) ? seed.companies : [])
+// The text seed reuses some company rows of the video seed (DC, Shueisha), so both are read.
+const videoSeed = await readJson(join(root, 'public', 'data', 'media_atlas_seed.json'), {companies: []});
+const companies = new Map([videoSeed.companies, seed.companies].flatMap((rows) => (Array.isArray(rows) ? rows : []))
   .filter((row) => row && typeof row.id === 'string').map((row) => [row.id, row.name]));
 const originalPublisher = new Map();
 for (const credit of Array.isArray(seed.work_company_credits) ? seed.work_company_credits : []) {
@@ -191,7 +194,10 @@ if (!dryRun) {
     console.log('Partial run: docs/comicvine-review.md was left unchanged (see out/audit/comicvine-review-partial.md).');
   } else {
     await mkdir(join(root, 'docs'), {recursive: true});
-    await writeFile(reviewPath, `${lines.join('\n')}\n`);
+    // The curator's notes after NOTES_MARKER are hand-written and survive every run.
+    const previousReview = await readFile(reviewPath, 'utf8').catch(() => '');
+    const notes = previousReview.includes(NOTES_MARKER) ? previousReview.slice(previousReview.indexOf(NOTES_MARKER)) : '';
+    await writeFile(reviewPath, `${lines.join('\n')}\n${notes}`);
   }
 }
 
