@@ -5,6 +5,7 @@ import {join} from 'node:path';
 import {tmdbExpiry} from './scripts/tmdb-cache.mjs';
 import {PGlite} from '@electric-sql/pglite';
 import {reviewedWorks, workReview, saveWorkReview, pendingWorks, catalogueRecords} from './db/atlas.mjs';
+import {sourceUrl} from './src/source-link';
 
 // PGlite holds an exclusive filesystem lock. Queue local requests and close
 // each connection before resolving, including when a query fails.
@@ -159,6 +160,7 @@ function localPosters(): Plugin {
           if (req.method === 'GET' && url.pathname === '/status') {
             const dir = join(process.cwd(), 'public', 'posters');
             const files = await readdir(dir).catch(() => [] as string[]);
+            const textCache = await readFile(join(process.cwd(), 'public', 'data', 'text_metadata.json'), 'utf8').then(JSON.parse).catch(() => null);
             const posters: string[] = [];
             const types: Record<string, string> = {};
             const sources: Record<string, {name: string; url?: string}> = {};
@@ -169,7 +171,7 @@ function localPosters(): Plugin {
               await Promise.all(images.slice(offset, offset + 64).map(async file => {
               const path = join(dir, file);
               try {
-                const meta = JSON.parse(await readFile(`${path}.json`, 'utf8')) as {expires: string; sha256: string; suppressed?: boolean; source?: unknown; sourceUrl?: unknown; pageUrl?: unknown};
+                const meta = JSON.parse(await readFile(`${path}.json`, 'utf8')) as {expires: string; sha256: string; suppressed?: boolean; source?: unknown; sourceUrl?: unknown; pageUrl?: unknown; tmdbId?: unknown};
                 if (meta.suppressed) return;
                 if (Date.now() >= Date.parse(meta.expires)) {
                   const digest = createHash('sha256').update(await readFile(path)).digest('hex');
@@ -179,7 +181,18 @@ function localPosters(): Plugin {
                 }
                 const id = file.slice(0, file.lastIndexOf('.'));
                 if (typeof meta.source === 'string' && meta.source.trim() && meta.source.length <= 100) {
-                  const rawUrl = meta.sourceUrl ?? meta.pageUrl;
+                  let rawUrl = meta.sourceUrl ?? meta.pageUrl;
+                  // TMDB sidecars store the numeric id; its page is built from it, never from the title.
+                  if (meta.source === 'TMDB' && Number.isInteger(meta.tmdbId)) {
+                    const kind = /^(series|tv)--/.test(id) ? 'series' : /^(film|short|motion)--/.test(id) ? 'film' : null;
+                    if (kind) rawUrl = sourceUrl('tmdb', meta.tmdbId as number, kind) ?? rawUrl;
+                  } else if (meta.source === 'IGDB') {
+                    // The sidecar only records the IGDB home page, not the game's page.
+                    rawUrl = undefined;
+                  } else if (meta.source === 'AniList') {
+                    const entry = textCache?.entries?.[id];
+                    if (entry?.source === 'anilist' && Number.isInteger(entry.sourceId)) rawUrl = sourceUrl('anilist', entry.sourceId, 'manga') ?? rawUrl;
+                  }
                   let url: string | undefined;
                   if (typeof rawUrl === 'string') {
                     try { const parsed = new URL(rawUrl); if (parsed.protocol === 'https:') url = parsed.href; } catch { /* no valid source URL */ }

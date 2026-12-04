@@ -39,7 +39,15 @@ export async function catalogueRecords(db) {
      where w.seed_key is not null and w.review_status <> 'rejected'
      order by w.seed_key, r.release_year, r.release_month nulls first, r.release_day nulls first, r.id
   `)).rows;
-  return {works, franchises, continuities, memberships, releases};
+  // Provider ids kept for a work. The 'seed' rows are the import's own JSON archive,
+  // not an external identifier, so they are not exposed as an origin page.
+  const externalIds = (await db.query(`
+    select w.seed_key as work_id, m.provider, m.external_id
+      from imported_metadata m join works w on w.id = m.work_id
+     where w.seed_key is not null and w.review_status <> 'rejected' and m.provider <> 'seed'
+     order by w.seed_key, m.provider, m.external_id
+  `)).rows;
+  return {works, franchises, continuities, memberships, releases, externalIds};
 }
 
 /** A bounded, searchable queue; status remains provisional until a person reviews it. */

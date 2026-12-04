@@ -6,6 +6,7 @@ import {runtimeMinutes, type RuntimeEntry} from './runtime';
 import type {LocalizedTitleEntry} from './localized-title';
 import {parseGameSequences} from './game-sequences';
 import {holdSmallUniverses} from './catalogue-policy';
+import {originKind, originLinks, type OriginLink} from './source-link';
 
 export type Person = { id: number; name: string };
 export type Credits = {
@@ -79,6 +80,8 @@ export type Work = {
   inWorld?: InWorld;
   /** Imported from TMDB, absent until `scripts/fetch-credits.mjs` has run or once expired. */
   credits?: Credits;
+  /** Public pages this catalogue can prove (provider ids, source rows, poster page). */
+  originLinks?: OriginLink[];
   description: string;
   color: string;
 };
@@ -157,9 +160,15 @@ type SeedWork = {
   release_note?: {en?: unknown; es?: unknown};
   /** 'earth', 'earth_fantasy' or 'fictional_world'; absent means not classified yet. */
   setting?: string;
+  /** Source rows supporting this work (ids into the seed's `sources`). */
+  source_ids?: string[];
+  /** Provider -> id, when one was captured; never guessed from the title. */
+  external_ids?: Record<string, unknown>;
 };
+type SeedSource = {id: string; title: string; url?: string | null};
 type Seed = {
   works: SeedWork[];
+  sources?: SeedSource[];
   franchises: { id: string; name: string }[];
   continuities: { id: string; name: string }[];
   memberships: { work_id: string; franchise_id: string; continuity_id: string | null }[];
@@ -189,6 +198,8 @@ export type ReviewedWork = {id: string; title: string; synopsis: string | null};
 export type DatabaseCatalogue = {
   works: {id: string; title: string; synopsis: string | null; format: string; setting: string; release_status: string; is_animation: boolean; is_anime: boolean; remaster_of: string | null; remaster_kind: string | null}[];
   franchises: Seed['franchises']; continuities: Seed['continuities']; memberships: Seed['memberships']; releases?: DatabaseRelease[];
+  /** Provider rows kept verbatim in imported_metadata (never used as curated facts). */
+  externalIds?: {work_id: string; provider: string; external_id: string}[];
 };
 
 async function loadLocalCatalogue(): Promise<{works: ReviewedWork[]; catalogue?: DatabaseCatalogue}> {
@@ -376,6 +387,18 @@ export function buildDataset(videoSeed: Seed, metadata?: ImportedMetadata | null
   const publisherOf = new Map((seed.work_company_credits ?? [])
     .filter(credit => credit.role === 'original_publisher' && companyName.has(credit.company_id))
     .map(credit => [credit.work_id, credit.company_id]));
+  // Origin pages: only rows whose URL is already in the catalogue, and provider ids
+  // imported verbatim. A title never becomes a URL.
+  const sourceById = new Map((seed.sources ?? [])
+    .filter(source => typeof source?.id === 'string' && typeof source.title === 'string')
+    .map(source => [source.id, source]));
+  const externalByWork = new Map<string, Record<string, string>>();
+  for (const row of database?.externalIds ?? []) {
+    if (typeof row?.work_id !== 'string' || typeof row.provider !== 'string' || typeof row.external_id !== 'string') continue;
+    const ids = externalByWork.get(row.work_id) ?? {};
+    if (!(row.provider in ids)) ids[row.provider] = row.external_id;
+    externalByWork.set(row.work_id, ids);
+  }
   const works: Work[] = seed.works.map((work, index) => {
     const seedYear = Number.isInteger(work.release_year) ? work.release_year : null;
     const conflictingDatabaseYears = (work.databaseReleases?.length ?? 0) > 0 && seedYear === null;
@@ -435,6 +458,12 @@ export function buildDataset(videoSeed: Seed, metadata?: ImportedMetadata | null
       // A remaster without credits of its own shows those of the film or series it re-releases.
       credits: freshCredits(credits?.entries?.[work.id]) ?? (work.remaster_of ? freshCredits(credits?.entries?.[work.remaster_of]) : undefined),
       inWorld: inWorldByWork.get(work.id),
+      originLinks: originLinks({
+        externalIds: {...(work.external_ids ?? {}), ...(externalByWork.get(work.id) ?? {})},
+        kind: originKind(work.format),
+        sourceUrl: work.source_url,
+        sources: (work.source_ids ?? []).map(id => sourceById.get(id)).filter((source): source is SeedSource => Boolean(source)),
+      }),
       description: work.synopsis ?? 'Synopsis not supplied in seed.',
       color: COLORS[index % COLORS.length],
     };

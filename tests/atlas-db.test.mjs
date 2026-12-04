@@ -52,6 +52,7 @@ test('database-only works join the local catalogue without inventing dates or re
     await db.query("insert into releases (work_id, release_year, release_month, release_day, source_id) select id, 2001, null, null, null from works where seed_key = 'local-work'");
     await db.query("insert into releases (work_id, release_year, release_month, release_day, territory, source_id) select w.id, 2002, 3, 5, 'ES', s.id from works w cross join sources s where w.seed_key = 'local-work' and s.title = 'Reference'");
     await db.query("insert into releases (work_id, release_year, release_month) select id, 2010, 7 from works where seed_key = 'local-year'");
+    await db.query("insert into imported_metadata (work_id, provider, external_id, payload) select id, 'tmdb', '12345', '{}'::jsonb from works where seed_key = 'local-work'");
     const catalogue = await catalogueRecords(db);
     const seed = JSON.parse(readFileSync(new URL('../public/data/media_atlas_seed.json', import.meta.url), 'utf8'));
     const {buildDataset} = await server.ssrLoadModule('/src/data.ts');
@@ -67,6 +68,7 @@ test('database-only works join the local catalogue without inventing dates or re
     assert.equal(data.worksById.get('local-year').databaseReleases[0].day, null);
     assert.equal(work.animated, false);
     assert.deepEqual(work.memberships.map(item => item.franchiseId), ['local-franchise']);
+    assert.deepEqual(work.originLinks.map(link => link.url), ['https://www.themoviedb.org/movie/12345']);
     assert.equal(data.worksById.has('rejected-work'), false);
   } finally { await server.close(); await db.close(); }
 });

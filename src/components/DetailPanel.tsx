@@ -9,6 +9,7 @@ import {useSettings} from '../settings';
 import {formatRuntime} from '../runtime';
 import {posterSource} from '../poster';
 import {posterId} from '../poster-id';
+import {linkFromSource, mergeOriginLinks, sourceUrl} from '../source-link';
 
 export type AdaptationLink = {workId: string; title: string; year: number | null; kind: string; certainty: 'unknown' | 'estimated' | 'confirmed'};
 
@@ -60,8 +61,10 @@ export function DetailPanel({work, t, tags, onPerson, calendar, universe, franch
   const posterUrlValue = posterUrl(work, posters);
   const [failedPoster, setFailedPoster] = useState<string | null>(null);
   const poster = posterUrlValue === failedPoster ? null : posterUrlValue;
-  const source = poster && posterSource(work, posters);
+  const source = poster ? posterSource(work, posters) : null;
   const imageId = poster && posterId(work, posters.ids);
+  const creditsUrl = work.credits ? sourceUrl('tmdb', work.credits.tmdbId, work.credits.kind === 'tv' ? 'series' : 'film') : null;
+  const origins = mergeOriginLinks(work.originLinks ?? [], linkFromSource(source), creditsUrl ? {provider: 'TMDB', label: 'TMDB', url: creditsUrl} : null);
   const {language} = useSettings();
   const places = placesOf(work.id);
   return <div className="overlay" onClick={onClose}>
@@ -87,6 +90,9 @@ export function DetailPanel({work, t, tags, onPerson, calendar, universe, franch
           {work.runtime && <> · {formatRuntime(work.runtime)}</>}
         </p>
         {work.runtime && <p className="muted">{t('runtime.source')}</p>}
+        {origins.length > 0 && <p className="muted detail-origin" title={t('detail.originHint')}>
+          {t('detail.origin')}: {origins.map((link, index) => <span key={link.url}>{index > 0 && ' · '}<a href={link.url} target="_blank" rel="noreferrer">{link.label}</a></span>)}
+        </p>}
         {work.releaseNote?.[language] && <p className="muted">{work.releaseNote[language]}</p>}
         {work.databaseReleases && work.databaseReleases.length > 0 && <section className="database-releases">
           <h3>{t('release.records')}</h3>
