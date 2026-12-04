@@ -15,6 +15,7 @@
     "tv-artwork:fetch": "node --env-file-if-exists=.env scripts/fetch-tv-artwork.mjs",
     "titles:fetch": "node --env-file-if-exists=.env scripts/fetch-localized-titles.mjs",
     "slugs:fetch": "node --env-file-if-exists=.env scripts/fetch-source-slugs.mjs",
+    "comics:review": "node --env-file-if-exists=.env scripts/fetch-comicvine-sources.mjs",
     "site:build": "node scripts/publish-site.mjs",
     "site:check": "node scripts/publish-site.mjs --check",
     "db:migrate": "node db/migrate.mjs",

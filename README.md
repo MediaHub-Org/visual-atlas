@@ -3,7 +3,7 @@
 A first, local-only React/Vite prototype of a visual atlas of film and television.
 
 Run `npm install`, then `npm run dev`. `npm run build` checks types and builds;
-`npm test` runs the schema tests. The conversation export in
+`npm test` runs the schema, unit and render tests. The conversation export in
 `public/data/media_atlas_seed.json` is **unverified demonstration data**, not a
 publishable catalogue. Posters and imported years come from a local TMDB cache
 (see below); without it the cards fall back to generated artwork. This prototype
@@ -141,7 +141,8 @@ Islamic variants through the browser's `Intl` implementation.
 
 `npm run test:db` (38 tests) exercises the proposed schema; `npm run build`
 type-checks and builds. The seed is fetched at runtime from
-`public/data/media_atlas_seed.json`, so the JavaScript bundle stays ~186 kB.
+`public/data/media_atlas_seed.json`, so the JavaScript bundle stays around
+310 kB (95 kB gzip).
 
 ## Posters and offline use
 
@@ -421,6 +422,16 @@ Vine through `COMICVINE_API_KEY` (about one request per second), reusing existin
 rows. It stores no provider payload and no credential, and leaves the file
 untouched when no numeric ids are cached. Run `npm run site:build` afterwards so
 the committed site ships the new links.
+
+Comics that have no source page yet are reviewed with
+`npm run comics:review` (`node --env-file-if-exists=.env
+scripts/fetch-comicvine-sources.mjs`, with `--dry-run`, `--limit`, `--only` and
+`--refresh`). It searches Comic Vine and records a volume in `source_pages.json`
+only when the catalogue's title, first-publication year **and** original publisher
+all equal that volume's own record. Every other result is written to
+`docs/comicvine-review.md` with the closest candidates: a title alone never
+becomes a URL. The key is read in this process only; candidates are cached under
+`out/audit/` (ignored by Git) so a re-run does not repeat the lookups.
 
 
 ```powershell
