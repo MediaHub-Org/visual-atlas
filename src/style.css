@@ -374,11 +374,26 @@ td button:hover { color: var(--accent); }
   .topbar { height: 54px; padding: 0 4%; }
   .top-note { display: none; }
   .toolbar select { flex: 1 1 45%; max-width: none; }
+  /* A long developer/publisher name plus its select is wider than a 320px phone:
+     each filter takes its own line and the select shrinks to the available width. */
+  .game-company-filters label { width: 100%; }
+  .game-company-filters select { flex: 1 1 auto; max-width: none; }
   .tl-works { min-width: 0; }
   .timeline-track { margin-left: 34px; }
   .tl-year { left: -34px; }
   .tl-dot { left: 31px; }
   .tl-works { padding-left: 14px; }
+  /* The developer/publisher selects carry long option labels; on a narrow screen
+     the label takes its own row and the select shrinks instead of widening the page. */
+  .game-company-filters label { width: 100%; }
+  .game-company-filters select { flex: 1 1 auto; max-width: none; }
+}
+
+@media (max-width: 380px) {
+  /* Keep Inicio and the three catalogue buttons on one row on small phones. */
+  .mobile-catalogue { gap: 6px; }
+  .mobile-catalogue .media-switch button { padding: 7px 5px; font-size: 11px; }
+  .mobile-catalogue .media-switch i { margin-right: 3px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -541,6 +556,9 @@ a.brand { display: block; color: inherit; text-decoration: none; }
   border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin-bottom: 30px;
 }
 .w-stats > div { background: var(--panel); padding: 18px 16px; display: flex; flex-direction: column; gap: 6px; }
+/* Seven stats on a six-column (three- or two-column on narrow screens) grid: the last
+   one spans the remaining row instead of leaving an empty panel-coloured hole. */
+.w-stats > div:last-child { grid-column: 1 / -1; }
 .w-stats strong { font-family: 'Playfair Display', Georgia, serif; font-size: 26px; font-weight: 500; color: var(--accent); }
 .w-stats span { font-size: 10px; color: var(--muted); letter-spacing: 1.3px; text-transform: uppercase; }
 
@@ -614,6 +632,12 @@ a.brand { display: block; color: inherit; text-decoration: none; }
   .door { flex-direction: column; align-items: flex-start; }
   .w-decade small { font-size: 9px; }
 }
+@media (max-width: 380px) {
+  /* Keep Inicio and the three catalogue buttons on one row on small phones. */
+  .mobile-catalogue { gap: 6px; }
+  .mobile-catalogue .media-switch button { padding: 7px 5px; font-size: 11px; }
+  .mobile-catalogue .media-switch i { margin-right: 3px; }
+}
 
 /* Sort: two keys, each reversible */
 .sort-switch i { font-style: normal; color: var(--accent); margin-left: 4px; }
@@ -679,8 +703,8 @@ a.brand { display: block; color: inherit; text-decoration: none; }
 .tv-country-filters label { color: var(--muted); font-size: 12px; display: flex; align-items: center; gap: 8px; }
 .tv-country-filters select { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 7px 9px; max-width: 200px; }
 .game-company-filters { display: flex; flex-wrap: wrap; gap: 12px 20px; margin: 12px 0; }
-.game-company-filters label { color: var(--muted); font-size: 12px; display: flex; align-items: center; gap: 8px; }
-.game-company-filters select { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 7px 9px; max-width: 220px; }
+.game-company-filters label { color: var(--muted); font-size: 12px; display: flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; }
+.game-company-filters select { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 7px 9px; max-width: 220px; min-width: 0; }
 .tv-family { margin-top: 48px; }
 .tv-family-header { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
 .tv-family-header h2 { margin: 0 0 4px; font-size: 23px; }

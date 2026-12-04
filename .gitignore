@@ -19,3 +19,7 @@ db/.data/
 
 # Executing-plans scratch (ledger, briefs)
 .superpowers/
+
+# Audit artifacts: screenshots and throwaway scripts, never published
+out/
+.playwright-mcp/

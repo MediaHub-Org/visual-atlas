@@ -95,7 +95,7 @@ export function Welcome({dataset, posters, t, onEnter, onWork}: {
     <div className="w-hero">
       <div className="w-hero-text">
         <div className="eyebrow"><span/>{t('hero.eyebrow')}</div>
-        <h1>{t('hero.title')}<br/><em>{t('hero.titleEm')}</em></h1>
+        <h1>{t('hero.title')}{' '}<br/><em>{t('hero.titleEm')}</em></h1>
         <p>{t('welcome.body')}</p>
         <button className="w-btn" onClick={() => onEnter({medium: 'all'})}>{t('welcome.universeCount', {n: data.universeCount})} →</button>
         <div className="w-cta">
