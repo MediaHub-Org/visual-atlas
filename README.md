@@ -139,7 +139,7 @@ is a display preference: year-only releases are never converted. The converter
 accepts complete Gregorian dates and offers Gregorian, Hebrew and three named
 Islamic variants through the browser's `Intl` implementation.
 
-`npm run test:db` (38 tests) exercises the proposed schema; `npm run build`
+`npm run test:db` (102 tests) exercises the proposed schema; `npm run build`
 type-checks and builds. The seed is fetched at runtime from
 `public/data/media_atlas_seed.json`, so the JavaScript bundle stays around
 310 kB (95 kB gzip).
