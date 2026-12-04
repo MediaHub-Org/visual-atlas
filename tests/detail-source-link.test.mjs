@@ -23,6 +23,13 @@ test('a work detail shows the public source page recorded for it', async () => {
     })));
     assert.match(html, /Original source/);
     assert.match(html, /href="https:\/\/media\.netflix\.com\/en\/only-on-netflix\/81435684"/);
+    const spanish = renderToStaticMarkup(React.createElement(SettingsProvider, null, React.createElement(DetailPanel, {
+      work, t: (key, values) => translate('es', key, values), tags: [], universe: [], franchiseGroups: [], onFranchise() {}, onPerson() {},
+      onOpenOrder() {}, onWork() {}, links: {asSource: [], asAdapted: []}, onAdaptation() {}, posters: {ids: new Set(), version: 0},
+      onPosterSaved() {}, onClose() {},
+    })));
+    assert.match(spanish, /Fuente original/);
+    assert.match(spanish, /href="https:\/\/media\.netflix\.com\/en\/only-on-netflix\/81435684"/);
   } finally {
     await server.close();
   }

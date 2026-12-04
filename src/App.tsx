@@ -2,7 +2,7 @@ import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {loadAtlas, type Dataset, type Work} from './data';
 import {useSettings} from './settings';
 import {qty} from './i18n';
-import {adaptationsFor, catalogueFranchises, clampFormat, facetLists, clampView, FORMATS_BY_MEDIUM, matchesFormat, matchesSetting, parseMedium, parseSetting, settingCounts, includeMedium, withoutRemasters, inCatalogue, type Catalogue, type SettingFilter} from './medium';
+import {adaptationsFor, catalogueFranchises, clampFormat, facetLists, clampView, FORMATS_BY_MEDIUM, matchesFormat, matchesPublisher, matchesSetting, parseMedium, parseSetting, publisherFacets, settingCounts, includeMedium, withoutRemasters, inCatalogue, type Catalogue, type SettingFilter} from './medium';
 import {MobileCatalogueNav, Sidebar} from './components/Sidebar';
 import {ResultsCount} from './components/ResultsCount';
 import {Welcome, type WelcomeTarget} from './components/Welcome';
@@ -58,6 +58,7 @@ function readUrl() {
     developer: inCatalogue('game', media) ? params.get('developer') ?? '' : '',
     gamePublisher: inCatalogue('game', media) ? params.get('gamePublisher') ?? '' : '',
     tag: params.get('tag') ?? '',
+    publisher: inCatalogue('text', media) ? params.get('publisher') ?? '' : '',
     person: params.get('person') ?? '',
     seq: params.get('seq') ?? '',
     at: params.get('at') ?? '',
@@ -109,6 +110,7 @@ export default function App() {
   const [developer, setDeveloper] = useState(initial.developer);
   const [gamePublisher, setGamePublisher] = useState(initial.gamePublisher);
   const [tag, setTag] = useState(initial.tag);
+  const [publisher, setPublisher] = useState(initial.publisher);
   const [person, setPerson] = useState(initial.person);
   const [seq, setSeq] = useState(initial.seq);
   const [at, setAt] = useState(initial.at);
@@ -188,6 +190,7 @@ export default function App() {
     if (developer) params.set('developer', developer);
     if (gamePublisher) params.set('gamePublisher', gamePublisher);
     if (tag) params.set('tag', tag);
+    if (publisher) params.set('publisher', publisher);
     if (person) params.set('person', person);
     if (seq) params.set('seq', seq);
     if (at) params.set('at', at);
@@ -199,14 +202,14 @@ export default function App() {
     if (selected) params.set('work', selected);
     const next = `${location.pathname}${params.size ? `?${params}` : ''}`;
     if (next !== `${location.pathname}${location.search}`) history[page](null, '', next);
-  }, [showTv, welcome, query, franchise, company, universe, setting, city, platform, developer, gamePublisher, tag, person, seq, at, decade, axis, medium, format, sort, view, selected]);
+  }, [showTv, welcome, query, franchise, company, universe, setting, city, platform, developer, gamePublisher, tag, publisher, person, seq, at, decade, axis, medium, format, sort, view, selected]);
 
   useEffect(() => {
     const onPop = () => {
       const next = readUrl();
       setShowTv(next.tv);
       lastWelcome.current = next.welcome;
-      setWelcome(next.welcome); setQuery(next.query); setFranchise(next.franchise); setCompany(next.company); setUniverse(next.universe); setSetting(next.setting); setCity(next.city); setPlatform(next.platform); setDeveloper(next.developer); setGamePublisher(next.gamePublisher); setTag(next.tag); setPerson(next.person); setSeq(next.seq); setAt(next.at); setDecade(next.decade); setAxis(next.axis);
+      setWelcome(next.welcome); setQuery(next.query); setFranchise(next.franchise); setCompany(next.company); setUniverse(next.universe); setSetting(next.setting); setCity(next.city); setPlatform(next.platform); setDeveloper(next.developer); setGamePublisher(next.gamePublisher); setTag(next.tag); setPublisher(next.publisher); setPerson(next.person); setSeq(next.seq); setAt(next.at); setDecade(next.decade); setAxis(next.axis);
       setMedium(next.media); setFormat(next.format); setSort(next.sort); setView(next.view);
       setSelected(next.work);
     };
@@ -219,7 +222,7 @@ export default function App() {
   /** Open one universe's in-world order at a work, clearing filters that would hide part of it. */
   function openOrder(sequenceId: string, workId: string) {
     setWelcome(false); setMedium(current => includeMedium(current, 'video')); setSeq(sequenceId); setAt(workId); setAxis(false); setView('sequence'); setSelected('');
-    setQuery(''); setFranchise('All'); setCompany(''); setUniverse(''); setSetting('All'); setCity(''); setPlatform(''); setDeveloper(''); setGamePublisher(''); setTag(''); setPerson(''); setFormat('All');
+    setQuery(''); setFranchise('All'); setCompany(''); setUniverse(''); setSetting('All'); setCity(''); setPlatform(''); setDeveloper(''); setGamePublisher(''); setPublisher(''); setTag(''); setPerson(''); setFormat('All');
   }
   // A link or reload can name a work or franchise of the other catalogue: follow the work's medium
   // and drop a franchise this catalogue does not have, once the data is known.
@@ -229,14 +232,15 @@ export default function App() {
     const next: Catalogue = work ? includeMedium(medium, work.medium) : medium;
     if (next !== medium) setMedium(next);
     if (franchise !== 'All' && !catalogueFranchises(dataset.franchises, dataset.works, next).some(entry => entry.name === franchise)) setFranchise('All');
+    if (publisher && (!inCatalogue('text', next) || !dataset.publishers.some(entry => entry.id === publisher))) setPublisher('');
     setView(current => clampView(current, next) as View);
-  }, [dataset, selected]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [dataset, selected, publisher]); // eslint-disable-line react-hooks/exhaustive-deps
 
   /** The brand link: back to the welcome page, as a fresh visit (no filters). */
   function goHome() {
     setShowTv(false);
     setWelcome(true);
-    setMedium('all'); setQuery(''); setFranchise('All'); setCompany(''); setUniverse(''); setSetting('All'); setCity(''); setPlatform(''); setDeveloper(''); setGamePublisher(''); setTag(''); setPerson(''); setFormat('All');
+    setMedium('all'); setQuery(''); setFranchise('All'); setCompany(''); setUniverse(''); setSetting('All'); setCity(''); setPlatform(''); setDeveloper(''); setGamePublisher(''); setPublisher(''); setTag(''); setPerson(''); setFormat('All');
     setSeq(''); setAt(''); setAxis(false); setSort('releaseAsc'); setView('cards'); setSelected('');
     setDecade(null);
     setSettingsOpen(false);
@@ -256,6 +260,7 @@ export default function App() {
     setMedium(next);
     setWelcome(false);
     setSelected('');
+    setPublisher('');
     const params = new URLSearchParams({media: next, section: 'tv'});
     history.pushState(null, '', `${location.pathname}?${params}`);
     setShowTv(true);
@@ -275,7 +280,7 @@ export default function App() {
   function switchMedium(next: Catalogue) {
     if (next === medium) return;
     setMedium(next);
-    setFranchise('All'); setCompany(''); setUniverse(''); setSetting('All'); setCity(''); setPlatform(''); setDeveloper(''); setGamePublisher(''); setTag(''); setPerson(''); setFormat('All');
+    setFranchise('All'); setCompany(''); setUniverse(''); setSetting('All'); setCity(''); setPlatform(''); setDeveloper(''); setGamePublisher(''); setPublisher(''); setTag(''); setPerson(''); setFormat('All');
     setSeq(''); setAt(''); setAxis(false); setSelected('');
     if (!VIEWS_BY_MEDIUM[next].includes(view)) setView('cards');
   }
@@ -294,6 +299,13 @@ export default function App() {
   const companyName = companyNode?.name;
   const family = dataset?.families.find(entry => entry.id === universe);
   const companyWorks = useMemo(() => companyNode ? new Set(companyNode.subtreeWorkIds) : null, [companyNode]);
+  // Read's publisher filter is a company id from work_company_credits (original_publisher).
+  const publisherWorks = useMemo(() => {
+    const entry = dataset?.publishers.find(candidate => candidate.id === publisher);
+    return entry ? new Set(entry.workIds) : null;
+  }, [dataset, publisher]);
+  const publisherName = dataset?.publishers.find(entry => entry.id === publisher)?.name;
+  const publisherOptions = useMemo(() => dataset && inCatalogue('text', medium) ? publisherFacets(dataset.publishers, dataset.works, medium) : [], [dataset, medium]);
 
   // Common filters are shared by results and game facets; each game facet then
   // excludes only its own selection so alternatives remain visible.
@@ -307,6 +319,7 @@ export default function App() {
         (franchise === 'All' || work.memberships.some(m => m.franchise === franchise)) &&
         (!family || work.memberships.some(m => family.franchiseIds.includes(m.franchiseId))) &&
         (!companyWorks || companyWorks.has(work.id)) &&
+        (!publisherWorks || matchesPublisher(work, publisherWorks)) &&
         matchesFormat(work, format) &&
         matchesSetting(work, setting) &&
         (!city || placesOf(work.id).some(place => place.id === city)) &&
@@ -321,7 +334,7 @@ export default function App() {
         if (b.year === null) return -1;
         return sort === 'releaseDesc' ? b.year - a.year : a.year - b.year;
       });
-  }, [dataset, medium, query, franchise, family, companyWorks, format, setting, city, tag, person, decade, sort]);
+  }, [dataset, medium, query, franchise, family, companyWorks, publisherWorks, format, setting, city, tag, person, decade, sort]);
   const filtered = useMemo(() => baseFiltered.filter(work => (!platform || work.platforms?.includes(platform)) && (!developer || work.gameDevelopers?.includes(developer)) && (!gamePublisher || work.gamePublishers?.includes(gamePublisher))), [baseFiltered, platform, developer, gamePublisher]);
 
   // Universes as pills: families (Marvel, DC, Disney / Pixar) first, then every other franchise, largest first.
@@ -420,7 +433,7 @@ export default function App() {
     const id = dataset?.franchises.find(entry => entry.name === name)?.id;
     if (!dataset?.families.some(entry => entry.id === universe && id && entry.franchiseIds.includes(id))) setUniverse('');
     setCompany('');
-    setDeveloper(''); setGamePublisher(''); setPlatform('');
+    setDeveloper(''); setGamePublisher(''); setPlatform(''); setPublisher('');
     setView('cards');
     setSelected('');
     setWelcome(false);
@@ -429,7 +442,7 @@ export default function App() {
   function pickCompany(id: string) {
     setCompany(id === company ? '' : id);
     setFranchise('All'); setUniverse('');
-    setDeveloper(''); setGamePublisher(''); setPlatform('');
+    setDeveloper(''); setGamePublisher(''); setPlatform(''); setPublisher('');
     setView('cards');
     setSelected('');
   }
@@ -437,7 +450,7 @@ export default function App() {
   /** Show the whole franchise, including both Watch and Read, without stale filters. */
   function openFranchise(name: string) {
     setWelcome(false); setMedium('all'); setFranchise(name); setCompany(''); setUniverse('');
-    setQuery(''); setSetting('All'); setCity(''); setPlatform(''); setDeveloper(''); setGamePublisher(''); setTag(''); setPerson(''); setFormat('All');
+    setQuery(''); setSetting('All'); setCity(''); setPlatform(''); setDeveloper(''); setGamePublisher(''); setPublisher(''); setTag(''); setPerson(''); setFormat('All');
     setDecade(null); setSeq(''); setAt(''); setAxis(false); setView('cards'); setSelected('');
     window.scrollTo({top: 0});
   }
@@ -463,7 +476,7 @@ export default function App() {
             <span>/</span>
             <button onClick={() => { setFranchise('All'); setUniverse(''); setCompany(''); setView('cards'); }}>{t(`media.${medium}`)}</button>
             <span>/</span>
-            <strong>{showTv ? t('tv.entry') : developer || gamePublisher || companyName || (franchise === 'All' ? (family?.name ?? t('nav.explore')) : franchise)}</strong>
+            <strong>{showTv ? t('tv.entry') : developer || gamePublisher || companyName || publisherName || (franchise === 'All' ? (family?.name ?? t('nav.explore')) : franchise)}</strong>
           </>}
         </div>
         {/* Search lives in the top bar, on every page: typing on the welcome page opens the results. */}
@@ -492,7 +505,7 @@ export default function App() {
                 <div className="section-heading">
                   <div>
                     <div className="eyebrow"><span/>{t(`media.${medium}`).toUpperCase()} · {t('collection.eyebrow')}</div>
-                    <h2>{developer || gamePublisher || companyName || (franchise === 'All' ? (family?.name ?? t('collection.title')) : franchise)}</h2>
+                    <h2>{developer || gamePublisher || companyName || publisherName || (franchise === 'All' ? (family?.name ?? t('collection.title')) : franchise)}</h2>
                     <p aria-live="polite">{filtered.length ? [
                       qty(t, filtered.length, 'noun.work', 'noun.works'),
                       ...(medium === 'game' ? [`${filtered.length} ${t('format.Video game')}`] : medium === 'text'
@@ -571,6 +584,13 @@ export default function App() {
                   {groupPills.length > 10 && <button className="chip" aria-expanded={allGroups} onClick={() => setAllGroups(value => !value)}>{allGroups ? t('pills.fewer') : t('pills.more', {n: groupPills.length - 10})}</button>}
                 </div>}
 
+                {publisherOptions.length > 0 && <div className="pill-row" role="group" aria-label={t('nav.publishers')}>
+                  <span className="pill-label">{t('nav.publishers')}</span>
+                  {publisherOptions.map(entry => <button key={entry.id} className={`chip ${publisher === entry.id ? 'active' : ''}`} aria-pressed={publisher === entry.id} onClick={() => setPublisher(publisher === entry.id ? '' : entry.id)}>
+                    {entry.name} <span>{entry.count}</span>
+                  </button>)}
+                </div>}
+
                 {tagOptions.length > 0 && <div className="pill-row" role="group" aria-label={t('nav.collections')}>
                   <span className="pill-label">{t('nav.collections')}</span>
                   {tagOptions.map(entry => <button key={entry.id} className={`chip ${tag === entry.id ? 'active' : ''}`} aria-pressed={tag === entry.id} onClick={() => setTag(tag === entry.id ? '' : entry.id)}>
@@ -578,7 +598,7 @@ export default function App() {
                   </button>)}
                 </div>}
 
-                {(companyName || family || franchise !== 'All' || city || platform || developer || gamePublisher || tag || person || decade !== null) && <div className="active-filters">
+                {(companyName || family || franchise !== 'All' || city || platform || developer || gamePublisher || tag || publisher || person || decade !== null) && <div className="active-filters">
                   {gamePublisher && <button className="chip active" onClick={() => setGamePublisher('')}>{gamePublisher} ✕</button>}
                   {platform && <button className="chip active" onClick={() => setPlatform('')}>{platform} ✕</button>}
                   {developer && <button className="chip active" onClick={() => setDeveloper('')}>{developer} ✕</button>}
@@ -588,6 +608,7 @@ export default function App() {
                   {companyName && <button className="chip active" onClick={() => setCompany('')}>{companyName} ✕</button>}
                   {franchise !== 'All' && <button className="chip active" onClick={() => setFranchise('All')}>{franchise} ✕</button>}
                   {tag && <button className="chip active" onClick={() => setTag('')}>{tagOptions.find(entry => entry.id === tag)?.name ?? tag} ✕</button>}
+                  {publisherName && <button className="chip active" onClick={() => setPublisher('')}>{publisherName} ✕</button>}
                   {person && <button className="chip active" onClick={() => setPerson('')}>{dataset.people.get(Number(person)) ?? person} ✕</button>}
                 </div>}
 

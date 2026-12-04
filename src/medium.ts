@@ -317,6 +317,31 @@ export function parseSetting(value: string | null | undefined): SettingFilter {
   return value === 'earth' || value === 'earth_fantasy' || value === 'fictional_world' || value === 'unknown' ? value : 'All';
 }
 
+/**
+ * The Read catalogue's publisher pills: each original publisher with the number
+ * of its works in the open catalogue, largest first. Publishers with no work in
+ * this catalogue are left out, so a publisher row never promises an empty result.
+ */
+export function publisherFacets(
+  publishers: { id: string; name: string; workIds: string[] }[],
+  works: { id: string; medium: Medium }[],
+  catalogue: Catalogue,
+): { id: string; name: string; count: number }[] {
+  const shown = new Set(works.filter(work => inCatalogue(work.medium, catalogue)).map(work => work.id));
+  return publishers
+    .map((publisher) => ({id: publisher.id, name: publisher.name, count: [...new Set(publisher.workIds)].filter(id => shown.has(id)).length}))
+    .filter((publisher) => publisher.count > 0)
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+}
+
+/**
+ * The publisher filter belongs to Read: it narrows reading works only, while films
+ * and series in a combined catalogue stay visible. A null set means no publisher chosen.
+ */
+export function matchesPublisher(work: { id: string; medium: Medium }, workIds: Set<string> | null | undefined): boolean {
+  return !workIds || work.medium !== 'text' || workIds.has(work.id);
+}
+
 /** Whether a work passes the setting filter; a work with no classification is 'unknown'. */
 export function matchesSetting(work: { setting?: string }, filter: SettingFilter): boolean {
   if (filter === 'All') return true;
