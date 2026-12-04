@@ -1,10 +1,9 @@
 // Add missing games from selected franchises without refreshing existing rows.
 import {readFile} from 'node:fs/promises';
 import {dirname, join} from 'node:path';
-import {fileURLToPath, pathToFileURL} from 'node:url';
-import {PGlite} from '@electric-sql/pglite';
+import {fileURLToPath} from 'node:url';
 import {importSeed} from './import.mjs';
-import {migrate} from './migrate.mjs';
+import {isMain, withLocalDb} from './cli.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 
@@ -41,11 +40,9 @@ export async function importNewGames(db, games, franchiseIds) {
   return {works: supplement.works.length, franchises: supplement.franchises.length, addedMemberships, counts};
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (isMain(import.meta.url)) {
   const selected = process.argv.slice(2);
   if (!selected.length) throw new Error('Pass one or more franchise IDs');
   const games = JSON.parse(await readFile(join(here, '..', 'public', 'data', 'media_games_seed.json'), 'utf8'));
-  const db = new PGlite(join(here, '.data'));
-  try { await migrate(db); console.log(JSON.stringify(await importNewGames(db, games, selected), null, 2)); }
-  finally { await db.close(); }
+  console.log(JSON.stringify(await withLocalDb(db => importNewGames(db, games, selected)), null, 2));
 }

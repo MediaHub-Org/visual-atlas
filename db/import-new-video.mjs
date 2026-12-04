@@ -1,10 +1,9 @@
 // Add specifically selected audiovisual works without refreshing existing rows.
 import {readFile} from 'node:fs/promises';
 import {dirname, join} from 'node:path';
-import {fileURLToPath, pathToFileURL} from 'node:url';
-import {PGlite} from '@electric-sql/pglite';
+import {fileURLToPath} from 'node:url';
 import {importSeed} from './import.mjs';
-import {migrate} from './migrate.mjs';
+import {isMain, withLocalDb} from './cli.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 export async function importNewVideo(db, seed, ids) {
@@ -24,10 +23,8 @@ export async function importNewVideo(db, seed, ids) {
   const counts = await importSeed(db, {works, memberships, franchises, continuities, sources});
   return {works: works.length, counts};
 }
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (isMain(import.meta.url)) {
   const ids = process.argv.slice(2);
   const seed = JSON.parse(await readFile(join(here, '..', 'public', 'data', 'media_atlas_seed.json'), 'utf8'));
-  const db = new PGlite(join(here, '.data'));
-  try { await migrate(db); console.log(JSON.stringify(await importNewVideo(db, seed, ids), null, 2)); }
-  finally { await db.close(); }
+  console.log(JSON.stringify(await withLocalDb(db => importNewVideo(db, seed, ids)), null, 2));
 }
