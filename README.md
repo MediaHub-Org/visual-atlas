@@ -406,11 +406,21 @@ Each work's detail shows **Original source** links built only from identifiers t
 catalogue already holds: `external_ids`, `source_ids` rows with an https URL,
 `imported_metadata` provider ids, and — in local development — the poster sidecar's
 TMDB, AniList, Open Library, Steam or Wikipedia page and the credits' TMDB id.
-A title is never turned into a URL. IGDB and Comic Vine numeric ids need a slug for
-a public page, so those works only show a seed source when one exists.
+A title is never turned into a URL. A numeric IGDB or Comic Vine id does not name
+a page by itself, so those pages come from the committed
+`public/data/source_pages.json` (work id → an IGDB slug or a Comic Vine volume's
+own `site_detail_url`); a work without a recorded id still shows no guessed page.
 `src/source-link.ts` holds the per-provider constructor and
-`tests/source-link.test.mjs` covers it. The published site can only show links
-derivable from committed seed data; a checkout with the local caches has more.
+`tests/source-link.test.mjs` covers it; `scripts/source-pages.mjs` validates the
+file and its parsers are tested. The published site can only show links
+derivable from committed data; a checkout with the local caches has more.
+
+`npm run slugs:fetch` fills `source_pages.json` from numeric ids already recorded
+by the cover scripts: IGDB through `IGDB_CLIENT_ID`/`IGDB_CLIENT_SECRET`, Comic
+Vine through `COMICVINE_API_KEY` (about one request per second), reusing existing
+rows. It stores no provider payload and no credential, and leaves the file
+untouched when no numeric ids are cached. Run `npm run site:build` afterwards so
+the committed site ships the new links.
 
 
 ```powershell

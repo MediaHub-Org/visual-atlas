@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
-import {mergeOriginLinks, originKind, originLinks, sourceLabel, sourceUrl} from '../src/source-link.ts';
+import {mergeOriginLinks, originKind, originLinks, publicSourcePageUrl, sourceLabel, sourceUrl} from '../src/source-link.ts';
 
 test('each supported provider builds its page only from a valid id', () => {
   assert.equal(sourceUrl('tmdb', 1893, 'film'), 'https://www.themoviedb.org/movie/1893');
@@ -67,6 +67,45 @@ test('origin kind follows the seed format without guessing', () => {
   assert.equal(originKind('novel'), 'novel');
   assert.equal(originKind('video_game'), 'game');
   assert.equal(originKind('unknown-format'), 'unknown');
+});
+
+test('a recorded public page turns a numeric provider id into its own link', () => {
+  assert.equal(publicSourcePageUrl({provider: 'igdb', id: 80, slug: 'portal-2', url: 'https://www.igdb.com/games/portal-2'}),
+    'https://www.igdb.com/games/portal-2');
+  assert.equal(publicSourcePageUrl({provider: 'igdb', id: 80, slug: 'portal-2'}), 'https://www.igdb.com/games/portal-2');
+  assert.equal(publicSourcePageUrl({provider: 'IGDB', id: '80', slug: 'Portal-2'}), 'https://www.igdb.com/games/portal-2');
+  assert.equal(publicSourcePageUrl({provider: 'comicvine', id: 5218, url: 'https://comicvine.gamespot.com/aquaman/4050-5218/'}),
+    'https://comicvine.gamespot.com/aquaman/4050-5218/');
+  assert.equal(sourceLabel('comicvine'), 'Comic Vine');
+
+  assert.equal(publicSourcePageUrl({provider: 'igdb', id: 80, slug: '80'}), null, 'a numeric slug has no page');
+  assert.equal(publicSourcePageUrl({provider: 'igdb', id: 80, slug: 'portal-2', url: 'https://www.igdb.com/games/half-life'}), null);
+  assert.equal(publicSourcePageUrl({provider: 'comicvine', id: 5218, url: 'https://comicvine.gamespot.com/aquaman/4050-9999/'}), null);
+  assert.equal(publicSourcePageUrl({provider: 'comicvine', id: 5218, url: 'https://example.org/aquaman/4050-5218/'}), null);
+  assert.equal(publicSourcePageUrl({provider: 'igdb', id: 0, slug: 'portal-2'}), null);
+  assert.equal(publicSourcePageUrl(null), null);
+
+  const links = originLinks({
+    kind: 'game',
+    externalIds: {steam: 400},
+    sourcePage: {provider: 'igdb', id: 80, slug: 'portal-2', url: 'https://www.igdb.com/games/portal-2'},
+  });
+  assert.deepEqual(links.map(link => [link.label, link.url]), [
+    ['Steam', 'https://store.steampowered.com/app/400/'],
+    ['IGDB', 'https://www.igdb.com/games/portal-2'],
+  ]);
+});
+
+test('every page in the committed source_pages.json is a valid provider page', () => {
+  const file = JSON.parse(readFileSync(new URL('../public/data/source_pages.json', import.meta.url), 'utf8'));
+  const entries = Object.entries(file.entries ?? {});
+  assert.ok(entries.length > 0);
+  for (const [workId, page] of entries) {
+    assert.match(workId, /^(film|series|short|text|tv|game|novel)--[a-z0-9-]+$/);
+    assert.ok(page.provider === 'igdb' || page.provider === 'comicvine');
+    assert.ok(Number.isInteger(page.id) && page.id > 0);
+    assert.equal(publicSourcePageUrl(page), page.url, `${workId} does not yield its recorded page`);
+  }
 });
 
 test('every source_url in the committed seeds yields its own URL, unmodified', () => {

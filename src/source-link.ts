@@ -4,6 +4,8 @@
 
 export type OriginKind = 'film' | 'series' | 'manga' | 'comic' | 'novel' | 'game' | 'unknown';
 export type OriginLink = {provider: string; label: string; url: string};
+/** One row of public/data/source_pages.json: a provider id's own public page. */
+export type PublicSourcePage = {provider?: unknown; id?: unknown; slug?: unknown; url?: unknown};
 
 const digits = (value: string) => /^\d+$/.test(value);
 
@@ -67,11 +69,45 @@ export function sourceUrl(provider: string, externalId: string | number | null |
   }
 }
 
+/**
+ * The public page recorded for a provider id that cannot form a URL alone:
+ * an IGDB slug-derived page or a Comic Vine volume's own `site_detail_url`.
+ * The page must agree with the recorded id; nothing is inferred from a title.
+ */
+export function publicSourcePageUrl(page: PublicSourcePage | null | undefined): string | null {
+  if (!page) return null;
+  const rawId = typeof page.id === 'number' ? page.id
+    : typeof page.id === 'string' && /^\d{1,12}$/.test(page.id.trim()) ? Number(page.id.trim()) : null;
+  if (rawId === null || !Number.isInteger(rawId) || rawId < 1) return null;
+  const id = rawId;
+  const key = String(page.provider ?? '').trim().toLowerCase();
+  if (key === 'igdb') {
+    const slug = typeof page.slug === 'string' ? page.slug.trim().toLowerCase() : '';
+    if (!/^[a-z0-9][a-z0-9-]{0,200}$/.test(slug) || /^\d+$/.test(slug)) return null;
+    const url = `https://www.igdb.com/games/${slug}`;
+    // A stored URL is only accepted while it is the page the slug names.
+    if (typeof page.url === 'string' && page.url.trim() && page.url.trim() !== url) return null;
+    return url;
+  }
+  if (key === 'comicvine') {
+    if (typeof page.url !== 'string') return null;
+    try {
+      const parsed = new URL(page.url.trim());
+      if (parsed.protocol !== 'https:' || parsed.hostname !== 'comicvine.gamespot.com') return null;
+      const match = parsed.pathname.match(/(?:^|\/)4050-(\d+)\/?$/);
+      return match && Number(match[1]) === id ? parsed.href : null;
+    } catch {
+      return null;
+    }
+  }
+  return null;
+}
+
 const LABELS: Record<string, string> = {
   tmdb: 'TMDB', themoviedb: 'TMDB', tmdbmovie: 'TMDB', tmdbmovies: 'TMDB', tmdbfilm: 'TMDB',
   tmdbtv: 'TMDB', tmdbv: 'TMDB', tmdbvshow: 'TMDB', tmdbseries: 'TMDB',
   imdb: 'IMDb', wikidata: 'Wikidata', anilist: 'AniList', anilistmanga: 'AniList', anilistanime: 'AniList',
-  openlibrary: 'Open Library', steam: 'Steam', igdb: 'IGDB',
+  openlibrary: 'Open Library', steam: 'Steam', igdb: 'IGDB', comicvine: 'Comic Vine',
 };
 
 /** The label to show for a provider key; unknown providers keep their own name. */
@@ -107,6 +143,8 @@ export function originLinks(input: {
   sourceUrl?: unknown;
   sources?: {title?: unknown; url?: unknown}[];
   poster?: {name?: string; url?: string} | null;
+  /** A public page recorded for a numeric provider id (public/data/source_pages.json). */
+  sourcePage?: PublicSourcePage | null;
 }): OriginLink[] {
   const links: OriginLink[] = [];
   const add = (link: OriginLink | null) => {
@@ -116,6 +154,11 @@ export function originLinks(input: {
     if (typeof value !== 'string' && typeof value !== 'number') continue;
     const url = sourceUrl(provider, value, input.kind ?? 'unknown');
     if (url) add({provider: sourceLabel(provider), label: sourceLabel(provider), url});
+  }
+  const pageUrl = publicSourcePageUrl(input.sourcePage);
+  if (pageUrl) {
+    const label = sourceLabel(String(input.sourcePage?.provider ?? ''));
+    add({provider: label, label, url: pageUrl});
   }
   add(linkFromSource(input.poster));
   if (isHttps(input.sourceUrl)) add({provider: hostLabel(input.sourceUrl), label: hostLabel(input.sourceUrl), url: input.sourceUrl});

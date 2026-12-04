@@ -11,6 +11,7 @@ import {join, relative, sep} from 'node:path';
 import {forbiddenFiles, missingFiles} from './publish-guard.mjs';
 import {cleanUrl, posterLinks} from './poster-links.mjs';
 import {publicGameMetadata} from './public-game-metadata.mjs';
+import {publicSourcePages} from './source-pages.mjs';
 import {isDeepStrictEqual} from 'node:util';
 
 const root = process.cwd();
@@ -65,6 +66,12 @@ if (bad.length || missing.length) {
 const linkMap = await readFile(join(site, 'data', 'poster_links.json'), 'utf8').then(JSON.parse).catch(() => ({}));
 const badLinks = Object.entries(linkMap).filter(([, url]) => typeof url !== 'string' || cleanUrl(url) !== url);
 if (badLinks.length) { console.error(`poster_links.json has links outside the allowed CDNs:\n  ${badLinks.map(([id]) => id).join('\n  ')}`); process.exit(1); }
+// Origin pages may only be a known work's own provider page, never a payload or another host.
+const pagesFile = await readFile(join(site, 'data', 'source_pages.json'), 'utf8').then(JSON.parse).catch(() => null);
+if (!pagesFile || !isDeepStrictEqual(pagesFile, publicSourcePages(pagesFile))) {
+  console.error('source_pages.json is malformed, unsorted or contains unexpected fields; run npm run slugs:fetch and rebuild the site.');
+  process.exit(1);
+}
 const publishedGames = await readFile(join(site, 'data', 'media_games_seed.json'), 'utf8').then(JSON.parse).catch(() => null);
 const publishedMetadata = await readFile(join(site, 'data', 'game_metadata_public.json'), 'utf8').then(JSON.parse).catch(() => null);
 if (!publishedGames || !publishedMetadata || !isDeepStrictEqual(publishedMetadata, publicGameMetadata(publishedMetadata, publishedGames))) {
