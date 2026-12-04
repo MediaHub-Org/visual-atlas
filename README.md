@@ -402,6 +402,17 @@ the poster cache and the rest came from search with title overrides. Series
 labelled «: anime», «: original series» or «: 1979 series» are resolved through
 `scripts/title-rules.mjs`, never by guessing from the label alone.
 
+Each work's detail shows **Original source** links built only from identifiers the
+catalogue already holds: `external_ids`, `source_ids` rows with an https URL,
+`imported_metadata` provider ids, and — in local development — the poster sidecar's
+TMDB, AniList, Open Library, Steam or Wikipedia page and the credits' TMDB id.
+A title is never turned into a URL. IGDB and Comic Vine numeric ids need a slug for
+a public page, so those works only show a seed source when one exists.
+`src/source-link.ts` holds the per-provider constructor and
+`tests/source-link.test.mjs` covers it. The published site can only show links
+derivable from committed seed data; a checkout with the local caches has more.
+
+
 ```powershell
 node --env-file-if-exists=.env scripts/fetch-metadata.mjs
 ```
